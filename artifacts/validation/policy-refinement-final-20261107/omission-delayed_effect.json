@@ -1,0 +1,771 @@
+{
+  "inputs": {
+    "snapshot": {
+      "account_id": "123456789012",
+      "regions": [
+        "us-east-1"
+      ],
+      "source": "import",
+      "collected_at": "2026-10-11T00:00:00+00:00",
+      "gaps": [],
+      "resources": [
+        {
+          "id": "arn:aws:ec2:us-east-1:123456789012:volume/vol-00000000000000001",
+          "type": "ebs_volume",
+          "account_id": "123456789012",
+          "region": "us-east-1",
+          "properties": {
+            "state": "available"
+          }
+        },
+        {
+          "id": "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+          "type": "kms_key",
+          "account_id": "123456789012",
+          "region": "us-east-1",
+          "properties": {
+            "state": "Enabled",
+            "key_spec": "SYMMETRIC_DEFAULT",
+            "multi_region": false,
+            "Origin": "AWS_KMS",
+            "key_policy": {
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": "kms:*",
+                  "Resource": "*",
+                  "Principal": {
+                    "AWS": "arn:aws:iam::123456789012:root"
+                  }
+                }
+              ]
+            },
+            "key_policy_complete": true,
+            "grants_complete": true,
+            "grants": []
+          }
+        },
+        {
+          "id": "arn:aws:backup:us-east-1:123456789012:backup-vault:ModelValidation",
+          "type": "backup_vault",
+          "account_id": "123456789012",
+          "region": "us-east-1",
+          "properties": {
+            "locked": true,
+            "lock_mode": "compliance",
+            "lock_date": "2026-10-01T00:00:00+00:00",
+            "access_policy_complete": true
+          }
+        },
+        {
+          "id": "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+          "type": "recovery_point",
+          "account_id": "123456789012",
+          "region": "us-east-1",
+          "properties": {
+            "arn": "arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+            "resource_type": "EBS",
+            "status": "COMPLETED",
+            "created_at": "2026-10-10T23:30:00+00:00",
+            "encrypted": true,
+            "restore_metadata": {
+              "availabilityZone": "us-east-1a",
+              "volumeType": "gp3",
+              "volumeSize": "8"
+            }
+          }
+        },
+        {
+          "id": "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555556",
+          "type": "kms_key",
+          "account_id": "123456789012",
+          "region": "us-east-1",
+          "properties": {
+            "state": "Enabled",
+            "key_spec": "SYMMETRIC_DEFAULT",
+            "multi_region": false,
+            "Origin": "AWS_KMS",
+            "key_policy": {
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": "kms:*",
+                  "Resource": "*",
+                  "Principal": {
+                    "AWS": "arn:aws:iam::123456789012:root"
+                  }
+                }
+              ]
+            },
+            "key_policy_complete": true,
+            "grants_complete": true,
+            "grants": []
+          }
+        },
+        {
+          "id": "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000002",
+          "type": "recovery_point",
+          "account_id": "123456789012",
+          "region": "us-east-1",
+          "properties": {
+            "arn": "arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000002",
+            "resource_type": "EBS",
+            "status": "COMPLETED",
+            "created_at": "2026-10-10T23:30:00+00:00",
+            "encrypted": true,
+            "restore_metadata": {
+              "availabilityZone": "us-east-1a",
+              "volumeType": "gp3",
+              "volumeSize": "8"
+            }
+          }
+        }
+      ],
+      "principals": [
+        {
+          "arn": "arn:aws:iam::123456789012:role/ModelAttacker",
+          "account_id": "123456789012",
+          "identity_policies": [
+            {
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": "kms:DisableKey",
+                  "Resource": "*"
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": "sts:AssumeRole",
+                  "Resource": "arn:aws:iam::123456789012:role/ModelAttackerRetained"
+                }
+              ]
+            }
+          ],
+          "trust_policy": {
+            "Statement": []
+          },
+          "session_policies": [],
+          "coverage": {
+            "identity_policies_complete": true,
+            "boundary_complete": true,
+            "trust_complete": true,
+            "session_policies": "absent",
+            "scp": "absent",
+            "rcp": "absent"
+          }
+        },
+        {
+          "arn": "arn:aws:iam::123456789012:role/ModelRecovery",
+          "account_id": "123456789012",
+          "identity_policies": [
+            {
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": "iam:PutRolePolicy",
+                  "Resource": [
+                    "arn:aws:iam::123456789012:role/ModelAttacker",
+                    "arn:aws:iam::123456789012:role/ModelAttackerRetained"
+                  ]
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "kms:EnableKey",
+                    "kms:CancelKeyDeletion",
+                    "backup:StartRestoreJob",
+                    "iam:PassRole",
+                    "backup:DescribeRestoreJob"
+                  ],
+                  "Resource": "*"
+                }
+              ]
+            }
+          ],
+          "trust_policy": {
+            "Statement": []
+          },
+          "session_policies": [],
+          "coverage": {
+            "identity_policies_complete": true,
+            "boundary_complete": true,
+            "trust_complete": true,
+            "session_policies": "absent",
+            "scp": "absent",
+            "rcp": "absent"
+          }
+        },
+        {
+          "arn": "arn:aws:iam::123456789012:role/ModelRestore",
+          "account_id": "123456789012",
+          "identity_policies": [
+            {
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "ec2:CreateVolume",
+                    "kms:Decrypt"
+                  ],
+                  "Resource": "*"
+                }
+              ]
+            }
+          ],
+          "trust_policy": {
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": "sts:AssumeRole",
+                "Principal": {
+                  "Service": "backup.amazonaws.com"
+                }
+              }
+            ]
+          },
+          "session_policies": [],
+          "coverage": {
+            "identity_policies_complete": true,
+            "boundary_complete": true,
+            "trust_complete": true,
+            "session_policies": "absent",
+            "scp": "absent",
+            "rcp": "absent"
+          }
+        },
+        {
+          "arn": "arn:aws:iam::123456789012:role/ModelAttackerRetained",
+          "account_id": "123456789012",
+          "identity_policies": [
+            {
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": "kms:DisableKey",
+                  "Resource": "*"
+                }
+              ]
+            }
+          ],
+          "trust_policy": {
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": "sts:AssumeRole",
+                "Principal": {
+                  "AWS": "arn:aws:iam::123456789012:role/ModelAttacker"
+                }
+              }
+            ]
+          },
+          "session_policies": [],
+          "coverage": {
+            "identity_policies_complete": true,
+            "boundary_complete": true,
+            "trust_complete": true,
+            "session_policies": "absent",
+            "scp": "absent",
+            "rcp": "absent"
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "source": "arn:aws:ec2:us-east-1:123456789012:volume/vol-00000000000000001",
+          "target": "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+          "kind": "backed_up_by"
+        },
+        {
+          "source": "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+          "target": "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+          "kind": "encrypted_by"
+        },
+        {
+          "source": "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+          "target": "arn:aws:backup:us-east-1:123456789012:backup-vault:ModelValidation",
+          "kind": "stored_in"
+        },
+        {
+          "source": "arn:aws:ec2:us-east-1:123456789012:volume/vol-00000000000000001",
+          "target": "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000002",
+          "kind": "backed_up_by"
+        },
+        {
+          "source": "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000002",
+          "target": "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555556",
+          "kind": "encrypted_by"
+        },
+        {
+          "source": "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000002",
+          "target": "arn:aws:backup:us-east-1:123456789012:backup-vault:ModelValidation",
+          "kind": "stored_in"
+        }
+      ]
+    },
+    "contract": {
+      "name": "Generated reference-only recovery contract",
+      "workload_id": "arn:aws:ec2:us-east-1:123456789012:volume/vol-00000000000000001",
+      "compromised_principal_arn": "arn:aws:iam::123456789012:role/ModelAttacker",
+      "recovery_principal_arn": "arn:aws:iam::123456789012:role/ModelRecovery",
+      "backup_ids": [
+        "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+        "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000002"
+      ],
+      "required_key_ids": [],
+      "incident_at": "2026-10-11T00:00:00+00:00",
+      "rpo_minutes": 60,
+      "destination": {
+        "account_id": "123456789012",
+        "region": "us-east-1",
+        "restore_role_arn": "arn:aws:iam::123456789012:role/ModelRestore",
+        "network_available": true,
+        "provisioning_available": true,
+        "compatible": true
+      },
+      "validation": {
+        "description": "Declared model-only application success predicate",
+        "evidence_status": "declared",
+        "required_actions": [
+          {
+            "principal_arn": "arn:aws:iam::123456789012:role/ModelRestore",
+            "action": "ec2:CreateVolume",
+            "resource_arn": "*"
+          }
+        ]
+      },
+      "required_operations": []
+    },
+    "bounds": {
+      "attack_depth": 1,
+      "recovery_depth": 8,
+      "max_states": 200000,
+      "timeout_seconds": 60,
+      "containment_timing": {
+        "tick_seconds": 1.0,
+        "horizon_ticks": 4,
+        "operation_delays": {
+          "iam:PutRolePolicy": {
+            "min_ticks": 0,
+            "max_ticks": 1
+          },
+          "kms:CancelKeyDeletion": {
+            "min_ticks": 0,
+            "max_ticks": 1
+          },
+          "kms:EnableKey": {
+            "min_ticks": 0,
+            "max_ticks": 1
+          }
+        },
+        "observation_lag_ticks": 0,
+        "observation_fields": [
+          "keys",
+          "deleted",
+          "denied_roles"
+        ],
+        "initial_attacker_role_arns": [
+          "arn:aws:iam::123456789012:role/ModelAttacker"
+        ],
+        "sessions_complete": true,
+        "assumptions_reference": "Generated joint finite-model assumptions; not AWS measurements",
+        "max_belief_states": 10000,
+        "recovery": {
+          "deadline_ticks": 12,
+          "sessions_valid_through_tick": 32,
+          "operation_delays": {
+            "sts:AssumeRole": {
+              "min_ticks": 0,
+              "max_ticks": 1
+            },
+            "kms:CancelKeyDeletion": {
+              "min_ticks": 0,
+              "max_ticks": 1
+            },
+            "kms:EnableKey": {
+              "min_ticks": 0,
+              "max_ticks": 1
+            },
+            "backup:StartRestoreJob": {
+              "min_ticks": 0,
+              "max_ticks": 1
+            },
+            "backup:WaitForRestoreCompletion": {
+              "min_ticks": 0,
+              "max_ticks": 1
+            },
+            "application:Validate": {
+              "min_ticks": 0,
+              "max_ticks": 1
+            }
+          },
+          "observation_fields": [
+            "keys",
+            "deleted",
+            "denied_roles",
+            "restore_jobs",
+            "application_validation"
+          ],
+          "restore_outcomes": [
+            "COMPLETED"
+          ],
+          "validation_outcomes": [
+            "passed"
+          ],
+          "assumptions_reference": "Generated serial recovery assumptions; not a provider guarantee"
+        },
+        "recovery_containment": "strategy_specific"
+      },
+      "strategy_certificate": true
+    }
+  },
+  "spec": {
+    "keys": [
+      "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+      "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555556"
+    ],
+    "roles": [
+      "arn:aws:iam::123456789012:role/ModelAttacker",
+      "arn:aws:iam::123456789012:role/ModelAttackerRetained"
+    ],
+    "responder": "arn:aws:iam::123456789012:role/ModelRecovery",
+    "workload": "arn:aws:ec2:us-east-1:123456789012:volume/vol-00000000000000001",
+    "backups": [
+      "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+      "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000002"
+    ],
+    "slots": [
+      0,
+      1
+    ],
+    "held": 1,
+    "acquire": true,
+    "attack_budget": 1,
+    "response_budget": 8,
+    "horizon": 4,
+    "deadline": 12,
+    "delay": 1,
+    "lag": 0,
+    "restores": [
+      "COMPLETED"
+    ],
+    "validations": [
+      "passed"
+    ]
+  },
+  "weakened_spec": {
+    "keys": [
+      "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+      "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555556"
+    ],
+    "roles": [
+      "arn:aws:iam::123456789012:role/ModelAttacker",
+      "arn:aws:iam::123456789012:role/ModelAttackerRetained"
+    ],
+    "responder": "arn:aws:iam::123456789012:role/ModelRecovery",
+    "workload": "arn:aws:ec2:us-east-1:123456789012:volume/vol-00000000000000001",
+    "backups": [
+      "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+      "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000002"
+    ],
+    "slots": [
+      0,
+      1
+    ],
+    "held": 1,
+    "acquire": true,
+    "attack_budget": 1,
+    "response_budget": 8,
+    "horizon": 4,
+    "deadline": 12,
+    "delay": 0,
+    "lag": 0,
+    "restores": [
+      "COMPLETED"
+    ],
+    "validations": [
+      "passed"
+    ]
+  },
+  "certificate": {
+    "schema_version": 1,
+    "kind": "cloudsentinel_joint_strategy",
+    "engine_version": "omission-control",
+    "inputs_sha256": {
+      "snapshot": "4138d2ecd1910b2e942039f01e4876889a97b9b795a1e438f1f0e8ec8862b352",
+      "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+      "bounds": "ffd58b5c49e2aaa7e38ecbbf6aea7e0ffd24e4f1a6e150e6a2b0fb8f8b5b2e4c"
+    },
+    "root_node_id": "control-0",
+    "nodes": [
+      {
+        "id": "control-0",
+        "phase": "containment",
+        "elapsed_ticks": 0,
+        "response_actions_remaining": 8,
+        "observation": {
+          "fields": {
+            "deleted": [],
+            "denied_roles": [],
+            "keys": [
+              [
+                "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                "Enabled"
+              ],
+              [
+                "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555556",
+                "Enabled"
+              ]
+            ]
+          },
+          "observed_tick": 0
+        },
+        "action": {
+          "actor": "arn:aws:iam::123456789012:role/ModelRecovery",
+          "action": "iam:PutRolePolicy",
+          "resource_id": "arn:aws:iam::123456789012:role/ModelAttacker"
+        },
+        "branches": [
+          {
+            "observation": {
+              "fields": {
+                "deleted": [],
+                "denied_roles": [
+                  "arn:aws:iam::123456789012:role/ModelAttacker"
+                ],
+                "keys": [
+                  [
+                    "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                    "Enabled"
+                  ],
+                  [
+                    "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555556",
+                    "Enabled"
+                  ]
+                ]
+              },
+              "observed_tick": 1
+            },
+            "target": "control-1"
+          }
+        ]
+      },
+      {
+        "id": "control-1",
+        "phase": "containment",
+        "elapsed_ticks": 1,
+        "response_actions_remaining": 7,
+        "observation": {
+          "fields": {
+            "deleted": [],
+            "denied_roles": [
+              "arn:aws:iam::123456789012:role/ModelAttacker"
+            ],
+            "keys": [
+              [
+                "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                "Enabled"
+              ],
+              [
+                "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555556",
+                "Enabled"
+              ]
+            ]
+          },
+          "observed_tick": 1
+        },
+        "action": {
+          "action": "enter_recovery"
+        },
+        "branches": [
+          {
+            "observation": {
+              "fields": {
+                "deleted": [],
+                "denied_roles": [
+                  "arn:aws:iam::123456789012:role/ModelAttacker"
+                ],
+                "keys": [
+                  [
+                    "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                    "Enabled"
+                  ],
+                  [
+                    "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555556",
+                    "Enabled"
+                  ]
+                ]
+              },
+              "observed_tick": 1
+            },
+            "target": "control-2"
+          }
+        ]
+      },
+      {
+        "id": "control-2",
+        "phase": "recovery",
+        "elapsed_ticks": 1,
+        "response_actions_remaining": 7,
+        "observation": {
+          "fields": {
+            "deleted": [],
+            "denied_roles": [
+              "arn:aws:iam::123456789012:role/ModelAttacker"
+            ],
+            "keys": [
+              [
+                "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                "Enabled"
+              ],
+              [
+                "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555556",
+                "Enabled"
+              ]
+            ]
+          },
+          "observed_tick": 1
+        },
+        "action": {
+          "actor": "arn:aws:iam::123456789012:role/ModelRecovery",
+          "action": "backup:StartRestoreJob",
+          "resource_id": "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001"
+        },
+        "branches": [
+          {
+            "observation": {
+              "fields": {
+                "application_validation": [
+                  "not_started"
+                ],
+                "deleted": [],
+                "denied_roles": [
+                  "arn:aws:iam::123456789012:role/ModelAttacker"
+                ],
+                "keys": [
+                  [
+                    "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                    "Enabled"
+                  ],
+                  [
+                    "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555556",
+                    "Enabled"
+                  ]
+                ],
+                "restore_jobs": [
+                  "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+                  "COMPLETED"
+                ]
+              },
+              "observed_tick": 2
+            },
+            "target": "control-3"
+          }
+        ]
+      },
+      {
+        "id": "control-3",
+        "phase": "recovery",
+        "elapsed_ticks": 2,
+        "response_actions_remaining": 6,
+        "observation": {
+          "fields": {
+            "application_validation": [
+              "not_started"
+            ],
+            "deleted": [],
+            "denied_roles": [
+              "arn:aws:iam::123456789012:role/ModelAttacker"
+            ],
+            "keys": [
+              [
+                "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                "Enabled"
+              ],
+              [
+                "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555556",
+                "Enabled"
+              ]
+            ],
+            "restore_jobs": [
+              "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+              "COMPLETED"
+            ]
+          },
+          "observed_tick": 2
+        },
+        "action": {
+          "actor": "arn:aws:iam::123456789012:role/ModelRecovery",
+          "action": "application:Validate",
+          "resource_id": "arn:aws:ec2:us-east-1:123456789012:volume/vol-00000000000000001"
+        },
+        "branches": [
+          {
+            "observation": {
+              "fields": {
+                "application_validation": [
+                  "passed"
+                ],
+                "deleted": [],
+                "denied_roles": [
+                  "arn:aws:iam::123456789012:role/ModelAttacker"
+                ],
+                "keys": [
+                  [
+                    "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                    "Enabled"
+                  ],
+                  [
+                    "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555556",
+                    "Enabled"
+                  ]
+                ],
+                "restore_jobs": [
+                  "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+                  "COMPLETED"
+                ]
+              },
+              "observed_tick": 3
+            },
+            "target": "control-4"
+          }
+        ]
+      },
+      {
+        "id": "control-4",
+        "phase": "recovery",
+        "elapsed_ticks": 3,
+        "response_actions_remaining": 5,
+        "observation": {
+          "fields": {
+            "application_validation": [
+              "passed"
+            ],
+            "deleted": [],
+            "denied_roles": [
+              "arn:aws:iam::123456789012:role/ModelAttacker"
+            ],
+            "keys": [
+              [
+                "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                "Enabled"
+              ],
+              [
+                "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555556",
+                "Enabled"
+              ]
+            ],
+            "restore_jobs": [
+              "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+              "COMPLETED"
+            ]
+          },
+          "observed_tick": 3
+        },
+        "action": {
+          "action": "validated_terminal"
+        },
+        "branches": []
+      }
+    ]
+  }
+}

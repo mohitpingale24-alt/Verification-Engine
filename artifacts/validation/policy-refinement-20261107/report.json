@@ -1,0 +1,2058 @@
+{
+  "schema_version": 1,
+  "case_sha256": "a77fd380a50ecc9ee2d95a48f2e384ac1e5f13d3e107e7a4d8a8cda2291889f6",
+  "rows": [
+    {
+      "configuration": {
+        "shared": false,
+        "child_held": false,
+        "delayed": false
+      },
+      "spec": {
+        "keys": [
+          "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+          "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555556"
+        ],
+        "roles": [
+          "arn:aws:iam::123456789012:role/ModelAttacker",
+          "arn:aws:iam::123456789012:role/ModelAttackerRetained"
+        ],
+        "responder": "arn:aws:iam::123456789012:role/ModelRecovery",
+        "workload": "arn:aws:ec2:us-east-1:123456789012:volume/vol-00000000000000001",
+        "backups": [
+          "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+          "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000002"
+        ],
+        "slots": [
+          0,
+          1
+        ],
+        "held": 1,
+        "acquire": true,
+        "attack_budget": 1,
+        "response_budget": 8,
+        "horizon": 4,
+        "deadline": 12,
+        "delay": 0,
+        "lag": 0,
+        "restores": [
+          "COMPLETED"
+        ],
+        "validations": [
+          "passed"
+        ]
+      },
+      "model_status": "winning_within_model",
+      "source_sha256": "ef47796b18d02cdd9f194b010db6e7f977e9b150ed48f6c1cffb9141db6729a7",
+      "controls": [
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "opposing observation branches differ",
+            "visited_nodes": 1,
+            "edges": 0,
+            "terminals": 0,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "unsupported",
+            "verified": false,
+            "supported": false,
+            "complete": false,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "89a048394670c0c14397e1293895542aa058446008bd2a4472d35980841ed0e9",
+            "inputs_sha256": {
+              "snapshot": "0c6ea2d13ca12f5245c53992220e1926021a0a5f28632ed0d73fbc87db587a79",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "dd1591a12016b8192c9d124c080885850972df54b76849957795f045ae2c2092"
+            },
+            "objective": "strategy_specific",
+            "reason": "Role-policy target outside exact fragment",
+            "visited_nodes": 0,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 0,
+            "duration_seconds": 0.000244
+          },
+          "agreed": false,
+          "mutation": "missing_branch",
+          "passed": false
+        },
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "opposing observation branches differ",
+            "visited_nodes": 1,
+            "edges": 0,
+            "terminals": 0,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "unsupported",
+            "verified": false,
+            "supported": false,
+            "complete": false,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "bfeb1f7fd51e4c59c84109a90061f44ebc7c0430cbcd852ac0533124cc545ceb",
+            "inputs_sha256": {
+              "snapshot": "0c6ea2d13ca12f5245c53992220e1926021a0a5f28632ed0d73fbc87db587a79",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "dd1591a12016b8192c9d124c080885850972df54b76849957795f045ae2c2092"
+            },
+            "objective": "strategy_specific",
+            "reason": "Role-policy target outside exact fragment",
+            "visited_nodes": 0,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 0,
+            "duration_seconds": 0.000242
+          },
+          "agreed": false,
+          "mutation": "wrong_action",
+          "passed": false
+        },
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "node metadata or observation mismatch",
+            "visited_nodes": 5,
+            "edges": 4,
+            "terminals": 0,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "unsupported",
+            "verified": false,
+            "supported": false,
+            "complete": false,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "41c4db936c46c5505456369424b28de752930cf96ad0886cbc2fe3cc0d8dad12",
+            "inputs_sha256": {
+              "snapshot": "0c6ea2d13ca12f5245c53992220e1926021a0a5f28632ed0d73fbc87db587a79",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "dd1591a12016b8192c9d124c080885850972df54b76849957795f045ae2c2092"
+            },
+            "objective": "strategy_specific",
+            "reason": "Role-policy target outside exact fragment",
+            "visited_nodes": 0,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 0,
+            "duration_seconds": 0.000267
+          },
+          "agreed": false,
+          "mutation": "wrong_budget",
+          "passed": false
+        },
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "unobserved or invalid terminal",
+            "visited_nodes": 1,
+            "edges": 0,
+            "terminals": 0,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "unsupported",
+            "verified": false,
+            "supported": false,
+            "complete": false,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "4bfb37e500340bdc057c0ac35be048f1e1971b847b0aaa562e001a30edb27c98",
+            "inputs_sha256": {
+              "snapshot": "0c6ea2d13ca12f5245c53992220e1926021a0a5f28632ed0d73fbc87db587a79",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "dd1591a12016b8192c9d124c080885850972df54b76849957795f045ae2c2092"
+            },
+            "objective": "strategy_specific",
+            "reason": "Role-policy target outside exact fragment",
+            "visited_nodes": 0,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 0,
+            "duration_seconds": 0.000256
+          },
+          "agreed": false,
+          "mutation": "invented_terminal",
+          "passed": false
+        }
+      ],
+      "comparison": {
+        "independent": {
+          "status": "verified",
+          "reason": null,
+          "visited_nodes": 5,
+          "edges": 4,
+          "terminals": 1,
+          "max_committed_belief": 1
+        },
+        "existing_replay": {
+          "verifier_version": "1.4.0",
+          "reference_version": "1.0.0",
+          "status": "unsupported",
+          "verified": false,
+          "supported": false,
+          "complete": false,
+          "model_policy_verified": false,
+          "model_recovery_strategy_verified": false,
+          "model_overall_restore_deadline_verified": false,
+          "live_cloud_verified": false,
+          "provider_conformance_verified": false,
+          "certificate_authenticity_verified": false,
+          "validation_observation_semantics": "completion_only",
+          "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+          "certificate_sha256": "5d1057a8ad1e8efcdfacbf1c0559c71e10e5e618bf7b3e7e1bfa23b468b48c40",
+          "inputs_sha256": {
+            "snapshot": "0c6ea2d13ca12f5245c53992220e1926021a0a5f28632ed0d73fbc87db587a79",
+            "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+            "bounds": "dd1591a12016b8192c9d124c080885850972df54b76849957795f045ae2c2092"
+          },
+          "objective": "strategy_specific",
+          "reason": "Role-policy target outside exact fragment",
+          "visited_nodes": 0,
+          "verified_edges": 0,
+          "validated_terminals": 0,
+          "examined_states": 0,
+          "duration_seconds": 0.000316
+        },
+        "agreed": false
+      },
+      "passed": false
+    },
+    {
+      "configuration": {
+        "shared": false,
+        "child_held": false,
+        "delayed": true
+      },
+      "spec": {
+        "keys": [
+          "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+          "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555556"
+        ],
+        "roles": [
+          "arn:aws:iam::123456789012:role/ModelAttacker",
+          "arn:aws:iam::123456789012:role/ModelAttackerRetained"
+        ],
+        "responder": "arn:aws:iam::123456789012:role/ModelRecovery",
+        "workload": "arn:aws:ec2:us-east-1:123456789012:volume/vol-00000000000000001",
+        "backups": [
+          "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+          "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000002"
+        ],
+        "slots": [
+          0,
+          1
+        ],
+        "held": 1,
+        "acquire": true,
+        "attack_budget": 1,
+        "response_budget": 8,
+        "horizon": 4,
+        "deadline": 12,
+        "delay": 1,
+        "lag": 1,
+        "restores": [
+          "COMPLETED"
+        ],
+        "validations": [
+          "passed"
+        ]
+      },
+      "model_status": "winning_within_model",
+      "source_sha256": "6b294c21114a7f12b275ec056e7b131ce2d1f97942b66acdff9ad46b0af526bf",
+      "controls": [
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "opposing observation branches differ",
+            "visited_nodes": 1,
+            "edges": 0,
+            "terminals": 0,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "unsupported",
+            "verified": false,
+            "supported": false,
+            "complete": false,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "62c2c716c304317b26344f805607fba64b3fc791685b0842dccc6560d34985d5",
+            "inputs_sha256": {
+              "snapshot": "0c6ea2d13ca12f5245c53992220e1926021a0a5f28632ed0d73fbc87db587a79",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "186c3a037fca9c77731d4dbad27827e196de3de00392ab9aaa0d4d425de631aa"
+            },
+            "objective": "strategy_specific",
+            "reason": "Role-policy target outside exact fragment",
+            "visited_nodes": 0,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 0,
+            "duration_seconds": 0.001296
+          },
+          "agreed": false,
+          "mutation": "missing_branch",
+          "passed": false
+        },
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "opposing observation branches differ",
+            "visited_nodes": 1,
+            "edges": 0,
+            "terminals": 0,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "unsupported",
+            "verified": false,
+            "supported": false,
+            "complete": false,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "91ffd0f858712ec1618b9fd058c51f57d020b9e494c3d60d6b1e877702637ab5",
+            "inputs_sha256": {
+              "snapshot": "0c6ea2d13ca12f5245c53992220e1926021a0a5f28632ed0d73fbc87db587a79",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "186c3a037fca9c77731d4dbad27827e196de3de00392ab9aaa0d4d425de631aa"
+            },
+            "objective": "strategy_specific",
+            "reason": "Role-policy target outside exact fragment",
+            "visited_nodes": 0,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 0,
+            "duration_seconds": 0.001288
+          },
+          "agreed": false,
+          "mutation": "wrong_action",
+          "passed": false
+        },
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "node metadata or observation mismatch",
+            "visited_nodes": 71,
+            "edges": 119,
+            "terminals": 16,
+            "max_committed_belief": 4
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "unsupported",
+            "verified": false,
+            "supported": false,
+            "complete": false,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "d50986b451acbc2be28f5ec9eea6fd410b827d6deed9fbfe33806ff50fdbb319",
+            "inputs_sha256": {
+              "snapshot": "0c6ea2d13ca12f5245c53992220e1926021a0a5f28632ed0d73fbc87db587a79",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "186c3a037fca9c77731d4dbad27827e196de3de00392ab9aaa0d4d425de631aa"
+            },
+            "objective": "strategy_specific",
+            "reason": "Role-policy target outside exact fragment",
+            "visited_nodes": 0,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 0,
+            "duration_seconds": 0.001344
+          },
+          "agreed": false,
+          "mutation": "wrong_budget",
+          "passed": false
+        },
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "unobserved or invalid terminal",
+            "visited_nodes": 1,
+            "edges": 0,
+            "terminals": 0,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "unsupported",
+            "verified": false,
+            "supported": false,
+            "complete": false,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "1365e6b1a2641a8b5795b87e311047eed735f10fe8009fa1191b5846ad192411",
+            "inputs_sha256": {
+              "snapshot": "0c6ea2d13ca12f5245c53992220e1926021a0a5f28632ed0d73fbc87db587a79",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "186c3a037fca9c77731d4dbad27827e196de3de00392ab9aaa0d4d425de631aa"
+            },
+            "objective": "strategy_specific",
+            "reason": "Role-policy target outside exact fragment",
+            "visited_nodes": 0,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 0,
+            "duration_seconds": 0.001211
+          },
+          "agreed": false,
+          "mutation": "invented_terminal",
+          "passed": false
+        }
+      ],
+      "comparison": {
+        "independent": {
+          "status": "verified",
+          "reason": null,
+          "visited_nodes": 72,
+          "edges": 119,
+          "terminals": 18,
+          "max_committed_belief": 4
+        },
+        "existing_replay": {
+          "verifier_version": "1.4.0",
+          "reference_version": "1.0.0",
+          "status": "unsupported",
+          "verified": false,
+          "supported": false,
+          "complete": false,
+          "model_policy_verified": false,
+          "model_recovery_strategy_verified": false,
+          "model_overall_restore_deadline_verified": false,
+          "live_cloud_verified": false,
+          "provider_conformance_verified": false,
+          "certificate_authenticity_verified": false,
+          "validation_observation_semantics": "completion_only",
+          "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+          "certificate_sha256": "195e90943dd0da3899cbe6ab9fe124afed05c13290d378adaf41ca3180600700",
+          "inputs_sha256": {
+            "snapshot": "0c6ea2d13ca12f5245c53992220e1926021a0a5f28632ed0d73fbc87db587a79",
+            "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+            "bounds": "186c3a037fca9c77731d4dbad27827e196de3de00392ab9aaa0d4d425de631aa"
+          },
+          "objective": "strategy_specific",
+          "reason": "Role-policy target outside exact fragment",
+          "visited_nodes": 0,
+          "verified_edges": 0,
+          "validated_terminals": 0,
+          "examined_states": 0,
+          "duration_seconds": 0.001314
+        },
+        "agreed": false
+      },
+      "passed": false
+    },
+    {
+      "configuration": {
+        "shared": false,
+        "child_held": true,
+        "delayed": false
+      },
+      "spec": {
+        "keys": [
+          "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+          "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555556"
+        ],
+        "roles": [
+          "arn:aws:iam::123456789012:role/ModelAttacker",
+          "arn:aws:iam::123456789012:role/ModelAttackerRetained"
+        ],
+        "responder": "arn:aws:iam::123456789012:role/ModelRecovery",
+        "workload": "arn:aws:ec2:us-east-1:123456789012:volume/vol-00000000000000001",
+        "backups": [
+          "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+          "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000002"
+        ],
+        "slots": [
+          0,
+          1
+        ],
+        "held": 3,
+        "acquire": true,
+        "attack_budget": 1,
+        "response_budget": 8,
+        "horizon": 4,
+        "deadline": 12,
+        "delay": 0,
+        "lag": 0,
+        "restores": [
+          "COMPLETED"
+        ],
+        "validations": [
+          "passed"
+        ]
+      },
+      "model_status": "winning_within_model",
+      "source_sha256": "3a84122f89ce33ec679a32f86b10264943aa8c0b6dd531fac9899d00ba789711",
+      "controls": [
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "opposing observation branches differ",
+            "visited_nodes": 1,
+            "edges": 0,
+            "terminals": 0,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "unsupported",
+            "verified": false,
+            "supported": false,
+            "complete": false,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "4e2648bd5f9405dd49a62571028f023a7666b1f37f2e4c0e5da91ad625ecbb88",
+            "inputs_sha256": {
+              "snapshot": "0c6ea2d13ca12f5245c53992220e1926021a0a5f28632ed0d73fbc87db587a79",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "dd3a59ceecb6a0fbd705688e926f457d2322aafc0098ce5793465a5943447200"
+            },
+            "objective": "strategy_specific",
+            "reason": "Role-policy target outside exact fragment",
+            "visited_nodes": 0,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 0,
+            "duration_seconds": 0.000369
+          },
+          "agreed": false,
+          "mutation": "missing_branch",
+          "passed": false
+        },
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "opposing observation branches differ",
+            "visited_nodes": 1,
+            "edges": 0,
+            "terminals": 0,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "unsupported",
+            "verified": false,
+            "supported": false,
+            "complete": false,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "0aa4377ea2479ecb016e1ff7f3ee353ca41cd023d63f306bc553fcf1e5912bdc",
+            "inputs_sha256": {
+              "snapshot": "0c6ea2d13ca12f5245c53992220e1926021a0a5f28632ed0d73fbc87db587a79",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "dd3a59ceecb6a0fbd705688e926f457d2322aafc0098ce5793465a5943447200"
+            },
+            "objective": "strategy_specific",
+            "reason": "Role-policy target outside exact fragment",
+            "visited_nodes": 0,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 0,
+            "duration_seconds": 0.000366
+          },
+          "agreed": false,
+          "mutation": "wrong_action",
+          "passed": false
+        },
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "node metadata or observation mismatch",
+            "visited_nodes": 15,
+            "edges": 15,
+            "terminals": 1,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "unsupported",
+            "verified": false,
+            "supported": false,
+            "complete": false,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "e75aaee05cfaa7e37a85f16f3001576fc116a60c3a76d9ff8dae0266e9d216fa",
+            "inputs_sha256": {
+              "snapshot": "0c6ea2d13ca12f5245c53992220e1926021a0a5f28632ed0d73fbc87db587a79",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "dd3a59ceecb6a0fbd705688e926f457d2322aafc0098ce5793465a5943447200"
+            },
+            "objective": "strategy_specific",
+            "reason": "Role-policy target outside exact fragment",
+            "visited_nodes": 0,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 0,
+            "duration_seconds": 0.000359
+          },
+          "agreed": false,
+          "mutation": "wrong_budget",
+          "passed": false
+        },
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "unobserved or invalid terminal",
+            "visited_nodes": 1,
+            "edges": 0,
+            "terminals": 0,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "unsupported",
+            "verified": false,
+            "supported": false,
+            "complete": false,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "a324e3f3726417b9d55c161ac69dd14301b072ddf786a04b7671dac281811c49",
+            "inputs_sha256": {
+              "snapshot": "0c6ea2d13ca12f5245c53992220e1926021a0a5f28632ed0d73fbc87db587a79",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "dd3a59ceecb6a0fbd705688e926f457d2322aafc0098ce5793465a5943447200"
+            },
+            "objective": "strategy_specific",
+            "reason": "Role-policy target outside exact fragment",
+            "visited_nodes": 0,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 0,
+            "duration_seconds": 0.000381
+          },
+          "agreed": false,
+          "mutation": "invented_terminal",
+          "passed": false
+        }
+      ],
+      "comparison": {
+        "independent": {
+          "status": "verified",
+          "reason": null,
+          "visited_nodes": 15,
+          "edges": 15,
+          "terminals": 2,
+          "max_committed_belief": 1
+        },
+        "existing_replay": {
+          "verifier_version": "1.4.0",
+          "reference_version": "1.0.0",
+          "status": "unsupported",
+          "verified": false,
+          "supported": false,
+          "complete": false,
+          "model_policy_verified": false,
+          "model_recovery_strategy_verified": false,
+          "model_overall_restore_deadline_verified": false,
+          "live_cloud_verified": false,
+          "provider_conformance_verified": false,
+          "certificate_authenticity_verified": false,
+          "validation_observation_semantics": "completion_only",
+          "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+          "certificate_sha256": "4871a05a2168ab3fe8119d64cfadac4fab37dd04a1fbf9f31843fba6fd254034",
+          "inputs_sha256": {
+            "snapshot": "0c6ea2d13ca12f5245c53992220e1926021a0a5f28632ed0d73fbc87db587a79",
+            "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+            "bounds": "dd3a59ceecb6a0fbd705688e926f457d2322aafc0098ce5793465a5943447200"
+          },
+          "objective": "strategy_specific",
+          "reason": "Role-policy target outside exact fragment",
+          "visited_nodes": 0,
+          "verified_edges": 0,
+          "validated_terminals": 0,
+          "examined_states": 0,
+          "duration_seconds": 0.000429
+        },
+        "agreed": false
+      },
+      "passed": false
+    },
+    {
+      "configuration": {
+        "shared": false,
+        "child_held": true,
+        "delayed": true
+      },
+      "spec": {
+        "keys": [
+          "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+          "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555556"
+        ],
+        "roles": [
+          "arn:aws:iam::123456789012:role/ModelAttacker",
+          "arn:aws:iam::123456789012:role/ModelAttackerRetained"
+        ],
+        "responder": "arn:aws:iam::123456789012:role/ModelRecovery",
+        "workload": "arn:aws:ec2:us-east-1:123456789012:volume/vol-00000000000000001",
+        "backups": [
+          "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+          "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000002"
+        ],
+        "slots": [
+          0,
+          1
+        ],
+        "held": 3,
+        "acquire": true,
+        "attack_budget": 1,
+        "response_budget": 8,
+        "horizon": 4,
+        "deadline": 12,
+        "delay": 1,
+        "lag": 1,
+        "restores": [
+          "COMPLETED"
+        ],
+        "validations": [
+          "passed"
+        ]
+      },
+      "model_status": "winning_within_model",
+      "source_sha256": "687c4c8a56c792e26182e70b6df3b0550a9780f96d8d2c28fab87c51da549712",
+      "controls": [
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "opposing observation branches differ",
+            "visited_nodes": 1,
+            "edges": 0,
+            "terminals": 0,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "unsupported",
+            "verified": false,
+            "supported": false,
+            "complete": false,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "2a00a4c56e8d05b2f06f166edbc52fc5f0a5b774fae4e06f01c1324973f70858",
+            "inputs_sha256": {
+              "snapshot": "0c6ea2d13ca12f5245c53992220e1926021a0a5f28632ed0d73fbc87db587a79",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "6192df86a7e2dc20ae3938084e6ee6e995684d54bf40c36f13173d71f156f137"
+            },
+            "objective": "strategy_specific",
+            "reason": "Role-policy target outside exact fragment",
+            "visited_nodes": 0,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 0,
+            "duration_seconds": 0.001725
+          },
+          "agreed": false,
+          "mutation": "missing_branch",
+          "passed": false
+        },
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "opposing observation branches differ",
+            "visited_nodes": 1,
+            "edges": 0,
+            "terminals": 0,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "unsupported",
+            "verified": false,
+            "supported": false,
+            "complete": false,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "44af13d3bcf389fff429122c1d89aa1e1d42ace4f84563e8032802ab1d1b2ff0",
+            "inputs_sha256": {
+              "snapshot": "0c6ea2d13ca12f5245c53992220e1926021a0a5f28632ed0d73fbc87db587a79",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "6192df86a7e2dc20ae3938084e6ee6e995684d54bf40c36f13173d71f156f137"
+            },
+            "objective": "strategy_specific",
+            "reason": "Role-policy target outside exact fragment",
+            "visited_nodes": 0,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 0,
+            "duration_seconds": 0.001743
+          },
+          "agreed": false,
+          "mutation": "wrong_action",
+          "passed": false
+        },
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "node metadata or observation mismatch",
+            "visited_nodes": 90,
+            "edges": 163,
+            "terminals": 16,
+            "max_committed_belief": 3
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "unsupported",
+            "verified": false,
+            "supported": false,
+            "complete": false,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "28f98219bb133c1129b627f6ab93476b36f450b67990f125b66d2b0f66dde61c",
+            "inputs_sha256": {
+              "snapshot": "0c6ea2d13ca12f5245c53992220e1926021a0a5f28632ed0d73fbc87db587a79",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "6192df86a7e2dc20ae3938084e6ee6e995684d54bf40c36f13173d71f156f137"
+            },
+            "objective": "strategy_specific",
+            "reason": "Role-policy target outside exact fragment",
+            "visited_nodes": 0,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 0,
+            "duration_seconds": 0.001835
+          },
+          "agreed": false,
+          "mutation": "wrong_budget",
+          "passed": false
+        },
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "unobserved or invalid terminal",
+            "visited_nodes": 1,
+            "edges": 0,
+            "terminals": 0,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "unsupported",
+            "verified": false,
+            "supported": false,
+            "complete": false,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "4f62815183a54992b902cf73155617365df30247a941701faf9ab651e3750865",
+            "inputs_sha256": {
+              "snapshot": "0c6ea2d13ca12f5245c53992220e1926021a0a5f28632ed0d73fbc87db587a79",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "6192df86a7e2dc20ae3938084e6ee6e995684d54bf40c36f13173d71f156f137"
+            },
+            "objective": "strategy_specific",
+            "reason": "Role-policy target outside exact fragment",
+            "visited_nodes": 0,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 0,
+            "duration_seconds": 0.001765
+          },
+          "agreed": false,
+          "mutation": "invented_terminal",
+          "passed": false
+        }
+      ],
+      "comparison": {
+        "independent": {
+          "status": "verified",
+          "reason": null,
+          "visited_nodes": 91,
+          "edges": 163,
+          "terminals": 18,
+          "max_committed_belief": 3
+        },
+        "existing_replay": {
+          "verifier_version": "1.4.0",
+          "reference_version": "1.0.0",
+          "status": "unsupported",
+          "verified": false,
+          "supported": false,
+          "complete": false,
+          "model_policy_verified": false,
+          "model_recovery_strategy_verified": false,
+          "model_overall_restore_deadline_verified": false,
+          "live_cloud_verified": false,
+          "provider_conformance_verified": false,
+          "certificate_authenticity_verified": false,
+          "validation_observation_semantics": "completion_only",
+          "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+          "certificate_sha256": "12f13e5dc7f1c6d38fa2176f09b047ca2bde51681b09f1586a48c0e93c6620bd",
+          "inputs_sha256": {
+            "snapshot": "0c6ea2d13ca12f5245c53992220e1926021a0a5f28632ed0d73fbc87db587a79",
+            "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+            "bounds": "6192df86a7e2dc20ae3938084e6ee6e995684d54bf40c36f13173d71f156f137"
+          },
+          "objective": "strategy_specific",
+          "reason": "Role-policy target outside exact fragment",
+          "visited_nodes": 0,
+          "verified_edges": 0,
+          "validated_terminals": 0,
+          "examined_states": 0,
+          "duration_seconds": 0.001791
+        },
+        "agreed": false
+      },
+      "passed": false
+    },
+    {
+      "configuration": {
+        "shared": true,
+        "child_held": false,
+        "delayed": false
+      },
+      "spec": {
+        "keys": [
+          "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555"
+        ],
+        "roles": [
+          "arn:aws:iam::123456789012:role/ModelAttacker",
+          "arn:aws:iam::123456789012:role/ModelAttackerRetained"
+        ],
+        "responder": "arn:aws:iam::123456789012:role/ModelRecovery",
+        "workload": "arn:aws:ec2:us-east-1:123456789012:volume/vol-00000000000000001",
+        "backups": [
+          "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+          "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000002"
+        ],
+        "slots": [
+          0,
+          0
+        ],
+        "held": 1,
+        "acquire": true,
+        "attack_budget": 1,
+        "response_budget": 8,
+        "horizon": 4,
+        "deadline": 12,
+        "delay": 0,
+        "lag": 0,
+        "restores": [
+          "COMPLETED"
+        ],
+        "validations": [
+          "passed"
+        ]
+      },
+      "model_status": "winning_within_model",
+      "source_sha256": "c95b7e5ac789574ceda8fe5c21e78e8939535d35597645a5c3b29a3f4fca6792",
+      "controls": [
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "opposing observation branches differ",
+            "visited_nodes": 1,
+            "edges": 0,
+            "terminals": 0,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "unsupported",
+            "verified": false,
+            "supported": false,
+            "complete": false,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "967abca623fed05c28318a32b3bedf688b113223b58fe4d0c62e40e78a37c87d",
+            "inputs_sha256": {
+              "snapshot": "6ac5f789cf085f12f9d1da5cfdf38ea7d232e2dd8b49d4eae764d6fe978fccdd",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "dd1591a12016b8192c9d124c080885850972df54b76849957795f045ae2c2092"
+            },
+            "objective": "strategy_specific",
+            "reason": "Role-policy target outside exact fragment",
+            "visited_nodes": 0,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 0,
+            "duration_seconds": 0.000922
+          },
+          "agreed": false,
+          "mutation": "missing_branch",
+          "passed": false
+        },
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "opposing observation branches differ",
+            "visited_nodes": 1,
+            "edges": 0,
+            "terminals": 0,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "unsupported",
+            "verified": false,
+            "supported": false,
+            "complete": false,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "c494e15fce9a152b0ee5888fa66cf8e52155b385d1d2188f55a842786dab3789",
+            "inputs_sha256": {
+              "snapshot": "6ac5f789cf085f12f9d1da5cfdf38ea7d232e2dd8b49d4eae764d6fe978fccdd",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "dd1591a12016b8192c9d124c080885850972df54b76849957795f045ae2c2092"
+            },
+            "objective": "strategy_specific",
+            "reason": "Role-policy target outside exact fragment",
+            "visited_nodes": 0,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 0,
+            "duration_seconds": 0.000928
+          },
+          "agreed": false,
+          "mutation": "wrong_action",
+          "passed": false
+        },
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "node metadata or observation mismatch",
+            "visited_nodes": 5,
+            "edges": 4,
+            "terminals": 0,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "unsupported",
+            "verified": false,
+            "supported": false,
+            "complete": false,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "065a704a1fa78863ee36101d22f89eef0584b28189eee1ae821067754d8bd3c8",
+            "inputs_sha256": {
+              "snapshot": "6ac5f789cf085f12f9d1da5cfdf38ea7d232e2dd8b49d4eae764d6fe978fccdd",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "dd1591a12016b8192c9d124c080885850972df54b76849957795f045ae2c2092"
+            },
+            "objective": "strategy_specific",
+            "reason": "Role-policy target outside exact fragment",
+            "visited_nodes": 0,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 0,
+            "duration_seconds": 0.000916
+          },
+          "agreed": false,
+          "mutation": "wrong_budget",
+          "passed": false
+        },
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "unobserved or invalid terminal",
+            "visited_nodes": 1,
+            "edges": 0,
+            "terminals": 0,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "unsupported",
+            "verified": false,
+            "supported": false,
+            "complete": false,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "d73dac9a3ef90941b73aa275e40e465d0234eb579bce6f3eb877216ffbe4db82",
+            "inputs_sha256": {
+              "snapshot": "6ac5f789cf085f12f9d1da5cfdf38ea7d232e2dd8b49d4eae764d6fe978fccdd",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "dd1591a12016b8192c9d124c080885850972df54b76849957795f045ae2c2092"
+            },
+            "objective": "strategy_specific",
+            "reason": "Role-policy target outside exact fragment",
+            "visited_nodes": 0,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 0,
+            "duration_seconds": 0.000917
+          },
+          "agreed": false,
+          "mutation": "invented_terminal",
+          "passed": false
+        }
+      ],
+      "comparison": {
+        "independent": {
+          "status": "verified",
+          "reason": null,
+          "visited_nodes": 5,
+          "edges": 4,
+          "terminals": 1,
+          "max_committed_belief": 1
+        },
+        "existing_replay": {
+          "verifier_version": "1.4.0",
+          "reference_version": "1.0.0",
+          "status": "unsupported",
+          "verified": false,
+          "supported": false,
+          "complete": false,
+          "model_policy_verified": false,
+          "model_recovery_strategy_verified": false,
+          "model_overall_restore_deadline_verified": false,
+          "live_cloud_verified": false,
+          "provider_conformance_verified": false,
+          "certificate_authenticity_verified": false,
+          "validation_observation_semantics": "completion_only",
+          "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+          "certificate_sha256": "d01616b632b6ac891abbdd48cd3071cd3cf604aef65658a112146f0a82858fa6",
+          "inputs_sha256": {
+            "snapshot": "6ac5f789cf085f12f9d1da5cfdf38ea7d232e2dd8b49d4eae764d6fe978fccdd",
+            "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+            "bounds": "dd1591a12016b8192c9d124c080885850972df54b76849957795f045ae2c2092"
+          },
+          "objective": "strategy_specific",
+          "reason": "Role-policy target outside exact fragment",
+          "visited_nodes": 0,
+          "verified_edges": 0,
+          "validated_terminals": 0,
+          "examined_states": 0,
+          "duration_seconds": 0.000949
+        },
+        "agreed": false
+      },
+      "passed": false
+    },
+    {
+      "configuration": {
+        "shared": true,
+        "child_held": false,
+        "delayed": true
+      },
+      "spec": {
+        "keys": [
+          "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555"
+        ],
+        "roles": [
+          "arn:aws:iam::123456789012:role/ModelAttacker",
+          "arn:aws:iam::123456789012:role/ModelAttackerRetained"
+        ],
+        "responder": "arn:aws:iam::123456789012:role/ModelRecovery",
+        "workload": "arn:aws:ec2:us-east-1:123456789012:volume/vol-00000000000000001",
+        "backups": [
+          "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+          "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000002"
+        ],
+        "slots": [
+          0,
+          0
+        ],
+        "held": 1,
+        "acquire": true,
+        "attack_budget": 1,
+        "response_budget": 8,
+        "horizon": 4,
+        "deadline": 12,
+        "delay": 1,
+        "lag": 1,
+        "restores": [
+          "COMPLETED"
+        ],
+        "validations": [
+          "passed"
+        ]
+      },
+      "model_status": "winning_within_model",
+      "source_sha256": "62b4cdd23da7d95cfc1eb0571c787dd592176a3fc5c2a45eafa0a12114e10990",
+      "controls": [
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "opposing observation branches differ",
+            "visited_nodes": 1,
+            "edges": 0,
+            "terminals": 0,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "unsupported",
+            "verified": false,
+            "supported": false,
+            "complete": false,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "15f2dc746d410213ce7cf8014f2be3bfcaadfbe80495dee807d7da472315dcec",
+            "inputs_sha256": {
+              "snapshot": "6ac5f789cf085f12f9d1da5cfdf38ea7d232e2dd8b49d4eae764d6fe978fccdd",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "186c3a037fca9c77731d4dbad27827e196de3de00392ab9aaa0d4d425de631aa"
+            },
+            "objective": "strategy_specific",
+            "reason": "Role-policy target outside exact fragment",
+            "visited_nodes": 0,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 0,
+            "duration_seconds": 0.001718
+          },
+          "agreed": false,
+          "mutation": "missing_branch",
+          "passed": false
+        },
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "opposing observation branches differ",
+            "visited_nodes": 1,
+            "edges": 0,
+            "terminals": 0,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "unsupported",
+            "verified": false,
+            "supported": false,
+            "complete": false,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "b454bdbf6b0e8eca5ec62724db25f3a25cd4f1978d765086101bd50bcb28e1c7",
+            "inputs_sha256": {
+              "snapshot": "6ac5f789cf085f12f9d1da5cfdf38ea7d232e2dd8b49d4eae764d6fe978fccdd",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "186c3a037fca9c77731d4dbad27827e196de3de00392ab9aaa0d4d425de631aa"
+            },
+            "objective": "strategy_specific",
+            "reason": "Role-policy target outside exact fragment",
+            "visited_nodes": 0,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 0,
+            "duration_seconds": 0.00174
+          },
+          "agreed": false,
+          "mutation": "wrong_action",
+          "passed": false
+        },
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "node metadata or observation mismatch",
+            "visited_nodes": 61,
+            "edges": 95,
+            "terminals": 16,
+            "max_committed_belief": 4
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "unsupported",
+            "verified": false,
+            "supported": false,
+            "complete": false,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "24dae534873dc09fb88035a2c601ddc3285335ef44c22d43d27a62e7214b099a",
+            "inputs_sha256": {
+              "snapshot": "6ac5f789cf085f12f9d1da5cfdf38ea7d232e2dd8b49d4eae764d6fe978fccdd",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "186c3a037fca9c77731d4dbad27827e196de3de00392ab9aaa0d4d425de631aa"
+            },
+            "objective": "strategy_specific",
+            "reason": "Role-policy target outside exact fragment",
+            "visited_nodes": 0,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 0,
+            "duration_seconds": 0.001771
+          },
+          "agreed": false,
+          "mutation": "wrong_budget",
+          "passed": false
+        },
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "unobserved or invalid terminal",
+            "visited_nodes": 1,
+            "edges": 0,
+            "terminals": 0,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "unsupported",
+            "verified": false,
+            "supported": false,
+            "complete": false,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "47ffbb1b1fdfdb378b51b36a3988fe74dac996f2e5e69a7b46a31079fed5aeb0",
+            "inputs_sha256": {
+              "snapshot": "6ac5f789cf085f12f9d1da5cfdf38ea7d232e2dd8b49d4eae764d6fe978fccdd",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "186c3a037fca9c77731d4dbad27827e196de3de00392ab9aaa0d4d425de631aa"
+            },
+            "objective": "strategy_specific",
+            "reason": "Role-policy target outside exact fragment",
+            "visited_nodes": 0,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 0,
+            "duration_seconds": 0.001631
+          },
+          "agreed": false,
+          "mutation": "invented_terminal",
+          "passed": false
+        }
+      ],
+      "comparison": {
+        "independent": {
+          "status": "verified",
+          "reason": null,
+          "visited_nodes": 62,
+          "edges": 95,
+          "terminals": 18,
+          "max_committed_belief": 4
+        },
+        "existing_replay": {
+          "verifier_version": "1.4.0",
+          "reference_version": "1.0.0",
+          "status": "unsupported",
+          "verified": false,
+          "supported": false,
+          "complete": false,
+          "model_policy_verified": false,
+          "model_recovery_strategy_verified": false,
+          "model_overall_restore_deadline_verified": false,
+          "live_cloud_verified": false,
+          "provider_conformance_verified": false,
+          "certificate_authenticity_verified": false,
+          "validation_observation_semantics": "completion_only",
+          "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+          "certificate_sha256": "2b5acea69c7f59d57379782c62eb1da3fea220be8dafe8447a53cf7f9ebdeb40",
+          "inputs_sha256": {
+            "snapshot": "6ac5f789cf085f12f9d1da5cfdf38ea7d232e2dd8b49d4eae764d6fe978fccdd",
+            "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+            "bounds": "186c3a037fca9c77731d4dbad27827e196de3de00392ab9aaa0d4d425de631aa"
+          },
+          "objective": "strategy_specific",
+          "reason": "Role-policy target outside exact fragment",
+          "visited_nodes": 0,
+          "verified_edges": 0,
+          "validated_terminals": 0,
+          "examined_states": 0,
+          "duration_seconds": 0.001742
+        },
+        "agreed": false
+      },
+      "passed": false
+    },
+    {
+      "configuration": {
+        "shared": true,
+        "child_held": true,
+        "delayed": false
+      },
+      "spec": {
+        "keys": [
+          "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555"
+        ],
+        "roles": [
+          "arn:aws:iam::123456789012:role/ModelAttacker",
+          "arn:aws:iam::123456789012:role/ModelAttackerRetained"
+        ],
+        "responder": "arn:aws:iam::123456789012:role/ModelRecovery",
+        "workload": "arn:aws:ec2:us-east-1:123456789012:volume/vol-00000000000000001",
+        "backups": [
+          "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+          "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000002"
+        ],
+        "slots": [
+          0,
+          0
+        ],
+        "held": 3,
+        "acquire": true,
+        "attack_budget": 1,
+        "response_budget": 8,
+        "horizon": 4,
+        "deadline": 12,
+        "delay": 0,
+        "lag": 0,
+        "restores": [
+          "COMPLETED"
+        ],
+        "validations": [
+          "passed"
+        ]
+      },
+      "model_status": "winning_within_model",
+      "source_sha256": "d8dbba33017ec1382b8642cf937d11ace4233a4951d0fa1df891df493432b1ff",
+      "controls": [
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "opposing observation branches differ",
+            "visited_nodes": 1,
+            "edges": 0,
+            "terminals": 0,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "unsupported",
+            "verified": false,
+            "supported": false,
+            "complete": false,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "daac2b3ba03a0b0eccf1504ff12b99d620dae121a4b42ca043ac1c5027870e26",
+            "inputs_sha256": {
+              "snapshot": "6ac5f789cf085f12f9d1da5cfdf38ea7d232e2dd8b49d4eae764d6fe978fccdd",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "dd3a59ceecb6a0fbd705688e926f457d2322aafc0098ce5793465a5943447200"
+            },
+            "objective": "strategy_specific",
+            "reason": "Role-policy target outside exact fragment",
+            "visited_nodes": 0,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 0,
+            "duration_seconds": 0.000978
+          },
+          "agreed": false,
+          "mutation": "missing_branch",
+          "passed": false
+        },
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "opposing observation branches differ",
+            "visited_nodes": 1,
+            "edges": 0,
+            "terminals": 0,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "unsupported",
+            "verified": false,
+            "supported": false,
+            "complete": false,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "b2b44cf29d5017ccfadc6ff3b2401f50979e371341214c5c77717ef0f377e877",
+            "inputs_sha256": {
+              "snapshot": "6ac5f789cf085f12f9d1da5cfdf38ea7d232e2dd8b49d4eae764d6fe978fccdd",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "dd3a59ceecb6a0fbd705688e926f457d2322aafc0098ce5793465a5943447200"
+            },
+            "objective": "strategy_specific",
+            "reason": "Role-policy target outside exact fragment",
+            "visited_nodes": 0,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 0,
+            "duration_seconds": 0.000986
+          },
+          "agreed": false,
+          "mutation": "wrong_action",
+          "passed": false
+        },
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "node metadata or observation mismatch",
+            "visited_nodes": 12,
+            "edges": 11,
+            "terminals": 1,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "unsupported",
+            "verified": false,
+            "supported": false,
+            "complete": false,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "57efb8cd54b6434e84424fe34c8588660b0fd290679725b82575310f051f5640",
+            "inputs_sha256": {
+              "snapshot": "6ac5f789cf085f12f9d1da5cfdf38ea7d232e2dd8b49d4eae764d6fe978fccdd",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "dd3a59ceecb6a0fbd705688e926f457d2322aafc0098ce5793465a5943447200"
+            },
+            "objective": "strategy_specific",
+            "reason": "Role-policy target outside exact fragment",
+            "visited_nodes": 0,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 0,
+            "duration_seconds": 0.000985
+          },
+          "agreed": false,
+          "mutation": "wrong_budget",
+          "passed": false
+        },
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "unobserved or invalid terminal",
+            "visited_nodes": 1,
+            "edges": 0,
+            "terminals": 0,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "unsupported",
+            "verified": false,
+            "supported": false,
+            "complete": false,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "41af92f39574cc881fd161843ff3ed6bf08a8d6e2ab4fd0c95cafc364fd0e5e1",
+            "inputs_sha256": {
+              "snapshot": "6ac5f789cf085f12f9d1da5cfdf38ea7d232e2dd8b49d4eae764d6fe978fccdd",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "dd3a59ceecb6a0fbd705688e926f457d2322aafc0098ce5793465a5943447200"
+            },
+            "objective": "strategy_specific",
+            "reason": "Role-policy target outside exact fragment",
+            "visited_nodes": 0,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 0,
+            "duration_seconds": 0.000978
+          },
+          "agreed": false,
+          "mutation": "invented_terminal",
+          "passed": false
+        }
+      ],
+      "comparison": {
+        "independent": {
+          "status": "verified",
+          "reason": null,
+          "visited_nodes": 12,
+          "edges": 11,
+          "terminals": 2,
+          "max_committed_belief": 1
+        },
+        "existing_replay": {
+          "verifier_version": "1.4.0",
+          "reference_version": "1.0.0",
+          "status": "unsupported",
+          "verified": false,
+          "supported": false,
+          "complete": false,
+          "model_policy_verified": false,
+          "model_recovery_strategy_verified": false,
+          "model_overall_restore_deadline_verified": false,
+          "live_cloud_verified": false,
+          "provider_conformance_verified": false,
+          "certificate_authenticity_verified": false,
+          "validation_observation_semantics": "completion_only",
+          "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+          "certificate_sha256": "92355b8ca85a924bd0ce2564c581800e6c1c1d68db5099129d9846d0ce33f8c8",
+          "inputs_sha256": {
+            "snapshot": "6ac5f789cf085f12f9d1da5cfdf38ea7d232e2dd8b49d4eae764d6fe978fccdd",
+            "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+            "bounds": "dd3a59ceecb6a0fbd705688e926f457d2322aafc0098ce5793465a5943447200"
+          },
+          "objective": "strategy_specific",
+          "reason": "Role-policy target outside exact fragment",
+          "visited_nodes": 0,
+          "verified_edges": 0,
+          "validated_terminals": 0,
+          "examined_states": 0,
+          "duration_seconds": 0.000988
+        },
+        "agreed": false
+      },
+      "passed": false
+    },
+    {
+      "configuration": {
+        "shared": true,
+        "child_held": true,
+        "delayed": true
+      },
+      "spec": {
+        "keys": [
+          "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555"
+        ],
+        "roles": [
+          "arn:aws:iam::123456789012:role/ModelAttacker",
+          "arn:aws:iam::123456789012:role/ModelAttackerRetained"
+        ],
+        "responder": "arn:aws:iam::123456789012:role/ModelRecovery",
+        "workload": "arn:aws:ec2:us-east-1:123456789012:volume/vol-00000000000000001",
+        "backups": [
+          "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+          "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000002"
+        ],
+        "slots": [
+          0,
+          0
+        ],
+        "held": 3,
+        "acquire": true,
+        "attack_budget": 1,
+        "response_budget": 8,
+        "horizon": 4,
+        "deadline": 12,
+        "delay": 1,
+        "lag": 1,
+        "restores": [
+          "COMPLETED"
+        ],
+        "validations": [
+          "passed"
+        ]
+      },
+      "model_status": "winning_within_model",
+      "source_sha256": "70442256d168384d7cff85fcfd2e756a2e32bd9deb9a9f7d9ea8c08c1b7c7845",
+      "controls": [
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "opposing observation branches differ",
+            "visited_nodes": 1,
+            "edges": 0,
+            "terminals": 0,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "unsupported",
+            "verified": false,
+            "supported": false,
+            "complete": false,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "51812e84e4d313cc9ea4fb92412829867cf569de35ae0e1da269d5b975d6f5b2",
+            "inputs_sha256": {
+              "snapshot": "6ac5f789cf085f12f9d1da5cfdf38ea7d232e2dd8b49d4eae764d6fe978fccdd",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "6192df86a7e2dc20ae3938084e6ee6e995684d54bf40c36f13173d71f156f137"
+            },
+            "objective": "strategy_specific",
+            "reason": "Role-policy target outside exact fragment",
+            "visited_nodes": 0,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 0,
+            "duration_seconds": 0.001998
+          },
+          "agreed": false,
+          "mutation": "missing_branch",
+          "passed": false
+        },
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "opposing observation branches differ",
+            "visited_nodes": 1,
+            "edges": 0,
+            "terminals": 0,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "unsupported",
+            "verified": false,
+            "supported": false,
+            "complete": false,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "3ace8fe7241a601be81c13a702018117d549e7cf7064a1eda4dbee902b653de7",
+            "inputs_sha256": {
+              "snapshot": "6ac5f789cf085f12f9d1da5cfdf38ea7d232e2dd8b49d4eae764d6fe978fccdd",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "6192df86a7e2dc20ae3938084e6ee6e995684d54bf40c36f13173d71f156f137"
+            },
+            "objective": "strategy_specific",
+            "reason": "Role-policy target outside exact fragment",
+            "visited_nodes": 0,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 0,
+            "duration_seconds": 0.001994
+          },
+          "agreed": false,
+          "mutation": "wrong_action",
+          "passed": false
+        },
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "node metadata or observation mismatch",
+            "visited_nodes": 75,
+            "edges": 127,
+            "terminals": 16,
+            "max_committed_belief": 2
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "unsupported",
+            "verified": false,
+            "supported": false,
+            "complete": false,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "de82b3676cfccbcdf96964c12fdea8f7d67006f6754995c292d373aa41e8829d",
+            "inputs_sha256": {
+              "snapshot": "6ac5f789cf085f12f9d1da5cfdf38ea7d232e2dd8b49d4eae764d6fe978fccdd",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "6192df86a7e2dc20ae3938084e6ee6e995684d54bf40c36f13173d71f156f137"
+            },
+            "objective": "strategy_specific",
+            "reason": "Role-policy target outside exact fragment",
+            "visited_nodes": 0,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 0,
+            "duration_seconds": 0.002001
+          },
+          "agreed": false,
+          "mutation": "wrong_budget",
+          "passed": false
+        },
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "unobserved or invalid terminal",
+            "visited_nodes": 1,
+            "edges": 0,
+            "terminals": 0,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "unsupported",
+            "verified": false,
+            "supported": false,
+            "complete": false,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "c0196cd4da359a0098f0f347d8b11ff20e1f49e62bd37804e2b9268cdf6aecbe",
+            "inputs_sha256": {
+              "snapshot": "6ac5f789cf085f12f9d1da5cfdf38ea7d232e2dd8b49d4eae764d6fe978fccdd",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "6192df86a7e2dc20ae3938084e6ee6e995684d54bf40c36f13173d71f156f137"
+            },
+            "objective": "strategy_specific",
+            "reason": "Role-policy target outside exact fragment",
+            "visited_nodes": 0,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 0,
+            "duration_seconds": 0.002026
+          },
+          "agreed": false,
+          "mutation": "invented_terminal",
+          "passed": false
+        }
+      ],
+      "comparison": {
+        "independent": {
+          "status": "verified",
+          "reason": null,
+          "visited_nodes": 76,
+          "edges": 127,
+          "terminals": 18,
+          "max_committed_belief": 2
+        },
+        "existing_replay": {
+          "verifier_version": "1.4.0",
+          "reference_version": "1.0.0",
+          "status": "unsupported",
+          "verified": false,
+          "supported": false,
+          "complete": false,
+          "model_policy_verified": false,
+          "model_recovery_strategy_verified": false,
+          "model_overall_restore_deadline_verified": false,
+          "live_cloud_verified": false,
+          "provider_conformance_verified": false,
+          "certificate_authenticity_verified": false,
+          "validation_observation_semantics": "completion_only",
+          "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+          "certificate_sha256": "47888f959a60cb20f2f429ef340788a6ba6b301ec3bc92e174401e432174b855",
+          "inputs_sha256": {
+            "snapshot": "6ac5f789cf085f12f9d1da5cfdf38ea7d232e2dd8b49d4eae764d6fe978fccdd",
+            "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+            "bounds": "6192df86a7e2dc20ae3938084e6ee6e995684d54bf40c36f13173d71f156f137"
+          },
+          "objective": "strategy_specific",
+          "reason": "Role-policy target outside exact fragment",
+          "visited_nodes": 0,
+          "verified_edges": 0,
+          "validated_terminals": 0,
+          "examined_states": 0,
+          "duration_seconds": 0.002026
+        },
+        "agreed": false
+      },
+      "passed": false
+    }
+  ],
+  "status": "failed",
+  "source_manifest": {
+    "files": {
+      "backend/app/engine/__init__.py": "d3fdfa4c76df07ace48945a8961cfa1ce10125768dc6d9253f80267f44fa6e6d",
+      "backend/app/engine/analysis.py": "57863ed6b3d13d08b94fc482699d8a4582db771d0545d0bb0baac15b47204912",
+      "backend/app/engine/certificates.py": "ce9c0d1d0685d56543f8deec434afc2323e8a86e12c93cdabe24aa5733b11092",
+      "backend/app/engine/common_recovery.py": "4feb70bfe06aa5f5fd8b5a587d4c75b3798102fbb6ec4825850928a453426a26",
+      "backend/app/engine/containment.py": "a6aaf94f2a7257f59fb318519ab99f80fffcc51c57b5ab5761986fd14417b873",
+      "backend/app/engine/hardening.py": "9ce041980d19140756520c6f0eced6d008a705aeddaea7b9c6af3c2284cc34f3",
+      "backend/app/engine/inventory.py": "cd1da37a613861811939881917d1697b6ebd5ff79b0dbaaeaf1b48165a140b50",
+      "backend/app/engine/policy.py": "31763dbc622dc4b935009081e1d54d87b7337005bbf8cef26efbca4144d85758",
+      "backend/app/engine/timed.py": "256da1b498b38d0b0eaf71cdaa93ed7ed0269d6819cdeb542d767d657e794493",
+      "backend/validation/authority_recovery.py": "f36bdca5116e5ee9e5e338d9ed9bca4d180e863d7fabf0d38730f40360cde171",
+      "backend/validation/certificates.py": "5d5033e194ae100947c73406dea5b0936b926648e677c59ea56afdd37be9f8b2",
+      "backend/validation/joint_recovery.py": "821dc2a1244b203f70a6ab35859e748be283f559cef6314ccf640eeb65d82e94",
+      "backend/validation/policy_kernel.py": "51c2012f2373bb621640f7e6542c872557ab986a94f0a5d956dd5d063c25cdff",
+      "backend/validation/recovery_closure.py": "71d136659a88065519c4e3cdee9b633af352bb81c4103d8d7e058d1c386c11e5",
+      "backend/validation/reference.py": "1465ce2d2b4b5134ee7b5d46d866d49227f1253000ee213b6a63140e486e19b7",
+      "backend/validation/reporting.py": "38840dd3e42845db32c89c25de8c97711cf048cd43a0ce23c7d43efc5034fb1e",
+      "backend/validation/shared_key_recovery.py": "87ebb6e8df73714e0fce243fd058fec24cb63b933a076bd23d69f6b6d1a18aaf",
+      "scripts/validate_policy_refinement.py": "c5acc238ce03ba8cacb06bdf3ba1adabbcc048361f4f0f4575b71c8a82446dcf"
+    },
+    "combined_sha256": "d60b6db25d8bbd06c7a0117f424453412cf2e88b343430e7d7eed1431fb18c66"
+  }
+}

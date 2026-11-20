@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-03",
+  "backend_passed": 4072,
+  "backend_skipped": 11,
+  "separate_packager_test_passed": 1,
+  "frontend_passed": 65,
+  "frontend_build": "passed",
+  "research_suites_passed": 10,
+  "research_sources_unchanged": true,
+  "browser_acceptance": "incomplete",
+  "general_selective_proof_update": "not implemented",
+  "speedup_established": false,
+  "archives": {
+    "research-evidence.zip": "21bd2df52a32819d5de24c3b2310323c593b461d3ffd69c5655c39648f24fddc",
+    "CloudSentinel-X-local.zip": "f3ad24168419fecfb9ffb55085caf63aac8b320735bad0f5a2585ba7123f1123"
+  }
+}

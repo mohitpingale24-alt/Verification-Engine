@@ -1,0 +1,106 @@
+{
+  "backend_passed": 4085,
+  "postgres_skipped": 11,
+  "frontend_passed": 70,
+  "build": "passed",
+  "browser_acceptance": false,
+  "normal_runtime": {
+    "pid": 16919,
+    "health": {
+      "status": "ok",
+      "version": "1.0.0",
+      "mode": "free_local",
+      "cloud_access_enabled": false,
+      "cloud_cost_policy": {
+        "id": "documented_free_metadata_v1",
+        "checked_on": "2026-10-11",
+        "allowed_services": [
+          "iam",
+          "sts"
+        ],
+        "blocked_services": [
+          "ec2",
+          "backup",
+          "kms"
+        ],
+        "allowed_operations": {
+          "iam": [
+            "GetInstanceProfile",
+            "GetPolicy",
+            "GetPolicyVersion",
+            "GetRole",
+            "GetRolePolicy",
+            "ListAttachedRolePolicies",
+            "ListRolePolicies",
+            "ListRoles"
+          ],
+          "sts": [
+            "AssumeRole",
+            "GetCallerIdentity"
+          ]
+        },
+        "references": {
+          "iam": {
+            "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+            "checked_on": "2026-10-11"
+          },
+          "sts": {
+            "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+            "checked_on": "2026-10-11"
+          }
+        },
+        "supported_partitions": [
+          "aws"
+        ],
+        "credential_sources": [
+          "environment",
+          "shared static credentials",
+          "static profile credentials",
+          "explicit existing STS role"
+        ],
+        "endpoint_scope": "Configured endpoint overrides are ignored; only commercial AWS HTTPS endpoints are permitted.",
+        "direct_api_cost_scope": "Only these documented-free IAM and STS API requests are permitted. Existing AWS resources, separately configured logging and other account activity can still generate charges. EC2, Backup and KMS collection is blocked because zero-cost requests were not established; free-tier credits and request allowances are not used as a guarantee."
+      }
+    },
+    "normal_counts_before": {
+      "users": 0,
+      "inventories": 0,
+      "recovery_contracts": 0,
+      "analyses": 0,
+      "jobs": 0,
+      "evidence_reviews": 0,
+      "evidence_sources": 0,
+      "evidence_submissions": 0,
+      "evidence_monitors": 0,
+      "evidence_monitor_runs": 0
+    },
+    "normal_counts_after": {
+      "users": 0,
+      "inventories": 0,
+      "recovery_contracts": 0,
+      "analyses": 0,
+      "jobs": 0,
+      "evidence_reviews": 0,
+      "evidence_sources": 0,
+      "evidence_submissions": 0,
+      "evidence_monitors": 0,
+      "evidence_monitor_runs": 0
+    },
+    "http_assets_match": true,
+    "browser_checked": false
+  },
+  "benchmark": "artifacts/validation/summary-queries-20261103.json",
+  "source_sha256": {
+    "backend/app/database.py": "aaf60a2416cc5f98de99760a087d1cb2bd7a51228a08ca47eabf29a43301ad63",
+    "backend/app/main.py": "b99f8adb89fc883c899feb1f03a82f76adcb89422e6285cb41ec301b9d05c245",
+    "frontend/src/Assessments.tsx": "f1450ffef20f4c644cc85b71c1d062225ab30a1ec18dc8a13d92c13c6c2e87b7",
+    "frontend/src/capabilities.ts": "667d4c8dad606b7c5c6518e5b88550c33e55c7f19f92011b4831f57447434379",
+    "frontend/tests/capabilities.test.mjs": "20feea1e3a7e9babbfad8d2c3c09648d978885eb7f2c8f91511c54eed40efe2d",
+    "frontend/tests/recovery-safety.test.mjs": "4d262fa27454a2e0443968d46cb62ed9ad96a7e1f084bcf47a086594519c173a",
+    "backend/tests/test_summary_projection.py": "e0c0977ba32c69eefeb25fb429c40985ed15578e10b044ed20408d2a4ff40d25",
+    "scripts/benchmark_summary_queries.py": "7374333ccdd1ec35ddf24790126c396b01d763c880553b1a6bee306fefecba0d",
+    "workflow.md": "dd4de8794989f468d9c23fcea9a1a7e2d0c1fcaf57064fcb95f826f86ffe8760",
+    "docs/section13-acceptance-20261103.md": "da5a38a3334efbc26e9b2f4920a20307297b5c0438d55d471047b1863881b273"
+  },
+  "scope": "Section 13 engineering follow-up; broader research and browser obligations remain open"
+}

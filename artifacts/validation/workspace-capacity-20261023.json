@@ -1,0 +1,34 @@
+{
+  "scope": "Generated local SQLite TestClient concurrency, not network/hosted/provider qualification",
+  "records_per_inventory_and_jobs": 10000,
+  "inventory_rows_traversed": 10001,
+  "all_rows_reachable": true,
+  "duration_seconds": 60,
+  "concurrent_clients": 4,
+  "requests": 7583,
+  "contract_writes": 96,
+  "http_failures": [],
+  "latency_ms": {
+    "median": 5.835791000208701,
+    "p95": 24.32437500101514,
+    "maximum": 59.01987500146788
+  },
+  "acceptance": {
+    "zero_http_failures": true,
+    "p95_under_500_ms": true,
+    "complete_traversal": true
+  },
+  "query_plan": [
+    [
+      4,
+      0,
+      211,
+      "SCAN inventories USING COVERING INDEX ix_inventories_created_id"
+    ]
+  ],
+  "source_sha256": {
+    "backend/app/main.py": "b1d0ef8eb043e4714c48e9064fae174116cbbe2085d185cecde2d3641025cde2",
+    "backend/app/database.py": "d3963783c55add905eb60b36835efafd16caac7e695b666a5dce5d0e7a1890f4",
+    "scripts/benchmark_workspace.py": "d0adfcda9b8afe21b7d3e2ef0e953c47252faea4c302bfe5cd24d8e3861cd57d"
+  }
+}

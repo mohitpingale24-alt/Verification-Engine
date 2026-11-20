@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "status": "awaiting_external_environment",
+  "network_actions": [],
+  "resource_creation": false,
+  "automatic_gate_closure": false,
+  "gates": [
+    10,
+    11,
+    12
+  ],
+  "required_artifacts": [
+    "inventory",
+    "contract",
+    "review",
+    "events",
+    "restore",
+    "application_output"
+  ],
+  "operations": [
+    {
+      "operation": "sts:AssumeRole",
+      "required_cases": [
+        "positive",
+        "negative"
+      ],
+      "execution": "Owner-reviewed isolated experiment; separately authorize any provider mutation or cost"
+    },
+    {
+      "operation": "iam:PutRolePolicy",
+      "required_cases": [
+        "positive",
+        "negative"
+      ],
+      "execution": "Owner-reviewed isolated experiment; separately authorize any provider mutation or cost"
+    },
+    {
+      "operation": "iam:UpdateAssumeRolePolicy",
+      "required_cases": [
+        "positive",
+        "negative"
+      ],
+      "execution": "Owner-reviewed isolated experiment; separately authorize any provider mutation or cost"
+    },
+    {
+      "operation": "iam:DeleteRolePermissionsBoundary",
+      "required_cases": [
+        "positive",
+        "negative"
+      ],
+      "execution": "Owner-reviewed isolated experiment; separately authorize any provider mutation or cost"
+    },
+    {
+      "operation": "kms:DisableKey",
+      "required_cases": [
+        "positive",
+        "negative"
+      ],
+      "execution": "Owner-reviewed isolated experiment; separately authorize any provider mutation or cost"
+    },
+    {
+      "operation": "kms:ScheduleKeyDeletion",
+      "required_cases": [
+        "positive",
+        "negative"
+      ],
+      "execution": "Owner-reviewed isolated experiment; separately authorize any provider mutation or cost"
+    },
+    {
+      "operation": "kms:CancelKeyDeletion",
+      "required_cases": [
+        "positive",
+        "negative"
+      ],
+      "execution": "Owner-reviewed isolated experiment; separately authorize any provider mutation or cost"
+    },
+    {
+      "operation": "kms:EnableKey",
+      "required_cases": [
+        "positive",
+        "negative"
+      ],
+      "execution": "Owner-reviewed isolated experiment; separately authorize any provider mutation or cost"
+    },
+    {
+      "operation": "kms:PutKeyPolicy",
+      "required_cases": [
+        "positive",
+        "negative"
+      ],
+      "execution": "Owner-reviewed isolated experiment; separately authorize any provider mutation or cost"
+    },
+    {
+      "operation": "backup:DeleteRecoveryPoint",
+      "required_cases": [
+        "positive",
+        "negative"
+      ],
+      "execution": "Owner-reviewed isolated experiment; separately authorize any provider mutation or cost"
+    },
+    {
+      "operation": "backup:DeleteBackupVaultLockConfiguration",
+      "required_cases": [
+        "positive",
+        "negative"
+      ],
+      "execution": "Owner-reviewed isolated experiment; separately authorize any provider mutation or cost"
+    },
+    {
+      "operation": "ec2:DeleteSnapshot",
+      "required_cases": [
+        "positive",
+        "negative"
+      ],
+      "execution": "Owner-reviewed isolated experiment; separately authorize any provider mutation or cost"
+    },
+    {
+      "operation": "backup:StartRestoreJob",
+      "required_cases": [
+        "positive",
+        "negative"
+      ],
+      "execution": "Owner-reviewed isolated experiment; separately authorize any provider mutation or cost"
+    },
+    {
+      "operation": "application:Validate",
+      "required_cases": [
+        "positive",
+        "negative"
+      ],
+      "execution": "Owner-reviewed isolated experiment; separately authorize any provider mutation or cost"
+    }
+  ],
+  "timing_requirements": [
+    "request and effect observations with UTC timestamps and request IDs",
+    "retain pre-existing child sessions while testing parent denial",
+    "record stale observation timestamp separately from current physical state",
+    "record polling failures and unresolved effects; samples are not guaranteed propagation maxima"
+  ],
+  "restore_requirements": [
+    "owner-reviewed workload dependencies and application success test",
+    "isolated destination and cleanup plan",
+    "original incident anchor, RPO and RTO",
+    "provider restore completion and separate application validation output"
+  ],
+  "manifest_template": {
+    "schema_version": 1,
+    "evidence_kind": "provider_observation",
+    "operator": "",
+    "isolated_environment": false,
+    "artifacts": {
+      "inventory": {
+        "path": "inventory.json",
+        "sha256": ""
+      },
+      "contract": {
+        "path": "contract.json",
+        "sha256": ""
+      },
+      "review": {
+        "path": "review.json",
+        "sha256": ""
+      },
+      "events": {
+        "path": "events.json",
+        "sha256": ""
+      },
+      "restore": {
+        "path": "restore.json",
+        "sha256": ""
+      },
+      "application_output": {
+        "path": "application_output.json",
+        "sha256": ""
+      }
+    }
+  }
+}

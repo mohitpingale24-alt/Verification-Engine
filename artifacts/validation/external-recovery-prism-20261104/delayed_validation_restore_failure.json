@@ -1,0 +1,1308 @@
+{
+  "expected_inputs": {
+    "snapshot": {
+      "account_id": "123456789012",
+      "regions": [
+        "us-east-1"
+      ],
+      "source": "import",
+      "collected_at": "2026-10-11T00:00:00+00:00",
+      "gaps": [],
+      "resources": [
+        {
+          "id": "arn:aws:ec2:us-east-1:123456789012:volume/vol-00000000000000001",
+          "type": "ebs_volume",
+          "account_id": "123456789012",
+          "region": "us-east-1",
+          "properties": {
+            "state": "available"
+          }
+        },
+        {
+          "id": "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+          "type": "kms_key",
+          "account_id": "123456789012",
+          "region": "us-east-1",
+          "properties": {
+            "state": "Enabled",
+            "key_spec": "SYMMETRIC_DEFAULT",
+            "multi_region": false,
+            "Origin": "AWS_KMS",
+            "key_policy": {
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": "kms:*",
+                  "Resource": "*",
+                  "Principal": {
+                    "AWS": "arn:aws:iam::123456789012:root"
+                  }
+                }
+              ]
+            },
+            "key_policy_complete": true,
+            "grants_complete": true,
+            "grants": []
+          }
+        },
+        {
+          "id": "arn:aws:backup:us-east-1:123456789012:backup-vault:ModelValidation",
+          "type": "backup_vault",
+          "account_id": "123456789012",
+          "region": "us-east-1",
+          "properties": {
+            "locked": true,
+            "lock_mode": "compliance",
+            "lock_date": "2026-10-01T00:00:00+00:00",
+            "access_policy_complete": true
+          }
+        },
+        {
+          "id": "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+          "type": "recovery_point",
+          "account_id": "123456789012",
+          "region": "us-east-1",
+          "properties": {
+            "arn": "arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+            "resource_type": "EBS",
+            "status": "COMPLETED",
+            "created_at": "2026-10-10T23:30:00+00:00",
+            "encrypted": true,
+            "restore_metadata": {
+              "availabilityZone": "us-east-1a",
+              "volumeType": "gp3",
+              "volumeSize": "8"
+            }
+          }
+        }
+      ],
+      "principals": [
+        {
+          "arn": "arn:aws:iam::123456789012:role/ModelAttacker",
+          "account_id": "123456789012",
+          "identity_policies": [
+            {
+              "Statement": []
+            }
+          ],
+          "trust_policy": {
+            "Statement": []
+          },
+          "session_policies": [],
+          "coverage": {
+            "identity_policies_complete": true,
+            "boundary_complete": true,
+            "trust_complete": true,
+            "session_policies": "absent",
+            "scp": "absent",
+            "rcp": "absent"
+          }
+        },
+        {
+          "arn": "arn:aws:iam::123456789012:role/ModelRecovery",
+          "account_id": "123456789012",
+          "identity_policies": [
+            {
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "backup:StartRestoreJob",
+                    "iam:PassRole",
+                    "kms:EnableKey",
+                    "kms:CancelKeyDeletion"
+                  ],
+                  "Resource": "*"
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": "iam:PutRolePolicy",
+                  "Resource": "arn:aws:iam::123456789012:role/ModelAttacker"
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": "backup:DescribeRestoreJob",
+                  "Resource": "*"
+                }
+              ]
+            }
+          ],
+          "trust_policy": {
+            "Statement": []
+          },
+          "session_policies": [],
+          "coverage": {
+            "identity_policies_complete": true,
+            "boundary_complete": true,
+            "trust_complete": true,
+            "session_policies": "absent",
+            "scp": "absent",
+            "rcp": "absent"
+          }
+        },
+        {
+          "arn": "arn:aws:iam::123456789012:role/ModelRestore",
+          "account_id": "123456789012",
+          "identity_policies": [
+            {
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "ec2:CreateVolume",
+                    "kms:Decrypt"
+                  ],
+                  "Resource": "*"
+                }
+              ]
+            }
+          ],
+          "trust_policy": {
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": "sts:AssumeRole",
+                "Principal": {
+                  "Service": "backup.amazonaws.com"
+                }
+              }
+            ]
+          },
+          "session_policies": [],
+          "coverage": {
+            "identity_policies_complete": true,
+            "boundary_complete": true,
+            "trust_complete": true,
+            "session_policies": "absent",
+            "scp": "absent",
+            "rcp": "absent"
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "source": "arn:aws:ec2:us-east-1:123456789012:volume/vol-00000000000000001",
+          "target": "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+          "kind": "backed_up_by"
+        },
+        {
+          "source": "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+          "target": "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+          "kind": "encrypted_by"
+        },
+        {
+          "source": "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+          "target": "arn:aws:backup:us-east-1:123456789012:backup-vault:ModelValidation",
+          "kind": "stored_in"
+        }
+      ]
+    },
+    "contract": {
+      "name": "Generated reference-only recovery contract",
+      "workload_id": "arn:aws:ec2:us-east-1:123456789012:volume/vol-00000000000000001",
+      "compromised_principal_arn": "arn:aws:iam::123456789012:role/ModelAttacker",
+      "recovery_principal_arn": "arn:aws:iam::123456789012:role/ModelRecovery",
+      "backup_ids": [
+        "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001"
+      ],
+      "required_key_ids": [],
+      "incident_at": "2026-10-11T00:00:00+00:00",
+      "rpo_minutes": 60,
+      "destination": {
+        "account_id": "123456789012",
+        "region": "us-east-1",
+        "restore_role_arn": "arn:aws:iam::123456789012:role/ModelRestore",
+        "network_available": true,
+        "provisioning_available": true,
+        "compatible": true
+      },
+      "validation": {
+        "description": "Declared model-only application success predicate",
+        "evidence_status": "declared",
+        "required_actions": [
+          {
+            "principal_arn": "arn:aws:iam::123456789012:role/ModelRestore",
+            "action": "ec2:CreateVolume",
+            "resource_arn": "*"
+          }
+        ]
+      },
+      "required_operations": []
+    },
+    "bounds": {
+      "attack_depth": 0,
+      "recovery_depth": 3,
+      "max_states": 1000000,
+      "timeout_seconds": 30,
+      "containment_timing": {
+        "tick_seconds": 1.0,
+        "horizon_ticks": 3,
+        "operation_delays": {
+          "iam:PutRolePolicy": {
+            "min_ticks": 0,
+            "max_ticks": 0
+          },
+          "kms:CancelKeyDeletion": {
+            "min_ticks": 0,
+            "max_ticks": 0
+          },
+          "kms:EnableKey": {
+            "min_ticks": 0,
+            "max_ticks": 0
+          }
+        },
+        "observation_lag_ticks": 0,
+        "observation_fields": [
+          "keys",
+          "deleted",
+          "denied_roles"
+        ],
+        "initial_attacker_role_arns": [
+          "arn:aws:iam::123456789012:role/ModelAttacker"
+        ],
+        "sessions_complete": true,
+        "assumptions_reference": "Generated joint finite-model assumptions; not AWS measurements",
+        "max_belief_states": 10000,
+        "recovery": {
+          "deadline_ticks": 7,
+          "sessions_valid_through_tick": 64,
+          "operation_delays": {
+            "sts:AssumeRole": {
+              "min_ticks": 0,
+              "max_ticks": 0
+            },
+            "kms:CancelKeyDeletion": {
+              "min_ticks": 0,
+              "max_ticks": 0
+            },
+            "kms:EnableKey": {
+              "min_ticks": 0,
+              "max_ticks": 0
+            },
+            "backup:StartRestoreJob": {
+              "min_ticks": 0,
+              "max_ticks": 1
+            },
+            "backup:WaitForRestoreCompletion": {
+              "min_ticks": 0,
+              "max_ticks": 1
+            },
+            "application:Validate": {
+              "min_ticks": 2,
+              "max_ticks": 4
+            }
+          },
+          "observation_fields": [
+            "keys",
+            "deleted",
+            "denied_roles",
+            "restore_jobs",
+            "application_validation"
+          ],
+          "restore_outcomes": [
+            "COMPLETED",
+            "FAILED"
+          ],
+          "validation_outcomes": [
+            "passed"
+          ],
+          "assumptions_reference": "Generated serial recovery assumptions; not a provider guarantee"
+        },
+        "recovery_containment": "strategy_specific"
+      }
+    }
+  },
+  "certificate": {
+    "schema_version": 1,
+    "kind": "cloudsentinel_joint_strategy",
+    "engine_version": "external-fixed-policy-v1",
+    "inputs_sha256": {
+      "snapshot": "5f1cdc96627952f0a1b61c79b1a8e55d23d8e6da9db1c8ed76fcce6733deb8f7",
+      "contract": "d4b1c8f605f5ca3748f715f840bd5194cb54cdbde16e648fe0ec63c75682bef9",
+      "bounds": "80ab67d773fec5a52711f47f15e641d97623f3d07f7713db331854d201bceef5"
+    },
+    "root_node_id": "external-0",
+    "nodes": [
+      {
+        "id": "external-0",
+        "phase": "containment",
+        "elapsed_ticks": 0,
+        "response_actions_remaining": 3,
+        "observation": {
+          "observed_tick": 0,
+          "fields": {
+            "keys": [
+              [
+                "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                "Enabled"
+              ]
+            ],
+            "deleted": [],
+            "denied_roles": []
+          }
+        },
+        "action": {
+          "action": "enter_recovery"
+        },
+        "branches": [
+          {
+            "target": "external-1",
+            "observation": {
+              "observed_tick": 0,
+              "fields": {
+                "keys": [
+                  [
+                    "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                    "Enabled"
+                  ]
+                ],
+                "deleted": [],
+                "denied_roles": []
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "external-1",
+        "phase": "recovery",
+        "elapsed_ticks": 0,
+        "response_actions_remaining": 3,
+        "observation": {
+          "observed_tick": 0,
+          "fields": {
+            "keys": [
+              [
+                "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                "Enabled"
+              ]
+            ],
+            "deleted": [],
+            "denied_roles": []
+          }
+        },
+        "action": {
+          "actor": "arn:aws:iam::123456789012:role/ModelRecovery",
+          "action": "backup:StartRestoreJob",
+          "resource_id": "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001"
+        },
+        "branches": [
+          {
+            "target": "external-2",
+            "observation": {
+              "observed_tick": 1,
+              "fields": {
+                "keys": [
+                  [
+                    "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                    "Enabled"
+                  ]
+                ],
+                "deleted": [],
+                "denied_roles": [],
+                "restore_jobs": [
+                  "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+                  "COMPLETED"
+                ],
+                "application_validation": [
+                  "not_started"
+                ]
+              }
+            }
+          },
+          {
+            "target": "external-3",
+            "observation": {
+              "observed_tick": 1,
+              "fields": {
+                "keys": [
+                  [
+                    "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                    "Enabled"
+                  ]
+                ],
+                "deleted": [],
+                "denied_roles": [],
+                "restore_jobs": [
+                  "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+                  "FAILED"
+                ],
+                "application_validation": [
+                  "not_started"
+                ]
+              }
+            }
+          },
+          {
+            "target": "external-4",
+            "observation": {
+              "observed_tick": 1,
+              "fields": {
+                "keys": [
+                  [
+                    "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                    "Enabled"
+                  ]
+                ],
+                "deleted": [],
+                "denied_roles": [],
+                "restore_jobs": [
+                  "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+                  "RUNNING"
+                ],
+                "application_validation": [
+                  "not_started"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "external-2",
+        "phase": "recovery",
+        "elapsed_ticks": 1,
+        "response_actions_remaining": 2,
+        "observation": {
+          "observed_tick": 1,
+          "fields": {
+            "keys": [
+              [
+                "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                "Enabled"
+              ]
+            ],
+            "deleted": [],
+            "denied_roles": [],
+            "restore_jobs": [
+              "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+              "COMPLETED"
+            ],
+            "application_validation": [
+              "not_started"
+            ]
+          }
+        },
+        "action": {
+          "actor": "arn:aws:iam::123456789012:role/ModelRecovery",
+          "action": "application:Validate",
+          "resource_id": "arn:aws:ec2:us-east-1:123456789012:volume/vol-00000000000000001"
+        },
+        "branches": [
+          {
+            "target": "external-5",
+            "observation": {
+              "observed_tick": 2,
+              "fields": {
+                "keys": [
+                  [
+                    "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                    "Enabled"
+                  ]
+                ],
+                "deleted": [],
+                "denied_roles": [],
+                "restore_jobs": [
+                  "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+                  "COMPLETED"
+                ],
+                "application_validation": [
+                  "not_started"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "external-3",
+        "phase": "recovery",
+        "elapsed_ticks": 1,
+        "response_actions_remaining": 2,
+        "observation": {
+          "observed_tick": 1,
+          "fields": {
+            "keys": [
+              [
+                "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                "Enabled"
+              ]
+            ],
+            "deleted": [],
+            "denied_roles": [],
+            "restore_jobs": [
+              "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+              "FAILED"
+            ],
+            "application_validation": [
+              "not_started"
+            ]
+          }
+        },
+        "action": {
+          "action": "wait"
+        },
+        "branches": []
+      },
+      {
+        "id": "external-4",
+        "phase": "recovery",
+        "elapsed_ticks": 1,
+        "response_actions_remaining": 2,
+        "observation": {
+          "observed_tick": 1,
+          "fields": {
+            "keys": [
+              [
+                "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                "Enabled"
+              ]
+            ],
+            "deleted": [],
+            "denied_roles": [],
+            "restore_jobs": [
+              "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+              "RUNNING"
+            ],
+            "application_validation": [
+              "not_started"
+            ]
+          }
+        },
+        "action": {
+          "action": "wait"
+        },
+        "branches": [
+          {
+            "target": "external-6",
+            "observation": {
+              "observed_tick": 2,
+              "fields": {
+                "keys": [
+                  [
+                    "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                    "Enabled"
+                  ]
+                ],
+                "deleted": [],
+                "denied_roles": [],
+                "restore_jobs": [
+                  "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+                  "COMPLETED"
+                ],
+                "application_validation": [
+                  "not_started"
+                ]
+              }
+            }
+          },
+          {
+            "target": "external-7",
+            "observation": {
+              "observed_tick": 2,
+              "fields": {
+                "keys": [
+                  [
+                    "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                    "Enabled"
+                  ]
+                ],
+                "deleted": [],
+                "denied_roles": [],
+                "restore_jobs": [
+                  "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+                  "FAILED"
+                ],
+                "application_validation": [
+                  "not_started"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "external-5",
+        "phase": "recovery",
+        "elapsed_ticks": 2,
+        "response_actions_remaining": 1,
+        "observation": {
+          "observed_tick": 2,
+          "fields": {
+            "keys": [
+              [
+                "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                "Enabled"
+              ]
+            ],
+            "deleted": [],
+            "denied_roles": [],
+            "restore_jobs": [
+              "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+              "COMPLETED"
+            ],
+            "application_validation": [
+              "not_started"
+            ]
+          }
+        },
+        "action": {
+          "action": "wait"
+        },
+        "branches": [
+          {
+            "target": "external-8",
+            "observation": {
+              "observed_tick": 3,
+              "fields": {
+                "keys": [
+                  [
+                    "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                    "Enabled"
+                  ]
+                ],
+                "deleted": [],
+                "denied_roles": [],
+                "restore_jobs": [
+                  "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+                  "COMPLETED"
+                ],
+                "application_validation": [
+                  "not_started"
+                ]
+              }
+            }
+          },
+          {
+            "target": "external-9",
+            "observation": {
+              "observed_tick": 3,
+              "fields": {
+                "keys": [
+                  [
+                    "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                    "Enabled"
+                  ]
+                ],
+                "deleted": [],
+                "denied_roles": [],
+                "restore_jobs": [
+                  "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+                  "COMPLETED"
+                ],
+                "application_validation": [
+                  "passed"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "external-6",
+        "phase": "recovery",
+        "elapsed_ticks": 2,
+        "response_actions_remaining": 2,
+        "observation": {
+          "observed_tick": 2,
+          "fields": {
+            "keys": [
+              [
+                "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                "Enabled"
+              ]
+            ],
+            "deleted": [],
+            "denied_roles": [],
+            "restore_jobs": [
+              "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+              "COMPLETED"
+            ],
+            "application_validation": [
+              "not_started"
+            ]
+          }
+        },
+        "action": {
+          "actor": "arn:aws:iam::123456789012:role/ModelRecovery",
+          "action": "application:Validate",
+          "resource_id": "arn:aws:ec2:us-east-1:123456789012:volume/vol-00000000000000001"
+        },
+        "branches": [
+          {
+            "target": "external-10",
+            "observation": {
+              "observed_tick": 3,
+              "fields": {
+                "keys": [
+                  [
+                    "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                    "Enabled"
+                  ]
+                ],
+                "deleted": [],
+                "denied_roles": [],
+                "restore_jobs": [
+                  "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+                  "COMPLETED"
+                ],
+                "application_validation": [
+                  "not_started"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "external-7",
+        "phase": "recovery",
+        "elapsed_ticks": 2,
+        "response_actions_remaining": 2,
+        "observation": {
+          "observed_tick": 2,
+          "fields": {
+            "keys": [
+              [
+                "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                "Enabled"
+              ]
+            ],
+            "deleted": [],
+            "denied_roles": [],
+            "restore_jobs": [
+              "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+              "FAILED"
+            ],
+            "application_validation": [
+              "not_started"
+            ]
+          }
+        },
+        "action": {
+          "action": "wait"
+        },
+        "branches": []
+      },
+      {
+        "id": "external-8",
+        "phase": "recovery",
+        "elapsed_ticks": 3,
+        "response_actions_remaining": 1,
+        "observation": {
+          "observed_tick": 3,
+          "fields": {
+            "keys": [
+              [
+                "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                "Enabled"
+              ]
+            ],
+            "deleted": [],
+            "denied_roles": [],
+            "restore_jobs": [
+              "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+              "COMPLETED"
+            ],
+            "application_validation": [
+              "not_started"
+            ]
+          }
+        },
+        "action": {
+          "action": "wait"
+        },
+        "branches": [
+          {
+            "target": "external-11",
+            "observation": {
+              "observed_tick": 4,
+              "fields": {
+                "keys": [
+                  [
+                    "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                    "Enabled"
+                  ]
+                ],
+                "deleted": [],
+                "denied_roles": [],
+                "restore_jobs": [
+                  "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+                  "COMPLETED"
+                ],
+                "application_validation": [
+                  "not_started"
+                ]
+              }
+            }
+          },
+          {
+            "target": "external-12",
+            "observation": {
+              "observed_tick": 4,
+              "fields": {
+                "keys": [
+                  [
+                    "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                    "Enabled"
+                  ]
+                ],
+                "deleted": [],
+                "denied_roles": [],
+                "restore_jobs": [
+                  "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+                  "COMPLETED"
+                ],
+                "application_validation": [
+                  "passed"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "external-9",
+        "phase": "recovery",
+        "elapsed_ticks": 3,
+        "response_actions_remaining": 1,
+        "observation": {
+          "observed_tick": 3,
+          "fields": {
+            "keys": [
+              [
+                "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                "Enabled"
+              ]
+            ],
+            "deleted": [],
+            "denied_roles": [],
+            "restore_jobs": [
+              "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+              "COMPLETED"
+            ],
+            "application_validation": [
+              "passed"
+            ]
+          }
+        },
+        "action": {
+          "action": "validated_terminal"
+        },
+        "branches": []
+      },
+      {
+        "id": "external-10",
+        "phase": "recovery",
+        "elapsed_ticks": 3,
+        "response_actions_remaining": 1,
+        "observation": {
+          "observed_tick": 3,
+          "fields": {
+            "keys": [
+              [
+                "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                "Enabled"
+              ]
+            ],
+            "deleted": [],
+            "denied_roles": [],
+            "restore_jobs": [
+              "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+              "COMPLETED"
+            ],
+            "application_validation": [
+              "not_started"
+            ]
+          }
+        },
+        "action": {
+          "action": "wait"
+        },
+        "branches": [
+          {
+            "target": "external-13",
+            "observation": {
+              "observed_tick": 4,
+              "fields": {
+                "keys": [
+                  [
+                    "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                    "Enabled"
+                  ]
+                ],
+                "deleted": [],
+                "denied_roles": [],
+                "restore_jobs": [
+                  "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+                  "COMPLETED"
+                ],
+                "application_validation": [
+                  "not_started"
+                ]
+              }
+            }
+          },
+          {
+            "target": "external-14",
+            "observation": {
+              "observed_tick": 4,
+              "fields": {
+                "keys": [
+                  [
+                    "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                    "Enabled"
+                  ]
+                ],
+                "deleted": [],
+                "denied_roles": [],
+                "restore_jobs": [
+                  "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+                  "COMPLETED"
+                ],
+                "application_validation": [
+                  "passed"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "external-11",
+        "phase": "recovery",
+        "elapsed_ticks": 4,
+        "response_actions_remaining": 1,
+        "observation": {
+          "observed_tick": 4,
+          "fields": {
+            "keys": [
+              [
+                "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                "Enabled"
+              ]
+            ],
+            "deleted": [],
+            "denied_roles": [],
+            "restore_jobs": [
+              "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+              "COMPLETED"
+            ],
+            "application_validation": [
+              "not_started"
+            ]
+          }
+        },
+        "action": {
+          "action": "wait"
+        },
+        "branches": [
+          {
+            "target": "external-15",
+            "observation": {
+              "observed_tick": 5,
+              "fields": {
+                "keys": [
+                  [
+                    "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                    "Enabled"
+                  ]
+                ],
+                "deleted": [],
+                "denied_roles": [],
+                "restore_jobs": [
+                  "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+                  "COMPLETED"
+                ],
+                "application_validation": [
+                  "passed"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "external-12",
+        "phase": "recovery",
+        "elapsed_ticks": 4,
+        "response_actions_remaining": 1,
+        "observation": {
+          "observed_tick": 4,
+          "fields": {
+            "keys": [
+              [
+                "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                "Enabled"
+              ]
+            ],
+            "deleted": [],
+            "denied_roles": [],
+            "restore_jobs": [
+              "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+              "COMPLETED"
+            ],
+            "application_validation": [
+              "passed"
+            ]
+          }
+        },
+        "action": {
+          "action": "validated_terminal"
+        },
+        "branches": []
+      },
+      {
+        "id": "external-13",
+        "phase": "recovery",
+        "elapsed_ticks": 4,
+        "response_actions_remaining": 1,
+        "observation": {
+          "observed_tick": 4,
+          "fields": {
+            "keys": [
+              [
+                "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                "Enabled"
+              ]
+            ],
+            "deleted": [],
+            "denied_roles": [],
+            "restore_jobs": [
+              "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+              "COMPLETED"
+            ],
+            "application_validation": [
+              "not_started"
+            ]
+          }
+        },
+        "action": {
+          "action": "wait"
+        },
+        "branches": [
+          {
+            "target": "external-16",
+            "observation": {
+              "observed_tick": 5,
+              "fields": {
+                "keys": [
+                  [
+                    "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                    "Enabled"
+                  ]
+                ],
+                "deleted": [],
+                "denied_roles": [],
+                "restore_jobs": [
+                  "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+                  "COMPLETED"
+                ],
+                "application_validation": [
+                  "not_started"
+                ]
+              }
+            }
+          },
+          {
+            "target": "external-17",
+            "observation": {
+              "observed_tick": 5,
+              "fields": {
+                "keys": [
+                  [
+                    "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                    "Enabled"
+                  ]
+                ],
+                "deleted": [],
+                "denied_roles": [],
+                "restore_jobs": [
+                  "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+                  "COMPLETED"
+                ],
+                "application_validation": [
+                  "passed"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "external-14",
+        "phase": "recovery",
+        "elapsed_ticks": 4,
+        "response_actions_remaining": 1,
+        "observation": {
+          "observed_tick": 4,
+          "fields": {
+            "keys": [
+              [
+                "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                "Enabled"
+              ]
+            ],
+            "deleted": [],
+            "denied_roles": [],
+            "restore_jobs": [
+              "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+              "COMPLETED"
+            ],
+            "application_validation": [
+              "passed"
+            ]
+          }
+        },
+        "action": {
+          "action": "validated_terminal"
+        },
+        "branches": []
+      },
+      {
+        "id": "external-15",
+        "phase": "recovery",
+        "elapsed_ticks": 5,
+        "response_actions_remaining": 1,
+        "observation": {
+          "observed_tick": 5,
+          "fields": {
+            "keys": [
+              [
+                "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                "Enabled"
+              ]
+            ],
+            "deleted": [],
+            "denied_roles": [],
+            "restore_jobs": [
+              "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+              "COMPLETED"
+            ],
+            "application_validation": [
+              "passed"
+            ]
+          }
+        },
+        "action": {
+          "action": "validated_terminal"
+        },
+        "branches": []
+      },
+      {
+        "id": "external-16",
+        "phase": "recovery",
+        "elapsed_ticks": 5,
+        "response_actions_remaining": 1,
+        "observation": {
+          "observed_tick": 5,
+          "fields": {
+            "keys": [
+              [
+                "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                "Enabled"
+              ]
+            ],
+            "deleted": [],
+            "denied_roles": [],
+            "restore_jobs": [
+              "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+              "COMPLETED"
+            ],
+            "application_validation": [
+              "not_started"
+            ]
+          }
+        },
+        "action": {
+          "action": "wait"
+        },
+        "branches": [
+          {
+            "target": "external-18",
+            "observation": {
+              "observed_tick": 6,
+              "fields": {
+                "keys": [
+                  [
+                    "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                    "Enabled"
+                  ]
+                ],
+                "deleted": [],
+                "denied_roles": [],
+                "restore_jobs": [
+                  "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+                  "COMPLETED"
+                ],
+                "application_validation": [
+                  "passed"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "external-17",
+        "phase": "recovery",
+        "elapsed_ticks": 5,
+        "response_actions_remaining": 1,
+        "observation": {
+          "observed_tick": 5,
+          "fields": {
+            "keys": [
+              [
+                "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                "Enabled"
+              ]
+            ],
+            "deleted": [],
+            "denied_roles": [],
+            "restore_jobs": [
+              "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+              "COMPLETED"
+            ],
+            "application_validation": [
+              "passed"
+            ]
+          }
+        },
+        "action": {
+          "action": "validated_terminal"
+        },
+        "branches": []
+      },
+      {
+        "id": "external-18",
+        "phase": "recovery",
+        "elapsed_ticks": 6,
+        "response_actions_remaining": 1,
+        "observation": {
+          "observed_tick": 6,
+          "fields": {
+            "keys": [
+              [
+                "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                "Enabled"
+              ]
+            ],
+            "deleted": [],
+            "denied_roles": [],
+            "restore_jobs": [
+              "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+              "COMPLETED"
+            ],
+            "application_validation": [
+              "passed"
+            ]
+          }
+        },
+        "action": {
+          "action": "validated_terminal"
+        },
+        "branches": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+✔ changed server limits drive attributes and submission validation (0.814791ms)
+✔ exclusive lower bound allows fractions but rejects zero (0.103292ms)
+✔ missing or malformed timing metadata fails closed (0.166958ms)
+✔ operation choices follow server additions, removal and order with blank delay declarations (0.180375ms)
+✔ operation metadata cannot fall back to embedded lists (0.13375ms)
+✔ actual API schemas supply complete contract and timing capabilities (0.275959ms)
+✔ malformed contract and enum metadata cannot invent defaults (0.395583ms)
+✔ certificate collection is an explicit unchecked choice with model scope (2.883125ms)
+✔ certificate evidence shows returned verification, completeness, counts, and hash (2.1ms)
+✔ unsupported and invalid independent checks keep their recorded conclusions (2.1795ms)
+✔ incomplete certificates explain the missing check and offer no certificate download (0.628208ms)
+✔ older evidence without a requested certificate does not invent a check (0.350292ms)
+✔ the download contains the complete certificate from the current saved result (1.179125ms)
+✔ loads beyond a page, carries filters and deduplicates repeated records (9.183ms)
+✔ a later page failure never publishes a partial successful list (0.3695ms)
+✔ repeated cursors and missing pagination metadata fail explicitly (0.328958ms)
+✔ monitoring starts with explicit blank source, inventory and timing declarations and stays paused (4.016333ms)
+✔ monitoring explains its saved-evidence scope, unchanged timestamps and paused-job behavior (0.442958ms)
+✔ source scope comes from the explicitly chosen actual inventory and cannot be created without selection (0.504375ms)
+✔ new monitors require strict explicit bounded intervals, age policies and enabled choices (0.255292ms)
+✔ monitor updates carry the saved revision and do not change the selected source (0.139208ms)
+✔ submission accepts reordered complete scope and preserves one retry token across ambiguous responses (0.421583ms)
+✔ submission rejects absent selections and partial or different account scopes (0.07975ms)
+✔ run results display their frozen policy, actual job and persisted reassessment conclusion (11.902583ms)
+✔ pending or failed jobs never manufacture a saved review conclusion or export (1.1805ms)
+✔ saved monitor summary shows actual source head and scheduling impediments without inventing progress (0.816166ms)
+✔ review controls begin with blank inventory and age declarations (3.433042ms)
+✔ review controls state their declared and review-only scope (0.597208ms)
+✔ request validation requires a chosen inventory and a strict bounded age (1.150458ms)
+✔ saved matching reviews show the actual comparison, hashes and original window (12.267042ms)
+✔ stale or changed evidence keeps its persisted reassessment result and reason (0.453125ms)
+✔ missing replay or age evidence never creates a positive conclusion (0.335709ms)
+✔ recorded future freshness and unsupported replay remain visible (1.461667ms)
+✔ review download preserves the entire saved view record (1.073ms)
+✔ paging keeps filters and escapes query and cursor values (0.498042ms)
+✔ missing pagination metadata is a failure rather than an empty complete result (0.754667ms)
+✔ the safety choice explains the selected scope without supplying timing assumptions (2.721333ms)
+✔ strategy-specific evidence displays the returned safety criterion, scope, and counters (1.05075ms)
+✔ older saved evidence keeps its recorded criterion without inventing a new mode (0.263625ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 239.166459

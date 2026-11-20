@@ -1,0 +1,835 @@
+{
+  "scope": "Reachable generated single-key timed fragment, absorbing loss quotient; not a general proof or AWS correspondence",
+  "cases": 79,
+  "states": 499,
+  "actions": 284,
+  "agreements": 79,
+  "rows": [
+    {
+      "id": "delete-delay-0-0-horizon-1",
+      "states": 2,
+      "actions": 2,
+      "losing_actions": 1,
+      "successor_beliefs": 1,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "2e4ee7bcec9ae76909e798ab11e73fd09718c7d017d37a5b7080f00e00113669"
+    },
+    {
+      "id": "delete-delay-0-0-horizon-2",
+      "states": 2,
+      "actions": 2,
+      "losing_actions": 1,
+      "successor_beliefs": 1,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "7c3884f02452170dac8b7e3f1597d6bf13838ec038f68d3a9e0681a79713ac7a"
+    },
+    {
+      "id": "delete-delay-0-0-horizon-3",
+      "states": 2,
+      "actions": 2,
+      "losing_actions": 1,
+      "successor_beliefs": 1,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "21b333e92f15e6cb90104ef8ccffb242aec7fed8078cc12babe6a0c9e9cc8aa1"
+    },
+    {
+      "id": "delete-delay-0-1-horizon-1",
+      "states": 1,
+      "actions": 2,
+      "losing_actions": 2,
+      "successor_beliefs": 0,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "7cc0486b7b5479ea1d83ae3eb46770ed5149f2d3810ee3a8f54826a96d94ef9b"
+    },
+    {
+      "id": "delete-delay-0-1-horizon-2",
+      "states": 1,
+      "actions": 2,
+      "losing_actions": 2,
+      "successor_beliefs": 0,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "c520d308d4f69f59faa9d279ddfe56ac46cf25a7dbe07bd38db8bd371fa5e32b"
+    },
+    {
+      "id": "delete-delay-0-1-horizon-3",
+      "states": 1,
+      "actions": 2,
+      "losing_actions": 2,
+      "successor_beliefs": 0,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "0b2dc49a92a3a25ce03713a953ac9a962069117d54d93e2e751d90f8af597c28"
+    },
+    {
+      "id": "delete-delay-1-1-horizon-1",
+      "states": 1,
+      "actions": 2,
+      "losing_actions": 2,
+      "successor_beliefs": 0,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "56f44b0e06ff10d294ab568d9e89f848e6dbf49efb899ecfde8b71e7f1a16291"
+    },
+    {
+      "id": "delete-delay-1-1-horizon-2",
+      "states": 1,
+      "actions": 2,
+      "losing_actions": 2,
+      "successor_beliefs": 0,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "4d066da443c3d908c35b66341b046af52cbd9cd3aaa8c6d411a098c9ea9cc9f8"
+    },
+    {
+      "id": "delete-delay-1-1-horizon-3",
+      "states": 1,
+      "actions": 2,
+      "losing_actions": 2,
+      "successor_beliefs": 0,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "1b045a3493a939737a3a2e3406709a42282d6d5554e2128c171be787c5a78832"
+    },
+    {
+      "id": "delete-delay-1-2-horizon-1",
+      "states": 1,
+      "actions": 2,
+      "losing_actions": 2,
+      "successor_beliefs": 0,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "3d8ce8868d14844fb1508b957fc846b66c8ab4af00bab200ffa15dbe3355026d"
+    },
+    {
+      "id": "delete-delay-1-2-horizon-2",
+      "states": 1,
+      "actions": 2,
+      "losing_actions": 2,
+      "successor_beliefs": 0,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "f64fa0916cc334176e9bec2c227136b9128b0220dabc202af177f3d6d77ce485"
+    },
+    {
+      "id": "delete-delay-1-2-horizon-3",
+      "states": 1,
+      "actions": 2,
+      "losing_actions": 2,
+      "successor_beliefs": 0,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "4297960c31bbc9dd238efc08b4fb82e65ac1baf9515ff47370a506384b1127b1"
+    },
+    {
+      "id": "delete-delay-2-3-horizon-1",
+      "states": 1,
+      "actions": 2,
+      "losing_actions": 2,
+      "successor_beliefs": 0,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "a379392ef7ef43d784b8f3103e2ae81f2387ef6912e9451b080ba313026c4f3f"
+    },
+    {
+      "id": "delete-delay-2-3-horizon-2",
+      "states": 1,
+      "actions": 2,
+      "losing_actions": 2,
+      "successor_beliefs": 0,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "2a790c7c1f94be88e886e8d713a6b1125211c0b5ab3cd474be1a10ddabd5dbad"
+    },
+    {
+      "id": "delete-delay-2-3-horizon-3",
+      "states": 1,
+      "actions": 2,
+      "losing_actions": 2,
+      "successor_beliefs": 0,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "af95ae6bc0706004b6d1ae4f31162ba465ece3609093f812202a79b3e9f15116"
+    },
+    {
+      "id": "deny-delay-0-0-horizon-1",
+      "states": 2,
+      "actions": 2,
+      "losing_actions": 1,
+      "successor_beliefs": 1,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "6f9035548353741fcc3ec94f761d72ddc91391f507e095eae0080ff5e2b32351"
+    },
+    {
+      "id": "deny-delay-0-0-horizon-2",
+      "states": 2,
+      "actions": 2,
+      "losing_actions": 1,
+      "successor_beliefs": 1,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "2a45b818160382747dda4fdac4ee272ed65dbc3f138f8aa093ad77880638ae76"
+    },
+    {
+      "id": "deny-delay-0-0-horizon-3",
+      "states": 2,
+      "actions": 2,
+      "losing_actions": 1,
+      "successor_beliefs": 1,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "a842fc6e48b3ad825985d8a6dd00de39edc48245f48c7117427e9d966d4d7233"
+    },
+    {
+      "id": "deny-delay-0-1-horizon-1",
+      "states": 1,
+      "actions": 2,
+      "losing_actions": 2,
+      "successor_beliefs": 0,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "2f4e6d7b0fbfffb878207ebaf0f86841a5a15e8918921a7db537173f31332fcb"
+    },
+    {
+      "id": "deny-delay-0-1-horizon-2",
+      "states": 1,
+      "actions": 2,
+      "losing_actions": 2,
+      "successor_beliefs": 0,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "c1fe9efbbeb7fb10aadbd3a426efb719179d97d3df2b521861c82c6aea7c885b"
+    },
+    {
+      "id": "deny-delay-0-1-horizon-3",
+      "states": 1,
+      "actions": 2,
+      "losing_actions": 2,
+      "successor_beliefs": 0,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "27571edcb75a9badeb0477847a6a48bda3e41e5a4919c2d59e4273f78942f444"
+    },
+    {
+      "id": "deny-delay-1-1-horizon-1",
+      "states": 1,
+      "actions": 2,
+      "losing_actions": 2,
+      "successor_beliefs": 0,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "0efed1cdcd3e20658778758b911432a14c8b7bf43a71cbbeb21efc7bf39f8508"
+    },
+    {
+      "id": "deny-delay-1-1-horizon-2",
+      "states": 1,
+      "actions": 2,
+      "losing_actions": 2,
+      "successor_beliefs": 0,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "6edc26fa64c89629984c1203f1f3da95f490432a8ffa79496a0775b440ca9102"
+    },
+    {
+      "id": "deny-delay-1-1-horizon-3",
+      "states": 1,
+      "actions": 2,
+      "losing_actions": 2,
+      "successor_beliefs": 0,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "29138332ff6e94c2567c5524ebb13c65ef558141ee408a30d3f828e6ae7124cc"
+    },
+    {
+      "id": "deny-delay-1-2-horizon-1",
+      "states": 1,
+      "actions": 2,
+      "losing_actions": 2,
+      "successor_beliefs": 0,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "ec2394665337370bcbf6bcb9d335829139b6ad1fcd0ff9af6b72958b09a0afcd"
+    },
+    {
+      "id": "deny-delay-1-2-horizon-2",
+      "states": 1,
+      "actions": 2,
+      "losing_actions": 2,
+      "successor_beliefs": 0,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "cf903a835ad3765dee945cf9e9b9a53905209bcaf545703fad5bcc3e2ab4186a"
+    },
+    {
+      "id": "deny-delay-1-2-horizon-3",
+      "states": 1,
+      "actions": 2,
+      "losing_actions": 2,
+      "successor_beliefs": 0,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "3c19ca0b3a4761f323e652e1bbf703b97c0f0cedfce50735169ccba0f1d888ba"
+    },
+    {
+      "id": "deny-delay-2-3-horizon-1",
+      "states": 1,
+      "actions": 2,
+      "losing_actions": 2,
+      "successor_beliefs": 0,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "8b29bb24ce53ef54075d0e3b8252c7b5cbd94d025335515008c1e0129a566c4f"
+    },
+    {
+      "id": "deny-delay-2-3-horizon-2",
+      "states": 1,
+      "actions": 2,
+      "losing_actions": 2,
+      "successor_beliefs": 0,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "963b2a2d03db99bc7ba2c85038890c476d2ecf3fa66f048e40d5259c63354537"
+    },
+    {
+      "id": "deny-delay-2-3-horizon-3",
+      "states": 1,
+      "actions": 2,
+      "losing_actions": 2,
+      "successor_beliefs": 0,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "e71ae2c394db5b8768a284ce789f6462fdd846bf72d83fad0a32aa204fc50e6c"
+    },
+    {
+      "id": "disable-delay-0-0-horizon-1",
+      "states": 4,
+      "actions": 2,
+      "losing_actions": 0,
+      "successor_beliefs": 3,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "fe2c3bdcf1199b129e855e980432e73ca1b76d786e56ae21b0857a603774ffff"
+    },
+    {
+      "id": "disable-delay-0-0-horizon-2",
+      "states": 7,
+      "actions": 4,
+      "losing_actions": 0,
+      "successor_beliefs": 6,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "24af1e4e0189734bd7a7f51db03975727223ec8ecd81fd15619378c3035138cd"
+    },
+    {
+      "id": "disable-delay-0-0-horizon-3",
+      "states": 10,
+      "actions": 6,
+      "losing_actions": 0,
+      "successor_beliefs": 9,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "d269b3e400b26db5e5c7a7c0c1a7d9506ea0b44e2774e0df17a6212988f048c5"
+    },
+    {
+      "id": "disable-delay-0-1-horizon-1",
+      "states": 5,
+      "actions": 2,
+      "losing_actions": 0,
+      "successor_beliefs": 4,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "b626755395e37fe4d08b949fbde324b0490111726724d2ea2f8089cdd8a54baa"
+    },
+    {
+      "id": "disable-delay-0-1-horizon-2",
+      "states": 9,
+      "actions": 4,
+      "losing_actions": 0,
+      "successor_beliefs": 8,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "cb99d9992503aa3c652d8336fc0e784bffbf3bca62e38d7e8f07b0c0c3ae80fe"
+    },
+    {
+      "id": "disable-delay-0-1-horizon-3",
+      "states": 13,
+      "actions": 6,
+      "losing_actions": 0,
+      "successor_beliefs": 12,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "0490997ad5834f032fb428fd5c9ca8a4ae92ab7471c82752606a3cd8e8552aaa"
+    },
+    {
+      "id": "disable-delay-1-1-horizon-1",
+      "states": 5,
+      "actions": 2,
+      "losing_actions": 0,
+      "successor_beliefs": 4,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "0ada3f2fd7dde99e7992d28ef859fa818a470ef6612fd596b8466cb1fd86f412"
+    },
+    {
+      "id": "disable-delay-1-1-horizon-2",
+      "states": 9,
+      "actions": 4,
+      "losing_actions": 0,
+      "successor_beliefs": 8,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "7497a05b1c3721873fd5143c7f71d820c07a758872a0f6e77e02935870e6d606"
+    },
+    {
+      "id": "disable-delay-1-1-horizon-3",
+      "states": 13,
+      "actions": 6,
+      "losing_actions": 0,
+      "successor_beliefs": 12,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "f985fd39e6a430562641fd3b3c2b5b941b919062dd4657241af9d0ba8cdebbae"
+    },
+    {
+      "id": "disable-delay-1-2-horizon-1",
+      "states": 7,
+      "actions": 2,
+      "losing_actions": 0,
+      "successor_beliefs": 6,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "28f50bff89f777b1a805d2eeefb159783b84f5498174a9a4b528ae062a3d62dc"
+    },
+    {
+      "id": "disable-delay-1-2-horizon-2",
+      "states": 15,
+      "actions": 7,
+      "losing_actions": 0,
+      "successor_beliefs": 17,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "d025019c67930bbf0b9df354aebccb28f16566894b219426f2933f5923e52729"
+    },
+    {
+      "id": "disable-delay-1-2-horizon-3",
+      "states": 23,
+      "actions": 12,
+      "losing_actions": 0,
+      "successor_beliefs": 28,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "c1ca31c76e0e33b6de41f15432bd83426dae80b4ffdb30a9e93a887e87143982"
+    },
+    {
+      "id": "disable-delay-2-3-horizon-1",
+      "states": 5,
+      "actions": 2,
+      "losing_actions": 0,
+      "successor_beliefs": 4,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "50c9ef04dcddeb8af3de2118427edf2d7953a5352e2f86db86a5846a10cdefd2"
+    },
+    {
+      "id": "disable-delay-2-3-horizon-2",
+      "states": 17,
+      "actions": 7,
+      "losing_actions": 0,
+      "successor_beliefs": 18,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "a9c3e0a7709d65ccabd5d22ec6bec28e30e637b5dcfdb213c76e8414eb04ff1f"
+    },
+    {
+      "id": "disable-delay-2-3-horizon-3",
+      "states": 30,
+      "actions": 18,
+      "losing_actions": 0,
+      "successor_beliefs": 41,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "10dcc4381e3dd3fb7faa902fc9dd2253bd081d491bbce31fb2792a0068f0b865"
+    },
+    {
+      "id": "none-delay-0-0-horizon-1",
+      "states": 1,
+      "actions": 0,
+      "losing_actions": 0,
+      "successor_beliefs": 0,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "743de85b96d19b22b4774f96417d4aed1e758bfcacb68dcc6b24d7bbc8574e51"
+    },
+    {
+      "id": "none-delay-0-0-horizon-2",
+      "states": 1,
+      "actions": 0,
+      "losing_actions": 0,
+      "successor_beliefs": 0,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "f1c900505e4c40f0dfa67f9acc3183d94cc4cf55aa61c8015247e91b698704c0"
+    },
+    {
+      "id": "none-delay-0-0-horizon-3",
+      "states": 1,
+      "actions": 0,
+      "losing_actions": 0,
+      "successor_beliefs": 0,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "b969d3325fc4f5358f48b2a99fc5fd75686664aa4a3703d69e3fe8212474aeb7"
+    },
+    {
+      "id": "none-delay-0-1-horizon-1",
+      "states": 1,
+      "actions": 0,
+      "losing_actions": 0,
+      "successor_beliefs": 0,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "e771bc9703cae2f0b944a7abb63931d5ad5831b0275f8621398b9680862b5c84"
+    },
+    {
+      "id": "none-delay-0-1-horizon-2",
+      "states": 1,
+      "actions": 0,
+      "losing_actions": 0,
+      "successor_beliefs": 0,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "2f0dde99d23bf38b5d9a4c5322dd5626c3e90484e162a8957c597ca265f1aa94"
+    },
+    {
+      "id": "none-delay-0-1-horizon-3",
+      "states": 1,
+      "actions": 0,
+      "losing_actions": 0,
+      "successor_beliefs": 0,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "d204710330526a5839f79329ea6b31b20217ab1087db2f587bd5be9ab2328a8f"
+    },
+    {
+      "id": "none-delay-1-1-horizon-1",
+      "states": 1,
+      "actions": 0,
+      "losing_actions": 0,
+      "successor_beliefs": 0,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "b13da7e623869fabd046153fea62e350b4c2021085797d31475153ba3663b818"
+    },
+    {
+      "id": "none-delay-1-1-horizon-2",
+      "states": 1,
+      "actions": 0,
+      "losing_actions": 0,
+      "successor_beliefs": 0,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "5c26f599302a1d980dd94b6de8abeea00f08b1b7e378b2d47ea130712758dd7b"
+    },
+    {
+      "id": "none-delay-1-1-horizon-3",
+      "states": 1,
+      "actions": 0,
+      "losing_actions": 0,
+      "successor_beliefs": 0,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "89827a45c453ecd2b517df6cc76707654ce9712e412ebcf5903a27f17e85f846"
+    },
+    {
+      "id": "none-delay-1-2-horizon-1",
+      "states": 1,
+      "actions": 0,
+      "losing_actions": 0,
+      "successor_beliefs": 0,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "a43d6fd76bf1dd7b201e18282d8e0d66c110a64f728645b6c2feb2a77840f18c"
+    },
+    {
+      "id": "none-delay-1-2-horizon-2",
+      "states": 1,
+      "actions": 0,
+      "losing_actions": 0,
+      "successor_beliefs": 0,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "ae83536cc4622f6460e9dec75489983a608fb29391b835bc5f11bc4d42d7ca0c"
+    },
+    {
+      "id": "none-delay-1-2-horizon-3",
+      "states": 1,
+      "actions": 0,
+      "losing_actions": 0,
+      "successor_beliefs": 0,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "4374371112abcaaa5348dc7bce24c1ef93b0f486000a70fe22db9965d40babf2"
+    },
+    {
+      "id": "none-delay-2-3-horizon-1",
+      "states": 1,
+      "actions": 0,
+      "losing_actions": 0,
+      "successor_beliefs": 0,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "326f043932a3c94b9bb757727f66c377466a2962f1f35b242a3419de96790c73"
+    },
+    {
+      "id": "none-delay-2-3-horizon-2",
+      "states": 1,
+      "actions": 0,
+      "losing_actions": 0,
+      "successor_beliefs": 0,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "0ff7837e64128dc609a77df4363eb1cdacd3ce4044b1bb8d0c8b81ccd23b637c"
+    },
+    {
+      "id": "none-delay-2-3-horizon-3",
+      "states": 1,
+      "actions": 0,
+      "losing_actions": 0,
+      "successor_beliefs": 0,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "085f19a0258372a6d9d430be63bd15a54fa0a53ee1a7e790baa6906ac0faf7ac"
+    },
+    {
+      "id": "delete-lag-1-fields-attacker-only",
+      "states": 1,
+      "actions": 2,
+      "losing_actions": 2,
+      "successor_beliefs": 0,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "52fd52cb627d5b42ec34a25160e745b83b074e4247be4f94d7d8e54b3c85b454"
+    },
+    {
+      "id": "delete-lag-1-fields-denies",
+      "states": 1,
+      "actions": 2,
+      "losing_actions": 2,
+      "successor_beliefs": 0,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "d1bc8fba9d686e938da8c9d0fff0f3fc2b3781bec45067f41c917df8a9e9a0a4"
+    },
+    {
+      "id": "delete-lag-1-fields-keys-and-denies",
+      "states": 1,
+      "actions": 2,
+      "losing_actions": 2,
+      "successor_beliefs": 0,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "c2cc09c96d804af75d51019e9b9218c3e4da60bee9678dcffd51b4f8417b1bdc"
+    },
+    {
+      "id": "delete-lag-2-fields-attacker-only",
+      "states": 1,
+      "actions": 2,
+      "losing_actions": 2,
+      "successor_beliefs": 0,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "50549265d86ae1834bfebb257d73a16d719436d264eec611cc059b4deb2ccc7f"
+    },
+    {
+      "id": "delete-lag-2-fields-denies",
+      "states": 1,
+      "actions": 2,
+      "losing_actions": 2,
+      "successor_beliefs": 0,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "21e2ddd00a98ab06348418f651fe956fe999c56abfc9d620624cb4c3699243ba"
+    },
+    {
+      "id": "delete-lag-2-fields-keys-and-denies",
+      "states": 1,
+      "actions": 2,
+      "losing_actions": 2,
+      "successor_beliefs": 0,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "e244a24086c06bae0ad35ae00e664de9895e2e24bce9925a14e181ec022dcc0b"
+    },
+    {
+      "id": "disable-lag-1-fields-attacker-only",
+      "states": 17,
+      "actions": 14,
+      "losing_actions": 0,
+      "successor_beliefs": 14,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "624b4645d04460d3bf64144f892ed8a11de844a2bbf45a10b08a0758a78c8e9c"
+    },
+    {
+      "id": "disable-lag-1-fields-denies",
+      "states": 22,
+      "actions": 14,
+      "losing_actions": 0,
+      "successor_beliefs": 28,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "fa29015328deb10d2305bb30f3cf89b859efa20e5be831644aeafd463199c957"
+    },
+    {
+      "id": "disable-lag-1-fields-keys-and-denies",
+      "states": 58,
+      "actions": 22,
+      "losing_actions": 0,
+      "successor_beliefs": 81,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "aec1e51eebc7a2d9af2436153c0e860f338475847d82cb3c17dd8093fdc52834"
+    },
+    {
+      "id": "disable-lag-2-fields-attacker-only",
+      "states": 23,
+      "actions": 17,
+      "losing_actions": 0,
+      "successor_beliefs": 17,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "6159220dd90cac7b0de437ba614c832d9b6c1cb8387be974fc64025cb998d70f"
+    },
+    {
+      "id": "disable-lag-2-fields-denies",
+      "states": 30,
+      "actions": 17,
+      "losing_actions": 0,
+      "successor_beliefs": 35,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "1b4c07836a857b98b8b3d5bf5bfe8f8bc303d6412a387f2ba7fa6bd3681e1680"
+    },
+    {
+      "id": "disable-lag-2-fields-keys-and-denies",
+      "states": 96,
+      "actions": 28,
+      "losing_actions": 0,
+      "successor_beliefs": 133,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "7fa62ddac05d009dace00c02a97001dcad9d43b147d21bd7a45acc3efb11ecb9"
+    },
+    {
+      "id": "no-attacks-left-horizon-1",
+      "states": 4,
+      "actions": 2,
+      "losing_actions": 0,
+      "successor_beliefs": 3,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "0f931ecdf3132c8cf6277ec45ee2f639a3d0b915fa6cf7a6bc0e87cdf208d322"
+    },
+    {
+      "id": "no-attacks-left-horizon-2",
+      "states": 7,
+      "actions": 5,
+      "losing_actions": 0,
+      "successor_beliefs": 7,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "a0e551d2cf36ae278f378dd2b90372979ae5d4bc6a58c4c1d11f3e54769287fb"
+    },
+    {
+      "id": "repair-depth-three-delay-0",
+      "states": 2,
+      "actions": 2,
+      "losing_actions": 1,
+      "successor_beliefs": 1,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "2bebcf4829ba6fc34f5d97b2ef357a25476fe122b78ec3e7f6b755b5fa9a4906"
+    },
+    {
+      "id": "repair-depth-three-delay-1",
+      "states": 1,
+      "actions": 2,
+      "losing_actions": 2,
+      "successor_beliefs": 0,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "a93181cf1cdcc8bb210ebd7e54100f785154aab92075ae45e22bd61e1923463d"
+    },
+    {
+      "id": "containment-authority-absent",
+      "states": 7,
+      "actions": 3,
+      "losing_actions": 0,
+      "successor_beliefs": 6,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "71b40164454369d833fa69cd8467fdf1dd8d301df1c43f31fd5a0d8a31fd8e7f"
+    },
+    {
+      "id": "unused-repair-delay-absent",
+      "states": 2,
+      "actions": 2,
+      "losing_actions": 1,
+      "successor_beliefs": 1,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "97306df48e0b682217517e79eb6da728ca0f8396ad68108e72ff6d42a5f2ea26"
+    },
+    {
+      "id": "no-moves-no-delays-needed",
+      "states": 1,
+      "actions": 0,
+      "losing_actions": 0,
+      "successor_beliefs": 0,
+      "agreement": true,
+      "failures": [],
+      "input_sha256": "1829546f55b7da70b42301e6bc5f264077500f5746e9886c27f90bb56c376112"
+    }
+  ],
+  "exclusions": [
+    {
+      "id": "incomplete-sessions",
+      "reason": "Explicit unknown/refusal case; covered by verdict validator"
+    },
+    {
+      "id": "missing-operation-delay",
+      "reason": "Explicit unknown/refusal case; covered by verdict validator"
+    },
+    {
+      "id": "missing-policy-layer",
+      "reason": "Explicit unknown/refusal case; covered by verdict validator"
+    },
+    {
+      "id": "belief-width-limit",
+      "reason": "Explicit unknown/refusal case; covered by verdict validator"
+    }
+  ],
+  "sources": {
+    "files": {
+      "backend/app/engine/__init__.py": "d3fdfa4c76df07ace48945a8961cfa1ce10125768dc6d9253f80267f44fa6e6d",
+      "backend/app/engine/analysis.py": "57863ed6b3d13d08b94fc482699d8a4582db771d0545d0bb0baac15b47204912",
+      "backend/app/engine/certificates.py": "ce9c0d1d0685d56543f8deec434afc2323e8a86e12c93cdabe24aa5733b11092",
+      "backend/app/engine/common_recovery.py": "4feb70bfe06aa5f5fd8b5a587d4c75b3798102fbb6ec4825850928a453426a26",
+      "backend/app/engine/containment.py": "a6aaf94f2a7257f59fb318519ab99f80fffcc51c57b5ab5761986fd14417b873",
+      "backend/app/engine/hardening.py": "9ce041980d19140756520c6f0eced6d008a705aeddaea7b9c6af3c2284cc34f3",
+      "backend/app/engine/inventory.py": "cd1da37a613861811939881917d1697b6ebd5ff79b0dbaaeaf1b48165a140b50",
+      "backend/app/engine/policy.py": "31763dbc622dc4b935009081e1d54d87b7337005bbf8cef26efbca4144d85758",
+      "backend/app/engine/timed.py": "1c91819d5aa0be46fa01b70cd78a0c8990db392fda840ee49da6d8dd780cfea7",
+      "backend/validation/reference.py": "1465ce2d2b4b5134ee7b5d46d866d49227f1253000ee213b6a63140e486e19b7",
+      "backend/validation/timing.py": "3fc6de0ae8b429d058d844dc34fc828328cd630598096f11d891d69f6918c473",
+      "scripts/validate_timed_refinement.py": "7c2257a1c455830e872e9273ee0f10e960067f687cc3ff2d99d5a3b32a412a30"
+    },
+    "combined_sha256": "27777ac9deed8768585dc67066ddf02c8e94273df98c97faf3557791f1b1ae2d"
+  },
+  "sources_unchanged": true
+}

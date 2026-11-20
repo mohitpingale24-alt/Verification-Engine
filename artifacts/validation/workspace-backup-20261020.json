@@ -1,0 +1,16 @@
+{
+  "milestone": "Local SQLite workspace backup and restore",
+  "tests_passed": 6,
+  "cli_roundtrip": true,
+  "normal_source_unchanged": true,
+  "temporary_directory": "/var/folders/sb/cz5ldr3d4rb8qw2c0p1czwc00000gn/T/csx-workspace-recovery-9pqc784p",
+  "restored_revision": "0004",
+  "restored_workspace_empty": true,
+  "cloud_restore_verified": false,
+  "aws_calls": 0,
+  "paid_services_used": false,
+  "source_sha256": {
+    "scripts/workspace_backup.py": "39378a7885c41bbbec74d3d24afefa2614808c6187abfb5ae92eadf9674ab93b",
+    "backend/tests/test_workspace_backup.py": "10e71555d671dc9f8b18d821f1f4d735c178e47b1f0c3247541321a47e35e332"
+  }
+}

@@ -1,0 +1,1147 @@
+{
+  "generated_at": "2026-10-11T12:58:40.489451+00:00",
+  "evidence_kind": "generated_local_fresh_process_measurements",
+  "aws_calls": 0,
+  "application_database_writes": 0,
+  "sources": {
+    "files": {
+      "backend/app/engine/__init__.py": "d3fdfa4c76df07ace48945a8961cfa1ce10125768dc6d9253f80267f44fa6e6d",
+      "backend/app/engine/analysis.py": "4a6785e8dbca4b37fe171aced683cd1233d68c708d079189b1c75a72dc44ae71",
+      "backend/app/engine/common_recovery.py": "67c2861c752ffb6787745b3f3c4e741520be4873c28889af016b3b236c13cfd3",
+      "backend/app/engine/containment.py": "36608b3236b8298aa71409f1f1a389b65ab118952a19278c741b47a990425812",
+      "backend/app/engine/hardening.py": "9ce041980d19140756520c6f0eced6d008a705aeddaea7b9c6af3c2284cc34f3",
+      "backend/app/engine/inventory.py": "cd1da37a613861811939881917d1697b6ebd5ff79b0dbaaeaf1b48165a140b50",
+      "backend/app/engine/policy.py": "31763dbc622dc4b935009081e1d54d87b7337005bbf8cef26efbca4144d85758",
+      "backend/app/engine/timed.py": "9b776948db2023da05343523e17f616b8041b7733646b32c483b3a4cbd58ee68",
+      "backend/app/schemas.py": "c7d75f0067168154f4b205c8c26e269f24bd9673733231d7c0444d316dd6306c",
+      "backend/validation/reporting.py": "38840dd3e42845db32c89c25de8c97711cf048cd43a0ce23c7d43efc5034fb1e",
+      "scripts/benchmark_engine.py": "22d61f4149226da9110cc3bd51e4d9d340aa355c374db2f07e8bd7ba9dca757c",
+      "scripts/benchmark_joint_recovery.py": "0cdafa27d5ae42f747dd4d797ac43f576ff931b9a86db9da74fb851823252305"
+    },
+    "combined_sha256": "f8f86c752a08284856be3376132b83c8acdef81474eb6f1d79beb0fec3a0f952"
+  },
+  "sources_unchanged_during_run": true,
+  "environment": {
+    "python": "3.12.10",
+    "platform": "macOS-26.6.2-arm64-arm-64bit"
+  },
+  "generator_parameters": {
+    "account_id": "000000000001",
+    "region": "us-east-1"
+  },
+  "summary": {
+    "runs": 24,
+    "completed_runs": 24,
+    "joint_model_wins": 21,
+    "unknown_runs": 3,
+    "all_initial_plans_retained": true
+  },
+  "runs": [
+    {
+      "id": "distinct-1-run1",
+      "size": 1,
+      "topology": "distinct",
+      "repetition": 1,
+      "bounds": {
+        "attack_depth": 1,
+        "recovery_depth": 8,
+        "max_states": 20000,
+        "timeout_seconds": 3
+      },
+      "outcome": "completed",
+      "engine_version": "1.3.1",
+      "input_sha256": "0b8c6822eb66adf0989d4e22bafb467ac6dec890c4c942faf46d6c4fb1a616ec",
+      "inputs_unchanged": true,
+      "input": {
+        "backup_count": 1,
+        "resource_count": 4,
+        "key_count": 1,
+        "principal_count": 3,
+        "payload_bytes": 6494
+      },
+      "measurement": {
+        "engine_wall_seconds": 0.04045137499997509,
+        "process_peak_rss_bytes": 41140224,
+        "full_result_json_bytes": 27403,
+        "parent_wall_seconds": 0.09739258400077233
+      },
+      "model": {
+        "mode_a_status": "holds_within_bounds",
+        "mode_a_complete": true,
+        "initial_plans_exported": 1,
+        "initial_feasible_plans": 1,
+        "timed_status": "winning_within_model",
+        "timed_complete": true,
+        "containment_beliefs": 2,
+        "maximum_belief_size": 1,
+        "recovery_beliefs": 3,
+        "model_recovery_verified": true,
+        "model_deadline_verified": true,
+        "actual_aws_verified": false,
+        "limit_reached": null
+      },
+      "sources_unchanged_during_case": true,
+      "result_sha256": "80b72ff2662988e18dc5cf9c130cb41b4e74e5e7df6d065c9653771856be38b0"
+    },
+    {
+      "id": "distinct-1-run2",
+      "size": 1,
+      "topology": "distinct",
+      "repetition": 2,
+      "bounds": {
+        "attack_depth": 1,
+        "recovery_depth": 8,
+        "max_states": 20000,
+        "timeout_seconds": 3
+      },
+      "outcome": "completed",
+      "engine_version": "1.3.1",
+      "input_sha256": "558e6487df8c9e85eab9b8973a9c4e6130fc36e39f26cfe5f1f0ce8d7b731ffc",
+      "inputs_unchanged": true,
+      "input": {
+        "backup_count": 1,
+        "resource_count": 4,
+        "key_count": 1,
+        "principal_count": 3,
+        "payload_bytes": 6494
+      },
+      "measurement": {
+        "engine_wall_seconds": 0.04125670799840009,
+        "process_peak_rss_bytes": 41336832,
+        "full_result_json_bytes": 27403,
+        "parent_wall_seconds": 0.10204283399798442
+      },
+      "model": {
+        "mode_a_status": "holds_within_bounds",
+        "mode_a_complete": true,
+        "initial_plans_exported": 1,
+        "initial_feasible_plans": 1,
+        "timed_status": "winning_within_model",
+        "timed_complete": true,
+        "containment_beliefs": 2,
+        "maximum_belief_size": 1,
+        "recovery_beliefs": 3,
+        "model_recovery_verified": true,
+        "model_deadline_verified": true,
+        "actual_aws_verified": false,
+        "limit_reached": null
+      },
+      "sources_unchanged_during_case": true,
+      "result_sha256": "804ba4aa46ca77e7e800282b9f792b3d3dafc0e670f023df11491e6acbaee4f5"
+    },
+    {
+      "id": "distinct-1-run3",
+      "size": 1,
+      "topology": "distinct",
+      "repetition": 3,
+      "bounds": {
+        "attack_depth": 1,
+        "recovery_depth": 8,
+        "max_states": 20000,
+        "timeout_seconds": 3
+      },
+      "outcome": "completed",
+      "engine_version": "1.3.1",
+      "input_sha256": "ff040a9a43ae26d8deb995fb0677e2174144f9333c705d074969076db23ed7c1",
+      "inputs_unchanged": true,
+      "input": {
+        "backup_count": 1,
+        "resource_count": 4,
+        "key_count": 1,
+        "principal_count": 3,
+        "payload_bytes": 6494
+      },
+      "measurement": {
+        "engine_wall_seconds": 0.0459642919995531,
+        "process_peak_rss_bytes": 40976384,
+        "full_result_json_bytes": 27402,
+        "parent_wall_seconds": 0.10920925000027637
+      },
+      "model": {
+        "mode_a_status": "holds_within_bounds",
+        "mode_a_complete": true,
+        "initial_plans_exported": 1,
+        "initial_feasible_plans": 1,
+        "timed_status": "winning_within_model",
+        "timed_complete": true,
+        "containment_beliefs": 2,
+        "maximum_belief_size": 1,
+        "recovery_beliefs": 3,
+        "model_recovery_verified": true,
+        "model_deadline_verified": true,
+        "actual_aws_verified": false,
+        "limit_reached": null
+      },
+      "sources_unchanged_during_case": true,
+      "result_sha256": "7670d5780db71be05604ee752ec6547d8d82b7812c8f5325e02100e442b376dc"
+    },
+    {
+      "id": "shared-1-run1",
+      "size": 1,
+      "topology": "shared",
+      "repetition": 1,
+      "bounds": {
+        "attack_depth": 1,
+        "recovery_depth": 8,
+        "max_states": 20000,
+        "timeout_seconds": 3
+      },
+      "outcome": "completed",
+      "engine_version": "1.3.1",
+      "input_sha256": "281beb0189920692ee1a4998723936669b2d906ed7e67b8608d266bd4d00e3a3",
+      "inputs_unchanged": true,
+      "input": {
+        "backup_count": 1,
+        "resource_count": 4,
+        "key_count": 1,
+        "principal_count": 3,
+        "payload_bytes": 6492
+      },
+      "measurement": {
+        "engine_wall_seconds": 0.054352667000785004,
+        "process_peak_rss_bytes": 41762816,
+        "full_result_json_bytes": 27403,
+        "parent_wall_seconds": 0.1160045420001552
+      },
+      "model": {
+        "mode_a_status": "holds_within_bounds",
+        "mode_a_complete": true,
+        "initial_plans_exported": 1,
+        "initial_feasible_plans": 1,
+        "timed_status": "winning_within_model",
+        "timed_complete": true,
+        "containment_beliefs": 2,
+        "maximum_belief_size": 1,
+        "recovery_beliefs": 3,
+        "model_recovery_verified": true,
+        "model_deadline_verified": true,
+        "actual_aws_verified": false,
+        "limit_reached": null
+      },
+      "sources_unchanged_during_case": true,
+      "result_sha256": "95dc9eb1bc09ace950396b9a14f42bba0656d21112f04e166c40c0a99824b284"
+    },
+    {
+      "id": "shared-1-run2",
+      "size": 1,
+      "topology": "shared",
+      "repetition": 2,
+      "bounds": {
+        "attack_depth": 1,
+        "recovery_depth": 8,
+        "max_states": 20000,
+        "timeout_seconds": 3
+      },
+      "outcome": "completed",
+      "engine_version": "1.3.1",
+      "input_sha256": "dc1bb07bcdb7e95501238278cc26952547e61f26e6d22891be508d30a9d5f944",
+      "inputs_unchanged": true,
+      "input": {
+        "backup_count": 1,
+        "resource_count": 4,
+        "key_count": 1,
+        "principal_count": 3,
+        "payload_bytes": 6492
+      },
+      "measurement": {
+        "engine_wall_seconds": 0.04337145799945574,
+        "process_peak_rss_bytes": 40484864,
+        "full_result_json_bytes": 27402,
+        "parent_wall_seconds": 0.10475641700031701
+      },
+      "model": {
+        "mode_a_status": "holds_within_bounds",
+        "mode_a_complete": true,
+        "initial_plans_exported": 1,
+        "initial_feasible_plans": 1,
+        "timed_status": "winning_within_model",
+        "timed_complete": true,
+        "containment_beliefs": 2,
+        "maximum_belief_size": 1,
+        "recovery_beliefs": 3,
+        "model_recovery_verified": true,
+        "model_deadline_verified": true,
+        "actual_aws_verified": false,
+        "limit_reached": null
+      },
+      "sources_unchanged_during_case": true,
+      "result_sha256": "3fc3c0f479940770757a9363468d8d23a6840c77faf2d854d38a437c284d6728"
+    },
+    {
+      "id": "shared-1-run3",
+      "size": 1,
+      "topology": "shared",
+      "repetition": 3,
+      "bounds": {
+        "attack_depth": 1,
+        "recovery_depth": 8,
+        "max_states": 20000,
+        "timeout_seconds": 3
+      },
+      "outcome": "completed",
+      "engine_version": "1.3.1",
+      "input_sha256": "2ec3170b09c5be63d96508ca4d4267017f8eae97aecd9a1beb364799c0e069a7",
+      "inputs_unchanged": true,
+      "input": {
+        "backup_count": 1,
+        "resource_count": 4,
+        "key_count": 1,
+        "principal_count": 3,
+        "payload_bytes": 6492
+      },
+      "measurement": {
+        "engine_wall_seconds": 0.04386454100313131,
+        "process_peak_rss_bytes": 41172992,
+        "full_result_json_bytes": 27402,
+        "parent_wall_seconds": 0.10412245800034725
+      },
+      "model": {
+        "mode_a_status": "holds_within_bounds",
+        "mode_a_complete": true,
+        "initial_plans_exported": 1,
+        "initial_feasible_plans": 1,
+        "timed_status": "winning_within_model",
+        "timed_complete": true,
+        "containment_beliefs": 2,
+        "maximum_belief_size": 1,
+        "recovery_beliefs": 3,
+        "model_recovery_verified": true,
+        "model_deadline_verified": true,
+        "actual_aws_verified": false,
+        "limit_reached": null
+      },
+      "sources_unchanged_during_case": true,
+      "result_sha256": "3a5ef339bcf5e3d80ef7ec99f52b9f47355c1937d7cfc6da17f5f275c0c250e4"
+    },
+    {
+      "id": "distinct-10-run1",
+      "size": 10,
+      "topology": "distinct",
+      "repetition": 1,
+      "bounds": {
+        "attack_depth": 1,
+        "recovery_depth": 8,
+        "max_states": 20000,
+        "timeout_seconds": 3
+      },
+      "outcome": "completed",
+      "engine_version": "1.3.1",
+      "input_sha256": "5b714fce92cc8e9264acbcfb7cec06dd4b8b6c0a0d25df6f64a8b64e13da94ab",
+      "inputs_unchanged": true,
+      "input": {
+        "backup_count": 10,
+        "resource_count": 22,
+        "key_count": 10,
+        "principal_count": 3,
+        "payload_bytes": 24774
+      },
+      "measurement": {
+        "engine_wall_seconds": 0.04471587499938323,
+        "process_peak_rss_bytes": 41648128,
+        "full_result_json_bytes": 54571,
+        "parent_wall_seconds": 0.10392216699983692
+      },
+      "model": {
+        "mode_a_status": "holds_within_bounds",
+        "mode_a_complete": true,
+        "initial_plans_exported": 10,
+        "initial_feasible_plans": 10,
+        "timed_status": "winning_within_model",
+        "timed_complete": true,
+        "containment_beliefs": 2,
+        "maximum_belief_size": 1,
+        "recovery_beliefs": 3,
+        "model_recovery_verified": true,
+        "model_deadline_verified": true,
+        "actual_aws_verified": false,
+        "limit_reached": null
+      },
+      "sources_unchanged_during_case": true,
+      "result_sha256": "802952ca7939b8b9327833ff1787c38d8f8df0f7ca0ea3455c9172222e8f642b"
+    },
+    {
+      "id": "distinct-10-run2",
+      "size": 10,
+      "topology": "distinct",
+      "repetition": 2,
+      "bounds": {
+        "attack_depth": 1,
+        "recovery_depth": 8,
+        "max_states": 20000,
+        "timeout_seconds": 3
+      },
+      "outcome": "completed",
+      "engine_version": "1.3.1",
+      "input_sha256": "f405eca2d8230ac94945fc0886f557c181f488b655920ab3077d118ca5a4cd4f",
+      "inputs_unchanged": true,
+      "input": {
+        "backup_count": 10,
+        "resource_count": 22,
+        "key_count": 10,
+        "principal_count": 3,
+        "payload_bytes": 24774
+      },
+      "measurement": {
+        "engine_wall_seconds": 0.045872499998949934,
+        "process_peak_rss_bytes": 42254336,
+        "full_result_json_bytes": 54571,
+        "parent_wall_seconds": 0.10680308300288743
+      },
+      "model": {
+        "mode_a_status": "holds_within_bounds",
+        "mode_a_complete": true,
+        "initial_plans_exported": 10,
+        "initial_feasible_plans": 10,
+        "timed_status": "winning_within_model",
+        "timed_complete": true,
+        "containment_beliefs": 2,
+        "maximum_belief_size": 1,
+        "recovery_beliefs": 3,
+        "model_recovery_verified": true,
+        "model_deadline_verified": true,
+        "actual_aws_verified": false,
+        "limit_reached": null
+      },
+      "sources_unchanged_during_case": true,
+      "result_sha256": "4971184ee8d955e59703b4e9d95738e12c7d77e3ce951edaddf9a8dbc180cb6a"
+    },
+    {
+      "id": "distinct-10-run3",
+      "size": 10,
+      "topology": "distinct",
+      "repetition": 3,
+      "bounds": {
+        "attack_depth": 1,
+        "recovery_depth": 8,
+        "max_states": 20000,
+        "timeout_seconds": 3
+      },
+      "outcome": "completed",
+      "engine_version": "1.3.1",
+      "input_sha256": "99698db8a4821e51faf2b9a83d14429ca66aa53490e001e2c6ba540c9dc3822d",
+      "inputs_unchanged": true,
+      "input": {
+        "backup_count": 10,
+        "resource_count": 22,
+        "key_count": 10,
+        "principal_count": 3,
+        "payload_bytes": 24774
+      },
+      "measurement": {
+        "engine_wall_seconds": 0.04470424999817624,
+        "process_peak_rss_bytes": 41091072,
+        "full_result_json_bytes": 54571,
+        "parent_wall_seconds": 0.10370275000241236
+      },
+      "model": {
+        "mode_a_status": "holds_within_bounds",
+        "mode_a_complete": true,
+        "initial_plans_exported": 10,
+        "initial_feasible_plans": 10,
+        "timed_status": "winning_within_model",
+        "timed_complete": true,
+        "containment_beliefs": 2,
+        "maximum_belief_size": 1,
+        "recovery_beliefs": 3,
+        "model_recovery_verified": true,
+        "model_deadline_verified": true,
+        "actual_aws_verified": false,
+        "limit_reached": null
+      },
+      "sources_unchanged_during_case": true,
+      "result_sha256": "64b04c1897b2af448889a5692173946338064dd74fa628e13bfa19ac545d7db4"
+    },
+    {
+      "id": "shared-10-run1",
+      "size": 10,
+      "topology": "shared",
+      "repetition": 1,
+      "bounds": {
+        "attack_depth": 1,
+        "recovery_depth": 8,
+        "max_states": 20000,
+        "timeout_seconds": 3
+      },
+      "outcome": "completed",
+      "engine_version": "1.3.1",
+      "input_sha256": "b71a088f35e4f9b31421dc0e1b8bb9ac4a193532b42752a393a2deef7231ca08",
+      "inputs_unchanged": true,
+      "input": {
+        "backup_count": 10,
+        "resource_count": 13,
+        "key_count": 1,
+        "principal_count": 3,
+        "payload_bytes": 17698
+      },
+      "measurement": {
+        "engine_wall_seconds": 0.04405662499993923,
+        "process_peak_rss_bytes": 41435136,
+        "full_result_json_bytes": 40022,
+        "parent_wall_seconds": 0.10385512499851757
+      },
+      "model": {
+        "mode_a_status": "holds_within_bounds",
+        "mode_a_complete": true,
+        "initial_plans_exported": 10,
+        "initial_feasible_plans": 10,
+        "timed_status": "winning_within_model",
+        "timed_complete": true,
+        "containment_beliefs": 2,
+        "maximum_belief_size": 1,
+        "recovery_beliefs": 3,
+        "model_recovery_verified": true,
+        "model_deadline_verified": true,
+        "actual_aws_verified": false,
+        "limit_reached": null
+      },
+      "sources_unchanged_during_case": true,
+      "result_sha256": "5ea157505e932ecb375608cd9cde3811f942e5240f7b6e1ca72ae5c8068479ce"
+    },
+    {
+      "id": "shared-10-run2",
+      "size": 10,
+      "topology": "shared",
+      "repetition": 2,
+      "bounds": {
+        "attack_depth": 1,
+        "recovery_depth": 8,
+        "max_states": 20000,
+        "timeout_seconds": 3
+      },
+      "outcome": "completed",
+      "engine_version": "1.3.1",
+      "input_sha256": "d8b7b26c6a746d3fad5039e35810c126f76c4741de4a84add5a3255d6fc5abc5",
+      "inputs_unchanged": true,
+      "input": {
+        "backup_count": 10,
+        "resource_count": 13,
+        "key_count": 1,
+        "principal_count": 3,
+        "payload_bytes": 17698
+      },
+      "measurement": {
+        "engine_wall_seconds": 0.04468787500081817,
+        "process_peak_rss_bytes": 41271296,
+        "full_result_json_bytes": 40023,
+        "parent_wall_seconds": 0.10303754200140247
+      },
+      "model": {
+        "mode_a_status": "holds_within_bounds",
+        "mode_a_complete": true,
+        "initial_plans_exported": 10,
+        "initial_feasible_plans": 10,
+        "timed_status": "winning_within_model",
+        "timed_complete": true,
+        "containment_beliefs": 2,
+        "maximum_belief_size": 1,
+        "recovery_beliefs": 3,
+        "model_recovery_verified": true,
+        "model_deadline_verified": true,
+        "actual_aws_verified": false,
+        "limit_reached": null
+      },
+      "sources_unchanged_during_case": true,
+      "result_sha256": "335bd0781f6945ee4ab6f00768e95775f46b111e786257f2a519c0ae6b673a4a"
+    },
+    {
+      "id": "shared-10-run3",
+      "size": 10,
+      "topology": "shared",
+      "repetition": 3,
+      "bounds": {
+        "attack_depth": 1,
+        "recovery_depth": 8,
+        "max_states": 20000,
+        "timeout_seconds": 3
+      },
+      "outcome": "completed",
+      "engine_version": "1.3.1",
+      "input_sha256": "76a6707c722c7f54da81a584829c2720f5ea9204f2abe7659f7dd6917c37bf8e",
+      "inputs_unchanged": true,
+      "input": {
+        "backup_count": 10,
+        "resource_count": 13,
+        "key_count": 1,
+        "principal_count": 3,
+        "payload_bytes": 17698
+      },
+      "measurement": {
+        "engine_wall_seconds": 0.04367591700065532,
+        "process_peak_rss_bytes": 41746432,
+        "full_result_json_bytes": 40023,
+        "parent_wall_seconds": 0.10259791699718335
+      },
+      "model": {
+        "mode_a_status": "holds_within_bounds",
+        "mode_a_complete": true,
+        "initial_plans_exported": 10,
+        "initial_feasible_plans": 10,
+        "timed_status": "winning_within_model",
+        "timed_complete": true,
+        "containment_beliefs": 2,
+        "maximum_belief_size": 1,
+        "recovery_beliefs": 3,
+        "model_recovery_verified": true,
+        "model_deadline_verified": true,
+        "actual_aws_verified": false,
+        "limit_reached": null
+      },
+      "sources_unchanged_during_case": true,
+      "result_sha256": "e1dc09beec0e2482487e1c7c8ee9f5f719a5c53127efffafed118be6a0e21dd3"
+    },
+    {
+      "id": "distinct-100-run1",
+      "size": 100,
+      "topology": "distinct",
+      "repetition": 1,
+      "bounds": {
+        "attack_depth": 1,
+        "recovery_depth": 8,
+        "max_states": 20000,
+        "timeout_seconds": 3
+      },
+      "outcome": "completed",
+      "engine_version": "1.3.1",
+      "input_sha256": "7808aa4987e800c2ad375638b2dba04685481c0838cf058d9e41c0227a1d439d",
+      "inputs_unchanged": true,
+      "input": {
+        "backup_count": 100,
+        "resource_count": 202,
+        "key_count": 100,
+        "principal_count": 3,
+        "payload_bytes": 207565
+      },
+      "measurement": {
+        "engine_wall_seconds": 0.10722666700166883,
+        "process_peak_rss_bytes": 46284800,
+        "full_result_json_bytes": 326197,
+        "parent_wall_seconds": 0.1709728330024518
+      },
+      "model": {
+        "mode_a_status": "holds_within_bounds",
+        "mode_a_complete": true,
+        "initial_plans_exported": 100,
+        "initial_feasible_plans": 100,
+        "timed_status": "winning_within_model",
+        "timed_complete": true,
+        "containment_beliefs": 2,
+        "maximum_belief_size": 1,
+        "recovery_beliefs": 3,
+        "model_recovery_verified": true,
+        "model_deadline_verified": true,
+        "actual_aws_verified": false,
+        "limit_reached": null
+      },
+      "sources_unchanged_during_case": true,
+      "result_sha256": "978bc48f17a0b2ea69ae49a30359e478460c780b33411fad003ac3b2bbfe3f3a"
+    },
+    {
+      "id": "distinct-100-run2",
+      "size": 100,
+      "topology": "distinct",
+      "repetition": 2,
+      "bounds": {
+        "attack_depth": 1,
+        "recovery_depth": 8,
+        "max_states": 20000,
+        "timeout_seconds": 3
+      },
+      "outcome": "completed",
+      "engine_version": "1.3.1",
+      "input_sha256": "1f08201cb4eaf1a23e4a55e39f61c4dc8fcb58dd6a683311a8aa42483bc03a2a",
+      "inputs_unchanged": true,
+      "input": {
+        "backup_count": 100,
+        "resource_count": 202,
+        "key_count": 100,
+        "principal_count": 3,
+        "payload_bytes": 207565
+      },
+      "measurement": {
+        "engine_wall_seconds": 0.10872704199937289,
+        "process_peak_rss_bytes": 46104576,
+        "full_result_json_bytes": 326197,
+        "parent_wall_seconds": 0.1723552910007129
+      },
+      "model": {
+        "mode_a_status": "holds_within_bounds",
+        "mode_a_complete": true,
+        "initial_plans_exported": 100,
+        "initial_feasible_plans": 100,
+        "timed_status": "winning_within_model",
+        "timed_complete": true,
+        "containment_beliefs": 2,
+        "maximum_belief_size": 1,
+        "recovery_beliefs": 3,
+        "model_recovery_verified": true,
+        "model_deadline_verified": true,
+        "actual_aws_verified": false,
+        "limit_reached": null
+      },
+      "sources_unchanged_during_case": true,
+      "result_sha256": "ae93ee86468608a780741253bafa94f7a0553dedabdd9ddfd903548251b53594"
+    },
+    {
+      "id": "distinct-100-run3",
+      "size": 100,
+      "topology": "distinct",
+      "repetition": 3,
+      "bounds": {
+        "attack_depth": 1,
+        "recovery_depth": 8,
+        "max_states": 20000,
+        "timeout_seconds": 3
+      },
+      "outcome": "completed",
+      "engine_version": "1.3.1",
+      "input_sha256": "7ce3fbb5d8ac7ae1a9b83368f4825c9fe5785f1264e67b4df69cd282f91e936e",
+      "inputs_unchanged": true,
+      "input": {
+        "backup_count": 100,
+        "resource_count": 202,
+        "key_count": 100,
+        "principal_count": 3,
+        "payload_bytes": 207565
+      },
+      "measurement": {
+        "engine_wall_seconds": 0.10961391599994386,
+        "process_peak_rss_bytes": 46170112,
+        "full_result_json_bytes": 326197,
+        "parent_wall_seconds": 0.17398204200071632
+      },
+      "model": {
+        "mode_a_status": "holds_within_bounds",
+        "mode_a_complete": true,
+        "initial_plans_exported": 100,
+        "initial_feasible_plans": 100,
+        "timed_status": "winning_within_model",
+        "timed_complete": true,
+        "containment_beliefs": 2,
+        "maximum_belief_size": 1,
+        "recovery_beliefs": 3,
+        "model_recovery_verified": true,
+        "model_deadline_verified": true,
+        "actual_aws_verified": false,
+        "limit_reached": null
+      },
+      "sources_unchanged_during_case": true,
+      "result_sha256": "bb4c9f5f38334ed00a30990b1d98a810aabc41bee5a257d9104cb1dda447e32d"
+    },
+    {
+      "id": "shared-100-run1",
+      "size": 100,
+      "topology": "shared",
+      "repetition": 1,
+      "bounds": {
+        "attack_depth": 1,
+        "recovery_depth": 8,
+        "max_states": 20000,
+        "timeout_seconds": 3
+      },
+      "outcome": "completed",
+      "engine_version": "1.3.1",
+      "input_sha256": "331707e4265548271427ba2bf81f32276e88b0885384f53de1994c9f2869b761",
+      "inputs_unchanged": true,
+      "input": {
+        "backup_count": 100,
+        "resource_count": 103,
+        "key_count": 1,
+        "principal_count": 3,
+        "payload_bytes": 129749
+      },
+      "measurement": {
+        "engine_wall_seconds": 0.04783162499734317,
+        "process_peak_rss_bytes": 40730624,
+        "full_result_json_bytes": 166205,
+        "parent_wall_seconds": 0.10968066699933843
+      },
+      "model": {
+        "mode_a_status": "holds_within_bounds",
+        "mode_a_complete": true,
+        "initial_plans_exported": 100,
+        "initial_feasible_plans": 100,
+        "timed_status": "winning_within_model",
+        "timed_complete": true,
+        "containment_beliefs": 2,
+        "maximum_belief_size": 1,
+        "recovery_beliefs": 3,
+        "model_recovery_verified": true,
+        "model_deadline_verified": true,
+        "actual_aws_verified": false,
+        "limit_reached": null
+      },
+      "sources_unchanged_during_case": true,
+      "result_sha256": "8bf0d92d4eb0c7c59c7fadc5485f9ed3f840031937869034c1282156a91a1e61"
+    },
+    {
+      "id": "shared-100-run2",
+      "size": 100,
+      "topology": "shared",
+      "repetition": 2,
+      "bounds": {
+        "attack_depth": 1,
+        "recovery_depth": 8,
+        "max_states": 20000,
+        "timeout_seconds": 3
+      },
+      "outcome": "completed",
+      "engine_version": "1.3.1",
+      "input_sha256": "104ed4f4f39ee55d82f0aca992238205c2d54488f2b4a87610b194e5a8f1b342",
+      "inputs_unchanged": true,
+      "input": {
+        "backup_count": 100,
+        "resource_count": 103,
+        "key_count": 1,
+        "principal_count": 3,
+        "payload_bytes": 129749
+      },
+      "measurement": {
+        "engine_wall_seconds": 0.045843791998777306,
+        "process_peak_rss_bytes": 42106880,
+        "full_result_json_bytes": 166205,
+        "parent_wall_seconds": 0.10636541699932422
+      },
+      "model": {
+        "mode_a_status": "holds_within_bounds",
+        "mode_a_complete": true,
+        "initial_plans_exported": 100,
+        "initial_feasible_plans": 100,
+        "timed_status": "winning_within_model",
+        "timed_complete": true,
+        "containment_beliefs": 2,
+        "maximum_belief_size": 1,
+        "recovery_beliefs": 3,
+        "model_recovery_verified": true,
+        "model_deadline_verified": true,
+        "actual_aws_verified": false,
+        "limit_reached": null
+      },
+      "sources_unchanged_during_case": true,
+      "result_sha256": "b3d20db24d2f407c1f795baa9189506ac76d7732e5975baab7013517837bf994"
+    },
+    {
+      "id": "shared-100-run3",
+      "size": 100,
+      "topology": "shared",
+      "repetition": 3,
+      "bounds": {
+        "attack_depth": 1,
+        "recovery_depth": 8,
+        "max_states": 20000,
+        "timeout_seconds": 3
+      },
+      "outcome": "completed",
+      "engine_version": "1.3.1",
+      "input_sha256": "3618a345f7b14e2889733880fb7de587ad5628e2212de61a9d625e0a82ee9691",
+      "inputs_unchanged": true,
+      "input": {
+        "backup_count": 100,
+        "resource_count": 103,
+        "key_count": 1,
+        "principal_count": 3,
+        "payload_bytes": 129749
+      },
+      "measurement": {
+        "engine_wall_seconds": 0.04683145799936028,
+        "process_peak_rss_bytes": 41828352,
+        "full_result_json_bytes": 166205,
+        "parent_wall_seconds": 0.10789879100047983
+      },
+      "model": {
+        "mode_a_status": "holds_within_bounds",
+        "mode_a_complete": true,
+        "initial_plans_exported": 100,
+        "initial_feasible_plans": 100,
+        "timed_status": "winning_within_model",
+        "timed_complete": true,
+        "containment_beliefs": 2,
+        "maximum_belief_size": 1,
+        "recovery_beliefs": 3,
+        "model_recovery_verified": true,
+        "model_deadline_verified": true,
+        "actual_aws_verified": false,
+        "limit_reached": null
+      },
+      "sources_unchanged_during_case": true,
+      "result_sha256": "4e24750bb78d29a41ba7f323008a92d6e0728fb42e5bf8ca38fca2128b20f75f"
+    },
+    {
+      "id": "distinct-1000-run1",
+      "size": 1000,
+      "topology": "distinct",
+      "repetition": 1,
+      "bounds": {
+        "attack_depth": 1,
+        "recovery_depth": 8,
+        "max_states": 20000,
+        "timeout_seconds": 3
+      },
+      "outcome": "completed",
+      "engine_version": "1.3.1",
+      "input_sha256": "45bf707f411180ec8674c1cb8ae51586c9447a9fac7d9904c6dc2fc4550fa2c6",
+      "inputs_unchanged": true,
+      "input": {
+        "backup_count": 1000,
+        "resource_count": 2002,
+        "key_count": 1000,
+        "principal_count": 3,
+        "payload_bytes": 2035466
+      },
+      "measurement": {
+        "engine_wall_seconds": 3.5182873330013535,
+        "process_peak_rss_bytes": 215728128,
+        "full_result_json_bytes": 1957634,
+        "parent_wall_seconds": 3.6369857080026122
+      },
+      "model": {
+        "mode_a_status": "holds_within_bounds",
+        "mode_a_complete": true,
+        "initial_plans_exported": 1000,
+        "initial_feasible_plans": 1000,
+        "timed_status": "unknown",
+        "timed_complete": false,
+        "containment_beliefs": 2,
+        "maximum_belief_size": 1,
+        "recovery_beliefs": 1,
+        "model_recovery_verified": false,
+        "model_deadline_verified": false,
+        "actual_aws_verified": false,
+        "limit_reached": "Analysis exceeded timeout_seconds"
+      },
+      "sources_unchanged_during_case": true,
+      "result_sha256": "3b89371e304dc12dab7ed02a807ea384610b64883e0cb744d4f54d8af2ba7dcd"
+    },
+    {
+      "id": "distinct-1000-run2",
+      "size": 1000,
+      "topology": "distinct",
+      "repetition": 2,
+      "bounds": {
+        "attack_depth": 1,
+        "recovery_depth": 8,
+        "max_states": 20000,
+        "timeout_seconds": 3
+      },
+      "outcome": "completed",
+      "engine_version": "1.3.1",
+      "input_sha256": "5dcf6a59a69ef8387580f4adca240bc8861db261a9d0a609b1c76838cc4a3caa",
+      "inputs_unchanged": true,
+      "input": {
+        "backup_count": 1000,
+        "resource_count": 2002,
+        "key_count": 1000,
+        "principal_count": 3,
+        "payload_bytes": 2035466
+      },
+      "measurement": {
+        "engine_wall_seconds": 3.528698958001769,
+        "process_peak_rss_bytes": 217628672,
+        "full_result_json_bytes": 1957633,
+        "parent_wall_seconds": 3.6488419590023113
+      },
+      "model": {
+        "mode_a_status": "holds_within_bounds",
+        "mode_a_complete": true,
+        "initial_plans_exported": 1000,
+        "initial_feasible_plans": 1000,
+        "timed_status": "unknown",
+        "timed_complete": false,
+        "containment_beliefs": 2,
+        "maximum_belief_size": 1,
+        "recovery_beliefs": 1,
+        "model_recovery_verified": false,
+        "model_deadline_verified": false,
+        "actual_aws_verified": false,
+        "limit_reached": "Analysis exceeded timeout_seconds"
+      },
+      "sources_unchanged_during_case": true,
+      "result_sha256": "e94903a55f91028ef1d1ef448a741573c1a10af1161ecb2591a7f9252b738e5f"
+    },
+    {
+      "id": "distinct-1000-run3",
+      "size": 1000,
+      "topology": "distinct",
+      "repetition": 3,
+      "bounds": {
+        "attack_depth": 1,
+        "recovery_depth": 8,
+        "max_states": 20000,
+        "timeout_seconds": 3
+      },
+      "outcome": "completed",
+      "engine_version": "1.3.1",
+      "input_sha256": "e2cd1652319f8550220784ba88d6825a7987b8053c6b784f257a67002d45e052",
+      "inputs_unchanged": true,
+      "input": {
+        "backup_count": 1000,
+        "resource_count": 2002,
+        "key_count": 1000,
+        "principal_count": 3,
+        "payload_bytes": 2035466
+      },
+      "measurement": {
+        "engine_wall_seconds": 3.5203756250011793,
+        "process_peak_rss_bytes": 220626944,
+        "full_result_json_bytes": 1957634,
+        "parent_wall_seconds": 3.639726957997482
+      },
+      "model": {
+        "mode_a_status": "holds_within_bounds",
+        "mode_a_complete": true,
+        "initial_plans_exported": 1000,
+        "initial_feasible_plans": 1000,
+        "timed_status": "unknown",
+        "timed_complete": false,
+        "containment_beliefs": 2,
+        "maximum_belief_size": 1,
+        "recovery_beliefs": 1,
+        "model_recovery_verified": false,
+        "model_deadline_verified": false,
+        "actual_aws_verified": false,
+        "limit_reached": "Analysis exceeded timeout_seconds"
+      },
+      "sources_unchanged_during_case": true,
+      "result_sha256": "50c590bed3d70587870d75132320d9699c62586b06e621ccaa5a420119dde57c"
+    },
+    {
+      "id": "shared-1000-run1",
+      "size": 1000,
+      "topology": "shared",
+      "repetition": 1,
+      "bounds": {
+        "attack_depth": 1,
+        "recovery_depth": 8,
+        "max_states": 20000,
+        "timeout_seconds": 3
+      },
+      "outcome": "completed",
+      "engine_version": "1.3.1",
+      "input_sha256": "9279b4b278d48c498bdae4d7b343dbb0ee3758be85a1736e5a3ebf05465def55",
+      "inputs_unchanged": true,
+      "input": {
+        "backup_count": 1000,
+        "resource_count": 1003,
+        "key_count": 1,
+        "principal_count": 3,
+        "payload_bytes": 1250250
+      },
+      "measurement": {
+        "engine_wall_seconds": 0.10375108299922431,
+        "process_peak_rss_bytes": 51560448,
+        "full_result_json_bytes": 1428007,
+        "parent_wall_seconds": 0.1923923329995887
+      },
+      "model": {
+        "mode_a_status": "holds_within_bounds",
+        "mode_a_complete": true,
+        "initial_plans_exported": 1000,
+        "initial_feasible_plans": 1000,
+        "timed_status": "winning_within_model",
+        "timed_complete": true,
+        "containment_beliefs": 2,
+        "maximum_belief_size": 1,
+        "recovery_beliefs": 3,
+        "model_recovery_verified": true,
+        "model_deadline_verified": true,
+        "actual_aws_verified": false,
+        "limit_reached": null
+      },
+      "sources_unchanged_during_case": true,
+      "result_sha256": "2915b479450808fed13cf9db10aac08232a5b84bff173800c26248d0bc7a7eb3"
+    },
+    {
+      "id": "shared-1000-run2",
+      "size": 1000,
+      "topology": "shared",
+      "repetition": 2,
+      "bounds": {
+        "attack_depth": 1,
+        "recovery_depth": 8,
+        "max_states": 20000,
+        "timeout_seconds": 3
+      },
+      "outcome": "completed",
+      "engine_version": "1.3.1",
+      "input_sha256": "8fac4b4783004e7701f2bdd63a26d3884ab0291b6cffd59e69d7b2b9118171ab",
+      "inputs_unchanged": true,
+      "input": {
+        "backup_count": 1000,
+        "resource_count": 1003,
+        "key_count": 1,
+        "principal_count": 3,
+        "payload_bytes": 1250250
+      },
+      "measurement": {
+        "engine_wall_seconds": 0.10442449999754899,
+        "process_peak_rss_bytes": 52690944,
+        "full_result_json_bytes": 1428007,
+        "parent_wall_seconds": 0.19283804199949373
+      },
+      "model": {
+        "mode_a_status": "holds_within_bounds",
+        "mode_a_complete": true,
+        "initial_plans_exported": 1000,
+        "initial_feasible_plans": 1000,
+        "timed_status": "winning_within_model",
+        "timed_complete": true,
+        "containment_beliefs": 2,
+        "maximum_belief_size": 1,
+        "recovery_beliefs": 3,
+        "model_recovery_verified": true,
+        "model_deadline_verified": true,
+        "actual_aws_verified": false,
+        "limit_reached": null
+      },
+      "sources_unchanged_during_case": true,
+      "result_sha256": "2d93444293a1fd824a0139bd7709f867d0b012887ba4c212fc2164e3dc99abb7"
+    },
+    {
+      "id": "shared-1000-run3",
+      "size": 1000,
+      "topology": "shared",
+      "repetition": 3,
+      "bounds": {
+        "attack_depth": 1,
+        "recovery_depth": 8,
+        "max_states": 20000,
+        "timeout_seconds": 3
+      },
+      "outcome": "completed",
+      "engine_version": "1.3.1",
+      "input_sha256": "6995fca2ac8853672bce7e21c6e93e8ecb6c5714594a982f62c2efe78d22a7f8",
+      "inputs_unchanged": true,
+      "input": {
+        "backup_count": 1000,
+        "resource_count": 1003,
+        "key_count": 1,
+        "principal_count": 3,
+        "payload_bytes": 1250250
+      },
+      "measurement": {
+        "engine_wall_seconds": 0.10436987499997485,
+        "process_peak_rss_bytes": 50020352,
+        "full_result_json_bytes": 1428007,
+        "parent_wall_seconds": 0.19294162499863887
+      },
+      "model": {
+        "mode_a_status": "holds_within_bounds",
+        "mode_a_complete": true,
+        "initial_plans_exported": 1000,
+        "initial_feasible_plans": 1000,
+        "timed_status": "winning_within_model",
+        "timed_complete": true,
+        "containment_beliefs": 2,
+        "maximum_belief_size": 1,
+        "recovery_beliefs": 3,
+        "model_recovery_verified": true,
+        "model_deadline_verified": true,
+        "actual_aws_verified": false,
+        "limit_reached": null
+      },
+      "sources_unchanged_during_case": true,
+      "result_sha256": "b8c6802c5331fdb890501e767c7d2808363e3dfc8bccff1d2ae6ac4ac06726ec"
+    }
+  ],
+  "claim_scope": "Declared zero-delay containment then observed single-job successful recovery in generated local inputs; no provider timing or production concurrency/capacity qualification. Only benchmark summaries/hashes are retained, not complete model policy traces.",
+  "report_payload_sha256": "5adcad31ee2ed33d80d17697301f23a91294d6bd29e6c95370546c1a04a5b783"
+}

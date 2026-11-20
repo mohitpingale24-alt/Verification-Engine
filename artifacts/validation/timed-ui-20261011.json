@@ -1,0 +1,138 @@
+{
+  "evidence_kind": "isolated_generated_local_ui_verification",
+  "browser": "Codex in-app browser",
+  "qa": {
+    "normal_database_file_fingerprints_unchanged": true,
+    "normal_database_counts": {
+      "users": 0,
+      "inventories": 0,
+      "recovery_contracts": 0,
+      "analyses": 0,
+      "jobs": 0
+    },
+    "temporary_database": "/private/tmp/csx-timing-ui-yiolp2xr/qa.db",
+    "qa_server_stopped": true,
+    "browser_verified": [
+      "opened existing temporary QA workspace",
+      "signed in with existing QA account",
+      "opened fresh assessment dialog",
+      "10 timing numeric fields blank",
+      "actual fixture role choices derived from contract/inventory",
+      "partial KMS delay interval rejected",
+      "unused KMS intervals left blank and omitted",
+      "submitted IAM-only timing profile through form",
+      "job completed",
+      "conditional timed model status and metrics displayed",
+      "scope limits visually checked",
+      "JSON download generated actual evidence"
+    ],
+    "browser_not_verified": [],
+    "http_verified": [
+      "free_local health",
+      "timing job succeeds",
+      "persisted timing profile",
+      "conditional_unverified status",
+      "winning_within_model status",
+      "AWS/recovery-strategy/full-restore-deadline flags false",
+      "JSON export preserves timed model"
+    ],
+    "browser": "In-app browser",
+    "browser_verification_owner": "Parent agent using root-scoped IAB connection",
+    "screenshot": "/Users/mohit/College/ERI/artifacts/validation/timed-ui-20261011.jpg",
+    "personal_browser_after_user_restriction": false,
+    "ui_job_id": "4fa9f7f7-eb4e-4f5d-b986-1c7b5d8c9be5",
+    "ui_job_result_id": "617862ce-b0cc-418a-b49a-a2e7f55ea502",
+    "ui_job_status": "succeeded"
+  },
+  "submitted_job_params": {
+    "contract_id": "f03932ab-f8b6-448d-b746-59ca5e131c03",
+    "contract_version": 1,
+    "snapshot_id": "75bd91de-5ddf-42c7-868c-c63cc1799914",
+    "contract": {
+      "name": "Delayed containment QA",
+      "snapshot_id": "75bd91de-5ddf-42c7-868c-c63cc1799914",
+      "workload_id": "arn:aws:ec2:us-east-1:123456789012:volume/vol-001",
+      "compromised_principal_arn": "arn:aws:iam::123456789012:role/Production",
+      "recovery_principal_arn": "arn:aws:iam::123456789012:role/Recovery",
+      "independent_recovery_principal_arn": null,
+      "backup_ids": [
+        "recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001"
+      ],
+      "required_key_ids": [],
+      "rpo_minutes": 60,
+      "rto_minutes": null,
+      "incident_at": "2026-10-11T00:00:00Z",
+      "destination": {
+        "account_id": "123456789012",
+        "region": "us-east-1",
+        "network_available": true,
+        "provisioning_available": true,
+        "compatible": true,
+        "restore_role_arn": "arn:aws:iam::123456789012:role/BackupRestore",
+        "restore_metadata": {},
+        "declared_resources": []
+      },
+      "validation": {
+        "description": "Mount volume and verify application checksum",
+        "evidence_status": "declared",
+        "measured_restore_minutes": null,
+        "artifact_reference": null,
+        "required_actions": [
+          {
+            "principal_arn": "arn:aws:iam::123456789012:role/BackupRestore",
+            "action": "ec2:CreateVolume",
+            "resource_arn": "*",
+            "context": {}
+          }
+        ],
+        "repair_step_minutes": {}
+      },
+      "required_operations": [
+        {
+          "principal_arn": "arn:aws:iam::123456789012:role/Recovery",
+          "action": "kms:EnableKey",
+          "resource_arn": "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+          "context": {}
+        }
+      ]
+    },
+    "bounds": {
+      "attack_depth": 3,
+      "recovery_depth": 8,
+      "max_states": 20000,
+      "timeout_seconds": 60,
+      "containment_timing": {
+        "tick_seconds": 1.0,
+        "horizon_ticks": 3,
+        "operation_delays": {
+          "iam:PutRolePolicy": {
+            "min_ticks": 0,
+            "max_ticks": 0
+          }
+        },
+        "observation_lag_ticks": 1,
+        "observation_fields": [
+          "deleted",
+          "denied_roles"
+        ],
+        "initial_attacker_role_arns": [
+          "arn:aws:iam::123456789012:role/Production"
+        ],
+        "sessions_complete": true,
+        "assumptions_reference": "Generated local software QA assumptions only; no AWS measurements.",
+        "max_belief_states": 1000
+      }
+    }
+  },
+  "source_sha256": {
+    "frontend/src/Assessments.tsx": "3abb8733d27cf6d8a39959d702a46069f31ccd5c2d90e3a7c508e48f92476c3e",
+    "frontend/src/types.ts": "32aa7b34de2479e8b2b8ee57aeb9d1a52dcc557761b5115a0c893e7e4c97b5d1",
+    "backend/app/schemas.py": "6f6883e644e6182b10e1f193cc5c724b4a187b60fc95f6729f3d92e8ffdecdc2",
+    "backend/app/engine/timed.py": "169f2e6479a8ff6dd7e40089badec8b71bb323885b8f814bd30a3d27b94936e8",
+    "frontend/dist/index.html": "b692f95750682d057927b9961167905e85fc62e5db47ec0e25143ffba1030931"
+  },
+  "screenshot": "artifacts/validation/timed-ui-20261011.jpg",
+  "aws_calls": 0,
+  "normal_application_fixture_writes": 0,
+  "main_browser_reopen": "Denied by browser permission check; no workaround attempted"
+}

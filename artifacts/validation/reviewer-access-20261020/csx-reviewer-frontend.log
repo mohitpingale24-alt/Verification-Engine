@@ -1,0 +1,38 @@
+✔ certificate collection is an explicit unchecked choice with model scope (1.3315ms)
+✔ certificate evidence shows returned verification, completeness, counts, and hash (0.912666ms)
+✔ unsupported and invalid independent checks keep their recorded conclusions (0.89825ms)
+✔ incomplete certificates explain the missing check and offer no certificate download (0.273334ms)
+✔ older evidence without a requested certificate does not invent a check (0.146917ms)
+✔ the download contains the complete certificate from the current saved result (0.590833ms)
+✔ loads beyond a page, carries filters and deduplicates repeated records (8.004334ms)
+✔ a later page failure never publishes a partial successful list (0.358959ms)
+✔ repeated cursors and missing pagination metadata fail explicitly (0.319625ms)
+✔ monitoring starts with explicit blank source, inventory and timing declarations and stays paused (2.289083ms)
+✔ monitoring explains its saved-evidence scope, unchanged timestamps and paused-job behavior (0.317ms)
+✔ source scope comes from the explicitly chosen actual inventory and cannot be created without selection (0.47ms)
+✔ new monitors require strict explicit bounded intervals, age policies and enabled choices (0.232625ms)
+✔ monitor updates carry the saved revision and do not change the selected source (0.129167ms)
+✔ submission accepts reordered complete scope and preserves one retry token across ambiguous responses (0.378542ms)
+✔ submission rejects absent selections and partial or different account scopes (0.091958ms)
+✔ run results display their frozen policy, actual job and persisted reassessment conclusion (8.725708ms)
+✔ pending or failed jobs never manufacture a saved review conclusion or export (0.476042ms)
+✔ saved monitor summary shows actual source head and scheduling impediments without inventing progress (0.327916ms)
+✔ review controls begin with blank inventory and age declarations (2.136417ms)
+✔ review controls state their declared and review-only scope (0.286542ms)
+✔ request validation requires a chosen inventory and a strict bounded age (0.529125ms)
+✔ saved matching reviews show the actual comparison, hashes and original window (11.761667ms)
+✔ stale or changed evidence keeps its persisted reassessment result and reason (0.397875ms)
+✔ missing replay or age evidence never creates a positive conclusion (0.298917ms)
+✔ recorded future freshness and unsupported replay remain visible (0.294417ms)
+✔ review download preserves the entire saved view record (0.378209ms)
+✔ the safety choice explains the selected scope without supplying timing assumptions (1.393583ms)
+✔ strategy-specific evidence displays the returned safety criterion, scope, and counters (0.90875ms)
+✔ older saved evidence keeps its recorded criterion without inventing a new mode (0.244791ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 191.733333

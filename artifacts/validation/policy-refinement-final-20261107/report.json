@@ -1,0 +1,2747 @@
+{
+  "schema_version": 1,
+  "case_sha256": "b316e02054a25ee0db099463e69fd0f7720de1a300738ff0ade08455928d3b02",
+  "rows": [
+    {
+      "configuration": {
+        "shared": false,
+        "child_held": false,
+        "delayed": false
+      },
+      "spec": {
+        "keys": [
+          "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+          "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555556"
+        ],
+        "roles": [
+          "arn:aws:iam::123456789012:role/ModelAttacker",
+          "arn:aws:iam::123456789012:role/ModelAttackerRetained"
+        ],
+        "responder": "arn:aws:iam::123456789012:role/ModelRecovery",
+        "workload": "arn:aws:ec2:us-east-1:123456789012:volume/vol-00000000000000001",
+        "backups": [
+          "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+          "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000002"
+        ],
+        "slots": [
+          0,
+          1
+        ],
+        "held": 1,
+        "acquire": true,
+        "attack_budget": 1,
+        "response_budget": 8,
+        "horizon": 4,
+        "deadline": 12,
+        "delay": 0,
+        "lag": 0,
+        "restores": [
+          "COMPLETED"
+        ],
+        "validations": [
+          "passed"
+        ]
+      },
+      "model_status": "winning_within_model",
+      "source_sha256": "9ac32feb42a9fae2abdfe1a385f977b66d153df696d5990952e53fa02b0808cd",
+      "controls": [
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "opposing observation branches differ",
+            "visited_nodes": 1,
+            "edges": 0,
+            "terminals": 0,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "invalid",
+            "verified": false,
+            "supported": true,
+            "complete": true,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "adb9ef50dafc3190d319100609004df6e1c329d73925d6c4117985ed51ecbf3c",
+            "inputs_sha256": {
+              "snapshot": "4138d2ecd1910b2e942039f01e4876889a97b9b795a1e438f1f0e8ec8862b352",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "dd1591a12016b8192c9d124c080885850972df54b76849957795f045ae2c2092"
+            },
+            "objective": "strategy_specific",
+            "reference_fragment": "acquired_attacker_roles",
+            "physical_key_count": 2,
+            "backup_count": 2,
+            "backup_key_slots": [
+              0,
+              1
+            ],
+            "tracked_role_count": 4,
+            "initial_attacker_role_count": 1,
+            "possible_attacker_role_count": 2,
+            "reason": "Selected graph omits or invents an opposing observation branch",
+            "visited_nodes": 1,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 4,
+            "duration_seconds": 0.000939
+          },
+          "agreed": true,
+          "mutation": "missing_branch",
+          "passed": true
+        },
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "opposing observation branches differ",
+            "visited_nodes": 1,
+            "edges": 0,
+            "terminals": 0,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "invalid",
+            "verified": false,
+            "supported": true,
+            "complete": true,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "f306a100ec0d3af6a3d551b0fb3f92873eeea2f78ebe26f8c5980c586da0fed3",
+            "inputs_sha256": {
+              "snapshot": "4138d2ecd1910b2e942039f01e4876889a97b9b795a1e438f1f0e8ec8862b352",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "dd1591a12016b8192c9d124c080885850972df54b76849957795f045ae2c2092"
+            },
+            "objective": "strategy_specific",
+            "reference_fragment": "acquired_attacker_roles",
+            "physical_key_count": 2,
+            "backup_count": 2,
+            "backup_key_slots": [
+              0,
+              1
+            ],
+            "tracked_role_count": 4,
+            "initial_attacker_role_count": 1,
+            "possible_attacker_role_count": 2,
+            "reason": "Selected graph omits or invents an opposing observation branch",
+            "visited_nodes": 1,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 5,
+            "duration_seconds": 0.000937
+          },
+          "agreed": true,
+          "mutation": "wrong_action",
+          "passed": true
+        },
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "node metadata or observation mismatch",
+            "visited_nodes": 5,
+            "edges": 4,
+            "terminals": 0,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "invalid",
+            "verified": false,
+            "supported": true,
+            "complete": true,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "0d2f77cdfd3826d10b76e012b47ef9a067e1211fc7d88c1cb43d250ad0f55ab3",
+            "inputs_sha256": {
+              "snapshot": "4138d2ecd1910b2e942039f01e4876889a97b9b795a1e438f1f0e8ec8862b352",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "dd1591a12016b8192c9d124c080885850972df54b76849957795f045ae2c2092"
+            },
+            "objective": "strategy_specific",
+            "reference_fragment": "acquired_attacker_roles",
+            "physical_key_count": 2,
+            "backup_count": 2,
+            "backup_key_slots": [
+              0,
+              1
+            ],
+            "tracked_role_count": 4,
+            "initial_attacker_role_count": 1,
+            "possible_attacker_role_count": 2,
+            "reason": "Control-node phase, tick, action budget or observation differs from independent replay",
+            "visited_nodes": 5,
+            "verified_edges": 4,
+            "validated_terminals": 0,
+            "examined_states": 12,
+            "duration_seconds": 0.001086
+          },
+          "agreed": true,
+          "mutation": "wrong_budget",
+          "passed": true
+        },
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "unobserved or invalid terminal",
+            "visited_nodes": 1,
+            "edges": 0,
+            "terminals": 0,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "invalid",
+            "verified": false,
+            "supported": true,
+            "complete": true,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "9c51c9f621f2d0ef03bbf92e535177dd7669edf550c2f6903cb9c07c43a8754b",
+            "inputs_sha256": {
+              "snapshot": "4138d2ecd1910b2e942039f01e4876889a97b9b795a1e438f1f0e8ec8862b352",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "dd1591a12016b8192c9d124c080885850972df54b76849957795f045ae2c2092"
+            },
+            "objective": "strategy_specific",
+            "reference_fragment": "acquired_attacker_roles",
+            "physical_key_count": 2,
+            "backup_count": 2,
+            "backup_key_slots": [
+              0,
+              1
+            ],
+            "tracked_role_count": 4,
+            "initial_attacker_role_count": 1,
+            "possible_attacker_role_count": 2,
+            "reason": "A selected terminal lacks independently observed completed restore and validation",
+            "visited_nodes": 1,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 2,
+            "duration_seconds": 0.000773
+          },
+          "agreed": true,
+          "mutation": "invented_terminal",
+          "passed": true
+        }
+      ],
+      "comparison": {
+        "independent": {
+          "status": "verified",
+          "reason": null,
+          "visited_nodes": 5,
+          "edges": 4,
+          "terminals": 1,
+          "max_committed_belief": 1
+        },
+        "existing_replay": {
+          "verifier_version": "1.4.0",
+          "reference_version": "1.0.0",
+          "status": "verified",
+          "verified": true,
+          "supported": true,
+          "complete": true,
+          "model_policy_verified": true,
+          "model_recovery_strategy_verified": true,
+          "model_overall_restore_deadline_verified": true,
+          "live_cloud_verified": false,
+          "provider_conformance_verified": false,
+          "certificate_authenticity_verified": false,
+          "validation_observation_semantics": "completion_only",
+          "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+          "certificate_sha256": "a1db795d839f9ec793bd7cc2fe6a87361847064b8354953c0dacdef1b7c58937",
+          "inputs_sha256": {
+            "snapshot": "4138d2ecd1910b2e942039f01e4876889a97b9b795a1e438f1f0e8ec8862b352",
+            "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+            "bounds": "dd1591a12016b8192c9d124c080885850972df54b76849957795f045ae2c2092"
+          },
+          "objective": "strategy_specific",
+          "reference_fragment": "acquired_attacker_roles",
+          "physical_key_count": 2,
+          "backup_count": 2,
+          "backup_key_slots": [
+            0,
+            1
+          ],
+          "tracked_role_count": 4,
+          "initial_attacker_role_count": 1,
+          "possible_attacker_role_count": 2,
+          "visited_nodes": 5,
+          "verified_edges": 4,
+          "validated_terminals": 1,
+          "examined_states": 12,
+          "duration_seconds": 0.00121
+        },
+        "agreed": true
+      },
+      "passed": true
+    },
+    {
+      "configuration": {
+        "shared": false,
+        "child_held": false,
+        "delayed": true
+      },
+      "spec": {
+        "keys": [
+          "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+          "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555556"
+        ],
+        "roles": [
+          "arn:aws:iam::123456789012:role/ModelAttacker",
+          "arn:aws:iam::123456789012:role/ModelAttackerRetained"
+        ],
+        "responder": "arn:aws:iam::123456789012:role/ModelRecovery",
+        "workload": "arn:aws:ec2:us-east-1:123456789012:volume/vol-00000000000000001",
+        "backups": [
+          "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+          "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000002"
+        ],
+        "slots": [
+          0,
+          1
+        ],
+        "held": 1,
+        "acquire": true,
+        "attack_budget": 1,
+        "response_budget": 8,
+        "horizon": 4,
+        "deadline": 12,
+        "delay": 1,
+        "lag": 1,
+        "restores": [
+          "COMPLETED"
+        ],
+        "validations": [
+          "passed"
+        ]
+      },
+      "model_status": "winning_within_model",
+      "source_sha256": "63354b6a26348556bbd847526d590cb061283cbd23d0f90f0c6d6a5a54acf24b",
+      "controls": [
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "opposing observation branches differ",
+            "visited_nodes": 1,
+            "edges": 0,
+            "terminals": 0,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "invalid",
+            "verified": false,
+            "supported": true,
+            "complete": true,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "062b77d218daaf8f7f1158875665eabda471fe95b56e8ad4f75f5da73139b6e4",
+            "inputs_sha256": {
+              "snapshot": "4138d2ecd1910b2e942039f01e4876889a97b9b795a1e438f1f0e8ec8862b352",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "186c3a037fca9c77731d4dbad27827e196de3de00392ab9aaa0d4d425de631aa"
+            },
+            "objective": "strategy_specific",
+            "reference_fragment": "acquired_attacker_roles",
+            "physical_key_count": 2,
+            "backup_count": 2,
+            "backup_key_slots": [
+              0,
+              1
+            ],
+            "tracked_role_count": 4,
+            "initial_attacker_role_count": 1,
+            "possible_attacker_role_count": 2,
+            "reason": "Selected graph omits or invents an opposing observation branch",
+            "visited_nodes": 1,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 14,
+            "duration_seconds": 0.002259
+          },
+          "agreed": true,
+          "mutation": "missing_branch",
+          "passed": true
+        },
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "opposing observation branches differ",
+            "visited_nodes": 1,
+            "edges": 0,
+            "terminals": 0,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "invalid",
+            "verified": false,
+            "supported": true,
+            "complete": true,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "113a3fc6303a8fc3231e73cbeb46a8edbac6d34e39bf05cae7d30b71d65b4137",
+            "inputs_sha256": {
+              "snapshot": "4138d2ecd1910b2e942039f01e4876889a97b9b795a1e438f1f0e8ec8862b352",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "186c3a037fca9c77731d4dbad27827e196de3de00392ab9aaa0d4d425de631aa"
+            },
+            "objective": "strategy_specific",
+            "reference_fragment": "acquired_attacker_roles",
+            "physical_key_count": 2,
+            "backup_count": 2,
+            "backup_key_slots": [
+              0,
+              1
+            ],
+            "tracked_role_count": 4,
+            "initial_attacker_role_count": 1,
+            "possible_attacker_role_count": 2,
+            "reason": "Selected graph omits or invents an opposing observation branch",
+            "visited_nodes": 1,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 5,
+            "duration_seconds": 0.00195
+          },
+          "agreed": true,
+          "mutation": "wrong_action",
+          "passed": true
+        },
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "node metadata or observation mismatch",
+            "visited_nodes": 71,
+            "edges": 119,
+            "terminals": 16,
+            "max_committed_belief": 4
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "invalid",
+            "verified": false,
+            "supported": true,
+            "complete": true,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "cf02832653a37bd405e79dd57c5084e3cda292c53be0602e5fbf424927fb18dc",
+            "inputs_sha256": {
+              "snapshot": "4138d2ecd1910b2e942039f01e4876889a97b9b795a1e438f1f0e8ec8862b352",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "186c3a037fca9c77731d4dbad27827e196de3de00392ab9aaa0d4d425de631aa"
+            },
+            "objective": "strategy_specific",
+            "reference_fragment": "acquired_attacker_roles",
+            "physical_key_count": 2,
+            "backup_count": 2,
+            "backup_key_slots": [
+              0,
+              1
+            ],
+            "tracked_role_count": 4,
+            "initial_attacker_role_count": 1,
+            "possible_attacker_role_count": 2,
+            "reason": "Control-node phase, tick, action budget or observation differs from independent replay",
+            "visited_nodes": 71,
+            "verified_edges": 119,
+            "validated_terminals": 16,
+            "examined_states": 283,
+            "duration_seconds": 0.008945
+          },
+          "agreed": true,
+          "mutation": "wrong_budget",
+          "passed": true
+        },
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "unobserved or invalid terminal",
+            "visited_nodes": 1,
+            "edges": 0,
+            "terminals": 0,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "invalid",
+            "verified": false,
+            "supported": true,
+            "complete": true,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "04a66868db9af5ea8f78bc24e870c875dd3a82dfae688f6d7d6917b6e900a115",
+            "inputs_sha256": {
+              "snapshot": "4138d2ecd1910b2e942039f01e4876889a97b9b795a1e438f1f0e8ec8862b352",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "186c3a037fca9c77731d4dbad27827e196de3de00392ab9aaa0d4d425de631aa"
+            },
+            "objective": "strategy_specific",
+            "reference_fragment": "acquired_attacker_roles",
+            "physical_key_count": 2,
+            "backup_count": 2,
+            "backup_key_slots": [
+              0,
+              1
+            ],
+            "tracked_role_count": 4,
+            "initial_attacker_role_count": 1,
+            "possible_attacker_role_count": 2,
+            "reason": "A selected terminal lacks independently observed completed restore and validation",
+            "visited_nodes": 1,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 2,
+            "duration_seconds": 0.00177
+          },
+          "agreed": true,
+          "mutation": "invented_terminal",
+          "passed": true
+        }
+      ],
+      "comparison": {
+        "independent": {
+          "status": "verified",
+          "reason": null,
+          "visited_nodes": 72,
+          "edges": 119,
+          "terminals": 18,
+          "max_committed_belief": 4
+        },
+        "existing_replay": {
+          "verifier_version": "1.4.0",
+          "reference_version": "1.0.0",
+          "status": "verified",
+          "verified": true,
+          "supported": true,
+          "complete": true,
+          "model_policy_verified": true,
+          "model_recovery_strategy_verified": true,
+          "model_overall_restore_deadline_verified": true,
+          "live_cloud_verified": false,
+          "provider_conformance_verified": false,
+          "certificate_authenticity_verified": false,
+          "validation_observation_semantics": "completion_only",
+          "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+          "certificate_sha256": "a0fbc2169d023425c1e4259982d282ef6a572bb18a8e104f2b5b7baca336e701",
+          "inputs_sha256": {
+            "snapshot": "4138d2ecd1910b2e942039f01e4876889a97b9b795a1e438f1f0e8ec8862b352",
+            "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+            "bounds": "186c3a037fca9c77731d4dbad27827e196de3de00392ab9aaa0d4d425de631aa"
+          },
+          "objective": "strategy_specific",
+          "reference_fragment": "acquired_attacker_roles",
+          "physical_key_count": 2,
+          "backup_count": 2,
+          "backup_key_slots": [
+            0,
+            1
+          ],
+          "tracked_role_count": 4,
+          "initial_attacker_role_count": 1,
+          "possible_attacker_role_count": 2,
+          "visited_nodes": 72,
+          "verified_edges": 119,
+          "validated_terminals": 18,
+          "examined_states": 284,
+          "duration_seconds": 0.009284
+        },
+        "agreed": true
+      },
+      "passed": true
+    },
+    {
+      "configuration": {
+        "shared": false,
+        "child_held": true,
+        "delayed": false
+      },
+      "spec": {
+        "keys": [
+          "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+          "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555556"
+        ],
+        "roles": [
+          "arn:aws:iam::123456789012:role/ModelAttacker",
+          "arn:aws:iam::123456789012:role/ModelAttackerRetained"
+        ],
+        "responder": "arn:aws:iam::123456789012:role/ModelRecovery",
+        "workload": "arn:aws:ec2:us-east-1:123456789012:volume/vol-00000000000000001",
+        "backups": [
+          "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+          "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000002"
+        ],
+        "slots": [
+          0,
+          1
+        ],
+        "held": 3,
+        "acquire": true,
+        "attack_budget": 1,
+        "response_budget": 8,
+        "horizon": 4,
+        "deadline": 12,
+        "delay": 0,
+        "lag": 0,
+        "restores": [
+          "COMPLETED"
+        ],
+        "validations": [
+          "passed"
+        ]
+      },
+      "model_status": "winning_within_model",
+      "source_sha256": "87c40c6e81b095b9256b0f35d470013d60f8964a225f8781ca8ba0839ac44199",
+      "controls": [
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "opposing observation branches differ",
+            "visited_nodes": 1,
+            "edges": 0,
+            "terminals": 0,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "invalid",
+            "verified": false,
+            "supported": true,
+            "complete": true,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "45df5e3dcf2c647fa6e615fafa2e097e48ebe12dab19ad0c8eb266b7b0445e99",
+            "inputs_sha256": {
+              "snapshot": "4138d2ecd1910b2e942039f01e4876889a97b9b795a1e438f1f0e8ec8862b352",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "dd3a59ceecb6a0fbd705688e926f457d2322aafc0098ce5793465a5943447200"
+            },
+            "objective": "strategy_specific",
+            "reference_fragment": "acquired_attacker_roles",
+            "physical_key_count": 2,
+            "backup_count": 2,
+            "backup_key_slots": [
+              0,
+              1
+            ],
+            "tracked_role_count": 4,
+            "initial_attacker_role_count": 2,
+            "possible_attacker_role_count": 2,
+            "reason": "Selected graph omits or invents an opposing observation branch",
+            "visited_nodes": 1,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 6,
+            "duration_seconds": 0.001154
+          },
+          "agreed": true,
+          "mutation": "missing_branch",
+          "passed": true
+        },
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "opposing observation branches differ",
+            "visited_nodes": 1,
+            "edges": 0,
+            "terminals": 0,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "invalid",
+            "verified": false,
+            "supported": true,
+            "complete": true,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "175ed7f8b86282246bd84b5725c90f07d78add585cb9262fe40633970ebdb6ac",
+            "inputs_sha256": {
+              "snapshot": "4138d2ecd1910b2e942039f01e4876889a97b9b795a1e438f1f0e8ec8862b352",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "dd3a59ceecb6a0fbd705688e926f457d2322aafc0098ce5793465a5943447200"
+            },
+            "objective": "strategy_specific",
+            "reference_fragment": "acquired_attacker_roles",
+            "physical_key_count": 2,
+            "backup_count": 2,
+            "backup_key_slots": [
+              0,
+              1
+            ],
+            "tracked_role_count": 4,
+            "initial_attacker_role_count": 2,
+            "possible_attacker_role_count": 2,
+            "reason": "Selected graph omits or invents an opposing observation branch",
+            "visited_nodes": 1,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 4,
+            "duration_seconds": 0.001019
+          },
+          "agreed": true,
+          "mutation": "wrong_action",
+          "passed": true
+        },
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "node metadata or observation mismatch",
+            "visited_nodes": 15,
+            "edges": 15,
+            "terminals": 1,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "invalid",
+            "verified": false,
+            "supported": true,
+            "complete": true,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "48e0ce2087881b4a1c4e2f9d6412ac547963e6e0acfb77cf6fc0925deb1388ee",
+            "inputs_sha256": {
+              "snapshot": "4138d2ecd1910b2e942039f01e4876889a97b9b795a1e438f1f0e8ec8862b352",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "dd3a59ceecb6a0fbd705688e926f457d2322aafc0098ce5793465a5943447200"
+            },
+            "objective": "strategy_specific",
+            "reference_fragment": "acquired_attacker_roles",
+            "physical_key_count": 2,
+            "backup_count": 2,
+            "backup_key_slots": [
+              0,
+              1
+            ],
+            "tracked_role_count": 4,
+            "initial_attacker_role_count": 2,
+            "possible_attacker_role_count": 2,
+            "reason": "Control-node phase, tick, action budget or observation differs from independent replay",
+            "visited_nodes": 15,
+            "verified_edges": 15,
+            "validated_terminals": 1,
+            "examined_states": 38,
+            "duration_seconds": 0.001971
+          },
+          "agreed": true,
+          "mutation": "wrong_budget",
+          "passed": true
+        },
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "unobserved or invalid terminal",
+            "visited_nodes": 1,
+            "edges": 0,
+            "terminals": 0,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "invalid",
+            "verified": false,
+            "supported": true,
+            "complete": true,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "beac5959261fcf9a70c63dceea6c3afbe75274847f762d27aa1c7bf99db50a4b",
+            "inputs_sha256": {
+              "snapshot": "4138d2ecd1910b2e942039f01e4876889a97b9b795a1e438f1f0e8ec8862b352",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "dd3a59ceecb6a0fbd705688e926f457d2322aafc0098ce5793465a5943447200"
+            },
+            "objective": "strategy_specific",
+            "reference_fragment": "acquired_attacker_roles",
+            "physical_key_count": 2,
+            "backup_count": 2,
+            "backup_key_slots": [
+              0,
+              1
+            ],
+            "tracked_role_count": 4,
+            "initial_attacker_role_count": 2,
+            "possible_attacker_role_count": 2,
+            "reason": "A selected terminal lacks independently observed completed restore and validation",
+            "visited_nodes": 1,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 2,
+            "duration_seconds": 0.00096
+          },
+          "agreed": true,
+          "mutation": "invented_terminal",
+          "passed": true
+        }
+      ],
+      "comparison": {
+        "independent": {
+          "status": "verified",
+          "reason": null,
+          "visited_nodes": 15,
+          "edges": 15,
+          "terminals": 2,
+          "max_committed_belief": 1
+        },
+        "existing_replay": {
+          "verifier_version": "1.4.0",
+          "reference_version": "1.0.0",
+          "status": "verified",
+          "verified": true,
+          "supported": true,
+          "complete": true,
+          "model_policy_verified": true,
+          "model_recovery_strategy_verified": true,
+          "model_overall_restore_deadline_verified": true,
+          "live_cloud_verified": false,
+          "provider_conformance_verified": false,
+          "certificate_authenticity_verified": false,
+          "validation_observation_semantics": "completion_only",
+          "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+          "certificate_sha256": "191c2af016374fab39c951573edf25279037c3095f1ef32c73f3a8dd82c2a04b",
+          "inputs_sha256": {
+            "snapshot": "4138d2ecd1910b2e942039f01e4876889a97b9b795a1e438f1f0e8ec8862b352",
+            "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+            "bounds": "dd3a59ceecb6a0fbd705688e926f457d2322aafc0098ce5793465a5943447200"
+          },
+          "objective": "strategy_specific",
+          "reference_fragment": "acquired_attacker_roles",
+          "physical_key_count": 2,
+          "backup_count": 2,
+          "backup_key_slots": [
+            0,
+            1
+          ],
+          "tracked_role_count": 4,
+          "initial_attacker_role_count": 2,
+          "possible_attacker_role_count": 2,
+          "visited_nodes": 15,
+          "verified_edges": 15,
+          "validated_terminals": 2,
+          "examined_states": 38,
+          "duration_seconds": 0.001883
+        },
+        "agreed": true
+      },
+      "passed": true
+    },
+    {
+      "configuration": {
+        "shared": false,
+        "child_held": true,
+        "delayed": true
+      },
+      "spec": {
+        "keys": [
+          "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+          "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555556"
+        ],
+        "roles": [
+          "arn:aws:iam::123456789012:role/ModelAttacker",
+          "arn:aws:iam::123456789012:role/ModelAttackerRetained"
+        ],
+        "responder": "arn:aws:iam::123456789012:role/ModelRecovery",
+        "workload": "arn:aws:ec2:us-east-1:123456789012:volume/vol-00000000000000001",
+        "backups": [
+          "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+          "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000002"
+        ],
+        "slots": [
+          0,
+          1
+        ],
+        "held": 3,
+        "acquire": true,
+        "attack_budget": 1,
+        "response_budget": 8,
+        "horizon": 4,
+        "deadline": 12,
+        "delay": 1,
+        "lag": 1,
+        "restores": [
+          "COMPLETED"
+        ],
+        "validations": [
+          "passed"
+        ]
+      },
+      "model_status": "winning_within_model",
+      "source_sha256": "c3c88bf106792e479a38c8555ef689c7021ca82c9193d4dcb8ec485d086fc2d0",
+      "controls": [
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "opposing observation branches differ",
+            "visited_nodes": 1,
+            "edges": 0,
+            "terminals": 0,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "invalid",
+            "verified": false,
+            "supported": true,
+            "complete": true,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "5819bb97705959ab42700c922571dfc0f88a6b02d484c355a4b622ecc26ea513",
+            "inputs_sha256": {
+              "snapshot": "4138d2ecd1910b2e942039f01e4876889a97b9b795a1e438f1f0e8ec8862b352",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "6192df86a7e2dc20ae3938084e6ee6e995684d54bf40c36f13173d71f156f137"
+            },
+            "objective": "strategy_specific",
+            "reference_fragment": "acquired_attacker_roles",
+            "physical_key_count": 2,
+            "backup_count": 2,
+            "backup_key_slots": [
+              0,
+              1
+            ],
+            "tracked_role_count": 4,
+            "initial_attacker_role_count": 2,
+            "possible_attacker_role_count": 2,
+            "reason": "Selected graph omits or invents an opposing observation branch",
+            "visited_nodes": 1,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 11,
+            "duration_seconds": 0.002627
+          },
+          "agreed": true,
+          "mutation": "missing_branch",
+          "passed": true
+        },
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "opposing observation branches differ",
+            "visited_nodes": 1,
+            "edges": 0,
+            "terminals": 0,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "invalid",
+            "verified": false,
+            "supported": true,
+            "complete": true,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "defdaf4a9058f3a3ab5c84840f939d3e65c566248d072ca430691f379cf5d70f",
+            "inputs_sha256": {
+              "snapshot": "4138d2ecd1910b2e942039f01e4876889a97b9b795a1e438f1f0e8ec8862b352",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "6192df86a7e2dc20ae3938084e6ee6e995684d54bf40c36f13173d71f156f137"
+            },
+            "objective": "strategy_specific",
+            "reference_fragment": "acquired_attacker_roles",
+            "physical_key_count": 2,
+            "backup_count": 2,
+            "backup_key_slots": [
+              0,
+              1
+            ],
+            "tracked_role_count": 4,
+            "initial_attacker_role_count": 2,
+            "possible_attacker_role_count": 2,
+            "reason": "Selected graph omits or invents an opposing observation branch",
+            "visited_nodes": 1,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 4,
+            "duration_seconds": 0.002386
+          },
+          "agreed": true,
+          "mutation": "wrong_action",
+          "passed": true
+        },
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "node metadata or observation mismatch",
+            "visited_nodes": 90,
+            "edges": 163,
+            "terminals": 16,
+            "max_committed_belief": 3
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "invalid",
+            "verified": false,
+            "supported": true,
+            "complete": true,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "296daf3415c51db1c93d7514091de23310fe6ca8e7d4b48eacf721f0ab11b106",
+            "inputs_sha256": {
+              "snapshot": "4138d2ecd1910b2e942039f01e4876889a97b9b795a1e438f1f0e8ec8862b352",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "6192df86a7e2dc20ae3938084e6ee6e995684d54bf40c36f13173d71f156f137"
+            },
+            "objective": "strategy_specific",
+            "reference_fragment": "acquired_attacker_roles",
+            "physical_key_count": 2,
+            "backup_count": 2,
+            "backup_key_slots": [
+              0,
+              1
+            ],
+            "tracked_role_count": 4,
+            "initial_attacker_role_count": 2,
+            "possible_attacker_role_count": 2,
+            "reason": "Control-node phase, tick, action budget or observation differs from independent replay",
+            "visited_nodes": 91,
+            "verified_edges": 163,
+            "validated_terminals": 17,
+            "examined_states": 335,
+            "duration_seconds": 0.010909
+          },
+          "agreed": true,
+          "mutation": "wrong_budget",
+          "passed": true
+        },
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "unobserved or invalid terminal",
+            "visited_nodes": 1,
+            "edges": 0,
+            "terminals": 0,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "invalid",
+            "verified": false,
+            "supported": true,
+            "complete": true,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "dce304dae3b9a432c4dece90aa8366d122e7c72c48281702b005ee6a0b999fed",
+            "inputs_sha256": {
+              "snapshot": "4138d2ecd1910b2e942039f01e4876889a97b9b795a1e438f1f0e8ec8862b352",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "6192df86a7e2dc20ae3938084e6ee6e995684d54bf40c36f13173d71f156f137"
+            },
+            "objective": "strategy_specific",
+            "reference_fragment": "acquired_attacker_roles",
+            "physical_key_count": 2,
+            "backup_count": 2,
+            "backup_key_slots": [
+              0,
+              1
+            ],
+            "tracked_role_count": 4,
+            "initial_attacker_role_count": 2,
+            "possible_attacker_role_count": 2,
+            "reason": "A selected terminal lacks independently observed completed restore and validation",
+            "visited_nodes": 1,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 2,
+            "duration_seconds": 0.002291
+          },
+          "agreed": true,
+          "mutation": "invented_terminal",
+          "passed": true
+        }
+      ],
+      "comparison": {
+        "independent": {
+          "status": "verified",
+          "reason": null,
+          "visited_nodes": 91,
+          "edges": 163,
+          "terminals": 18,
+          "max_committed_belief": 3
+        },
+        "existing_replay": {
+          "verifier_version": "1.4.0",
+          "reference_version": "1.0.0",
+          "status": "verified",
+          "verified": true,
+          "supported": true,
+          "complete": true,
+          "model_policy_verified": true,
+          "model_recovery_strategy_verified": true,
+          "model_overall_restore_deadline_verified": true,
+          "live_cloud_verified": false,
+          "provider_conformance_verified": false,
+          "certificate_authenticity_verified": false,
+          "validation_observation_semantics": "completion_only",
+          "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+          "certificate_sha256": "0ac15340029c372bef17fceebf54db9db5994b39496085d71a70b9a623707996",
+          "inputs_sha256": {
+            "snapshot": "4138d2ecd1910b2e942039f01e4876889a97b9b795a1e438f1f0e8ec8862b352",
+            "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+            "bounds": "6192df86a7e2dc20ae3938084e6ee6e995684d54bf40c36f13173d71f156f137"
+          },
+          "objective": "strategy_specific",
+          "reference_fragment": "acquired_attacker_roles",
+          "physical_key_count": 2,
+          "backup_count": 2,
+          "backup_key_slots": [
+            0,
+            1
+          ],
+          "tracked_role_count": 4,
+          "initial_attacker_role_count": 2,
+          "possible_attacker_role_count": 2,
+          "visited_nodes": 91,
+          "verified_edges": 163,
+          "validated_terminals": 18,
+          "examined_states": 335,
+          "duration_seconds": 0.011777
+        },
+        "agreed": true
+      },
+      "passed": true
+    },
+    {
+      "configuration": {
+        "shared": true,
+        "child_held": false,
+        "delayed": false
+      },
+      "spec": {
+        "keys": [
+          "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555"
+        ],
+        "roles": [
+          "arn:aws:iam::123456789012:role/ModelAttacker",
+          "arn:aws:iam::123456789012:role/ModelAttackerRetained"
+        ],
+        "responder": "arn:aws:iam::123456789012:role/ModelRecovery",
+        "workload": "arn:aws:ec2:us-east-1:123456789012:volume/vol-00000000000000001",
+        "backups": [
+          "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+          "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000002"
+        ],
+        "slots": [
+          0,
+          0
+        ],
+        "held": 1,
+        "acquire": true,
+        "attack_budget": 1,
+        "response_budget": 8,
+        "horizon": 4,
+        "deadline": 12,
+        "delay": 0,
+        "lag": 0,
+        "restores": [
+          "COMPLETED"
+        ],
+        "validations": [
+          "passed"
+        ]
+      },
+      "model_status": "winning_within_model",
+      "source_sha256": "3de18005bef870beefe87f368eaee82becb23886b369ece25c402cb23c18b881",
+      "controls": [
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "opposing observation branches differ",
+            "visited_nodes": 1,
+            "edges": 0,
+            "terminals": 0,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "invalid",
+            "verified": false,
+            "supported": true,
+            "complete": true,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "66aee4fb7050e8d6685d2bbd83d8838e8457d3b17cae8b5efa38253768c3fa53",
+            "inputs_sha256": {
+              "snapshot": "f566c64822329cbda73cd22ea0c69e38508e6f5b913701ccd7fed36805b39102",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "dd1591a12016b8192c9d124c080885850972df54b76849957795f045ae2c2092"
+            },
+            "objective": "strategy_specific",
+            "reference_fragment": "shared_key_and_acquired_attacker_roles",
+            "physical_key_count": 1,
+            "backup_count": 2,
+            "backup_key_slots": [
+              0,
+              0
+            ],
+            "tracked_role_count": 4,
+            "initial_attacker_role_count": 1,
+            "possible_attacker_role_count": 2,
+            "reason": "Selected graph omits or invents an opposing observation branch",
+            "visited_nodes": 1,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 4,
+            "duration_seconds": 0.001758
+          },
+          "agreed": true,
+          "mutation": "missing_branch",
+          "passed": true
+        },
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "opposing observation branches differ",
+            "visited_nodes": 1,
+            "edges": 0,
+            "terminals": 0,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "invalid",
+            "verified": false,
+            "supported": true,
+            "complete": true,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "0d3956a9081823741eb9084edab94b3a9423dbb6cdc46ae11e4135862edf2f24",
+            "inputs_sha256": {
+              "snapshot": "f566c64822329cbda73cd22ea0c69e38508e6f5b913701ccd7fed36805b39102",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "dd1591a12016b8192c9d124c080885850972df54b76849957795f045ae2c2092"
+            },
+            "objective": "strategy_specific",
+            "reference_fragment": "shared_key_and_acquired_attacker_roles",
+            "physical_key_count": 1,
+            "backup_count": 2,
+            "backup_key_slots": [
+              0,
+              0
+            ],
+            "tracked_role_count": 4,
+            "initial_attacker_role_count": 1,
+            "possible_attacker_role_count": 2,
+            "reason": "Selected graph omits or invents an opposing observation branch",
+            "visited_nodes": 1,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 5,
+            "duration_seconds": 0.001815
+          },
+          "agreed": true,
+          "mutation": "wrong_action",
+          "passed": true
+        },
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "node metadata or observation mismatch",
+            "visited_nodes": 5,
+            "edges": 4,
+            "terminals": 0,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "invalid",
+            "verified": false,
+            "supported": true,
+            "complete": true,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "fdd5a7a1da6c98c0c8357243957541154329b74fe662f3d6008b3251a85974f5",
+            "inputs_sha256": {
+              "snapshot": "f566c64822329cbda73cd22ea0c69e38508e6f5b913701ccd7fed36805b39102",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "dd1591a12016b8192c9d124c080885850972df54b76849957795f045ae2c2092"
+            },
+            "objective": "strategy_specific",
+            "reference_fragment": "shared_key_and_acquired_attacker_roles",
+            "physical_key_count": 1,
+            "backup_count": 2,
+            "backup_key_slots": [
+              0,
+              0
+            ],
+            "tracked_role_count": 4,
+            "initial_attacker_role_count": 1,
+            "possible_attacker_role_count": 2,
+            "reason": "Control-node phase, tick, action budget or observation differs from independent replay",
+            "visited_nodes": 5,
+            "verified_edges": 4,
+            "validated_terminals": 0,
+            "examined_states": 12,
+            "duration_seconds": 0.001953
+          },
+          "agreed": true,
+          "mutation": "wrong_budget",
+          "passed": true
+        },
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "unobserved or invalid terminal",
+            "visited_nodes": 1,
+            "edges": 0,
+            "terminals": 0,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "invalid",
+            "verified": false,
+            "supported": true,
+            "complete": true,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "acd5e94e9f21e16633f3950ab338d99a81acf0ca96e44c6576daa3c1f80fd870",
+            "inputs_sha256": {
+              "snapshot": "f566c64822329cbda73cd22ea0c69e38508e6f5b913701ccd7fed36805b39102",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "dd1591a12016b8192c9d124c080885850972df54b76849957795f045ae2c2092"
+            },
+            "objective": "strategy_specific",
+            "reference_fragment": "shared_key_and_acquired_attacker_roles",
+            "physical_key_count": 1,
+            "backup_count": 2,
+            "backup_key_slots": [
+              0,
+              0
+            ],
+            "tracked_role_count": 4,
+            "initial_attacker_role_count": 1,
+            "possible_attacker_role_count": 2,
+            "reason": "A selected terminal lacks independently observed completed restore and validation",
+            "visited_nodes": 1,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 2,
+            "duration_seconds": 0.001668
+          },
+          "agreed": true,
+          "mutation": "invented_terminal",
+          "passed": true
+        }
+      ],
+      "comparison": {
+        "independent": {
+          "status": "verified",
+          "reason": null,
+          "visited_nodes": 5,
+          "edges": 4,
+          "terminals": 1,
+          "max_committed_belief": 1
+        },
+        "existing_replay": {
+          "verifier_version": "1.4.0",
+          "reference_version": "1.0.0",
+          "status": "verified",
+          "verified": true,
+          "supported": true,
+          "complete": true,
+          "model_policy_verified": true,
+          "model_recovery_strategy_verified": true,
+          "model_overall_restore_deadline_verified": true,
+          "live_cloud_verified": false,
+          "provider_conformance_verified": false,
+          "certificate_authenticity_verified": false,
+          "validation_observation_semantics": "completion_only",
+          "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+          "certificate_sha256": "669cfb2de34e6a7dabd45471eb5a5ffc83e13f2edede629b0630423be7d378cd",
+          "inputs_sha256": {
+            "snapshot": "f566c64822329cbda73cd22ea0c69e38508e6f5b913701ccd7fed36805b39102",
+            "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+            "bounds": "dd1591a12016b8192c9d124c080885850972df54b76849957795f045ae2c2092"
+          },
+          "objective": "strategy_specific",
+          "reference_fragment": "shared_key_and_acquired_attacker_roles",
+          "physical_key_count": 1,
+          "backup_count": 2,
+          "backup_key_slots": [
+            0,
+            0
+          ],
+          "tracked_role_count": 4,
+          "initial_attacker_role_count": 1,
+          "possible_attacker_role_count": 2,
+          "visited_nodes": 5,
+          "verified_edges": 4,
+          "validated_terminals": 1,
+          "examined_states": 12,
+          "duration_seconds": 0.002095
+        },
+        "agreed": true
+      },
+      "passed": true
+    },
+    {
+      "configuration": {
+        "shared": true,
+        "child_held": false,
+        "delayed": true
+      },
+      "spec": {
+        "keys": [
+          "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555"
+        ],
+        "roles": [
+          "arn:aws:iam::123456789012:role/ModelAttacker",
+          "arn:aws:iam::123456789012:role/ModelAttackerRetained"
+        ],
+        "responder": "arn:aws:iam::123456789012:role/ModelRecovery",
+        "workload": "arn:aws:ec2:us-east-1:123456789012:volume/vol-00000000000000001",
+        "backups": [
+          "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+          "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000002"
+        ],
+        "slots": [
+          0,
+          0
+        ],
+        "held": 1,
+        "acquire": true,
+        "attack_budget": 1,
+        "response_budget": 8,
+        "horizon": 4,
+        "deadline": 12,
+        "delay": 1,
+        "lag": 1,
+        "restores": [
+          "COMPLETED"
+        ],
+        "validations": [
+          "passed"
+        ]
+      },
+      "model_status": "winning_within_model",
+      "source_sha256": "e6eeaa39f6d9a7a514e5475c5e9b78c5abd2072bfc8fbb812c949bb53bc6e898",
+      "controls": [
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "opposing observation branches differ",
+            "visited_nodes": 1,
+            "edges": 0,
+            "terminals": 0,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "invalid",
+            "verified": false,
+            "supported": true,
+            "complete": true,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "6a127923105a3ed9269b8d4e6a96964fb33495c1ab4d8572f29d9e997823edfb",
+            "inputs_sha256": {
+              "snapshot": "f566c64822329cbda73cd22ea0c69e38508e6f5b913701ccd7fed36805b39102",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "186c3a037fca9c77731d4dbad27827e196de3de00392ab9aaa0d4d425de631aa"
+            },
+            "objective": "strategy_specific",
+            "reference_fragment": "shared_key_and_acquired_attacker_roles",
+            "physical_key_count": 1,
+            "backup_count": 2,
+            "backup_key_slots": [
+              0,
+              0
+            ],
+            "tracked_role_count": 4,
+            "initial_attacker_role_count": 1,
+            "possible_attacker_role_count": 2,
+            "reason": "Selected graph omits or invents an opposing observation branch",
+            "visited_nodes": 1,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 13,
+            "duration_seconds": 0.002775
+          },
+          "agreed": true,
+          "mutation": "missing_branch",
+          "passed": true
+        },
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "opposing observation branches differ",
+            "visited_nodes": 1,
+            "edges": 0,
+            "terminals": 0,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "invalid",
+            "verified": false,
+            "supported": true,
+            "complete": true,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "ba8e6ba042255e1ed33633c9289f3151826c5ee8ed7e1f173ac8b397d1b28c63",
+            "inputs_sha256": {
+              "snapshot": "f566c64822329cbda73cd22ea0c69e38508e6f5b913701ccd7fed36805b39102",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "186c3a037fca9c77731d4dbad27827e196de3de00392ab9aaa0d4d425de631aa"
+            },
+            "objective": "strategy_specific",
+            "reference_fragment": "shared_key_and_acquired_attacker_roles",
+            "physical_key_count": 1,
+            "backup_count": 2,
+            "backup_key_slots": [
+              0,
+              0
+            ],
+            "tracked_role_count": 4,
+            "initial_attacker_role_count": 1,
+            "possible_attacker_role_count": 2,
+            "reason": "Selected graph omits or invents an opposing observation branch",
+            "visited_nodes": 1,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 5,
+            "duration_seconds": 0.002652
+          },
+          "agreed": true,
+          "mutation": "wrong_action",
+          "passed": true
+        },
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "node metadata or observation mismatch",
+            "visited_nodes": 61,
+            "edges": 95,
+            "terminals": 16,
+            "max_committed_belief": 4
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "invalid",
+            "verified": false,
+            "supported": true,
+            "complete": true,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "bf50facc83dc9c83a07fdcac9f8f97945fb616369954dc2ba9278df16bfd4740",
+            "inputs_sha256": {
+              "snapshot": "f566c64822329cbda73cd22ea0c69e38508e6f5b913701ccd7fed36805b39102",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "186c3a037fca9c77731d4dbad27827e196de3de00392ab9aaa0d4d425de631aa"
+            },
+            "objective": "strategy_specific",
+            "reference_fragment": "shared_key_and_acquired_attacker_roles",
+            "physical_key_count": 1,
+            "backup_count": 2,
+            "backup_key_slots": [
+              0,
+              0
+            ],
+            "tracked_role_count": 4,
+            "initial_attacker_role_count": 1,
+            "possible_attacker_role_count": 2,
+            "reason": "Control-node phase, tick, action budget or observation differs from independent replay",
+            "visited_nodes": 61,
+            "verified_edges": 95,
+            "validated_terminals": 16,
+            "examined_states": 228,
+            "duration_seconds": 0.008277
+          },
+          "agreed": true,
+          "mutation": "wrong_budget",
+          "passed": true
+        },
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "unobserved or invalid terminal",
+            "visited_nodes": 1,
+            "edges": 0,
+            "terminals": 0,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "invalid",
+            "verified": false,
+            "supported": true,
+            "complete": true,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "f656aaaded56860d691b310c9f330f2413a61e4ed3a8b04a695157516899f209",
+            "inputs_sha256": {
+              "snapshot": "f566c64822329cbda73cd22ea0c69e38508e6f5b913701ccd7fed36805b39102",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "186c3a037fca9c77731d4dbad27827e196de3de00392ab9aaa0d4d425de631aa"
+            },
+            "objective": "strategy_specific",
+            "reference_fragment": "shared_key_and_acquired_attacker_roles",
+            "physical_key_count": 1,
+            "backup_count": 2,
+            "backup_key_slots": [
+              0,
+              0
+            ],
+            "tracked_role_count": 4,
+            "initial_attacker_role_count": 1,
+            "possible_attacker_role_count": 2,
+            "reason": "A selected terminal lacks independently observed completed restore and validation",
+            "visited_nodes": 1,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 2,
+            "duration_seconds": 0.002599
+          },
+          "agreed": true,
+          "mutation": "invented_terminal",
+          "passed": true
+        }
+      ],
+      "comparison": {
+        "independent": {
+          "status": "verified",
+          "reason": null,
+          "visited_nodes": 62,
+          "edges": 95,
+          "terminals": 18,
+          "max_committed_belief": 4
+        },
+        "existing_replay": {
+          "verifier_version": "1.4.0",
+          "reference_version": "1.0.0",
+          "status": "verified",
+          "verified": true,
+          "supported": true,
+          "complete": true,
+          "model_policy_verified": true,
+          "model_recovery_strategy_verified": true,
+          "model_overall_restore_deadline_verified": true,
+          "live_cloud_verified": false,
+          "provider_conformance_verified": false,
+          "certificate_authenticity_verified": false,
+          "validation_observation_semantics": "completion_only",
+          "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+          "certificate_sha256": "7bdc86c23d31be781f03a2837d0d62a0151db247018db373eb4037a3222cd4c0",
+          "inputs_sha256": {
+            "snapshot": "f566c64822329cbda73cd22ea0c69e38508e6f5b913701ccd7fed36805b39102",
+            "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+            "bounds": "186c3a037fca9c77731d4dbad27827e196de3de00392ab9aaa0d4d425de631aa"
+          },
+          "objective": "strategy_specific",
+          "reference_fragment": "shared_key_and_acquired_attacker_roles",
+          "physical_key_count": 1,
+          "backup_count": 2,
+          "backup_key_slots": [
+            0,
+            0
+          ],
+          "tracked_role_count": 4,
+          "initial_attacker_role_count": 1,
+          "possible_attacker_role_count": 2,
+          "visited_nodes": 62,
+          "verified_edges": 95,
+          "validated_terminals": 18,
+          "examined_states": 229,
+          "duration_seconds": 0.008216
+        },
+        "agreed": true
+      },
+      "passed": true
+    },
+    {
+      "configuration": {
+        "shared": true,
+        "child_held": true,
+        "delayed": false
+      },
+      "spec": {
+        "keys": [
+          "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555"
+        ],
+        "roles": [
+          "arn:aws:iam::123456789012:role/ModelAttacker",
+          "arn:aws:iam::123456789012:role/ModelAttackerRetained"
+        ],
+        "responder": "arn:aws:iam::123456789012:role/ModelRecovery",
+        "workload": "arn:aws:ec2:us-east-1:123456789012:volume/vol-00000000000000001",
+        "backups": [
+          "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+          "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000002"
+        ],
+        "slots": [
+          0,
+          0
+        ],
+        "held": 3,
+        "acquire": true,
+        "attack_budget": 1,
+        "response_budget": 8,
+        "horizon": 4,
+        "deadline": 12,
+        "delay": 0,
+        "lag": 0,
+        "restores": [
+          "COMPLETED"
+        ],
+        "validations": [
+          "passed"
+        ]
+      },
+      "model_status": "winning_within_model",
+      "source_sha256": "aee55e7081a35df9e7f7bf96d1e17bb5b895bd51638bbea609bde1f1c880e4f6",
+      "controls": [
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "opposing observation branches differ",
+            "visited_nodes": 1,
+            "edges": 0,
+            "terminals": 0,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "invalid",
+            "verified": false,
+            "supported": true,
+            "complete": true,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "ea31008178e606cbf1775dbebc194df76acb9fd680331e1846dd12a7493e32f2",
+            "inputs_sha256": {
+              "snapshot": "f566c64822329cbda73cd22ea0c69e38508e6f5b913701ccd7fed36805b39102",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "dd3a59ceecb6a0fbd705688e926f457d2322aafc0098ce5793465a5943447200"
+            },
+            "objective": "strategy_specific",
+            "reference_fragment": "shared_key_and_acquired_attacker_roles",
+            "physical_key_count": 1,
+            "backup_count": 2,
+            "backup_key_slots": [
+              0,
+              0
+            ],
+            "tracked_role_count": 4,
+            "initial_attacker_role_count": 2,
+            "possible_attacker_role_count": 2,
+            "reason": "Selected graph omits or invents an opposing observation branch",
+            "visited_nodes": 1,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 6,
+            "duration_seconds": 0.001899
+          },
+          "agreed": true,
+          "mutation": "missing_branch",
+          "passed": true
+        },
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "opposing observation branches differ",
+            "visited_nodes": 1,
+            "edges": 0,
+            "terminals": 0,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "invalid",
+            "verified": false,
+            "supported": true,
+            "complete": true,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "ae5f48845e7d5e4b31d40d816faee471ee852ea89a803f2ae23031338caf3d90",
+            "inputs_sha256": {
+              "snapshot": "f566c64822329cbda73cd22ea0c69e38508e6f5b913701ccd7fed36805b39102",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "dd3a59ceecb6a0fbd705688e926f457d2322aafc0098ce5793465a5943447200"
+            },
+            "objective": "strategy_specific",
+            "reference_fragment": "shared_key_and_acquired_attacker_roles",
+            "physical_key_count": 1,
+            "backup_count": 2,
+            "backup_key_slots": [
+              0,
+              0
+            ],
+            "tracked_role_count": 4,
+            "initial_attacker_role_count": 2,
+            "possible_attacker_role_count": 2,
+            "reason": "Selected graph omits or invents an opposing observation branch",
+            "visited_nodes": 1,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 4,
+            "duration_seconds": 0.001911
+          },
+          "agreed": true,
+          "mutation": "wrong_action",
+          "passed": true
+        },
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "node metadata or observation mismatch",
+            "visited_nodes": 12,
+            "edges": 11,
+            "terminals": 1,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "invalid",
+            "verified": false,
+            "supported": true,
+            "complete": true,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "811196f6e1f3c8d48a900985938b64c9f85ebf0c06db3c103bf2efcbaf0a7a41",
+            "inputs_sha256": {
+              "snapshot": "f566c64822329cbda73cd22ea0c69e38508e6f5b913701ccd7fed36805b39102",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "dd3a59ceecb6a0fbd705688e926f457d2322aafc0098ce5793465a5943447200"
+            },
+            "objective": "strategy_specific",
+            "reference_fragment": "shared_key_and_acquired_attacker_roles",
+            "physical_key_count": 1,
+            "backup_count": 2,
+            "backup_key_slots": [
+              0,
+              0
+            ],
+            "tracked_role_count": 4,
+            "initial_attacker_role_count": 2,
+            "possible_attacker_role_count": 2,
+            "reason": "Control-node phase, tick, action budget or observation differs from independent replay",
+            "visited_nodes": 12,
+            "verified_edges": 11,
+            "validated_terminals": 1,
+            "examined_states": 31,
+            "duration_seconds": 0.002506
+          },
+          "agreed": true,
+          "mutation": "wrong_budget",
+          "passed": true
+        },
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "unobserved or invalid terminal",
+            "visited_nodes": 1,
+            "edges": 0,
+            "terminals": 0,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "invalid",
+            "verified": false,
+            "supported": true,
+            "complete": true,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "abdbbf9e641848fea8580be91b0ac82700c75ddc880f4f19f4696bbb61eb08fa",
+            "inputs_sha256": {
+              "snapshot": "f566c64822329cbda73cd22ea0c69e38508e6f5b913701ccd7fed36805b39102",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "dd3a59ceecb6a0fbd705688e926f457d2322aafc0098ce5793465a5943447200"
+            },
+            "objective": "strategy_specific",
+            "reference_fragment": "shared_key_and_acquired_attacker_roles",
+            "physical_key_count": 1,
+            "backup_count": 2,
+            "backup_key_slots": [
+              0,
+              0
+            ],
+            "tracked_role_count": 4,
+            "initial_attacker_role_count": 2,
+            "possible_attacker_role_count": 2,
+            "reason": "A selected terminal lacks independently observed completed restore and validation",
+            "visited_nodes": 1,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 2,
+            "duration_seconds": 0.001799
+          },
+          "agreed": true,
+          "mutation": "invented_terminal",
+          "passed": true
+        }
+      ],
+      "comparison": {
+        "independent": {
+          "status": "verified",
+          "reason": null,
+          "visited_nodes": 12,
+          "edges": 11,
+          "terminals": 2,
+          "max_committed_belief": 1
+        },
+        "existing_replay": {
+          "verifier_version": "1.4.0",
+          "reference_version": "1.0.0",
+          "status": "verified",
+          "verified": true,
+          "supported": true,
+          "complete": true,
+          "model_policy_verified": true,
+          "model_recovery_strategy_verified": true,
+          "model_overall_restore_deadline_verified": true,
+          "live_cloud_verified": false,
+          "provider_conformance_verified": false,
+          "certificate_authenticity_verified": false,
+          "validation_observation_semantics": "completion_only",
+          "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+          "certificate_sha256": "27c80ee41f2ab602c6bf9360950665ef8a6664829eb205f14f245e46fb139035",
+          "inputs_sha256": {
+            "snapshot": "f566c64822329cbda73cd22ea0c69e38508e6f5b913701ccd7fed36805b39102",
+            "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+            "bounds": "dd3a59ceecb6a0fbd705688e926f457d2322aafc0098ce5793465a5943447200"
+          },
+          "objective": "strategy_specific",
+          "reference_fragment": "shared_key_and_acquired_attacker_roles",
+          "physical_key_count": 1,
+          "backup_count": 2,
+          "backup_key_slots": [
+            0,
+            0
+          ],
+          "tracked_role_count": 4,
+          "initial_attacker_role_count": 2,
+          "possible_attacker_role_count": 2,
+          "visited_nodes": 12,
+          "verified_edges": 11,
+          "validated_terminals": 2,
+          "examined_states": 31,
+          "duration_seconds": 0.00254
+        },
+        "agreed": true
+      },
+      "passed": true
+    },
+    {
+      "configuration": {
+        "shared": true,
+        "child_held": true,
+        "delayed": true
+      },
+      "spec": {
+        "keys": [
+          "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555"
+        ],
+        "roles": [
+          "arn:aws:iam::123456789012:role/ModelAttacker",
+          "arn:aws:iam::123456789012:role/ModelAttackerRetained"
+        ],
+        "responder": "arn:aws:iam::123456789012:role/ModelRecovery",
+        "workload": "arn:aws:ec2:us-east-1:123456789012:volume/vol-00000000000000001",
+        "backups": [
+          "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+          "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000002"
+        ],
+        "slots": [
+          0,
+          0
+        ],
+        "held": 3,
+        "acquire": true,
+        "attack_budget": 1,
+        "response_budget": 8,
+        "horizon": 4,
+        "deadline": 12,
+        "delay": 1,
+        "lag": 1,
+        "restores": [
+          "COMPLETED"
+        ],
+        "validations": [
+          "passed"
+        ]
+      },
+      "model_status": "winning_within_model",
+      "source_sha256": "fc13162dd8ef4e5ace9c90dd0065e9998b0c9aba40a15909a66a97581a6ef469",
+      "controls": [
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "opposing observation branches differ",
+            "visited_nodes": 1,
+            "edges": 0,
+            "terminals": 0,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "invalid",
+            "verified": false,
+            "supported": true,
+            "complete": true,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "778e6df140cd50edb77154b787ea76c8bc8640226f87fca00e4966a8203c7875",
+            "inputs_sha256": {
+              "snapshot": "f566c64822329cbda73cd22ea0c69e38508e6f5b913701ccd7fed36805b39102",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "6192df86a7e2dc20ae3938084e6ee6e995684d54bf40c36f13173d71f156f137"
+            },
+            "objective": "strategy_specific",
+            "reference_fragment": "shared_key_and_acquired_attacker_roles",
+            "physical_key_count": 1,
+            "backup_count": 2,
+            "backup_key_slots": [
+              0,
+              0
+            ],
+            "tracked_role_count": 4,
+            "initial_attacker_role_count": 2,
+            "possible_attacker_role_count": 2,
+            "reason": "Selected graph omits or invents an opposing observation branch",
+            "visited_nodes": 1,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 10,
+            "duration_seconds": 0.002997
+          },
+          "agreed": true,
+          "mutation": "missing_branch",
+          "passed": true
+        },
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "opposing observation branches differ",
+            "visited_nodes": 1,
+            "edges": 0,
+            "terminals": 0,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "invalid",
+            "verified": false,
+            "supported": true,
+            "complete": true,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "98fc8d5ecb91c01862e9053c923289a235bab4aeb597a199179ca60438c9f349",
+            "inputs_sha256": {
+              "snapshot": "f566c64822329cbda73cd22ea0c69e38508e6f5b913701ccd7fed36805b39102",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "6192df86a7e2dc20ae3938084e6ee6e995684d54bf40c36f13173d71f156f137"
+            },
+            "objective": "strategy_specific",
+            "reference_fragment": "shared_key_and_acquired_attacker_roles",
+            "physical_key_count": 1,
+            "backup_count": 2,
+            "backup_key_slots": [
+              0,
+              0
+            ],
+            "tracked_role_count": 4,
+            "initial_attacker_role_count": 2,
+            "possible_attacker_role_count": 2,
+            "reason": "Selected graph omits or invents an opposing observation branch",
+            "visited_nodes": 1,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 4,
+            "duration_seconds": 0.002913
+          },
+          "agreed": true,
+          "mutation": "wrong_action",
+          "passed": true
+        },
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "node metadata or observation mismatch",
+            "visited_nodes": 75,
+            "edges": 127,
+            "terminals": 16,
+            "max_committed_belief": 2
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "invalid",
+            "verified": false,
+            "supported": true,
+            "complete": true,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "72e24d124d724cdcb398f2730fb1fdff63e35d2fa41a3daba09f2e5fdde085b8",
+            "inputs_sha256": {
+              "snapshot": "f566c64822329cbda73cd22ea0c69e38508e6f5b913701ccd7fed36805b39102",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "6192df86a7e2dc20ae3938084e6ee6e995684d54bf40c36f13173d71f156f137"
+            },
+            "objective": "strategy_specific",
+            "reference_fragment": "shared_key_and_acquired_attacker_roles",
+            "physical_key_count": 1,
+            "backup_count": 2,
+            "backup_key_slots": [
+              0,
+              0
+            ],
+            "tracked_role_count": 4,
+            "initial_attacker_role_count": 2,
+            "possible_attacker_role_count": 2,
+            "reason": "Control-node phase, tick, action budget or observation differs from independent replay",
+            "visited_nodes": 76,
+            "verified_edges": 127,
+            "validated_terminals": 17,
+            "examined_states": 257,
+            "duration_seconds": 0.009042
+          },
+          "agreed": true,
+          "mutation": "wrong_budget",
+          "passed": true
+        },
+        {
+          "independent": {
+            "status": "invalid",
+            "reason": "unobserved or invalid terminal",
+            "visited_nodes": 1,
+            "edges": 0,
+            "terminals": 0,
+            "max_committed_belief": 1
+          },
+          "existing_replay": {
+            "verifier_version": "1.4.0",
+            "reference_version": "1.0.0",
+            "status": "invalid",
+            "verified": false,
+            "supported": true,
+            "complete": true,
+            "model_policy_verified": false,
+            "model_recovery_strategy_verified": false,
+            "model_overall_restore_deadline_verified": false,
+            "live_cloud_verified": false,
+            "provider_conformance_verified": false,
+            "certificate_authenticity_verified": false,
+            "validation_observation_semantics": "completion_only",
+            "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+            "certificate_sha256": "2c612398364e59013a07ff9ea666abfde80b0b1ae0633ae134a7d6047e8a433a",
+            "inputs_sha256": {
+              "snapshot": "f566c64822329cbda73cd22ea0c69e38508e6f5b913701ccd7fed36805b39102",
+              "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+              "bounds": "6192df86a7e2dc20ae3938084e6ee6e995684d54bf40c36f13173d71f156f137"
+            },
+            "objective": "strategy_specific",
+            "reference_fragment": "shared_key_and_acquired_attacker_roles",
+            "physical_key_count": 1,
+            "backup_count": 2,
+            "backup_key_slots": [
+              0,
+              0
+            ],
+            "tracked_role_count": 4,
+            "initial_attacker_role_count": 2,
+            "possible_attacker_role_count": 2,
+            "reason": "A selected terminal lacks independently observed completed restore and validation",
+            "visited_nodes": 1,
+            "verified_edges": 0,
+            "validated_terminals": 0,
+            "examined_states": 2,
+            "duration_seconds": 0.002814
+          },
+          "agreed": true,
+          "mutation": "invented_terminal",
+          "passed": true
+        }
+      ],
+      "comparison": {
+        "independent": {
+          "status": "verified",
+          "reason": null,
+          "visited_nodes": 76,
+          "edges": 127,
+          "terminals": 18,
+          "max_committed_belief": 2
+        },
+        "existing_replay": {
+          "verifier_version": "1.4.0",
+          "reference_version": "1.0.0",
+          "status": "verified",
+          "verified": true,
+          "supported": true,
+          "complete": true,
+          "model_policy_verified": true,
+          "model_recovery_strategy_verified": true,
+          "model_overall_restore_deadline_verified": true,
+          "live_cloud_verified": false,
+          "provider_conformance_verified": false,
+          "certificate_authenticity_verified": false,
+          "validation_observation_semantics": "completion_only",
+          "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+          "certificate_sha256": "dceb94e2a4ad6c4e011454c233f4c2c46bcd56878eaabd0bd390cedea0ce1623",
+          "inputs_sha256": {
+            "snapshot": "f566c64822329cbda73cd22ea0c69e38508e6f5b913701ccd7fed36805b39102",
+            "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+            "bounds": "6192df86a7e2dc20ae3938084e6ee6e995684d54bf40c36f13173d71f156f137"
+          },
+          "objective": "strategy_specific",
+          "reference_fragment": "shared_key_and_acquired_attacker_roles",
+          "physical_key_count": 1,
+          "backup_count": 2,
+          "backup_key_slots": [
+            0,
+            0
+          ],
+          "tracked_role_count": 4,
+          "initial_attacker_role_count": 2,
+          "possible_attacker_role_count": 2,
+          "visited_nodes": 76,
+          "verified_edges": 127,
+          "validated_terminals": 18,
+          "examined_states": 257,
+          "duration_seconds": 0.009347
+        },
+        "agreed": true
+      },
+      "passed": true
+    }
+  ],
+  "omission_controls": [
+    {
+      "independent": {
+        "status": "invalid",
+        "reason": "opposing observation branches differ",
+        "visited_nodes": 1,
+        "edges": 0,
+        "terminals": 0,
+        "max_committed_belief": 1
+      },
+      "existing_replay": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "invalid",
+        "verified": false,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": false,
+        "model_recovery_strategy_verified": false,
+        "model_overall_restore_deadline_verified": false,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "c093ef26be2811b36daa70a8f756c143fbd5d24e3ea1035ccafa1ef541eabda3",
+        "inputs_sha256": {
+          "snapshot": "4138d2ecd1910b2e942039f01e4876889a97b9b795a1e438f1f0e8ec8862b352",
+          "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+          "bounds": "dd3a59ceecb6a0fbd705688e926f457d2322aafc0098ce5793465a5943447200"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "acquired_attacker_roles",
+        "physical_key_count": 2,
+        "backup_count": 2,
+        "backup_key_slots": [
+          0,
+          1
+        ],
+        "tracked_role_count": 4,
+        "initial_attacker_role_count": 2,
+        "possible_attacker_role_count": 2,
+        "reason": "Selected graph omits or invents an opposing observation branch",
+        "visited_nodes": 1,
+        "verified_edges": 0,
+        "validated_terminals": 0,
+        "examined_states": 6,
+        "duration_seconds": 0.000946
+      },
+      "agreed": true,
+      "omission": "retained_session",
+      "weakened_model": {
+        "status": "verified",
+        "reason": null,
+        "visited_nodes": 5,
+        "edges": 4,
+        "terminals": 1,
+        "max_committed_belief": 1
+      },
+      "expected_existing_replay": "invalid",
+      "passed": true
+    },
+    {
+      "independent": {
+        "status": "invalid",
+        "reason": "backup is not uniformly usable",
+        "visited_nodes": 9,
+        "edges": 10,
+        "terminals": 0,
+        "max_committed_belief": 1
+      },
+      "existing_replay": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "unsupported",
+        "verified": false,
+        "supported": false,
+        "complete": false,
+        "model_policy_verified": false,
+        "model_recovery_strategy_verified": false,
+        "model_overall_restore_deadline_verified": false,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "a3fb3495ee6effef665dd10cfd76594e38390628ccc8671611335cddd62fc36a",
+        "inputs_sha256": {
+          "snapshot": "37b98b064001bc4ca6f77294e313898f0c2d1be2ea10985089b0a156d893d613",
+          "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+          "bounds": "dd3a59ceecb6a0fbd705688e926f457d2322aafc0098ce5793465a5943447200"
+        },
+        "objective": "strategy_specific",
+        "reason": "Every original resource/relationship must belong to the validated slices",
+        "visited_nodes": 0,
+        "verified_edges": 0,
+        "validated_terminals": 0,
+        "examined_states": 0,
+        "duration_seconds": 0.000523
+      },
+      "agreed": false,
+      "omission": "shared_key",
+      "weakened_model": {
+        "status": "verified",
+        "reason": null,
+        "visited_nodes": 16,
+        "edges": 15,
+        "terminals": 3,
+        "max_committed_belief": 1
+      },
+      "expected_existing_replay": "unsupported",
+      "passed": true
+    },
+    {
+      "independent": {
+        "status": "invalid",
+        "reason": "opposing observation branches differ",
+        "visited_nodes": 1,
+        "edges": 0,
+        "terminals": 0,
+        "max_committed_belief": 1
+      },
+      "existing_replay": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "invalid",
+        "verified": false,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": false,
+        "model_recovery_strategy_verified": false,
+        "model_overall_restore_deadline_verified": false,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "8a5155442d733472a4e5e7b0bec1fb56f86e12b097442c521f95a0d5b8b85f59",
+        "inputs_sha256": {
+          "snapshot": "4138d2ecd1910b2e942039f01e4876889a97b9b795a1e438f1f0e8ec8862b352",
+          "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+          "bounds": "ffd58b5c49e2aaa7e38ecbbf6aea7e0ffd24e4f1a6e150e6a2b0fb8f8b5b2e4c"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "acquired_attacker_roles",
+        "physical_key_count": 2,
+        "backup_count": 2,
+        "backup_key_slots": [
+          0,
+          1
+        ],
+        "tracked_role_count": 4,
+        "initial_attacker_role_count": 1,
+        "possible_attacker_role_count": 2,
+        "reason": "Selected graph omits or invents an opposing observation branch",
+        "visited_nodes": 1,
+        "verified_edges": 0,
+        "validated_terminals": 0,
+        "examined_states": 14,
+        "duration_seconds": 0.001057
+      },
+      "agreed": true,
+      "omission": "delayed_effect",
+      "weakened_model": {
+        "status": "verified",
+        "reason": null,
+        "visited_nodes": 5,
+        "edges": 4,
+        "terminals": 1,
+        "max_committed_belief": 1
+      },
+      "expected_existing_replay": "invalid",
+      "passed": true
+    },
+    {
+      "independent": {
+        "status": "invalid",
+        "reason": "opposing observation branches differ",
+        "visited_nodes": 1,
+        "edges": 0,
+        "terminals": 0,
+        "max_committed_belief": 1
+      },
+      "existing_replay": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "invalid",
+        "verified": false,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": false,
+        "model_recovery_strategy_verified": false,
+        "model_overall_restore_deadline_verified": false,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "8a03e5d19a7546a3f0f1a5ca870a6c1ce630f1898a0ecde92e8d965f14cd23a5",
+        "inputs_sha256": {
+          "snapshot": "4138d2ecd1910b2e942039f01e4876889a97b9b795a1e438f1f0e8ec8862b352",
+          "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+          "bounds": "d135218175647ff01be54cb4727effa8f659e12be774512eac59f7c2ff0bd4a3"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "acquired_attacker_roles",
+        "physical_key_count": 2,
+        "backup_count": 2,
+        "backup_key_slots": [
+          0,
+          1
+        ],
+        "tracked_role_count": 4,
+        "initial_attacker_role_count": 1,
+        "possible_attacker_role_count": 2,
+        "reason": "Selected graph omits or invents an opposing observation branch",
+        "visited_nodes": 1,
+        "verified_edges": 0,
+        "validated_terminals": 0,
+        "examined_states": 4,
+        "duration_seconds": 0.00087
+      },
+      "agreed": true,
+      "omission": "stale_observation",
+      "weakened_model": {
+        "status": "verified",
+        "reason": null,
+        "visited_nodes": 5,
+        "edges": 4,
+        "terminals": 1,
+        "max_committed_belief": 1
+      },
+      "expected_existing_replay": "invalid",
+      "passed": true
+    },
+    {
+      "independent": {
+        "status": "invalid",
+        "reason": "opposing failure outcome",
+        "visited_nodes": 3,
+        "edges": 2,
+        "terminals": 0,
+        "max_committed_belief": 1
+      },
+      "existing_replay": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "invalid",
+        "verified": false,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": false,
+        "model_recovery_strategy_verified": false,
+        "model_overall_restore_deadline_verified": false,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "e397a9699e1a4794bfb386577b5a5b6f80e27d5bf9baadc4a3647eb98f8778e0",
+        "inputs_sha256": {
+          "snapshot": "4138d2ecd1910b2e942039f01e4876889a97b9b795a1e438f1f0e8ec8862b352",
+          "contract": "b4d7dee8d41e0cc40addac44f374f5add69727be7661b29439c7edbc5976ed2c",
+          "bounds": "42fe83db8184ca0760b670b12f51397eeca0d93435d43dc404cc71fe6ba9fa30"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "acquired_attacker_roles",
+        "physical_key_count": 2,
+        "backup_count": 2,
+        "backup_key_slots": [
+          0,
+          1
+        ],
+        "tracked_role_count": 4,
+        "initial_attacker_role_count": 1,
+        "possible_attacker_role_count": 2,
+        "reason": "An opposing effect, attack or outcome defeats the selected action",
+        "visited_nodes": 3,
+        "verified_edges": 2,
+        "validated_terminals": 0,
+        "examined_states": 9,
+        "duration_seconds": 0.000947
+      },
+      "agreed": true,
+      "omission": "restore_failure",
+      "weakened_model": {
+        "status": "verified",
+        "reason": null,
+        "visited_nodes": 5,
+        "edges": 4,
+        "terminals": 1,
+        "max_committed_belief": 1
+      },
+      "expected_existing_replay": "invalid",
+      "passed": true
+    }
+  ],
+  "status": "passed",
+  "source_manifest": {
+    "files": {
+      "backend/app/engine/__init__.py": "d3fdfa4c76df07ace48945a8961cfa1ce10125768dc6d9253f80267f44fa6e6d",
+      "backend/app/engine/analysis.py": "57863ed6b3d13d08b94fc482699d8a4582db771d0545d0bb0baac15b47204912",
+      "backend/app/engine/certificates.py": "ce9c0d1d0685d56543f8deec434afc2323e8a86e12c93cdabe24aa5733b11092",
+      "backend/app/engine/common_recovery.py": "4feb70bfe06aa5f5fd8b5a587d4c75b3798102fbb6ec4825850928a453426a26",
+      "backend/app/engine/containment.py": "a6aaf94f2a7257f59fb318519ab99f80fffcc51c57b5ab5761986fd14417b873",
+      "backend/app/engine/hardening.py": "9ce041980d19140756520c6f0eced6d008a705aeddaea7b9c6af3c2284cc34f3",
+      "backend/app/engine/inventory.py": "cd1da37a613861811939881917d1697b6ebd5ff79b0dbaaeaf1b48165a140b50",
+      "backend/app/engine/policy.py": "31763dbc622dc4b935009081e1d54d87b7337005bbf8cef26efbca4144d85758",
+      "backend/app/engine/timed.py": "256da1b498b38d0b0eaf71cdaa93ed7ed0269d6819cdeb542d767d657e794493",
+      "backend/validation/authority_recovery.py": "f36bdca5116e5ee9e5e338d9ed9bca4d180e863d7fabf0d38730f40360cde171",
+      "backend/validation/certificates.py": "5d5033e194ae100947c73406dea5b0936b926648e677c59ea56afdd37be9f8b2",
+      "backend/validation/joint_recovery.py": "821dc2a1244b203f70a6ab35859e748be283f559cef6314ccf640eeb65d82e94",
+      "backend/validation/policy_kernel.py": "8b64ee9cf1c52f77252bf7c20989bb222a7f5afbe0856c3770eff620166014e4",
+      "backend/validation/recovery_closure.py": "71d136659a88065519c4e3cdee9b633af352bb81c4103d8d7e058d1c386c11e5",
+      "backend/validation/reference.py": "1465ce2d2b4b5134ee7b5d46d866d49227f1253000ee213b6a63140e486e19b7",
+      "backend/validation/reporting.py": "38840dd3e42845db32c89c25de8c97711cf048cd43a0ce23c7d43efc5034fb1e",
+      "backend/validation/shared_key_recovery.py": "87ebb6e8df73714e0fce243fd058fec24cb63b933a076bd23d69f6b6d1a18aaf",
+      "scripts/validate_policy_refinement.py": "d8d19682c9614a7588886072460a2cd601e9fe84baa2d46d7841dc42ad84434d"
+    },
+    "combined_sha256": "da5373bde4971d95b1508c4aefeb94a59e8236f2314c37edfaffd3097984dc81"
+  }
+}

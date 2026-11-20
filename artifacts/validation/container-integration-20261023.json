@@ -1,0 +1,83 @@
+{
+  "scope": "Isolated real HTTP, PostgreSQL, separate worker, generated model inputs only",
+  "health_mode": "free_local",
+  "job_status": "succeeded",
+  "certificate_status": "verified",
+  "report_sha256": "4a94fddcb9057fb019e2d1e26da151374bc9a61d5210192ff9a17b74473074ad",
+  "api_replay": {
+    "verifier_version": "1.4.0",
+    "reference_version": "1.0.0",
+    "status": "verified",
+    "verified": true,
+    "supported": true,
+    "complete": true,
+    "model_policy_verified": true,
+    "model_recovery_strategy_verified": true,
+    "model_overall_restore_deadline_verified": true,
+    "live_cloud_verified": false,
+    "provider_conformance_verified": false,
+    "certificate_authenticity_verified": false,
+    "validation_observation_semantics": "completion_only",
+    "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+    "certificate_sha256": "5a6a63782c091d42a5c67e861250ea06e1db7df85784080dc44e8b4b9396b7b7",
+    "inputs_sha256": {
+      "snapshot": "b1a7db0c2fd937ee81b814a8d487005188be8c88a148f390b5bc3f3fcd8d5dea",
+      "contract": "0c7fca9d77c248d04c0cec2cedc10f39fcddf4906a2082b2917a8ec0aa93316d",
+      "bounds": "1ecd28a99764da8e3892a1193f3d98df3aa94f46bf23751405739c354cca6a33"
+    },
+    "objective": "strategy_specific",
+    "reference_fragment": "shared_key_and_acquired_attacker_roles",
+    "physical_key_count": 1,
+    "backup_count": 2,
+    "backup_key_slots": [
+      0,
+      0
+    ],
+    "tracked_role_count": 4,
+    "initial_attacker_role_count": 2,
+    "possible_attacker_role_count": 2,
+    "visited_nodes": 12,
+    "verified_edges": 11,
+    "validated_terminals": 2,
+    "examined_states": 31,
+    "duration_seconds": 0.003606
+  },
+  "analysis_search": true,
+  "api_worker_restart_preserves_export": true,
+  "postgres_restore": {
+    "migration_revision": "0005",
+    "tables": {
+      "users": {
+        "rows": 1,
+        "sha256": "59df6b78999032e0beec8fedc25ff1d2f195dad760241f6fb22de12b5e9aeb03",
+        "identical": true
+      },
+      "inventories": {
+        "rows": 1,
+        "sha256": "e0a73fb5cd77a81c133f134e45e13608df1684ec8a32fbf5951965d948bded30",
+        "identical": true
+      },
+      "recovery_contracts": {
+        "rows": 1,
+        "sha256": "cb532ef4d57c4234019a80336b4320992c63392f52e4dda26753832ba4535327",
+        "identical": true
+      },
+      "analyses": {
+        "rows": 1,
+        "sha256": "186ab752c1c0830dcf4ccdd27c7126c5129356587025fdf08490171295dcadff",
+        "identical": true
+      },
+      "jobs": {
+        "rows": 1,
+        "sha256": "3b5d7a462f13d53cb4a4032f421c87944e9710364a5334f1683ed7ce1e7f42c7",
+        "identical": true
+      },
+      "audit_events": {
+        "rows": 7,
+        "sha256": "50e86412808db077b75014a1b4acdc65ab1340acf4743b6dce26fc08704491e6",
+        "identical": true
+      }
+    },
+    "scope": "Generated isolated database restored to a new database; no normal workspace changed"
+  }
+}

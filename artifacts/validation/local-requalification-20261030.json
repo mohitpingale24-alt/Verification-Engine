@@ -1,0 +1,46 @@
+{
+  "date": "2026-10-30",
+  "scope": "Local policy-rechecking prototype and regression checkpoint",
+  "backend_tests": {
+    "passed": 4062,
+    "skipped": 11,
+    "skip_reason": "Optional disposable PostgreSQL test URL not configured",
+    "warnings": 1,
+    "seconds": 127.15
+  },
+  "research": {
+    "suites": 10,
+    "status": "passed",
+    "source_fingerprints_unchanged": true,
+    "network_policy": "Python socket connect, bind, DNS and datagram send operations blocked in validator subprocesses; not an operating-system sandbox"
+  },
+  "browser": "partial; browser access became disabled after sign-in and import preflight",
+  "frontend_source_changed": false,
+  "speedup_demonstrated": false,
+  "cloud_qualification": false,
+  "sha256": {
+    "backend/validation/certificates.py": "fad6ad50d965bd57aacfa3edd6ea7a0ce75ec54f8d02e6ccec9a0ee6c272629f",
+    "backend/validation/requalification.py": "a3a18c26ac8d1f2dfb61805bcb56de8aad3557bbca01a6e4087a5c7feb2cdfb6",
+    "backend/validation/requalification_cases.py": "d3e0781bdbe35ccea232af2ea999ebfe364c484689bc4ba069e6965cf4641577",
+    "scripts/requalify_strategy.py": "42a717da502eb6e38d6f74d12e914d2a64e32d59307b2931cd167934bfc8dbc1",
+    "scripts/validate_requalification.py": "a59b6ab4a7817c20d766704140fff91b5a82221c6c0d4af68e56768d1e71c1b3",
+    "scripts/run_local_research.py": "87af1bc808f4c9b336aded55873098ada966e96bb2fbdb65c3b64098f7c431d9",
+    "backend/tests/test_requalification.py": "f0a2b434678cf3db12ed36109c0fd1a5a55c60af2b5af8f89075d75e74337771",
+    "backend/tests/test_requalification_cli.py": "3e2d21d2b8e9adfc8abd71912e0bdf8c4928d7a857e4c7996825f0ed9ab628a7",
+    "backend/tests/test_requalification_evaluation.py": "f42885553f277571e154463bf2571464c4dad4d7dddf84ab1f51b913a163a1c7",
+    "artifacts/validation/backend-tests-20261030.log": "64e9e6794bbf517becb8e092fb4abaf56c1f2d294b7c95c288eb5fd243898816",
+    "artifacts/validation/research-run-20261030/manifest.json": "16e74f3ae059907fdc2673bbbadbbe45d5bbc80b3d2f8786eae4af6395ce3517",
+    "artifacts/validation/research-run-20261030/policy-requalification.json": "2b7f045412524003fc9a4d546482d54ec92569f9086bd594b77016c0995f0701",
+    "artifacts/validation/browser-acceptance-20261030.json": "e9fb361c16adead7add8b75dbe644e6ae486065fbd4c20f622061be32c543d30"
+  },
+  "local_runtime": {
+    "url": "http://127.0.0.1:8020",
+    "health": "ok",
+    "cloud_access_enabled": false,
+    "ui_served": true,
+    "normal_table_counts_unchanged": true,
+    "table_count": 14,
+    "normal_user_collections_empty": true,
+    "server_pid": 7152
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "isolated_generated_local_browser_and_api_checks",
+  "browser": "Codex in-app browser",
+  "url": "http://127.0.0.1:8021",
+  "analysis_id": "22feeabc-90ed-4184-944f-302d9966eb85",
+  "temporary_database": "/var/folders/sb/cz5ldr3d4rb8qw2c0p1czwc00000gn/T/csx-recovery-ui-61oypqxo/qa.db",
+  "cloud_access_enabled": false,
+  "checks": {
+    "all_14_recovery_numeric_fields_initially_blank": true,
+    "observation_and_outcome_choices_initially_unchecked": true,
+    "partial_start_delay_pair_rejected": true,
+    "unused_repair_role_delay_pairs_omitted": true,
+    "assessment_submitted_through_ui": true,
+    "persisted_job_succeeded": true,
+    "readable_goal_and_recovery_count_displayed": true,
+    "model_common_recovery_verified_displayed": true,
+    "model_absolute_deadline_verified_displayed": true,
+    "aws_unverified_notice_displayed": true,
+    "saved_api_export_matches_result": true,
+    "api_export_sha256_valid": true,
+    "download_controls_visible": true,
+    "browser_download_clicked": false,
+    "normal_workspace_empty": true
+  },
+  "normal_workspace_counts": {
+    "users": 0,
+    "inventories": 0,
+    "recovery_contracts": 0,
+    "analyses": 0,
+    "jobs": 0
+  },
+  "profile": {
+    "tick_seconds": 1.0,
+    "horizon_ticks": 4,
+    "operation_delays": {},
+    "observation_lag_ticks": 0,
+    "observation_fields": [
+      "keys"
+    ],
+    "initial_attacker_role_arns": [
+      "arn:aws:iam::123456789012:role/Production"
+    ],
+    "sessions_complete": true,
+    "assumptions_reference": "Generated local UI verification assumptions only; no AWS timing evidence",
+    "max_belief_states": 1000,
+    "recovery": {
+      "deadline_ticks": 4,
+      "sessions_valid_through_tick": 4,
+      "operation_delays": {
+        "backup:StartRestoreJob": {
+          "min_ticks": 0,
+          "max_ticks": 0
+        },
+        "backup:WaitForRestoreCompletion": {
+          "min_ticks": 1,
+          "max_ticks": 1
+        },
+        "application:Validate": {
+          "min_ticks": 0,
+          "max_ticks": 0
+        }
+      },
+      "observation_fields": [
+        "restore_jobs",
+        "application_validation"
+      ],
+      "restore_outcomes": [
+        "COMPLETED"
+      ],
+      "validation_outcomes": [
+        "passed"
+      ],
+      "assumptions_reference": "Generated local software check: one declared completed restore and passed validation, no live evidence"
+    }
+  },
+  "recovery_policy_node_count": 3,
+  "screenshot": "artifacts/validation/recovery-ui-20261011.png",
+  "screenshot_sha256": "ed9285daecab26ad695e1f2f972ae06695ff590e2102966f17bee7a496a57062",
+  "sources": {
+    "files": {
+      "backend/app/engine/__init__.py": "d3fdfa4c76df07ace48945a8961cfa1ce10125768dc6d9253f80267f44fa6e6d",
+      "backend/app/engine/analysis.py": "f85c39ccc120336305cd4ec2b4d992771c3cda5fb07cdc3d50aadc08b5115396",
+      "backend/app/engine/common_recovery.py": "67c2861c752ffb6787745b3f3c4e741520be4873c28889af016b3b236c13cfd3",
+      "backend/app/engine/containment.py": "36608b3236b8298aa71409f1f1a389b65ab118952a19278c741b47a990425812",
+      "backend/app/engine/hardening.py": "9ce041980d19140756520c6f0eced6d008a705aeddaea7b9c6af3c2284cc34f3",
+      "backend/app/engine/inventory.py": "cd1da37a613861811939881917d1697b6ebd5ff79b0dbaaeaf1b48165a140b50",
+      "backend/app/engine/policy.py": "31763dbc622dc4b935009081e1d54d87b7337005bbf8cef26efbca4144d85758",
+      "backend/app/engine/timed.py": "c7cd08e4fb3eca63119ae130db05f024c20a78a2aaaf8c026a0206d5bd68d2b4",
+      "backend/app/main.py": "96bf909f795cecfd7a21efdab5907be018a29d854dea57ab7ff001c7df7a9a9f",
+      "backend/app/schemas.py": "c7d75f0067168154f4b205c8c26e269f24bd9673733231d7c0444d316dd6306c",
+      "backend/app/worker.py": "26b17aa8baac5b044455ede3c68b0a32164ef50d31871453049e82142ab6aab5",
+      "backend/tests/test_application.py": "7b4c4be01d0582670851a4b5895945158fbe5fd47248b35a80d8e49f1a800079",
+      "backend/tests/test_engine.py": "a0791fe108e0f243efa443dd863e09f23d19d5747241abb42b1fa0d112385914",
+      "frontend/dist/assets/index-Bdt_XZEd.js": "5ac5defde9a24bfce67f2aa9881f9b39675117448745134d02e36360af908971",
+      "frontend/dist/assets/index-CpZI-4Kq.css": "61bb911288109d8ae95e7c6568ff2eb4c446767e2c9b52afc2f3a394bc82caea",
+      "frontend/dist/index.html": "f71ad6aef7d2aaad849fe1b67cbd178e2a696af52be5bc10756253f5de556eaf",
+      "frontend/src/Assessments.tsx": "3d81479811344b02a5c53e4de96d5a4b36eddb20e61a2a485fb9e4e76a472762",
+      "frontend/src/types.ts": "d7138a648ffed53bd548d300f9e1e4d219a448b64a56125fe20690ad2797b19e"
+    },
+    "combined_sha256": "bcd1e2926bfa909df06ec0f2e969206c14f3648b7f3256430c6bf679db38d812"
+  },
+  "claim_scope": "UI and saved generated model evidence only; no real inventory, actual restore, AWS conformance or production capacity verified",
+  "generated_at": "2026-10-11T11:46:02.708370+00:00",
+  "temporary_server_source_sha256": "96caf29485c2123c8eeae6b1f947488001d21bfb91861b405969d822e1794541",
+  "temporary_service_stopped": true,
+  "main_service_verified": {
+    "health": {
+      "status": "ok",
+      "version": "1.0.0",
+      "mode": "free_local"
+    },
+    "dashboard_http_status": 200,
+    "setup_required": true,
+    "recovery_schema_loaded": true
+  }
+}

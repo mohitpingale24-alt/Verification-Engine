@@ -1,0 +1,40 @@
+{
+  "status": "failed",
+  "project": "csx-qualification-b530d476",
+  "url": "http://127.0.0.1:18070",
+  "image": "cloudsentinel:qualification-20261107",
+  "scope": "Generated local Docker/PostgreSQL/network workload; not hosted or real-workload qualification",
+  "checks": {
+    "unauthenticated_denied": true,
+    "owner_setup": true,
+    "inventory_import": true,
+    "contract_persistence": true,
+    "reviewer_creation": true,
+    "reviewer_login": true,
+    "reviewer_read_only": true,
+    "queued_while_worker_stopped": false
+  },
+  "error_type": "RuntimeError",
+  "error": "queued_while_worker_stopped",
+  "source_manifest": {
+    "files": {
+      "Dockerfile": "5502fb44285de427c7b0f4ef41b267d120ddbf150a5057225e1919cae4f2ff39",
+      "backend/app/database.py": "aaf60a2416cc5f98de99760a087d1cb2bd7a51228a08ca47eabf29a43301ad63",
+      "backend/app/engine/__init__.py": "d3fdfa4c76df07ace48945a8961cfa1ce10125768dc6d9253f80267f44fa6e6d",
+      "backend/app/engine/analysis.py": "57863ed6b3d13d08b94fc482699d8a4582db771d0545d0bb0baac15b47204912",
+      "backend/app/engine/certificates.py": "ce9c0d1d0685d56543f8deec434afc2323e8a86e12c93cdabe24aa5733b11092",
+      "backend/app/engine/common_recovery.py": "4feb70bfe06aa5f5fd8b5a587d4c75b3798102fbb6ec4825850928a453426a26",
+      "backend/app/engine/containment.py": "a6aaf94f2a7257f59fb318519ab99f80fffcc51c57b5ab5761986fd14417b873",
+      "backend/app/engine/hardening.py": "9ce041980d19140756520c6f0eced6d008a705aeddaea7b9c6af3c2284cc34f3",
+      "backend/app/engine/inventory.py": "cd1da37a613861811939881917d1697b6ebd5ff79b0dbaaeaf1b48165a140b50",
+      "backend/app/engine/policy.py": "31763dbc622dc4b935009081e1d54d87b7337005bbf8cef26efbca4144d85758",
+      "backend/app/engine/timed.py": "256da1b498b38d0b0eaf71cdaa93ed7ed0269d6819cdeb542d767d657e794493",
+      "backend/app/main.py": "b99f8adb89fc883c899feb1f03a82f76adcb89422e6285cb41ec301b9d05c245",
+      "backend/app/worker.py": "50712a01bed194b36b8d27cc8e7f7d0cc91f8a0c158b65a2149fe056a0500b70",
+      "compose.yml": "5dcf1576ad0c265f5d57e96d63303dd531fefeaa8b8d2695c3a80d4c72872ebf",
+      "scripts/qualify_local_runtime.py": "29a670bb783da2289f27b50b12b957e38942b44e01dc4f444ff09e72c93b7717"
+    },
+    "combined_sha256": "e0d195d2e361bc63a4d2773ea70e27a581cb6eb48047085d0f51a7f751483f67"
+  },
+  "kept_running_for_browser_acceptance": true
+}

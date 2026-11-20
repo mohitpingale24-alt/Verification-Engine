@@ -1,0 +1,41 @@
+PRISM
+=====
+
+Version: 4.11
+Date: Wed Nov 04 11:28:39 IST 2026
+Hostname: Mohits-MacBook-Air.local
+Memory limits: cudd=1g, java(heap)=4g
+Command line: prism synchronous_after.pexp objective.pctl -explicit
+
+Importing model from "synchronous_after.pexp"...
+
+Type:        MDP (from file header)
+Variables:   x
+Labels:      "safe" "goal"
+
+Parsing properties file "objective.pctl"...
+
+1 property:
+(1) A [ "safe" U "goal" ]
+
+---------------------------------------------------------------------
+
+Model checking: A [ "safe" U "goal" ]
+
+Building model (engine:explicit)...
+
+Time for model construction: 0.006 seconds.
+
+Type:        MDP
+States:      4 (1 initial)
+Transitions: 4
+Choices:     4
+Max/avg:     1/1.00
+Calculating predecessor relation for Markov decision process...  done (0.0 seconds)
+
+Property satisfied in 1 of 1 initial states.
+
+Time for model checking: 0.001 seconds.
+
+Result: true
+

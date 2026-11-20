@@ -1,0 +1,18 @@
+{
+  "milestone": "Section 13 schema-derived operation selectors",
+  "date": "2026-10-23",
+  "backend_focused_tests_passed": 3,
+  "frontend_tests_passed": 35,
+  "production_build": "passed",
+  "browser_visual_qa": false,
+  "live_service_restarted": false,
+  "aws_requests": false,
+  "workflow_gates_completed": 12,
+  "workflow_gates_total": 18,
+  "source_sha256": {
+    "frontend/src/capabilities.ts": "60b09ebd6b940c270f4807b6a5ffdb9f96492a0f7b7103504ba6062b436da5bc",
+    "frontend/src/Assessments.tsx": "074a27ced3ecb4c2f4c6e50147f45e455b84d68812840870a320ba0b7ba45d5c",
+    "frontend/tests/capabilities.test.mjs": "e7efc1ab58d1dd523948b400712c97da2a239147126758920d492df2fcaedd58",
+    "backend/tests/test_capabilities.py": "994807642683694a0ff5d223a06e5538bf97c5458fb85974adc0ef2e3d75e0f5"
+  }
+}

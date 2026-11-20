@@ -1,0 +1,9 @@
+distinct width 1: 24 pairs
+distinct width 2: 24 pairs
+distinct width 4: 24 pairs
+shared width 1: 24 pairs
+shared width 2: 24 pairs
+shared width 4: 24 pairs
+shared_held_roles width 1: 24 pairs
+shared_held_roles width 2: 24 pairs
+shared_held_roles width 4: 24 pairs

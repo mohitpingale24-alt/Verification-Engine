@@ -1,0 +1,1159 @@
+{
+  "schema_version": 1,
+  "property": "A [ \"safe\" U \"goal\" ]",
+  "cases": [
+    {
+      "scenario": {
+        "id": "synchronous_before",
+        "start_delay": [
+          0,
+          0
+        ],
+        "completion_delay": [
+          0,
+          0
+        ],
+        "validation_delay": [
+          0,
+          0
+        ],
+        "restore_outcomes": [
+          "COMPLETED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 1
+      },
+      "expected": false,
+      "incremental_original": null,
+      "cloud_inputs_sha256": "b8426285ac2c28f7206ec206b6eeda5a805c538db07d3058bf0d64455d1c3d4f"
+    },
+    {
+      "scenario": {
+        "id": "synchronous_at",
+        "start_delay": [
+          0,
+          0
+        ],
+        "completion_delay": [
+          0,
+          0
+        ],
+        "validation_delay": [
+          0,
+          0
+        ],
+        "restore_outcomes": [
+          "COMPLETED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 2
+      },
+      "expected": true,
+      "incremental_original": null,
+      "cloud_inputs_sha256": "d7f02ecc23191abeb0c66abf3394af5a8afa98eb7a2579b49a3518a22f738141"
+    },
+    {
+      "scenario": {
+        "id": "synchronous_after",
+        "start_delay": [
+          0,
+          0
+        ],
+        "completion_delay": [
+          0,
+          0
+        ],
+        "validation_delay": [
+          0,
+          0
+        ],
+        "restore_outcomes": [
+          "COMPLETED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 3
+      },
+      "expected": true,
+      "incremental_original": "synchronous_after",
+      "cloud_inputs_sha256": "e802b7dd47e25ec2636c95a5fcca1ca460eef8a7f1302a3fbc86d2fd3520c4b8"
+    },
+    {
+      "scenario": {
+        "id": "synchronous_restore_failure",
+        "start_delay": [
+          0,
+          0
+        ],
+        "completion_delay": [
+          0,
+          0
+        ],
+        "validation_delay": [
+          0,
+          0
+        ],
+        "restore_outcomes": [
+          "COMPLETED",
+          "FAILED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 3
+      },
+      "expected": false,
+      "incremental_original": "synchronous_after",
+      "cloud_inputs_sha256": "0dce3dcb74763b24c1553dbf55b82e4f208c0ef53b8cdca774a2f5fa0c97a718"
+    },
+    {
+      "scenario": {
+        "id": "synchronous_restore_abort",
+        "start_delay": [
+          0,
+          0
+        ],
+        "completion_delay": [
+          0,
+          0
+        ],
+        "validation_delay": [
+          0,
+          0
+        ],
+        "restore_outcomes": [
+          "COMPLETED",
+          "ABORTED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 3
+      },
+      "expected": false,
+      "incremental_original": "synchronous_after",
+      "cloud_inputs_sha256": "c264f6b4176ff01821db8109a2c753a2c466d96cbfc13d3c5ffaeb4026d181d9"
+    },
+    {
+      "scenario": {
+        "id": "synchronous_validation_failure",
+        "start_delay": [
+          0,
+          0
+        ],
+        "completion_delay": [
+          0,
+          0
+        ],
+        "validation_delay": [
+          0,
+          0
+        ],
+        "restore_outcomes": [
+          "COMPLETED"
+        ],
+        "validation_outcomes": [
+          "passed",
+          "failed"
+        ],
+        "deadline": 3
+      },
+      "expected": false,
+      "incremental_original": "synchronous_after",
+      "cloud_inputs_sha256": "fec64e0369e7c7addb9a803b3d14b724f1f829c416845bcc1064b7ab42c3e7c4"
+    },
+    {
+      "scenario": {
+        "id": "synchronous_failure_only",
+        "start_delay": [
+          0,
+          0
+        ],
+        "completion_delay": [
+          0,
+          0
+        ],
+        "validation_delay": [
+          0,
+          0
+        ],
+        "restore_outcomes": [
+          "FAILED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 3
+      },
+      "expected": false,
+      "incremental_original": "synchronous_after",
+      "cloud_inputs_sha256": "88aa182567820adb157342fb9c276968ca883bee785801d844ed836bfe661a07"
+    },
+    {
+      "scenario": {
+        "id": "narrow_before",
+        "start_delay": [
+          0,
+          1
+        ],
+        "completion_delay": [
+          0,
+          1
+        ],
+        "validation_delay": [
+          0,
+          1
+        ],
+        "restore_outcomes": [
+          "COMPLETED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 2
+      },
+      "expected": false,
+      "incremental_original": null,
+      "cloud_inputs_sha256": "c0e3abf9558ac100dda3bd50f47de8fdfa1db2eb28fa9f375e339f6e3ec4f2e6"
+    },
+    {
+      "scenario": {
+        "id": "narrow_at",
+        "start_delay": [
+          0,
+          1
+        ],
+        "completion_delay": [
+          0,
+          1
+        ],
+        "validation_delay": [
+          0,
+          1
+        ],
+        "restore_outcomes": [
+          "COMPLETED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 3
+      },
+      "expected": true,
+      "incremental_original": null,
+      "cloud_inputs_sha256": "b84d0baa1b8707d6ef60636508ddb856a112acb4573ea01d24b051098e891395"
+    },
+    {
+      "scenario": {
+        "id": "narrow_after",
+        "start_delay": [
+          0,
+          1
+        ],
+        "completion_delay": [
+          0,
+          1
+        ],
+        "validation_delay": [
+          0,
+          1
+        ],
+        "restore_outcomes": [
+          "COMPLETED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 4
+      },
+      "expected": true,
+      "incremental_original": "narrow_after",
+      "cloud_inputs_sha256": "7b7ba670170f59ce08d7978a0ecdc95ec570db79b3dc9fa1aa7d1d3504c05a8f"
+    },
+    {
+      "scenario": {
+        "id": "narrow_restore_failure",
+        "start_delay": [
+          0,
+          1
+        ],
+        "completion_delay": [
+          0,
+          1
+        ],
+        "validation_delay": [
+          0,
+          1
+        ],
+        "restore_outcomes": [
+          "COMPLETED",
+          "FAILED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 4
+      },
+      "expected": false,
+      "incremental_original": "narrow_after",
+      "cloud_inputs_sha256": "39728ef9d87ac0b6ef6a899e24e46944010dc167228f976d2e0f3b3ec4d78806"
+    },
+    {
+      "scenario": {
+        "id": "narrow_restore_abort",
+        "start_delay": [
+          0,
+          1
+        ],
+        "completion_delay": [
+          0,
+          1
+        ],
+        "validation_delay": [
+          0,
+          1
+        ],
+        "restore_outcomes": [
+          "COMPLETED",
+          "ABORTED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 4
+      },
+      "expected": false,
+      "incremental_original": "narrow_after",
+      "cloud_inputs_sha256": "52b9243fcd6090e5cf22daefecfb71bc346096a199307c5152a1ceda53bc8ffb"
+    },
+    {
+      "scenario": {
+        "id": "narrow_validation_failure",
+        "start_delay": [
+          0,
+          1
+        ],
+        "completion_delay": [
+          0,
+          1
+        ],
+        "validation_delay": [
+          0,
+          1
+        ],
+        "restore_outcomes": [
+          "COMPLETED"
+        ],
+        "validation_outcomes": [
+          "passed",
+          "failed"
+        ],
+        "deadline": 4
+      },
+      "expected": false,
+      "incremental_original": "narrow_after",
+      "cloud_inputs_sha256": "e7a2932c83f94234e9be2d9f576e8e0c6935653cb6a094662f9738f3b86e5fc1"
+    },
+    {
+      "scenario": {
+        "id": "narrow_failure_only",
+        "start_delay": [
+          0,
+          1
+        ],
+        "completion_delay": [
+          0,
+          1
+        ],
+        "validation_delay": [
+          0,
+          1
+        ],
+        "restore_outcomes": [
+          "FAILED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 4
+      },
+      "expected": false,
+      "incremental_original": "narrow_after",
+      "cloud_inputs_sha256": "6a7451bef74b410e496b05611a7bb0c9b45bc6bc90b74b6b620847cfd302ab6e"
+    },
+    {
+      "scenario": {
+        "id": "delayed_start_before",
+        "start_delay": [
+          1,
+          3
+        ],
+        "completion_delay": [
+          0,
+          2
+        ],
+        "validation_delay": [
+          1,
+          2
+        ],
+        "restore_outcomes": [
+          "COMPLETED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 6
+      },
+      "expected": false,
+      "incremental_original": null,
+      "cloud_inputs_sha256": "d18cfa48e6897f0fed86703f4731f3503c66a5d939db497923d53688bd6fd5aa"
+    },
+    {
+      "scenario": {
+        "id": "delayed_start_at",
+        "start_delay": [
+          1,
+          3
+        ],
+        "completion_delay": [
+          0,
+          2
+        ],
+        "validation_delay": [
+          1,
+          2
+        ],
+        "restore_outcomes": [
+          "COMPLETED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 7
+      },
+      "expected": true,
+      "incremental_original": null,
+      "cloud_inputs_sha256": "493eedd4a2e3c23fa50a61174dbb0f6c5a9c09d06a4c1d0983d0ff86ec2d7f36"
+    },
+    {
+      "scenario": {
+        "id": "delayed_start_after",
+        "start_delay": [
+          1,
+          3
+        ],
+        "completion_delay": [
+          0,
+          2
+        ],
+        "validation_delay": [
+          1,
+          2
+        ],
+        "restore_outcomes": [
+          "COMPLETED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 8
+      },
+      "expected": true,
+      "incremental_original": "delayed_start_after",
+      "cloud_inputs_sha256": "fe6d7bf4174abc2386c8afabf40ffb6468fd20b9f63b69aec78991e5da406089"
+    },
+    {
+      "scenario": {
+        "id": "delayed_start_restore_failure",
+        "start_delay": [
+          1,
+          3
+        ],
+        "completion_delay": [
+          0,
+          2
+        ],
+        "validation_delay": [
+          1,
+          2
+        ],
+        "restore_outcomes": [
+          "COMPLETED",
+          "FAILED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 8
+      },
+      "expected": false,
+      "incremental_original": "delayed_start_after",
+      "cloud_inputs_sha256": "275bbc92571763a1c5db004f0ae23082c76802982ec17bbe635aac5cb6b69977"
+    },
+    {
+      "scenario": {
+        "id": "delayed_start_restore_abort",
+        "start_delay": [
+          1,
+          3
+        ],
+        "completion_delay": [
+          0,
+          2
+        ],
+        "validation_delay": [
+          1,
+          2
+        ],
+        "restore_outcomes": [
+          "COMPLETED",
+          "ABORTED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 8
+      },
+      "expected": false,
+      "incremental_original": "delayed_start_after",
+      "cloud_inputs_sha256": "cac129714825cfe6785d4aaabaff12bad2816314e64e824b945c90478be6cca9"
+    },
+    {
+      "scenario": {
+        "id": "delayed_start_validation_failure",
+        "start_delay": [
+          1,
+          3
+        ],
+        "completion_delay": [
+          0,
+          2
+        ],
+        "validation_delay": [
+          1,
+          2
+        ],
+        "restore_outcomes": [
+          "COMPLETED"
+        ],
+        "validation_outcomes": [
+          "passed",
+          "failed"
+        ],
+        "deadline": 8
+      },
+      "expected": false,
+      "incremental_original": "delayed_start_after",
+      "cloud_inputs_sha256": "cdb337612497127b761f578b576047b00d58dd93561ddcf9bddefd2ddde78f42"
+    },
+    {
+      "scenario": {
+        "id": "delayed_start_failure_only",
+        "start_delay": [
+          1,
+          3
+        ],
+        "completion_delay": [
+          0,
+          2
+        ],
+        "validation_delay": [
+          1,
+          2
+        ],
+        "restore_outcomes": [
+          "FAILED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 8
+      },
+      "expected": false,
+      "incremental_original": "delayed_start_after",
+      "cloud_inputs_sha256": "a35c1563858790f63c553149c7dfd3f0a3de6da7b1b89cc5b387b114ae8eb563"
+    },
+    {
+      "scenario": {
+        "id": "delayed_completion_before",
+        "start_delay": [
+          0,
+          0
+        ],
+        "completion_delay": [
+          1,
+          4
+        ],
+        "validation_delay": [
+          0,
+          1
+        ],
+        "restore_outcomes": [
+          "COMPLETED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 4
+      },
+      "expected": false,
+      "incremental_original": null,
+      "cloud_inputs_sha256": "f56cfcd46b584340c3f827b687e7a731cdbd3bf54e519a63404a634f25ff826b"
+    },
+    {
+      "scenario": {
+        "id": "delayed_completion_at",
+        "start_delay": [
+          0,
+          0
+        ],
+        "completion_delay": [
+          1,
+          4
+        ],
+        "validation_delay": [
+          0,
+          1
+        ],
+        "restore_outcomes": [
+          "COMPLETED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 5
+      },
+      "expected": true,
+      "incremental_original": null,
+      "cloud_inputs_sha256": "3a64f9c43d46e30e415a49fc784ad1bde5e8faee4afb732745a8b7109b85e2f1"
+    },
+    {
+      "scenario": {
+        "id": "delayed_completion_after",
+        "start_delay": [
+          0,
+          0
+        ],
+        "completion_delay": [
+          1,
+          4
+        ],
+        "validation_delay": [
+          0,
+          1
+        ],
+        "restore_outcomes": [
+          "COMPLETED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 6
+      },
+      "expected": true,
+      "incremental_original": "delayed_completion_after",
+      "cloud_inputs_sha256": "d06f4426a9a06c3ecd4f941ffce41d16bfbff2d5ba9b6d9f6faebe23d3e9afa4"
+    },
+    {
+      "scenario": {
+        "id": "delayed_completion_restore_failure",
+        "start_delay": [
+          0,
+          0
+        ],
+        "completion_delay": [
+          1,
+          4
+        ],
+        "validation_delay": [
+          0,
+          1
+        ],
+        "restore_outcomes": [
+          "COMPLETED",
+          "FAILED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 6
+      },
+      "expected": false,
+      "incremental_original": "delayed_completion_after",
+      "cloud_inputs_sha256": "3d0f43cc9d3787bf77ad82e6468d25ce1308327f6db9d467125e5fb432ac16df"
+    },
+    {
+      "scenario": {
+        "id": "delayed_completion_restore_abort",
+        "start_delay": [
+          0,
+          0
+        ],
+        "completion_delay": [
+          1,
+          4
+        ],
+        "validation_delay": [
+          0,
+          1
+        ],
+        "restore_outcomes": [
+          "COMPLETED",
+          "ABORTED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 6
+      },
+      "expected": false,
+      "incremental_original": "delayed_completion_after",
+      "cloud_inputs_sha256": "55e50511ffb4de8b1cee36245b5789ca1e59cf47832bff3347af25c54e7975d4"
+    },
+    {
+      "scenario": {
+        "id": "delayed_completion_validation_failure",
+        "start_delay": [
+          0,
+          0
+        ],
+        "completion_delay": [
+          1,
+          4
+        ],
+        "validation_delay": [
+          0,
+          1
+        ],
+        "restore_outcomes": [
+          "COMPLETED"
+        ],
+        "validation_outcomes": [
+          "passed",
+          "failed"
+        ],
+        "deadline": 6
+      },
+      "expected": false,
+      "incremental_original": "delayed_completion_after",
+      "cloud_inputs_sha256": "1766479c7e4560e47b22836d9a4009fd64bfd728b3137916380489a947d7a8af"
+    },
+    {
+      "scenario": {
+        "id": "delayed_completion_failure_only",
+        "start_delay": [
+          0,
+          0
+        ],
+        "completion_delay": [
+          1,
+          4
+        ],
+        "validation_delay": [
+          0,
+          1
+        ],
+        "restore_outcomes": [
+          "FAILED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 6
+      },
+      "expected": false,
+      "incremental_original": "delayed_completion_after",
+      "cloud_inputs_sha256": "e55cacb8ad55ac77ad2dc003468808b6f6c3552980eb51ceef6a41f90337281b"
+    },
+    {
+      "scenario": {
+        "id": "delayed_validation_before",
+        "start_delay": [
+          0,
+          1
+        ],
+        "completion_delay": [
+          0,
+          1
+        ],
+        "validation_delay": [
+          2,
+          4
+        ],
+        "restore_outcomes": [
+          "COMPLETED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 5
+      },
+      "expected": false,
+      "incremental_original": null,
+      "cloud_inputs_sha256": "76debb97bda15615d294f7411055cd6ef9ef49f72185eed31ebf822d2e9b82d6"
+    },
+    {
+      "scenario": {
+        "id": "delayed_validation_at",
+        "start_delay": [
+          0,
+          1
+        ],
+        "completion_delay": [
+          0,
+          1
+        ],
+        "validation_delay": [
+          2,
+          4
+        ],
+        "restore_outcomes": [
+          "COMPLETED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 6
+      },
+      "expected": true,
+      "incremental_original": null,
+      "cloud_inputs_sha256": "9e642b3786c5d5ddeeb5333e882f4e9ecb3b03ddc6f56fb8a6863927aa687055"
+    },
+    {
+      "scenario": {
+        "id": "delayed_validation_after",
+        "start_delay": [
+          0,
+          1
+        ],
+        "completion_delay": [
+          0,
+          1
+        ],
+        "validation_delay": [
+          2,
+          4
+        ],
+        "restore_outcomes": [
+          "COMPLETED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 7
+      },
+      "expected": true,
+      "incremental_original": "delayed_validation_after",
+      "cloud_inputs_sha256": "661f0ca53e9a0c11e0b73f70f6a3e15c7b466f1ac762eed126aae37a5dd5e95e"
+    },
+    {
+      "scenario": {
+        "id": "delayed_validation_restore_failure",
+        "start_delay": [
+          0,
+          1
+        ],
+        "completion_delay": [
+          0,
+          1
+        ],
+        "validation_delay": [
+          2,
+          4
+        ],
+        "restore_outcomes": [
+          "COMPLETED",
+          "FAILED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 7
+      },
+      "expected": false,
+      "incremental_original": "delayed_validation_after",
+      "cloud_inputs_sha256": "2838c5337242507cb87b055693964d75ecb5a6b5ac04ea2378c7dc29dadc1125"
+    },
+    {
+      "scenario": {
+        "id": "delayed_validation_restore_abort",
+        "start_delay": [
+          0,
+          1
+        ],
+        "completion_delay": [
+          0,
+          1
+        ],
+        "validation_delay": [
+          2,
+          4
+        ],
+        "restore_outcomes": [
+          "COMPLETED",
+          "ABORTED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 7
+      },
+      "expected": false,
+      "incremental_original": "delayed_validation_after",
+      "cloud_inputs_sha256": "022236090dcc1562e841b64a9d5b95bd3aadb9bc497302a2f0d50e0332a0d51a"
+    },
+    {
+      "scenario": {
+        "id": "delayed_validation_validation_failure",
+        "start_delay": [
+          0,
+          1
+        ],
+        "completion_delay": [
+          0,
+          1
+        ],
+        "validation_delay": [
+          2,
+          4
+        ],
+        "restore_outcomes": [
+          "COMPLETED"
+        ],
+        "validation_outcomes": [
+          "passed",
+          "failed"
+        ],
+        "deadline": 7
+      },
+      "expected": false,
+      "incremental_original": "delayed_validation_after",
+      "cloud_inputs_sha256": "aab69694f9d35d5bbb5663dea9be552e0d609b02c2c547a2fd6af929cba66861"
+    },
+    {
+      "scenario": {
+        "id": "delayed_validation_failure_only",
+        "start_delay": [
+          0,
+          1
+        ],
+        "completion_delay": [
+          0,
+          1
+        ],
+        "validation_delay": [
+          2,
+          4
+        ],
+        "restore_outcomes": [
+          "FAILED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 7
+      },
+      "expected": false,
+      "incremental_original": "delayed_validation_after",
+      "cloud_inputs_sha256": "4150c3e4242670d60a38e6846cbe0d920b4cb96bee5a331ad4ff5dd6dbb529cd"
+    },
+    {
+      "scenario": {
+        "id": "widest_before",
+        "start_delay": [
+          0,
+          4
+        ],
+        "completion_delay": [
+          0,
+          4
+        ],
+        "validation_delay": [
+          0,
+          4
+        ],
+        "restore_outcomes": [
+          "COMPLETED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 11
+      },
+      "expected": false,
+      "incremental_original": null,
+      "cloud_inputs_sha256": "dbc9a5180fcb0a0aa320270361cd78f19844d514e81adb766c81660c1f67c937"
+    },
+    {
+      "scenario": {
+        "id": "widest_at",
+        "start_delay": [
+          0,
+          4
+        ],
+        "completion_delay": [
+          0,
+          4
+        ],
+        "validation_delay": [
+          0,
+          4
+        ],
+        "restore_outcomes": [
+          "COMPLETED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 12
+      },
+      "expected": true,
+      "incremental_original": null,
+      "cloud_inputs_sha256": "ffaecd728a84df445f93301e15644d121f01acf18f638f3a2a3595913b2d66ad"
+    },
+    {
+      "scenario": {
+        "id": "widest_after",
+        "start_delay": [
+          0,
+          4
+        ],
+        "completion_delay": [
+          0,
+          4
+        ],
+        "validation_delay": [
+          0,
+          4
+        ],
+        "restore_outcomes": [
+          "COMPLETED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 13
+      },
+      "expected": true,
+      "incremental_original": "widest_after",
+      "cloud_inputs_sha256": "63d61f9f2360d61a334253c5b660c9fdd450cebe132523404010c999027126ed"
+    },
+    {
+      "scenario": {
+        "id": "widest_restore_failure",
+        "start_delay": [
+          0,
+          4
+        ],
+        "completion_delay": [
+          0,
+          4
+        ],
+        "validation_delay": [
+          0,
+          4
+        ],
+        "restore_outcomes": [
+          "COMPLETED",
+          "FAILED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 13
+      },
+      "expected": false,
+      "incremental_original": "widest_after",
+      "cloud_inputs_sha256": "759c3137b05cd1d5e28e0edb49634a0bad071f5187d11e8a97d168df0f6aeb76"
+    },
+    {
+      "scenario": {
+        "id": "widest_restore_abort",
+        "start_delay": [
+          0,
+          4
+        ],
+        "completion_delay": [
+          0,
+          4
+        ],
+        "validation_delay": [
+          0,
+          4
+        ],
+        "restore_outcomes": [
+          "COMPLETED",
+          "ABORTED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 13
+      },
+      "expected": false,
+      "incremental_original": "widest_after",
+      "cloud_inputs_sha256": "1fc5054788f02551ea9e39ab2f00246ff4f4bf0092219350eac8c9912deaf846"
+    },
+    {
+      "scenario": {
+        "id": "widest_validation_failure",
+        "start_delay": [
+          0,
+          4
+        ],
+        "completion_delay": [
+          0,
+          4
+        ],
+        "validation_delay": [
+          0,
+          4
+        ],
+        "restore_outcomes": [
+          "COMPLETED"
+        ],
+        "validation_outcomes": [
+          "passed",
+          "failed"
+        ],
+        "deadline": 13
+      },
+      "expected": false,
+      "incremental_original": "widest_after",
+      "cloud_inputs_sha256": "20237f73b1998fed35a2a7227735a517b65c6d969915a2bd280402af63f3ac01"
+    },
+    {
+      "scenario": {
+        "id": "widest_failure_only",
+        "start_delay": [
+          0,
+          4
+        ],
+        "completion_delay": [
+          0,
+          4
+        ],
+        "validation_delay": [
+          0,
+          4
+        ],
+        "restore_outcomes": [
+          "FAILED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 13
+      },
+      "expected": false,
+      "incremental_original": "widest_after",
+      "cloud_inputs_sha256": "78868414dc79121958bf39e579231046faaffa64f96d8d26bed2e2bf935f1db6"
+    }
+  ],
+  "case_sha256": "6c73c91d5af20732295ba08a922a290adea42dbfed984fd07660c51654f63611"
+}

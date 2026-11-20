@@ -1,0 +1,37 @@
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial persistent application schema.
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Retain independently checked evidence freshness and drift reviews.
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Persist explicit evidence sources and durable local review schedules.
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, Add explicit read-only reviewer accounts; preserve existing writer access.
+INFO  [alembic.runtime.migration] Running upgrade 0004 -> 0005, Composite keyset indexes for bounded workspace browsing.
+{
+  "analyses": {
+    "reachable_rows": 1001,
+    "equal": true,
+    "variants": {
+      "summary_projection": {
+        "median_seconds": 0.0034302080021006986,
+        "median_peak_python_bytes": 135429
+      },
+      "eager_input_control": {
+        "median_seconds": 0.01241012500031502,
+        "median_peak_python_bytes": 19782215
+      }
+    }
+  },
+  "jobs": {
+    "reachable_rows": 1001,
+    "equal": true,
+    "variants": {
+      "summary_projection": {
+        "median_seconds": 0.003497416000755038,
+        "median_peak_python_bytes": 165428
+      },
+      "eager_input_control": {
+        "median_seconds": 0.006081249997805571,
+        "median_peak_python_bytes": 6640265
+      }
+    }
+  }
+}

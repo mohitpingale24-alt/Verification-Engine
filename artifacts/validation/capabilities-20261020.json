@@ -1,0 +1,112 @@
+{
+  "milestone": "Section 13 shared capabilities, analysis bounds slice",
+  "api_parity_tests_passed": 1,
+  "existing_frontend_tests_passed": 30,
+  "production_build": "passed",
+  "browser_visual_check": false,
+  "runtime": {
+    "checked_at": "2026-10-20T12:25:08.742334+00:00",
+    "pid": 12088,
+    "health": {
+      "status": "ok",
+      "version": "1.0.0",
+      "mode": "free_aws_metadata",
+      "cloud_access_enabled": true,
+      "cloud_cost_policy": {
+        "id": "documented_free_metadata_v1",
+        "checked_on": "2026-10-11",
+        "allowed_services": [
+          "iam",
+          "sts"
+        ],
+        "blocked_services": [
+          "ec2",
+          "backup",
+          "kms"
+        ],
+        "allowed_operations": {
+          "iam": [
+            "GetInstanceProfile",
+            "GetPolicy",
+            "GetPolicyVersion",
+            "GetRole",
+            "GetRolePolicy",
+            "ListAttachedRolePolicies",
+            "ListRolePolicies",
+            "ListRoles"
+          ],
+          "sts": [
+            "AssumeRole",
+            "GetCallerIdentity"
+          ]
+        },
+        "references": {
+          "iam": {
+            "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+            "checked_on": "2026-10-11"
+          },
+          "sts": {
+            "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+            "checked_on": "2026-10-11"
+          }
+        },
+        "supported_partitions": [
+          "aws"
+        ],
+        "credential_sources": [
+          "environment",
+          "shared static credentials",
+          "static profile credentials",
+          "explicit existing STS role"
+        ],
+        "endpoint_scope": "Configured endpoint overrides are ignored; only commercial AWS HTTPS endpoints are permitted.",
+        "direct_api_cost_scope": "Only these documented-free IAM and STS API requests are permitted. Existing AWS resources, separately configured logging and other account activity can still generate charges. EC2, Backup and KMS collection is blocked because zero-cost requests were not established; free-tier credits and request allowances are not used as a guarantee."
+      }
+    },
+    "session": {
+      "authenticated": false,
+      "setup_required": true
+    },
+    "normal_workspace_counts_before": {
+      "users": 0,
+      "inventories": 0,
+      "recovery_contracts": 0,
+      "analyses": 0,
+      "jobs": 0,
+      "evidence_reviews": 0,
+      "evidence_sources": 0,
+      "evidence_submissions": 0,
+      "evidence_monitors": 0,
+      "evidence_monitor_runs": 0
+    },
+    "normal_workspace_counts_after": {
+      "users": 0,
+      "inventories": 0,
+      "recovery_contracts": 0,
+      "analyses": 0,
+      "jobs": 0,
+      "evidence_reviews": 0,
+      "evidence_sources": 0,
+      "evidence_submissions": 0,
+      "evidence_monitors": 0,
+      "evidence_monitor_runs": 0
+    },
+    "dashboard_assets_match_http": true,
+    "application_source_sha256": {
+      "backend/app/main.py": "459736158ac12fdaeb84926757ffff4bd8af568f7869f8bccc250844caeed459",
+      "backend/app/database.py": "db5397a4387cd143b453c982fc3c00fb302cb3d7a7f9347e5cb4b24d4c2b77ed",
+      "backend/app/evidence_monitoring.py": "042ad71b99221f8d11ca10a0267a3171be2ae5e9c738248ede2ca539b86c5252",
+      "backend/app/job_admission.py": "2937dcd34d0797fec97a275d3239f5fff87421edb7f8b55fbcadd9e9050515b7"
+    },
+    "aws_calls": 0,
+    "paid_services_used": false,
+    "browser_check_performed": false
+  },
+  "source_sha256": {
+    "backend/app/capabilities.py": "a7607aa0c921f5ce0d2a616f0946bcbb8a99b3bb31c92d46fb6ef5a436e923a9",
+    "backend/app/main.py": "459736158ac12fdaeb84926757ffff4bd8af568f7869f8bccc250844caeed459",
+    "frontend/src/Assessments.tsx": "99aeb42063fec72ad41f47f51ea26a09551daa1bbb6f1d217b994bd340239191",
+    "backend/tests/test_capabilities.py": "b874ab52a8c0eb508b526730a72aefb663b75a8c4bab945ed5405fb0680cd3f2",
+    "workflow.md": "83429c0ee978f74927db700aa5f575e4107cbd5274919bc3bfb53b46acfb575b"
+  }
+}

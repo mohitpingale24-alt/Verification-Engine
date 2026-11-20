@@ -1,0 +1,59 @@
+name: cloudsentinel
+x-app: &app
+  build: .
+  image: cloudsentinel:local
+  init: true
+  restart: unless-stopped
+  environment: &environment
+    CSX_ENV: production
+    CSX_SECRET: ${CSX_SECRET:?Set a random secret of at least 32 characters}
+    CSX_DATABASE_URL: postgresql+psycopg://sentinel:${POSTGRES_PASSWORD:?Set a database password}@database:5432/cloudsentinel
+    CSX_EMBEDDED_WORKER: "false"
+    CSX_CLOUD_ACCESS_ENABLED: ${CSX_CLOUD_ACCESS_ENABLED:-false}
+    CSX_ALLOWED_ORIGINS: ${CSX_ALLOWED_ORIGINS:-http://localhost:8020,http://127.0.0.1:8020}
+    CSX_SECURE_COOKIES: ${CSX_SECURE_COOKIES:-false}
+  volumes:
+    - application-data:/data
+  depends_on:
+    migrate:
+      condition: service_completed_successfully
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
+services:
+  database:
+    image: postgres:17-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: cloudsentinel
+      POSTGRES_USER: sentinel
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a database password}
+    volumes:
+      - database-data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U sentinel -d cloudsentinel"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  migrate:
+    <<: *app
+    restart: "no"
+    command: [python, -m, alembic, upgrade, head]
+    healthcheck:
+      disable: true
+    depends_on:
+      database:
+        condition: service_healthy
+  api:
+    <<: *app
+    ports:
+      - "127.0.0.1:8020:8020"
+  worker:
+    <<: *app
+    command: [python, -m, backend.app.worker]
+    healthcheck:
+      disable: true
+volumes:
+  database-data:
+  application-data:

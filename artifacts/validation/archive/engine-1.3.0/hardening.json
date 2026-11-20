@@ -1,0 +1,2549 @@
+{
+  "generated_at": "2026-10-11T11:42:16.813937+00:00",
+  "engine_version": "1.3.0",
+  "sources": {
+    "files": {
+      "backend/app/engine/__init__.py": "d3fdfa4c76df07ace48945a8961cfa1ce10125768dc6d9253f80267f44fa6e6d",
+      "backend/app/engine/analysis.py": "f85c39ccc120336305cd4ec2b4d992771c3cda5fb07cdc3d50aadc08b5115396",
+      "backend/app/engine/common_recovery.py": "67c2861c752ffb6787745b3f3c4e741520be4873c28889af016b3b236c13cfd3",
+      "backend/app/engine/containment.py": "36608b3236b8298aa71409f1f1a389b65ab118952a19278c741b47a990425812",
+      "backend/app/engine/hardening.py": "9ce041980d19140756520c6f0eced6d008a705aeddaea7b9c6af3c2284cc34f3",
+      "backend/app/engine/inventory.py": "cd1da37a613861811939881917d1697b6ebd5ff79b0dbaaeaf1b48165a140b50",
+      "backend/app/engine/policy.py": "31763dbc622dc4b935009081e1d54d87b7337005bbf8cef26efbca4144d85758",
+      "backend/app/engine/timed.py": "c7cd08e4fb3eca63119ae130db05f024c20a78a2aaaf8c026a0206d5bd68d2b4",
+      "backend/tests/test_engine.py": "a0791fe108e0f243efa443dd863e09f23d19d5747241abb42b1fa0d112385914",
+      "backend/tests/test_hardening_validation.py": "2427bc14e2c4b08ab3c0236a5686c28ebaba2774141759e6c0d1cef4509099dc",
+      "backend/validation/hardening.py": "4826197122b118f1fbb8b592c6b797cd8fd62fe307d827cea85ddb397c80b760",
+      "backend/validation/reporting.py": "38840dd3e42845db32c89c25de8c97711cf048cd43a0ce23c7d43efc5034fb1e",
+      "scripts/validate_hardening.py": "088c32154e04c67fb249a33658f39e9c69d8b98e3f2f4b0d27fd955b283c6c6a"
+    },
+    "combined_sha256": "a05c4fd4fb58a60f8439aeaabd5465aaa03d162c78963dd12eadf9fba4717a0c"
+  },
+  "evidence_kind": "generated_local_model_tests",
+  "aws_calls": 0,
+  "application_database_writes": 0,
+  "cases": [
+    {
+      "name": "removable-lock-costs-2-8",
+      "input_sha256": "2eaf9d08abc0c4551e49bf4424f35fb614480d88e5a63c37531fa21f44b65fb5",
+      "inputs": {
+        "snapshot": {
+          "account_id": "123456789012",
+          "regions": [
+            "us-east-1"
+          ],
+          "collected_at": "2026-10-11T00:00:00Z",
+          "source": "import",
+          "resources": [
+            {
+              "id": "arn:aws:ec2:us-east-1:123456789012:volume/vol-001",
+              "type": "ebs_volume",
+              "account_id": "123456789012",
+              "region": "us-east-1",
+              "properties": {
+                "state": "available"
+              }
+            },
+            {
+              "id": "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+              "type": "kms_key",
+              "account_id": "123456789012",
+              "region": "us-east-1",
+              "properties": {
+                "state": "Enabled",
+                "key_id": "11111111-2222-3333-4444-555555555555",
+                "key_spec": "SYMMETRIC_DEFAULT",
+                "multi_region": false,
+                "Origin": "AWS_KMS",
+                "key_policy_complete": true,
+                "grants_complete": true,
+                "grants": [],
+                "key_policy": {
+                  "Version": "2012-10-17",
+                  "Statement": [
+                    {
+                      "Effect": "Allow",
+                      "Action": "kms:*",
+                      "Resource": "*",
+                      "Principal": {
+                        "AWS": "arn:aws:iam::123456789012:root"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery",
+              "type": "backup_vault",
+              "account_id": "123456789012",
+              "region": "us-east-1",
+              "properties": {
+                "locked": true,
+                "lock_date": "2026-10-20T00:00:00Z",
+                "lock_mode": "compliance_grace",
+                "access_policy_complete": true
+              }
+            },
+            {
+              "id": "recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+              "type": "recovery_point",
+              "account_id": "123456789012",
+              "region": "us-east-1",
+              "properties": {
+                "arn": "arn:aws:ec2:us-east-1:123456789012:snapshot/snap-001",
+                "resource_type": "EBS",
+                "status": "COMPLETED",
+                "created_at": "2026-10-10T23:30:00Z",
+                "encrypted": true,
+                "restore_metadata": {
+                  "availabilityZone": "us-east-1a",
+                  "volumeType": "gp3"
+                }
+              }
+            }
+          ],
+          "principals": [
+            {
+              "arn": "arn:aws:iam::123456789012:role/Production",
+              "account_id": "123456789012",
+              "identity_policies": [
+                {
+                  "Version": "2012-10-17",
+                  "Statement": [
+                    {
+                      "Effect": "Allow",
+                      "Action": [
+                        "backup:DeleteRecoveryPoint",
+                        "backup:DeleteBackupVaultLockConfiguration"
+                      ],
+                      "Resource": "*"
+                    }
+                  ]
+                }
+              ],
+              "trust_policy": {
+                "Version": "2012-10-17",
+                "Statement": []
+              },
+              "session_policies": [],
+              "coverage": {
+                "identity_policies_complete": true,
+                "boundary_complete": true,
+                "trust_complete": true,
+                "session_policies": "absent",
+                "scp": "absent",
+                "rcp": "absent"
+              }
+            },
+            {
+              "arn": "arn:aws:iam::123456789012:role/Recovery",
+              "account_id": "123456789012",
+              "identity_policies": [
+                {
+                  "Version": "2012-10-17",
+                  "Statement": [
+                    {
+                      "Effect": "Allow",
+                      "Action": [
+                        "backup:StartRestoreJob",
+                        "iam:PassRole",
+                        "kms:EnableKey",
+                        "kms:CancelKeyDeletion"
+                      ],
+                      "Resource": "*"
+                    }
+                  ]
+                }
+              ],
+              "trust_policy": {
+                "Version": "2012-10-17",
+                "Statement": []
+              },
+              "session_policies": [],
+              "coverage": {
+                "identity_policies_complete": true,
+                "boundary_complete": true,
+                "trust_complete": true,
+                "session_policies": "absent",
+                "scp": "absent",
+                "rcp": "absent"
+              }
+            },
+            {
+              "arn": "arn:aws:iam::123456789012:role/BackupRestore",
+              "account_id": "123456789012",
+              "identity_policies": [
+                {
+                  "Version": "2012-10-17",
+                  "Statement": [
+                    {
+                      "Effect": "Allow",
+                      "Action": [
+                        "ec2:CreateVolume",
+                        "kms:Decrypt"
+                      ],
+                      "Resource": "*"
+                    }
+                  ]
+                }
+              ],
+              "trust_policy": {
+                "Statement": [
+                  {
+                    "Effect": "Allow",
+                    "Action": "sts:AssumeRole",
+                    "Principal": {
+                      "Service": "backup.amazonaws.com"
+                    }
+                  }
+                ]
+              },
+              "session_policies": [],
+              "coverage": {
+                "identity_policies_complete": true,
+                "boundary_complete": true,
+                "trust_complete": true,
+                "session_policies": "absent",
+                "scp": "absent",
+                "rcp": "absent"
+              }
+            }
+          ],
+          "relationships": [
+            {
+              "source": "recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+              "target": "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+              "kind": "encrypted_by"
+            },
+            {
+              "source": "recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+              "target": "arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery",
+              "kind": "stored_in"
+            },
+            {
+              "source": "arn:aws:ec2:us-east-1:123456789012:volume/vol-001",
+              "target": "recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+              "kind": "backed_up_by"
+            }
+          ],
+          "gaps": []
+        },
+        "contract": {
+          "name": "Volume recovery",
+          "workload_id": "arn:aws:ec2:us-east-1:123456789012:volume/vol-001",
+          "compromised_principal_arn": "arn:aws:iam::123456789012:role/Production",
+          "recovery_principal_arn": "arn:aws:iam::123456789012:role/Recovery",
+          "backup_ids": [
+            "recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001"
+          ],
+          "required_key_ids": [],
+          "rpo_minutes": 60,
+          "incident_at": "2026-10-11T00:00:00Z",
+          "destination": {
+            "account_id": "123456789012",
+            "region": "us-east-1",
+            "network_available": true,
+            "provisioning_available": true,
+            "compatible": true,
+            "restore_role_arn": "arn:aws:iam::123456789012:role/BackupRestore"
+          },
+          "validation": {
+            "description": "Mount volume and verify application checksum",
+            "evidence_status": "declared",
+            "required_actions": [
+              {
+                "principal_arn": "arn:aws:iam::123456789012:role/BackupRestore",
+                "action": "ec2:CreateVolume",
+                "resource_arn": "*"
+              }
+            ]
+          },
+          "required_operations": [
+            {
+              "principal_arn": "arn:aws:iam::123456789012:role/Recovery",
+              "action": "kms:EnableKey",
+              "resource_arn": "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555"
+            }
+          ]
+        },
+        "bounds": {
+          "attack_depth": 2,
+          "recovery_depth": 8,
+          "max_states": 20000,
+          "timeout_seconds": 10
+        },
+        "controls": [
+          "protect-backup:recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+          "preserve-vault-lock:arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery"
+        ],
+        "weights": {
+          "protect-backup:recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001": 2,
+          "preserve-vault-lock:arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery": 8
+        }
+      },
+      "enumeration_complete": true,
+      "optimality_complete": true,
+      "semantics_complete": true,
+      "subsets": [
+        {
+          "controls": [],
+          "cost": 0,
+          "status": "violation"
+        },
+        {
+          "controls": [
+            "protect-backup:recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001"
+          ],
+          "cost": 2,
+          "status": "holds_within_bounds"
+        },
+        {
+          "controls": [
+            "preserve-vault-lock:arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery"
+          ],
+          "cost": 8,
+          "status": "holds_within_bounds"
+        },
+        {
+          "controls": [
+            "preserve-vault-lock:arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery",
+            "protect-backup:recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001"
+          ],
+          "cost": 10,
+          "status": "holds_within_bounds"
+        }
+      ],
+      "feasible_subsets": 3,
+      "unknown_subsets": 0,
+      "reference_minimum_cost": 2,
+      "best_known_feasible_cost": 2,
+      "optimizer_cost": 2.0,
+      "optimizer_status": "verified_candidate",
+      "optimizer_selected": [
+        "protect-backup:recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001"
+      ],
+      "agreement": true,
+      "elapsed_seconds": 0.06073162499887985,
+      "scope": "Independent exhaustive subset/cost enumeration; shared candidate, boundary and Mode A semantics"
+    },
+    {
+      "name": "removable-lock-costs-8-2",
+      "input_sha256": "0ec79a08c3d3fc1397f50d7d4b359c35a946aaedcb80eb74c7453c40d3acafae",
+      "inputs": {
+        "snapshot": {
+          "account_id": "123456789012",
+          "regions": [
+            "us-east-1"
+          ],
+          "collected_at": "2026-10-11T00:00:00Z",
+          "source": "import",
+          "resources": [
+            {
+              "id": "arn:aws:ec2:us-east-1:123456789012:volume/vol-001",
+              "type": "ebs_volume",
+              "account_id": "123456789012",
+              "region": "us-east-1",
+              "properties": {
+                "state": "available"
+              }
+            },
+            {
+              "id": "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+              "type": "kms_key",
+              "account_id": "123456789012",
+              "region": "us-east-1",
+              "properties": {
+                "state": "Enabled",
+                "key_id": "11111111-2222-3333-4444-555555555555",
+                "key_spec": "SYMMETRIC_DEFAULT",
+                "multi_region": false,
+                "Origin": "AWS_KMS",
+                "key_policy_complete": true,
+                "grants_complete": true,
+                "grants": [],
+                "key_policy": {
+                  "Version": "2012-10-17",
+                  "Statement": [
+                    {
+                      "Effect": "Allow",
+                      "Action": "kms:*",
+                      "Resource": "*",
+                      "Principal": {
+                        "AWS": "arn:aws:iam::123456789012:root"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery",
+              "type": "backup_vault",
+              "account_id": "123456789012",
+              "region": "us-east-1",
+              "properties": {
+                "locked": true,
+                "lock_date": "2026-10-20T00:00:00Z",
+                "lock_mode": "compliance_grace",
+                "access_policy_complete": true
+              }
+            },
+            {
+              "id": "recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+              "type": "recovery_point",
+              "account_id": "123456789012",
+              "region": "us-east-1",
+              "properties": {
+                "arn": "arn:aws:ec2:us-east-1:123456789012:snapshot/snap-001",
+                "resource_type": "EBS",
+                "status": "COMPLETED",
+                "created_at": "2026-10-10T23:30:00Z",
+                "encrypted": true,
+                "restore_metadata": {
+                  "availabilityZone": "us-east-1a",
+                  "volumeType": "gp3"
+                }
+              }
+            }
+          ],
+          "principals": [
+            {
+              "arn": "arn:aws:iam::123456789012:role/Production",
+              "account_id": "123456789012",
+              "identity_policies": [
+                {
+                  "Version": "2012-10-17",
+                  "Statement": [
+                    {
+                      "Effect": "Allow",
+                      "Action": [
+                        "backup:DeleteRecoveryPoint",
+                        "backup:DeleteBackupVaultLockConfiguration"
+                      ],
+                      "Resource": "*"
+                    }
+                  ]
+                }
+              ],
+              "trust_policy": {
+                "Version": "2012-10-17",
+                "Statement": []
+              },
+              "session_policies": [],
+              "coverage": {
+                "identity_policies_complete": true,
+                "boundary_complete": true,
+                "trust_complete": true,
+                "session_policies": "absent",
+                "scp": "absent",
+                "rcp": "absent"
+              }
+            },
+            {
+              "arn": "arn:aws:iam::123456789012:role/Recovery",
+              "account_id": "123456789012",
+              "identity_policies": [
+                {
+                  "Version": "2012-10-17",
+                  "Statement": [
+                    {
+                      "Effect": "Allow",
+                      "Action": [
+                        "backup:StartRestoreJob",
+                        "iam:PassRole",
+                        "kms:EnableKey",
+                        "kms:CancelKeyDeletion"
+                      ],
+                      "Resource": "*"
+                    }
+                  ]
+                }
+              ],
+              "trust_policy": {
+                "Version": "2012-10-17",
+                "Statement": []
+              },
+              "session_policies": [],
+              "coverage": {
+                "identity_policies_complete": true,
+                "boundary_complete": true,
+                "trust_complete": true,
+                "session_policies": "absent",
+                "scp": "absent",
+                "rcp": "absent"
+              }
+            },
+            {
+              "arn": "arn:aws:iam::123456789012:role/BackupRestore",
+              "account_id": "123456789012",
+              "identity_policies": [
+                {
+                  "Version": "2012-10-17",
+                  "Statement": [
+                    {
+                      "Effect": "Allow",
+                      "Action": [
+                        "ec2:CreateVolume",
+                        "kms:Decrypt"
+                      ],
+                      "Resource": "*"
+                    }
+                  ]
+                }
+              ],
+              "trust_policy": {
+                "Statement": [
+                  {
+                    "Effect": "Allow",
+                    "Action": "sts:AssumeRole",
+                    "Principal": {
+                      "Service": "backup.amazonaws.com"
+                    }
+                  }
+                ]
+              },
+              "session_policies": [],
+              "coverage": {
+                "identity_policies_complete": true,
+                "boundary_complete": true,
+                "trust_complete": true,
+                "session_policies": "absent",
+                "scp": "absent",
+                "rcp": "absent"
+              }
+            }
+          ],
+          "relationships": [
+            {
+              "source": "recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+              "target": "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+              "kind": "encrypted_by"
+            },
+            {
+              "source": "recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+              "target": "arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery",
+              "kind": "stored_in"
+            },
+            {
+              "source": "arn:aws:ec2:us-east-1:123456789012:volume/vol-001",
+              "target": "recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+              "kind": "backed_up_by"
+            }
+          ],
+          "gaps": []
+        },
+        "contract": {
+          "name": "Volume recovery",
+          "workload_id": "arn:aws:ec2:us-east-1:123456789012:volume/vol-001",
+          "compromised_principal_arn": "arn:aws:iam::123456789012:role/Production",
+          "recovery_principal_arn": "arn:aws:iam::123456789012:role/Recovery",
+          "backup_ids": [
+            "recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001"
+          ],
+          "required_key_ids": [],
+          "rpo_minutes": 60,
+          "incident_at": "2026-10-11T00:00:00Z",
+          "destination": {
+            "account_id": "123456789012",
+            "region": "us-east-1",
+            "network_available": true,
+            "provisioning_available": true,
+            "compatible": true,
+            "restore_role_arn": "arn:aws:iam::123456789012:role/BackupRestore"
+          },
+          "validation": {
+            "description": "Mount volume and verify application checksum",
+            "evidence_status": "declared",
+            "required_actions": [
+              {
+                "principal_arn": "arn:aws:iam::123456789012:role/BackupRestore",
+                "action": "ec2:CreateVolume",
+                "resource_arn": "*"
+              }
+            ]
+          },
+          "required_operations": [
+            {
+              "principal_arn": "arn:aws:iam::123456789012:role/Recovery",
+              "action": "kms:EnableKey",
+              "resource_arn": "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555"
+            }
+          ]
+        },
+        "bounds": {
+          "attack_depth": 2,
+          "recovery_depth": 8,
+          "max_states": 20000,
+          "timeout_seconds": 10
+        },
+        "controls": [
+          "protect-backup:recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+          "preserve-vault-lock:arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery"
+        ],
+        "weights": {
+          "protect-backup:recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001": 8,
+          "preserve-vault-lock:arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery": 2
+        }
+      },
+      "enumeration_complete": true,
+      "optimality_complete": true,
+      "semantics_complete": true,
+      "subsets": [
+        {
+          "controls": [],
+          "cost": 0,
+          "status": "violation"
+        },
+        {
+          "controls": [
+            "protect-backup:recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001"
+          ],
+          "cost": 8,
+          "status": "holds_within_bounds"
+        },
+        {
+          "controls": [
+            "preserve-vault-lock:arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery"
+          ],
+          "cost": 2,
+          "status": "holds_within_bounds"
+        },
+        {
+          "controls": [
+            "preserve-vault-lock:arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery",
+            "protect-backup:recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001"
+          ],
+          "cost": 10,
+          "status": "holds_within_bounds"
+        }
+      ],
+      "feasible_subsets": 3,
+      "unknown_subsets": 0,
+      "reference_minimum_cost": 2,
+      "best_known_feasible_cost": 2,
+      "optimizer_cost": 2.0,
+      "optimizer_status": "verified_candidate",
+      "optimizer_selected": [
+        "preserve-vault-lock:arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery"
+      ],
+      "agreement": true,
+      "elapsed_seconds": 0.03849183299826109,
+      "scope": "Independent exhaustive subset/cost enumeration; shared candidate, boundary and Mode A semantics"
+    },
+    {
+      "name": "removable-lock-costs-3-3",
+      "input_sha256": "1140f37dd73ba0e78c83509232f69799a8b064ccd6c0625ea2040db9d8942400",
+      "inputs": {
+        "snapshot": {
+          "account_id": "123456789012",
+          "regions": [
+            "us-east-1"
+          ],
+          "collected_at": "2026-10-11T00:00:00Z",
+          "source": "import",
+          "resources": [
+            {
+              "id": "arn:aws:ec2:us-east-1:123456789012:volume/vol-001",
+              "type": "ebs_volume",
+              "account_id": "123456789012",
+              "region": "us-east-1",
+              "properties": {
+                "state": "available"
+              }
+            },
+            {
+              "id": "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+              "type": "kms_key",
+              "account_id": "123456789012",
+              "region": "us-east-1",
+              "properties": {
+                "state": "Enabled",
+                "key_id": "11111111-2222-3333-4444-555555555555",
+                "key_spec": "SYMMETRIC_DEFAULT",
+                "multi_region": false,
+                "Origin": "AWS_KMS",
+                "key_policy_complete": true,
+                "grants_complete": true,
+                "grants": [],
+                "key_policy": {
+                  "Version": "2012-10-17",
+                  "Statement": [
+                    {
+                      "Effect": "Allow",
+                      "Action": "kms:*",
+                      "Resource": "*",
+                      "Principal": {
+                        "AWS": "arn:aws:iam::123456789012:root"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery",
+              "type": "backup_vault",
+              "account_id": "123456789012",
+              "region": "us-east-1",
+              "properties": {
+                "locked": true,
+                "lock_date": "2026-10-20T00:00:00Z",
+                "lock_mode": "compliance_grace",
+                "access_policy_complete": true
+              }
+            },
+            {
+              "id": "recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+              "type": "recovery_point",
+              "account_id": "123456789012",
+              "region": "us-east-1",
+              "properties": {
+                "arn": "arn:aws:ec2:us-east-1:123456789012:snapshot/snap-001",
+                "resource_type": "EBS",
+                "status": "COMPLETED",
+                "created_at": "2026-10-10T23:30:00Z",
+                "encrypted": true,
+                "restore_metadata": {
+                  "availabilityZone": "us-east-1a",
+                  "volumeType": "gp3"
+                }
+              }
+            }
+          ],
+          "principals": [
+            {
+              "arn": "arn:aws:iam::123456789012:role/Production",
+              "account_id": "123456789012",
+              "identity_policies": [
+                {
+                  "Version": "2012-10-17",
+                  "Statement": [
+                    {
+                      "Effect": "Allow",
+                      "Action": [
+                        "backup:DeleteRecoveryPoint",
+                        "backup:DeleteBackupVaultLockConfiguration"
+                      ],
+                      "Resource": "*"
+                    }
+                  ]
+                }
+              ],
+              "trust_policy": {
+                "Version": "2012-10-17",
+                "Statement": []
+              },
+              "session_policies": [],
+              "coverage": {
+                "identity_policies_complete": true,
+                "boundary_complete": true,
+                "trust_complete": true,
+                "session_policies": "absent",
+                "scp": "absent",
+                "rcp": "absent"
+              }
+            },
+            {
+              "arn": "arn:aws:iam::123456789012:role/Recovery",
+              "account_id": "123456789012",
+              "identity_policies": [
+                {
+                  "Version": "2012-10-17",
+                  "Statement": [
+                    {
+                      "Effect": "Allow",
+                      "Action": [
+                        "backup:StartRestoreJob",
+                        "iam:PassRole",
+                        "kms:EnableKey",
+                        "kms:CancelKeyDeletion"
+                      ],
+                      "Resource": "*"
+                    }
+                  ]
+                }
+              ],
+              "trust_policy": {
+                "Version": "2012-10-17",
+                "Statement": []
+              },
+              "session_policies": [],
+              "coverage": {
+                "identity_policies_complete": true,
+                "boundary_complete": true,
+                "trust_complete": true,
+                "session_policies": "absent",
+                "scp": "absent",
+                "rcp": "absent"
+              }
+            },
+            {
+              "arn": "arn:aws:iam::123456789012:role/BackupRestore",
+              "account_id": "123456789012",
+              "identity_policies": [
+                {
+                  "Version": "2012-10-17",
+                  "Statement": [
+                    {
+                      "Effect": "Allow",
+                      "Action": [
+                        "ec2:CreateVolume",
+                        "kms:Decrypt"
+                      ],
+                      "Resource": "*"
+                    }
+                  ]
+                }
+              ],
+              "trust_policy": {
+                "Statement": [
+                  {
+                    "Effect": "Allow",
+                    "Action": "sts:AssumeRole",
+                    "Principal": {
+                      "Service": "backup.amazonaws.com"
+                    }
+                  }
+                ]
+              },
+              "session_policies": [],
+              "coverage": {
+                "identity_policies_complete": true,
+                "boundary_complete": true,
+                "trust_complete": true,
+                "session_policies": "absent",
+                "scp": "absent",
+                "rcp": "absent"
+              }
+            }
+          ],
+          "relationships": [
+            {
+              "source": "recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+              "target": "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+              "kind": "encrypted_by"
+            },
+            {
+              "source": "recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+              "target": "arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery",
+              "kind": "stored_in"
+            },
+            {
+              "source": "arn:aws:ec2:us-east-1:123456789012:volume/vol-001",
+              "target": "recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+              "kind": "backed_up_by"
+            }
+          ],
+          "gaps": []
+        },
+        "contract": {
+          "name": "Volume recovery",
+          "workload_id": "arn:aws:ec2:us-east-1:123456789012:volume/vol-001",
+          "compromised_principal_arn": "arn:aws:iam::123456789012:role/Production",
+          "recovery_principal_arn": "arn:aws:iam::123456789012:role/Recovery",
+          "backup_ids": [
+            "recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001"
+          ],
+          "required_key_ids": [],
+          "rpo_minutes": 60,
+          "incident_at": "2026-10-11T00:00:00Z",
+          "destination": {
+            "account_id": "123456789012",
+            "region": "us-east-1",
+            "network_available": true,
+            "provisioning_available": true,
+            "compatible": true,
+            "restore_role_arn": "arn:aws:iam::123456789012:role/BackupRestore"
+          },
+          "validation": {
+            "description": "Mount volume and verify application checksum",
+            "evidence_status": "declared",
+            "required_actions": [
+              {
+                "principal_arn": "arn:aws:iam::123456789012:role/BackupRestore",
+                "action": "ec2:CreateVolume",
+                "resource_arn": "*"
+              }
+            ]
+          },
+          "required_operations": [
+            {
+              "principal_arn": "arn:aws:iam::123456789012:role/Recovery",
+              "action": "kms:EnableKey",
+              "resource_arn": "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555"
+            }
+          ]
+        },
+        "bounds": {
+          "attack_depth": 2,
+          "recovery_depth": 8,
+          "max_states": 20000,
+          "timeout_seconds": 10
+        },
+        "controls": [
+          "protect-backup:recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+          "preserve-vault-lock:arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery"
+        ],
+        "weights": {
+          "protect-backup:recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001": 3,
+          "preserve-vault-lock:arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery": 3
+        }
+      },
+      "enumeration_complete": true,
+      "optimality_complete": true,
+      "semantics_complete": true,
+      "subsets": [
+        {
+          "controls": [],
+          "cost": 0,
+          "status": "violation"
+        },
+        {
+          "controls": [
+            "protect-backup:recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001"
+          ],
+          "cost": 3,
+          "status": "holds_within_bounds"
+        },
+        {
+          "controls": [
+            "preserve-vault-lock:arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery"
+          ],
+          "cost": 3,
+          "status": "holds_within_bounds"
+        },
+        {
+          "controls": [
+            "preserve-vault-lock:arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery",
+            "protect-backup:recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001"
+          ],
+          "cost": 6,
+          "status": "holds_within_bounds"
+        }
+      ],
+      "feasible_subsets": 3,
+      "unknown_subsets": 0,
+      "reference_minimum_cost": 3,
+      "best_known_feasible_cost": 3,
+      "optimizer_cost": 3.0,
+      "optimizer_status": "verified_candidate",
+      "optimizer_selected": [
+        "protect-backup:recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001"
+      ],
+      "agreement": true,
+      "elapsed_seconds": 0.028935500002262415,
+      "scope": "Independent exhaustive subset/cost enumeration; shared candidate, boundary and Mode A semantics"
+    },
+    {
+      "name": "removable-lock-costs-0.5-1.25",
+      "input_sha256": "c8592d227713720cd4defe94669f69798963482e2bf42776784be131dcb2614f",
+      "inputs": {
+        "snapshot": {
+          "account_id": "123456789012",
+          "regions": [
+            "us-east-1"
+          ],
+          "collected_at": "2026-10-11T00:00:00Z",
+          "source": "import",
+          "resources": [
+            {
+              "id": "arn:aws:ec2:us-east-1:123456789012:volume/vol-001",
+              "type": "ebs_volume",
+              "account_id": "123456789012",
+              "region": "us-east-1",
+              "properties": {
+                "state": "available"
+              }
+            },
+            {
+              "id": "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+              "type": "kms_key",
+              "account_id": "123456789012",
+              "region": "us-east-1",
+              "properties": {
+                "state": "Enabled",
+                "key_id": "11111111-2222-3333-4444-555555555555",
+                "key_spec": "SYMMETRIC_DEFAULT",
+                "multi_region": false,
+                "Origin": "AWS_KMS",
+                "key_policy_complete": true,
+                "grants_complete": true,
+                "grants": [],
+                "key_policy": {
+                  "Version": "2012-10-17",
+                  "Statement": [
+                    {
+                      "Effect": "Allow",
+                      "Action": "kms:*",
+                      "Resource": "*",
+                      "Principal": {
+                        "AWS": "arn:aws:iam::123456789012:root"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery",
+              "type": "backup_vault",
+              "account_id": "123456789012",
+              "region": "us-east-1",
+              "properties": {
+                "locked": true,
+                "lock_date": "2026-10-20T00:00:00Z",
+                "lock_mode": "compliance_grace",
+                "access_policy_complete": true
+              }
+            },
+            {
+              "id": "recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+              "type": "recovery_point",
+              "account_id": "123456789012",
+              "region": "us-east-1",
+              "properties": {
+                "arn": "arn:aws:ec2:us-east-1:123456789012:snapshot/snap-001",
+                "resource_type": "EBS",
+                "status": "COMPLETED",
+                "created_at": "2026-10-10T23:30:00Z",
+                "encrypted": true,
+                "restore_metadata": {
+                  "availabilityZone": "us-east-1a",
+                  "volumeType": "gp3"
+                }
+              }
+            }
+          ],
+          "principals": [
+            {
+              "arn": "arn:aws:iam::123456789012:role/Production",
+              "account_id": "123456789012",
+              "identity_policies": [
+                {
+                  "Version": "2012-10-17",
+                  "Statement": [
+                    {
+                      "Effect": "Allow",
+                      "Action": [
+                        "backup:DeleteRecoveryPoint",
+                        "backup:DeleteBackupVaultLockConfiguration"
+                      ],
+                      "Resource": "*"
+                    }
+                  ]
+                }
+              ],
+              "trust_policy": {
+                "Version": "2012-10-17",
+                "Statement": []
+              },
+              "session_policies": [],
+              "coverage": {
+                "identity_policies_complete": true,
+                "boundary_complete": true,
+                "trust_complete": true,
+                "session_policies": "absent",
+                "scp": "absent",
+                "rcp": "absent"
+              }
+            },
+            {
+              "arn": "arn:aws:iam::123456789012:role/Recovery",
+              "account_id": "123456789012",
+              "identity_policies": [
+                {
+                  "Version": "2012-10-17",
+                  "Statement": [
+                    {
+                      "Effect": "Allow",
+                      "Action": [
+                        "backup:StartRestoreJob",
+                        "iam:PassRole",
+                        "kms:EnableKey",
+                        "kms:CancelKeyDeletion"
+                      ],
+                      "Resource": "*"
+                    }
+                  ]
+                }
+              ],
+              "trust_policy": {
+                "Version": "2012-10-17",
+                "Statement": []
+              },
+              "session_policies": [],
+              "coverage": {
+                "identity_policies_complete": true,
+                "boundary_complete": true,
+                "trust_complete": true,
+                "session_policies": "absent",
+                "scp": "absent",
+                "rcp": "absent"
+              }
+            },
+            {
+              "arn": "arn:aws:iam::123456789012:role/BackupRestore",
+              "account_id": "123456789012",
+              "identity_policies": [
+                {
+                  "Version": "2012-10-17",
+                  "Statement": [
+                    {
+                      "Effect": "Allow",
+                      "Action": [
+                        "ec2:CreateVolume",
+                        "kms:Decrypt"
+                      ],
+                      "Resource": "*"
+                    }
+                  ]
+                }
+              ],
+              "trust_policy": {
+                "Statement": [
+                  {
+                    "Effect": "Allow",
+                    "Action": "sts:AssumeRole",
+                    "Principal": {
+                      "Service": "backup.amazonaws.com"
+                    }
+                  }
+                ]
+              },
+              "session_policies": [],
+              "coverage": {
+                "identity_policies_complete": true,
+                "boundary_complete": true,
+                "trust_complete": true,
+                "session_policies": "absent",
+                "scp": "absent",
+                "rcp": "absent"
+              }
+            }
+          ],
+          "relationships": [
+            {
+              "source": "recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+              "target": "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+              "kind": "encrypted_by"
+            },
+            {
+              "source": "recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+              "target": "arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery",
+              "kind": "stored_in"
+            },
+            {
+              "source": "arn:aws:ec2:us-east-1:123456789012:volume/vol-001",
+              "target": "recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+              "kind": "backed_up_by"
+            }
+          ],
+          "gaps": []
+        },
+        "contract": {
+          "name": "Volume recovery",
+          "workload_id": "arn:aws:ec2:us-east-1:123456789012:volume/vol-001",
+          "compromised_principal_arn": "arn:aws:iam::123456789012:role/Production",
+          "recovery_principal_arn": "arn:aws:iam::123456789012:role/Recovery",
+          "backup_ids": [
+            "recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001"
+          ],
+          "required_key_ids": [],
+          "rpo_minutes": 60,
+          "incident_at": "2026-10-11T00:00:00Z",
+          "destination": {
+            "account_id": "123456789012",
+            "region": "us-east-1",
+            "network_available": true,
+            "provisioning_available": true,
+            "compatible": true,
+            "restore_role_arn": "arn:aws:iam::123456789012:role/BackupRestore"
+          },
+          "validation": {
+            "description": "Mount volume and verify application checksum",
+            "evidence_status": "declared",
+            "required_actions": [
+              {
+                "principal_arn": "arn:aws:iam::123456789012:role/BackupRestore",
+                "action": "ec2:CreateVolume",
+                "resource_arn": "*"
+              }
+            ]
+          },
+          "required_operations": [
+            {
+              "principal_arn": "arn:aws:iam::123456789012:role/Recovery",
+              "action": "kms:EnableKey",
+              "resource_arn": "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555"
+            }
+          ]
+        },
+        "bounds": {
+          "attack_depth": 2,
+          "recovery_depth": 8,
+          "max_states": 20000,
+          "timeout_seconds": 10
+        },
+        "controls": [
+          "protect-backup:recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+          "preserve-vault-lock:arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery"
+        ],
+        "weights": {
+          "protect-backup:recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001": 0.5,
+          "preserve-vault-lock:arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery": 1.25
+        }
+      },
+      "enumeration_complete": true,
+      "optimality_complete": true,
+      "semantics_complete": true,
+      "subsets": [
+        {
+          "controls": [],
+          "cost": 0,
+          "status": "violation"
+        },
+        {
+          "controls": [
+            "protect-backup:recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001"
+          ],
+          "cost": 0.5,
+          "status": "holds_within_bounds"
+        },
+        {
+          "controls": [
+            "preserve-vault-lock:arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery"
+          ],
+          "cost": 1.25,
+          "status": "holds_within_bounds"
+        },
+        {
+          "controls": [
+            "preserve-vault-lock:arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery",
+            "protect-backup:recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001"
+          ],
+          "cost": 1.75,
+          "status": "holds_within_bounds"
+        }
+      ],
+      "feasible_subsets": 3,
+      "unknown_subsets": 0,
+      "reference_minimum_cost": 0.5,
+      "best_known_feasible_cost": 0.5,
+      "optimizer_cost": 0.5,
+      "optimizer_status": "verified_candidate",
+      "optimizer_selected": [
+        "protect-backup:recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001"
+      ],
+      "agreement": true,
+      "elapsed_seconds": 0.014191458001732826,
+      "scope": "Independent exhaustive subset/cost enumeration; shared candidate, boundary and Mode A semantics"
+    },
+    {
+      "name": "two-independent-attacks-costs-1-2",
+      "input_sha256": "6c991236305c486cc55955d9db4057e30844a656bec4b15d62ad837e5fff3189",
+      "inputs": {
+        "snapshot": {
+          "account_id": "123456789012",
+          "regions": [
+            "us-east-1"
+          ],
+          "collected_at": "2026-10-11T00:00:00Z",
+          "source": "import",
+          "resources": [
+            {
+              "id": "arn:aws:ec2:us-east-1:123456789012:volume/vol-001",
+              "type": "ebs_volume",
+              "account_id": "123456789012",
+              "region": "us-east-1",
+              "properties": {
+                "state": "available"
+              }
+            },
+            {
+              "id": "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+              "type": "kms_key",
+              "account_id": "123456789012",
+              "region": "us-east-1",
+              "properties": {
+                "state": "Enabled",
+                "key_id": "11111111-2222-3333-4444-555555555555",
+                "key_spec": "SYMMETRIC_DEFAULT",
+                "multi_region": false,
+                "Origin": "AWS_KMS",
+                "key_policy_complete": true,
+                "grants_complete": true,
+                "grants": [],
+                "key_policy": {
+                  "Version": "2012-10-17",
+                  "Statement": [
+                    {
+                      "Effect": "Allow",
+                      "Action": "kms:*",
+                      "Resource": "*",
+                      "Principal": {
+                        "AWS": "arn:aws:iam::123456789012:root"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery",
+              "type": "backup_vault",
+              "account_id": "123456789012",
+              "region": "us-east-1",
+              "properties": {
+                "locked": false,
+                "lock_date": "2026-10-01T00:00:00Z",
+                "lock_mode": "none",
+                "access_policy_complete": true
+              }
+            },
+            {
+              "id": "recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+              "type": "recovery_point",
+              "account_id": "123456789012",
+              "region": "us-east-1",
+              "properties": {
+                "arn": "arn:aws:ec2:us-east-1:123456789012:snapshot/snap-001",
+                "resource_type": "EBS",
+                "status": "COMPLETED",
+                "created_at": "2026-10-10T23:30:00Z",
+                "encrypted": true,
+                "restore_metadata": {
+                  "availabilityZone": "us-east-1a",
+                  "volumeType": "gp3"
+                }
+              }
+            }
+          ],
+          "principals": [
+            {
+              "arn": "arn:aws:iam::123456789012:role/Production",
+              "account_id": "123456789012",
+              "identity_policies": [
+                {
+                  "Version": "2012-10-17",
+                  "Statement": [
+                    {
+                      "Effect": "Allow",
+                      "Action": [
+                        "kms:PutKeyPolicy",
+                        "backup:DeleteRecoveryPoint"
+                      ],
+                      "Resource": "*"
+                    }
+                  ]
+                }
+              ],
+              "trust_policy": {
+                "Version": "2012-10-17",
+                "Statement": []
+              },
+              "session_policies": [],
+              "coverage": {
+                "identity_policies_complete": true,
+                "boundary_complete": true,
+                "trust_complete": true,
+                "session_policies": "absent",
+                "scp": "absent",
+                "rcp": "absent"
+              }
+            },
+            {
+              "arn": "arn:aws:iam::123456789012:role/Recovery",
+              "account_id": "123456789012",
+              "identity_policies": [
+                {
+                  "Version": "2012-10-17",
+                  "Statement": [
+                    {
+                      "Effect": "Allow",
+                      "Action": [
+                        "backup:StartRestoreJob",
+                        "iam:PassRole",
+                        "kms:EnableKey",
+                        "kms:CancelKeyDeletion"
+                      ],
+                      "Resource": "*"
+                    }
+                  ]
+                }
+              ],
+              "trust_policy": {
+                "Version": "2012-10-17",
+                "Statement": []
+              },
+              "session_policies": [],
+              "coverage": {
+                "identity_policies_complete": true,
+                "boundary_complete": true,
+                "trust_complete": true,
+                "session_policies": "absent",
+                "scp": "absent",
+                "rcp": "absent"
+              }
+            },
+            {
+              "arn": "arn:aws:iam::123456789012:role/BackupRestore",
+              "account_id": "123456789012",
+              "identity_policies": [
+                {
+                  "Version": "2012-10-17",
+                  "Statement": [
+                    {
+                      "Effect": "Allow",
+                      "Action": [
+                        "ec2:CreateVolume",
+                        "kms:Decrypt"
+                      ],
+                      "Resource": "*"
+                    }
+                  ]
+                }
+              ],
+              "trust_policy": {
+                "Statement": [
+                  {
+                    "Effect": "Allow",
+                    "Action": "sts:AssumeRole",
+                    "Principal": {
+                      "Service": "backup.amazonaws.com"
+                    }
+                  }
+                ]
+              },
+              "session_policies": [],
+              "coverage": {
+                "identity_policies_complete": true,
+                "boundary_complete": true,
+                "trust_complete": true,
+                "session_policies": "absent",
+                "scp": "absent",
+                "rcp": "absent"
+              }
+            }
+          ],
+          "relationships": [
+            {
+              "source": "recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+              "target": "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+              "kind": "encrypted_by"
+            },
+            {
+              "source": "recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+              "target": "arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery",
+              "kind": "stored_in"
+            },
+            {
+              "source": "arn:aws:ec2:us-east-1:123456789012:volume/vol-001",
+              "target": "recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+              "kind": "backed_up_by"
+            }
+          ],
+          "gaps": []
+        },
+        "contract": {
+          "name": "Volume recovery",
+          "workload_id": "arn:aws:ec2:us-east-1:123456789012:volume/vol-001",
+          "compromised_principal_arn": "arn:aws:iam::123456789012:role/Production",
+          "recovery_principal_arn": "arn:aws:iam::123456789012:role/Recovery",
+          "backup_ids": [
+            "recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001"
+          ],
+          "required_key_ids": [],
+          "rpo_minutes": 60,
+          "incident_at": "2026-10-11T00:00:00Z",
+          "destination": {
+            "account_id": "123456789012",
+            "region": "us-east-1",
+            "network_available": true,
+            "provisioning_available": true,
+            "compatible": true,
+            "restore_role_arn": "arn:aws:iam::123456789012:role/BackupRestore"
+          },
+          "validation": {
+            "description": "Mount volume and verify application checksum",
+            "evidence_status": "declared",
+            "required_actions": [
+              {
+                "principal_arn": "arn:aws:iam::123456789012:role/BackupRestore",
+                "action": "ec2:CreateVolume",
+                "resource_arn": "*"
+              }
+            ]
+          },
+          "required_operations": [
+            {
+              "principal_arn": "arn:aws:iam::123456789012:role/Recovery",
+              "action": "kms:EnableKey",
+              "resource_arn": "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555"
+            }
+          ]
+        },
+        "bounds": {
+          "attack_depth": 2,
+          "recovery_depth": 8,
+          "max_states": 20000,
+          "timeout_seconds": 10
+        },
+        "controls": [
+          "protect-key:arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+          "protect-backup:recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+          "preserve-vault-lock:arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery"
+        ],
+        "weights": {
+          "protect-key:arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555": 1,
+          "protect-backup:recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001": 2,
+          "preserve-vault-lock:arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery": 0.25
+        }
+      },
+      "enumeration_complete": true,
+      "optimality_complete": true,
+      "semantics_complete": true,
+      "subsets": [
+        {
+          "controls": [],
+          "cost": 0,
+          "status": "violation"
+        },
+        {
+          "controls": [
+            "protect-key:arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555"
+          ],
+          "cost": 1,
+          "status": "violation"
+        },
+        {
+          "controls": [
+            "protect-backup:recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001"
+          ],
+          "cost": 2,
+          "status": "violation"
+        },
+        {
+          "controls": [
+            "preserve-vault-lock:arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery"
+          ],
+          "cost": 0.25,
+          "status": "violation"
+        },
+        {
+          "controls": [
+            "protect-backup:recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+            "protect-key:arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555"
+          ],
+          "cost": 3,
+          "status": "holds_within_bounds"
+        },
+        {
+          "controls": [
+            "preserve-vault-lock:arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery",
+            "protect-key:arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555"
+          ],
+          "cost": 1.25,
+          "status": "violation"
+        },
+        {
+          "controls": [
+            "preserve-vault-lock:arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery",
+            "protect-backup:recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001"
+          ],
+          "cost": 2.25,
+          "status": "violation"
+        },
+        {
+          "controls": [
+            "preserve-vault-lock:arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery",
+            "protect-backup:recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+            "protect-key:arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555"
+          ],
+          "cost": 3.25,
+          "status": "holds_within_bounds"
+        }
+      ],
+      "feasible_subsets": 2,
+      "unknown_subsets": 0,
+      "reference_minimum_cost": 3,
+      "best_known_feasible_cost": 3,
+      "optimizer_cost": 3.0,
+      "optimizer_status": "verified_candidate",
+      "optimizer_selected": [
+        "protect-backup:recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+        "protect-key:arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555"
+      ],
+      "agreement": true,
+      "elapsed_seconds": 0.014985833000537241,
+      "scope": "Independent exhaustive subset/cost enumeration; shared candidate, boundary and Mode A semantics"
+    },
+    {
+      "name": "two-independent-attacks-costs-8-0.5",
+      "input_sha256": "8a91447955af9e87748d1adbb62112148041fb34848ffabd4af484c6b2016faf",
+      "inputs": {
+        "snapshot": {
+          "account_id": "123456789012",
+          "regions": [
+            "us-east-1"
+          ],
+          "collected_at": "2026-10-11T00:00:00Z",
+          "source": "import",
+          "resources": [
+            {
+              "id": "arn:aws:ec2:us-east-1:123456789012:volume/vol-001",
+              "type": "ebs_volume",
+              "account_id": "123456789012",
+              "region": "us-east-1",
+              "properties": {
+                "state": "available"
+              }
+            },
+            {
+              "id": "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+              "type": "kms_key",
+              "account_id": "123456789012",
+              "region": "us-east-1",
+              "properties": {
+                "state": "Enabled",
+                "key_id": "11111111-2222-3333-4444-555555555555",
+                "key_spec": "SYMMETRIC_DEFAULT",
+                "multi_region": false,
+                "Origin": "AWS_KMS",
+                "key_policy_complete": true,
+                "grants_complete": true,
+                "grants": [],
+                "key_policy": {
+                  "Version": "2012-10-17",
+                  "Statement": [
+                    {
+                      "Effect": "Allow",
+                      "Action": "kms:*",
+                      "Resource": "*",
+                      "Principal": {
+                        "AWS": "arn:aws:iam::123456789012:root"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery",
+              "type": "backup_vault",
+              "account_id": "123456789012",
+              "region": "us-east-1",
+              "properties": {
+                "locked": false,
+                "lock_date": "2026-10-01T00:00:00Z",
+                "lock_mode": "none",
+                "access_policy_complete": true
+              }
+            },
+            {
+              "id": "recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+              "type": "recovery_point",
+              "account_id": "123456789012",
+              "region": "us-east-1",
+              "properties": {
+                "arn": "arn:aws:ec2:us-east-1:123456789012:snapshot/snap-001",
+                "resource_type": "EBS",
+                "status": "COMPLETED",
+                "created_at": "2026-10-10T23:30:00Z",
+                "encrypted": true,
+                "restore_metadata": {
+                  "availabilityZone": "us-east-1a",
+                  "volumeType": "gp3"
+                }
+              }
+            }
+          ],
+          "principals": [
+            {
+              "arn": "arn:aws:iam::123456789012:role/Production",
+              "account_id": "123456789012",
+              "identity_policies": [
+                {
+                  "Version": "2012-10-17",
+                  "Statement": [
+                    {
+                      "Effect": "Allow",
+                      "Action": [
+                        "kms:PutKeyPolicy",
+                        "backup:DeleteRecoveryPoint"
+                      ],
+                      "Resource": "*"
+                    }
+                  ]
+                }
+              ],
+              "trust_policy": {
+                "Version": "2012-10-17",
+                "Statement": []
+              },
+              "session_policies": [],
+              "coverage": {
+                "identity_policies_complete": true,
+                "boundary_complete": true,
+                "trust_complete": true,
+                "session_policies": "absent",
+                "scp": "absent",
+                "rcp": "absent"
+              }
+            },
+            {
+              "arn": "arn:aws:iam::123456789012:role/Recovery",
+              "account_id": "123456789012",
+              "identity_policies": [
+                {
+                  "Version": "2012-10-17",
+                  "Statement": [
+                    {
+                      "Effect": "Allow",
+                      "Action": [
+                        "backup:StartRestoreJob",
+                        "iam:PassRole",
+                        "kms:EnableKey",
+                        "kms:CancelKeyDeletion"
+                      ],
+                      "Resource": "*"
+                    }
+                  ]
+                }
+              ],
+              "trust_policy": {
+                "Version": "2012-10-17",
+                "Statement": []
+              },
+              "session_policies": [],
+              "coverage": {
+                "identity_policies_complete": true,
+                "boundary_complete": true,
+                "trust_complete": true,
+                "session_policies": "absent",
+                "scp": "absent",
+                "rcp": "absent"
+              }
+            },
+            {
+              "arn": "arn:aws:iam::123456789012:role/BackupRestore",
+              "account_id": "123456789012",
+              "identity_policies": [
+                {
+                  "Version": "2012-10-17",
+                  "Statement": [
+                    {
+                      "Effect": "Allow",
+                      "Action": [
+                        "ec2:CreateVolume",
+                        "kms:Decrypt"
+                      ],
+                      "Resource": "*"
+                    }
+                  ]
+                }
+              ],
+              "trust_policy": {
+                "Statement": [
+                  {
+                    "Effect": "Allow",
+                    "Action": "sts:AssumeRole",
+                    "Principal": {
+                      "Service": "backup.amazonaws.com"
+                    }
+                  }
+                ]
+              },
+              "session_policies": [],
+              "coverage": {
+                "identity_policies_complete": true,
+                "boundary_complete": true,
+                "trust_complete": true,
+                "session_policies": "absent",
+                "scp": "absent",
+                "rcp": "absent"
+              }
+            }
+          ],
+          "relationships": [
+            {
+              "source": "recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+              "target": "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+              "kind": "encrypted_by"
+            },
+            {
+              "source": "recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+              "target": "arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery",
+              "kind": "stored_in"
+            },
+            {
+              "source": "arn:aws:ec2:us-east-1:123456789012:volume/vol-001",
+              "target": "recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+              "kind": "backed_up_by"
+            }
+          ],
+          "gaps": []
+        },
+        "contract": {
+          "name": "Volume recovery",
+          "workload_id": "arn:aws:ec2:us-east-1:123456789012:volume/vol-001",
+          "compromised_principal_arn": "arn:aws:iam::123456789012:role/Production",
+          "recovery_principal_arn": "arn:aws:iam::123456789012:role/Recovery",
+          "backup_ids": [
+            "recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001"
+          ],
+          "required_key_ids": [],
+          "rpo_minutes": 60,
+          "incident_at": "2026-10-11T00:00:00Z",
+          "destination": {
+            "account_id": "123456789012",
+            "region": "us-east-1",
+            "network_available": true,
+            "provisioning_available": true,
+            "compatible": true,
+            "restore_role_arn": "arn:aws:iam::123456789012:role/BackupRestore"
+          },
+          "validation": {
+            "description": "Mount volume and verify application checksum",
+            "evidence_status": "declared",
+            "required_actions": [
+              {
+                "principal_arn": "arn:aws:iam::123456789012:role/BackupRestore",
+                "action": "ec2:CreateVolume",
+                "resource_arn": "*"
+              }
+            ]
+          },
+          "required_operations": [
+            {
+              "principal_arn": "arn:aws:iam::123456789012:role/Recovery",
+              "action": "kms:EnableKey",
+              "resource_arn": "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555"
+            }
+          ]
+        },
+        "bounds": {
+          "attack_depth": 2,
+          "recovery_depth": 8,
+          "max_states": 20000,
+          "timeout_seconds": 10
+        },
+        "controls": [
+          "protect-key:arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+          "protect-backup:recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+          "preserve-vault-lock:arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery"
+        ],
+        "weights": {
+          "protect-key:arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555": 8,
+          "protect-backup:recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001": 0.5,
+          "preserve-vault-lock:arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery": 0.25
+        }
+      },
+      "enumeration_complete": true,
+      "optimality_complete": true,
+      "semantics_complete": true,
+      "subsets": [
+        {
+          "controls": [],
+          "cost": 0,
+          "status": "violation"
+        },
+        {
+          "controls": [
+            "protect-key:arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555"
+          ],
+          "cost": 8,
+          "status": "violation"
+        },
+        {
+          "controls": [
+            "protect-backup:recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001"
+          ],
+          "cost": 0.5,
+          "status": "violation"
+        },
+        {
+          "controls": [
+            "preserve-vault-lock:arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery"
+          ],
+          "cost": 0.25,
+          "status": "violation"
+        },
+        {
+          "controls": [
+            "protect-backup:recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+            "protect-key:arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555"
+          ],
+          "cost": 8.5,
+          "status": "holds_within_bounds"
+        },
+        {
+          "controls": [
+            "preserve-vault-lock:arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery",
+            "protect-key:arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555"
+          ],
+          "cost": 8.25,
+          "status": "violation"
+        },
+        {
+          "controls": [
+            "preserve-vault-lock:arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery",
+            "protect-backup:recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001"
+          ],
+          "cost": 0.75,
+          "status": "violation"
+        },
+        {
+          "controls": [
+            "preserve-vault-lock:arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery",
+            "protect-backup:recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+            "protect-key:arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555"
+          ],
+          "cost": 8.75,
+          "status": "holds_within_bounds"
+        }
+      ],
+      "feasible_subsets": 2,
+      "unknown_subsets": 0,
+      "reference_minimum_cost": 8.5,
+      "best_known_feasible_cost": 8.5,
+      "optimizer_cost": 8.5,
+      "optimizer_status": "verified_candidate",
+      "optimizer_selected": [
+        "protect-backup:recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+        "protect-key:arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555"
+      ],
+      "agreement": true,
+      "elapsed_seconds": 0.012964792000275338,
+      "scope": "Independent exhaustive subset/cost enumeration; shared candidate, boundary and Mode A semantics"
+    },
+    {
+      "name": "required-delete-preserve-lock",
+      "input_sha256": "e65af3e6f3a4b20a109068cb6e2dd14e834785b0fb10b240fd0e47c510a60eff",
+      "inputs": {
+        "snapshot": {
+          "account_id": "123456789012",
+          "regions": [
+            "us-east-1"
+          ],
+          "collected_at": "2026-10-11T00:00:00Z",
+          "source": "import",
+          "resources": [
+            {
+              "id": "arn:aws:ec2:us-east-1:123456789012:volume/vol-001",
+              "type": "ebs_volume",
+              "account_id": "123456789012",
+              "region": "us-east-1",
+              "properties": {
+                "state": "available"
+              }
+            },
+            {
+              "id": "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+              "type": "kms_key",
+              "account_id": "123456789012",
+              "region": "us-east-1",
+              "properties": {
+                "state": "Enabled",
+                "key_id": "11111111-2222-3333-4444-555555555555",
+                "key_spec": "SYMMETRIC_DEFAULT",
+                "multi_region": false,
+                "Origin": "AWS_KMS",
+                "key_policy_complete": true,
+                "grants_complete": true,
+                "grants": [],
+                "key_policy": {
+                  "Version": "2012-10-17",
+                  "Statement": [
+                    {
+                      "Effect": "Allow",
+                      "Action": "kms:*",
+                      "Resource": "*",
+                      "Principal": {
+                        "AWS": "arn:aws:iam::123456789012:root"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery",
+              "type": "backup_vault",
+              "account_id": "123456789012",
+              "region": "us-east-1",
+              "properties": {
+                "locked": true,
+                "lock_date": "2026-10-20T00:00:00Z",
+                "lock_mode": "compliance_grace",
+                "access_policy_complete": true
+              }
+            },
+            {
+              "id": "recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+              "type": "recovery_point",
+              "account_id": "123456789012",
+              "region": "us-east-1",
+              "properties": {
+                "arn": "arn:aws:ec2:us-east-1:123456789012:snapshot/snap-001",
+                "resource_type": "EBS",
+                "status": "COMPLETED",
+                "created_at": "2026-10-10T23:30:00Z",
+                "encrypted": true,
+                "restore_metadata": {
+                  "availabilityZone": "us-east-1a",
+                  "volumeType": "gp3"
+                }
+              }
+            }
+          ],
+          "principals": [
+            {
+              "arn": "arn:aws:iam::123456789012:role/Production",
+              "account_id": "123456789012",
+              "identity_policies": [
+                {
+                  "Version": "2012-10-17",
+                  "Statement": [
+                    {
+                      "Effect": "Allow",
+                      "Action": [
+                        "backup:DeleteRecoveryPoint",
+                        "backup:DeleteBackupVaultLockConfiguration"
+                      ],
+                      "Resource": "*"
+                    }
+                  ]
+                }
+              ],
+              "trust_policy": {
+                "Version": "2012-10-17",
+                "Statement": []
+              },
+              "session_policies": [],
+              "coverage": {
+                "identity_policies_complete": true,
+                "boundary_complete": true,
+                "trust_complete": true,
+                "session_policies": "absent",
+                "scp": "absent",
+                "rcp": "absent"
+              }
+            },
+            {
+              "arn": "arn:aws:iam::123456789012:role/Recovery",
+              "account_id": "123456789012",
+              "identity_policies": [
+                {
+                  "Version": "2012-10-17",
+                  "Statement": [
+                    {
+                      "Effect": "Allow",
+                      "Action": [
+                        "backup:StartRestoreJob",
+                        "iam:PassRole",
+                        "kms:EnableKey",
+                        "kms:CancelKeyDeletion"
+                      ],
+                      "Resource": "*"
+                    }
+                  ]
+                }
+              ],
+              "trust_policy": {
+                "Version": "2012-10-17",
+                "Statement": []
+              },
+              "session_policies": [],
+              "coverage": {
+                "identity_policies_complete": true,
+                "boundary_complete": true,
+                "trust_complete": true,
+                "session_policies": "absent",
+                "scp": "absent",
+                "rcp": "absent"
+              }
+            },
+            {
+              "arn": "arn:aws:iam::123456789012:role/BackupRestore",
+              "account_id": "123456789012",
+              "identity_policies": [
+                {
+                  "Version": "2012-10-17",
+                  "Statement": [
+                    {
+                      "Effect": "Allow",
+                      "Action": [
+                        "ec2:CreateVolume",
+                        "kms:Decrypt"
+                      ],
+                      "Resource": "*"
+                    }
+                  ]
+                }
+              ],
+              "trust_policy": {
+                "Statement": [
+                  {
+                    "Effect": "Allow",
+                    "Action": "sts:AssumeRole",
+                    "Principal": {
+                      "Service": "backup.amazonaws.com"
+                    }
+                  }
+                ]
+              },
+              "session_policies": [],
+              "coverage": {
+                "identity_policies_complete": true,
+                "boundary_complete": true,
+                "trust_complete": true,
+                "session_policies": "absent",
+                "scp": "absent",
+                "rcp": "absent"
+              }
+            }
+          ],
+          "relationships": [
+            {
+              "source": "recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+              "target": "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+              "kind": "encrypted_by"
+            },
+            {
+              "source": "recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+              "target": "arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery",
+              "kind": "stored_in"
+            },
+            {
+              "source": "arn:aws:ec2:us-east-1:123456789012:volume/vol-001",
+              "target": "recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+              "kind": "backed_up_by"
+            }
+          ],
+          "gaps": []
+        },
+        "contract": {
+          "name": "Volume recovery",
+          "workload_id": "arn:aws:ec2:us-east-1:123456789012:volume/vol-001",
+          "compromised_principal_arn": "arn:aws:iam::123456789012:role/Production",
+          "recovery_principal_arn": "arn:aws:iam::123456789012:role/Recovery",
+          "backup_ids": [
+            "recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001"
+          ],
+          "required_key_ids": [],
+          "rpo_minutes": 60,
+          "incident_at": "2026-10-11T00:00:00Z",
+          "destination": {
+            "account_id": "123456789012",
+            "region": "us-east-1",
+            "network_available": true,
+            "provisioning_available": true,
+            "compatible": true,
+            "restore_role_arn": "arn:aws:iam::123456789012:role/BackupRestore"
+          },
+          "validation": {
+            "description": "Mount volume and verify application checksum",
+            "evidence_status": "declared",
+            "required_actions": [
+              {
+                "principal_arn": "arn:aws:iam::123456789012:role/BackupRestore",
+                "action": "ec2:CreateVolume",
+                "resource_arn": "*"
+              }
+            ]
+          },
+          "required_operations": [
+            {
+              "principal_arn": "arn:aws:iam::123456789012:role/Recovery",
+              "action": "kms:EnableKey",
+              "resource_arn": "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555"
+            },
+            {
+              "principal_arn": "arn:aws:iam::123456789012:role/Production",
+              "action": "backup:DeleteRecoveryPoint",
+              "resource_arn": "arn:aws:ec2:us-east-1:123456789012:snapshot/snap-001"
+            }
+          ]
+        },
+        "bounds": {
+          "attack_depth": 2,
+          "recovery_depth": 8,
+          "max_states": 20000,
+          "timeout_seconds": 10
+        },
+        "controls": [
+          "protect-backup:recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+          "preserve-vault-lock:arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery"
+        ],
+        "weights": {
+          "protect-backup:recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001": 1,
+          "preserve-vault-lock:arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery": 5
+        }
+      },
+      "enumeration_complete": true,
+      "optimality_complete": true,
+      "semantics_complete": true,
+      "subsets": [
+        {
+          "controls": [],
+          "cost": 0,
+          "status": "violation"
+        },
+        {
+          "controls": [
+            "protect-backup:recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001"
+          ],
+          "cost": 1,
+          "status": "required_operations_violated"
+        },
+        {
+          "controls": [
+            "preserve-vault-lock:arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery"
+          ],
+          "cost": 5,
+          "status": "holds_within_bounds"
+        },
+        {
+          "controls": [
+            "preserve-vault-lock:arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery",
+            "protect-backup:recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001"
+          ],
+          "cost": 6,
+          "status": "required_operations_violated"
+        }
+      ],
+      "feasible_subsets": 1,
+      "unknown_subsets": 0,
+      "reference_minimum_cost": 5,
+      "best_known_feasible_cost": 5,
+      "optimizer_cost": 5.0,
+      "optimizer_status": "verified_candidate",
+      "optimizer_selected": [
+        "preserve-vault-lock:arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery"
+      ],
+      "agreement": true,
+      "elapsed_seconds": 0.0062952920015959535,
+      "scope": "Independent exhaustive subset/cost enumeration; shared candidate, boundary and Mode A semantics"
+    },
+    {
+      "name": "required-operations-infeasible",
+      "input_sha256": "6525d2caf3b2aced2e29cf9f79961057dc9bac8bc24a7e54426355fe06b54e4b",
+      "inputs": {
+        "snapshot": {
+          "account_id": "123456789012",
+          "regions": [
+            "us-east-1"
+          ],
+          "collected_at": "2026-10-11T00:00:00Z",
+          "source": "import",
+          "resources": [
+            {
+              "id": "arn:aws:ec2:us-east-1:123456789012:volume/vol-001",
+              "type": "ebs_volume",
+              "account_id": "123456789012",
+              "region": "us-east-1",
+              "properties": {
+                "state": "available"
+              }
+            },
+            {
+              "id": "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+              "type": "kms_key",
+              "account_id": "123456789012",
+              "region": "us-east-1",
+              "properties": {
+                "state": "Enabled",
+                "key_id": "11111111-2222-3333-4444-555555555555",
+                "key_spec": "SYMMETRIC_DEFAULT",
+                "multi_region": false,
+                "Origin": "AWS_KMS",
+                "key_policy_complete": true,
+                "grants_complete": true,
+                "grants": [],
+                "key_policy": {
+                  "Version": "2012-10-17",
+                  "Statement": [
+                    {
+                      "Effect": "Allow",
+                      "Action": "kms:*",
+                      "Resource": "*",
+                      "Principal": {
+                        "AWS": "arn:aws:iam::123456789012:root"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery",
+              "type": "backup_vault",
+              "account_id": "123456789012",
+              "region": "us-east-1",
+              "properties": {
+                "locked": true,
+                "lock_date": "2026-10-20T00:00:00Z",
+                "lock_mode": "compliance_grace",
+                "access_policy_complete": true
+              }
+            },
+            {
+              "id": "recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+              "type": "recovery_point",
+              "account_id": "123456789012",
+              "region": "us-east-1",
+              "properties": {
+                "arn": "arn:aws:ec2:us-east-1:123456789012:snapshot/snap-001",
+                "resource_type": "EBS",
+                "status": "COMPLETED",
+                "created_at": "2026-10-10T23:30:00Z",
+                "encrypted": true,
+                "restore_metadata": {
+                  "availabilityZone": "us-east-1a",
+                  "volumeType": "gp3"
+                }
+              }
+            }
+          ],
+          "principals": [
+            {
+              "arn": "arn:aws:iam::123456789012:role/Production",
+              "account_id": "123456789012",
+              "identity_policies": [
+                {
+                  "Version": "2012-10-17",
+                  "Statement": [
+                    {
+                      "Effect": "Allow",
+                      "Action": [
+                        "backup:DeleteRecoveryPoint",
+                        "backup:DeleteBackupVaultLockConfiguration"
+                      ],
+                      "Resource": "*"
+                    }
+                  ]
+                }
+              ],
+              "trust_policy": {
+                "Version": "2012-10-17",
+                "Statement": []
+              },
+              "session_policies": [],
+              "coverage": {
+                "identity_policies_complete": true,
+                "boundary_complete": true,
+                "trust_complete": true,
+                "session_policies": "absent",
+                "scp": "absent",
+                "rcp": "absent"
+              }
+            },
+            {
+              "arn": "arn:aws:iam::123456789012:role/Recovery",
+              "account_id": "123456789012",
+              "identity_policies": [
+                {
+                  "Version": "2012-10-17",
+                  "Statement": [
+                    {
+                      "Effect": "Allow",
+                      "Action": [
+                        "backup:StartRestoreJob",
+                        "iam:PassRole",
+                        "kms:EnableKey",
+                        "kms:CancelKeyDeletion"
+                      ],
+                      "Resource": "*"
+                    }
+                  ]
+                }
+              ],
+              "trust_policy": {
+                "Version": "2012-10-17",
+                "Statement": []
+              },
+              "session_policies": [],
+              "coverage": {
+                "identity_policies_complete": true,
+                "boundary_complete": true,
+                "trust_complete": true,
+                "session_policies": "absent",
+                "scp": "absent",
+                "rcp": "absent"
+              }
+            },
+            {
+              "arn": "arn:aws:iam::123456789012:role/BackupRestore",
+              "account_id": "123456789012",
+              "identity_policies": [
+                {
+                  "Version": "2012-10-17",
+                  "Statement": [
+                    {
+                      "Effect": "Allow",
+                      "Action": [
+                        "ec2:CreateVolume",
+                        "kms:Decrypt"
+                      ],
+                      "Resource": "*"
+                    }
+                  ]
+                }
+              ],
+              "trust_policy": {
+                "Statement": [
+                  {
+                    "Effect": "Allow",
+                    "Action": "sts:AssumeRole",
+                    "Principal": {
+                      "Service": "backup.amazonaws.com"
+                    }
+                  }
+                ]
+              },
+              "session_policies": [],
+              "coverage": {
+                "identity_policies_complete": true,
+                "boundary_complete": true,
+                "trust_complete": true,
+                "session_policies": "absent",
+                "scp": "absent",
+                "rcp": "absent"
+              }
+            }
+          ],
+          "relationships": [
+            {
+              "source": "recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+              "target": "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+              "kind": "encrypted_by"
+            },
+            {
+              "source": "recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+              "target": "arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery",
+              "kind": "stored_in"
+            },
+            {
+              "source": "arn:aws:ec2:us-east-1:123456789012:volume/vol-001",
+              "target": "recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+              "kind": "backed_up_by"
+            }
+          ],
+          "gaps": []
+        },
+        "contract": {
+          "name": "Volume recovery",
+          "workload_id": "arn:aws:ec2:us-east-1:123456789012:volume/vol-001",
+          "compromised_principal_arn": "arn:aws:iam::123456789012:role/Production",
+          "recovery_principal_arn": "arn:aws:iam::123456789012:role/Recovery",
+          "backup_ids": [
+            "recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001"
+          ],
+          "required_key_ids": [],
+          "rpo_minutes": 60,
+          "incident_at": "2026-10-11T00:00:00Z",
+          "destination": {
+            "account_id": "123456789012",
+            "region": "us-east-1",
+            "network_available": true,
+            "provisioning_available": true,
+            "compatible": true,
+            "restore_role_arn": "arn:aws:iam::123456789012:role/BackupRestore"
+          },
+          "validation": {
+            "description": "Mount volume and verify application checksum",
+            "evidence_status": "declared",
+            "required_actions": [
+              {
+                "principal_arn": "arn:aws:iam::123456789012:role/BackupRestore",
+                "action": "ec2:CreateVolume",
+                "resource_arn": "*"
+              }
+            ]
+          },
+          "required_operations": [
+            {
+              "principal_arn": "arn:aws:iam::123456789012:role/Recovery",
+              "action": "kms:EnableKey",
+              "resource_arn": "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555"
+            },
+            {
+              "principal_arn": "arn:aws:iam::123456789012:role/Production",
+              "action": "backup:DeleteRecoveryPoint",
+              "resource_arn": "arn:aws:ec2:us-east-1:123456789012:snapshot/snap-001"
+            },
+            {
+              "principal_arn": "arn:aws:iam::123456789012:role/Production",
+              "action": "backup:DeleteBackupVaultLockConfiguration",
+              "resource_arn": "arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery"
+            }
+          ]
+        },
+        "bounds": {
+          "attack_depth": 2,
+          "recovery_depth": 8,
+          "max_states": 20000,
+          "timeout_seconds": 10
+        },
+        "controls": [
+          "protect-backup:recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+          "preserve-vault-lock:arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery"
+        ],
+        "weights": {
+          "protect-backup:recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001": 1,
+          "preserve-vault-lock:arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery": 5
+        }
+      },
+      "enumeration_complete": true,
+      "optimality_complete": true,
+      "semantics_complete": true,
+      "subsets": [
+        {
+          "controls": [],
+          "cost": 0,
+          "status": "violation"
+        },
+        {
+          "controls": [
+            "protect-backup:recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001"
+          ],
+          "cost": 1,
+          "status": "required_operations_violated"
+        },
+        {
+          "controls": [
+            "preserve-vault-lock:arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery"
+          ],
+          "cost": 5,
+          "status": "required_operations_violated"
+        },
+        {
+          "controls": [
+            "preserve-vault-lock:arn:aws:backup:us-east-1:123456789012:backup-vault:Recovery",
+            "protect-backup:recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001"
+          ],
+          "cost": 6,
+          "status": "required_operations_violated"
+        }
+      ],
+      "feasible_subsets": 0,
+      "unknown_subsets": 0,
+      "reference_minimum_cost": null,
+      "best_known_feasible_cost": null,
+      "optimizer_cost": null,
+      "optimizer_status": "no_feasible_candidate",
+      "optimizer_selected": [],
+      "agreement": true,
+      "elapsed_seconds": 0.004288459000235889,
+      "scope": "Independent exhaustive subset/cost enumeration; shared candidate, boundary and Mode A semantics"
+    }
+  ],
+  "summary": {
+    "case_count": 8,
+    "agreement_count": 8,
+    "disagreement_count": 0,
+    "unknown_count": 0,
+    "enumerated_subsets": 40
+  }
+}

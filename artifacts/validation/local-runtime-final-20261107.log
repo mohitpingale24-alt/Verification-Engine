@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/Users/mohit/College/ERI/scripts/qualify_local_runtime.py", line 155, in <module>
+    run(args.output_dir.resolve(), args.image, args.seconds, args.keep)
+  File "/Users/mohit/College/ERI/scripts/qualify_local_runtime.py", line 129, in run
+    original = compose("exec", "-T", "database", "psql", "-U", "sentinel", "-d", "cloudsentinel", "-Atc", query, capture=True)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mohit/College/ERI/scripts/qualify_local_runtime.py", line 40, in compose
+    return subprocess.run(command + list(args), env=env, cwd=ROOT, check=True, input=data,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['docker', 'compose', '-p', 'csx-qualification-603bab00', '-f', '/Users/mohit/College/ERI/compose.yml', '-f', '/Users/mohit/College/ERI/artifacts/validation/local-runtime-final-20261107/private/override.yml', 'exec', '-T', 'database', 'psql', '-U', 'sentinel', '-d', 'cloudsentinel', '-Atc', 'SELECT (SELECT count(*) FROM users),(SELECT count(*) FROM inventories),(SELECT count(*) FROM contracts),(SELECT count(*) FROM jobs),(SELECT version_num FROM alembic_version);']' returned non-zero exit status 1.

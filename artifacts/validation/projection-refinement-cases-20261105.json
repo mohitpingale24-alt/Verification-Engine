@@ -1,0 +1,3334 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          0,
+          3
+        ],
+        "held": 1,
+        "denied": 0,
+        "other_authority": false
+      },
+      "inputs_sha256": "0b5389897e859527f98190828c6ed691f69bda0e528f51820b01dd70d5d37638"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          0,
+          3
+        ],
+        "held": 1,
+        "denied": 0,
+        "other_authority": true
+      },
+      "inputs_sha256": "9f89d9ae1cb983e0642027d1bd5a25f47a8df892a9e15a26c048ff9cbd4579c2"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          0,
+          3
+        ],
+        "held": 1,
+        "denied": 1,
+        "other_authority": false
+      },
+      "inputs_sha256": "0b5389897e859527f98190828c6ed691f69bda0e528f51820b01dd70d5d37638"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          0,
+          3
+        ],
+        "held": 1,
+        "denied": 1,
+        "other_authority": true
+      },
+      "inputs_sha256": "9f89d9ae1cb983e0642027d1bd5a25f47a8df892a9e15a26c048ff9cbd4579c2"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          0,
+          3
+        ],
+        "held": 1,
+        "denied": 2,
+        "other_authority": false
+      },
+      "inputs_sha256": "0b5389897e859527f98190828c6ed691f69bda0e528f51820b01dd70d5d37638"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          0,
+          3
+        ],
+        "held": 1,
+        "denied": 2,
+        "other_authority": true
+      },
+      "inputs_sha256": "9f89d9ae1cb983e0642027d1bd5a25f47a8df892a9e15a26c048ff9cbd4579c2"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          0,
+          3
+        ],
+        "held": 1,
+        "denied": 3,
+        "other_authority": false
+      },
+      "inputs_sha256": "0b5389897e859527f98190828c6ed691f69bda0e528f51820b01dd70d5d37638"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          0,
+          3
+        ],
+        "held": 1,
+        "denied": 3,
+        "other_authority": true
+      },
+      "inputs_sha256": "9f89d9ae1cb983e0642027d1bd5a25f47a8df892a9e15a26c048ff9cbd4579c2"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          0,
+          3
+        ],
+        "held": 3,
+        "denied": 0,
+        "other_authority": false
+      },
+      "inputs_sha256": "0b5389897e859527f98190828c6ed691f69bda0e528f51820b01dd70d5d37638"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          0,
+          3
+        ],
+        "held": 3,
+        "denied": 0,
+        "other_authority": true
+      },
+      "inputs_sha256": "9f89d9ae1cb983e0642027d1bd5a25f47a8df892a9e15a26c048ff9cbd4579c2"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          0,
+          3
+        ],
+        "held": 3,
+        "denied": 1,
+        "other_authority": false
+      },
+      "inputs_sha256": "0b5389897e859527f98190828c6ed691f69bda0e528f51820b01dd70d5d37638"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          0,
+          3
+        ],
+        "held": 3,
+        "denied": 1,
+        "other_authority": true
+      },
+      "inputs_sha256": "9f89d9ae1cb983e0642027d1bd5a25f47a8df892a9e15a26c048ff9cbd4579c2"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          0,
+          3
+        ],
+        "held": 3,
+        "denied": 2,
+        "other_authority": false
+      },
+      "inputs_sha256": "0b5389897e859527f98190828c6ed691f69bda0e528f51820b01dd70d5d37638"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          0,
+          3
+        ],
+        "held": 3,
+        "denied": 2,
+        "other_authority": true
+      },
+      "inputs_sha256": "9f89d9ae1cb983e0642027d1bd5a25f47a8df892a9e15a26c048ff9cbd4579c2"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          0,
+          3
+        ],
+        "held": 3,
+        "denied": 3,
+        "other_authority": false
+      },
+      "inputs_sha256": "0b5389897e859527f98190828c6ed691f69bda0e528f51820b01dd70d5d37638"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          0,
+          3
+        ],
+        "held": 3,
+        "denied": 3,
+        "other_authority": true
+      },
+      "inputs_sha256": "9f89d9ae1cb983e0642027d1bd5a25f47a8df892a9e15a26c048ff9cbd4579c2"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          1,
+          2
+        ],
+        "held": 1,
+        "denied": 0,
+        "other_authority": false
+      },
+      "inputs_sha256": "be06ea5b222b43083fc7186cedf038d19578dd369157240bce80a84f70414350"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          1,
+          2
+        ],
+        "held": 1,
+        "denied": 0,
+        "other_authority": true
+      },
+      "inputs_sha256": "7e4013aca6af5c1d14a8872f08af79ade75a7671c9509bb212749afcc2591391"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          1,
+          2
+        ],
+        "held": 1,
+        "denied": 1,
+        "other_authority": false
+      },
+      "inputs_sha256": "be06ea5b222b43083fc7186cedf038d19578dd369157240bce80a84f70414350"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          1,
+          2
+        ],
+        "held": 1,
+        "denied": 1,
+        "other_authority": true
+      },
+      "inputs_sha256": "7e4013aca6af5c1d14a8872f08af79ade75a7671c9509bb212749afcc2591391"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          1,
+          2
+        ],
+        "held": 1,
+        "denied": 2,
+        "other_authority": false
+      },
+      "inputs_sha256": "be06ea5b222b43083fc7186cedf038d19578dd369157240bce80a84f70414350"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          1,
+          2
+        ],
+        "held": 1,
+        "denied": 2,
+        "other_authority": true
+      },
+      "inputs_sha256": "7e4013aca6af5c1d14a8872f08af79ade75a7671c9509bb212749afcc2591391"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          1,
+          2
+        ],
+        "held": 1,
+        "denied": 3,
+        "other_authority": false
+      },
+      "inputs_sha256": "be06ea5b222b43083fc7186cedf038d19578dd369157240bce80a84f70414350"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          1,
+          2
+        ],
+        "held": 1,
+        "denied": 3,
+        "other_authority": true
+      },
+      "inputs_sha256": "7e4013aca6af5c1d14a8872f08af79ade75a7671c9509bb212749afcc2591391"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          1,
+          2
+        ],
+        "held": 3,
+        "denied": 0,
+        "other_authority": false
+      },
+      "inputs_sha256": "be06ea5b222b43083fc7186cedf038d19578dd369157240bce80a84f70414350"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          1,
+          2
+        ],
+        "held": 3,
+        "denied": 0,
+        "other_authority": true
+      },
+      "inputs_sha256": "7e4013aca6af5c1d14a8872f08af79ade75a7671c9509bb212749afcc2591391"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          1,
+          2
+        ],
+        "held": 3,
+        "denied": 1,
+        "other_authority": false
+      },
+      "inputs_sha256": "be06ea5b222b43083fc7186cedf038d19578dd369157240bce80a84f70414350"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          1,
+          2
+        ],
+        "held": 3,
+        "denied": 1,
+        "other_authority": true
+      },
+      "inputs_sha256": "7e4013aca6af5c1d14a8872f08af79ade75a7671c9509bb212749afcc2591391"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          1,
+          2
+        ],
+        "held": 3,
+        "denied": 2,
+        "other_authority": false
+      },
+      "inputs_sha256": "be06ea5b222b43083fc7186cedf038d19578dd369157240bce80a84f70414350"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          1,
+          2
+        ],
+        "held": 3,
+        "denied": 2,
+        "other_authority": true
+      },
+      "inputs_sha256": "7e4013aca6af5c1d14a8872f08af79ade75a7671c9509bb212749afcc2591391"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          1,
+          2
+        ],
+        "held": 3,
+        "denied": 3,
+        "other_authority": false
+      },
+      "inputs_sha256": "be06ea5b222b43083fc7186cedf038d19578dd369157240bce80a84f70414350"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          1,
+          2
+        ],
+        "held": 3,
+        "denied": 3,
+        "other_authority": true
+      },
+      "inputs_sha256": "7e4013aca6af5c1d14a8872f08af79ade75a7671c9509bb212749afcc2591391"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          2,
+          1
+        ],
+        "held": 1,
+        "denied": 0,
+        "other_authority": false
+      },
+      "inputs_sha256": "be9e8db005573c10e5d465ca40e8ee1d6d18c3fc2afaddaeba3446610e25df5c"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          2,
+          1
+        ],
+        "held": 1,
+        "denied": 0,
+        "other_authority": true
+      },
+      "inputs_sha256": "3b8d3a968ca0f9b87528b43f41382d0843cb2cb952249fed435f2b2f95cd583b"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          2,
+          1
+        ],
+        "held": 1,
+        "denied": 1,
+        "other_authority": false
+      },
+      "inputs_sha256": "be9e8db005573c10e5d465ca40e8ee1d6d18c3fc2afaddaeba3446610e25df5c"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          2,
+          1
+        ],
+        "held": 1,
+        "denied": 1,
+        "other_authority": true
+      },
+      "inputs_sha256": "3b8d3a968ca0f9b87528b43f41382d0843cb2cb952249fed435f2b2f95cd583b"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          2,
+          1
+        ],
+        "held": 1,
+        "denied": 2,
+        "other_authority": false
+      },
+      "inputs_sha256": "be9e8db005573c10e5d465ca40e8ee1d6d18c3fc2afaddaeba3446610e25df5c"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          2,
+          1
+        ],
+        "held": 1,
+        "denied": 2,
+        "other_authority": true
+      },
+      "inputs_sha256": "3b8d3a968ca0f9b87528b43f41382d0843cb2cb952249fed435f2b2f95cd583b"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          2,
+          1
+        ],
+        "held": 1,
+        "denied": 3,
+        "other_authority": false
+      },
+      "inputs_sha256": "be9e8db005573c10e5d465ca40e8ee1d6d18c3fc2afaddaeba3446610e25df5c"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          2,
+          1
+        ],
+        "held": 1,
+        "denied": 3,
+        "other_authority": true
+      },
+      "inputs_sha256": "3b8d3a968ca0f9b87528b43f41382d0843cb2cb952249fed435f2b2f95cd583b"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          2,
+          1
+        ],
+        "held": 3,
+        "denied": 0,
+        "other_authority": false
+      },
+      "inputs_sha256": "be9e8db005573c10e5d465ca40e8ee1d6d18c3fc2afaddaeba3446610e25df5c"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          2,
+          1
+        ],
+        "held": 3,
+        "denied": 0,
+        "other_authority": true
+      },
+      "inputs_sha256": "3b8d3a968ca0f9b87528b43f41382d0843cb2cb952249fed435f2b2f95cd583b"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          2,
+          1
+        ],
+        "held": 3,
+        "denied": 1,
+        "other_authority": false
+      },
+      "inputs_sha256": "be9e8db005573c10e5d465ca40e8ee1d6d18c3fc2afaddaeba3446610e25df5c"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          2,
+          1
+        ],
+        "held": 3,
+        "denied": 1,
+        "other_authority": true
+      },
+      "inputs_sha256": "3b8d3a968ca0f9b87528b43f41382d0843cb2cb952249fed435f2b2f95cd583b"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          2,
+          1
+        ],
+        "held": 3,
+        "denied": 2,
+        "other_authority": false
+      },
+      "inputs_sha256": "be9e8db005573c10e5d465ca40e8ee1d6d18c3fc2afaddaeba3446610e25df5c"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          2,
+          1
+        ],
+        "held": 3,
+        "denied": 2,
+        "other_authority": true
+      },
+      "inputs_sha256": "3b8d3a968ca0f9b87528b43f41382d0843cb2cb952249fed435f2b2f95cd583b"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          2,
+          1
+        ],
+        "held": 3,
+        "denied": 3,
+        "other_authority": false
+      },
+      "inputs_sha256": "be9e8db005573c10e5d465ca40e8ee1d6d18c3fc2afaddaeba3446610e25df5c"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          2,
+          1
+        ],
+        "held": 3,
+        "denied": 3,
+        "other_authority": true
+      },
+      "inputs_sha256": "3b8d3a968ca0f9b87528b43f41382d0843cb2cb952249fed435f2b2f95cd583b"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          3,
+          0
+        ],
+        "held": 1,
+        "denied": 0,
+        "other_authority": false
+      },
+      "inputs_sha256": "4a0986d6811b630df7ed68e6333a3f9ec8b19919f5c47dc80734439d3023f755"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          3,
+          0
+        ],
+        "held": 1,
+        "denied": 0,
+        "other_authority": true
+      },
+      "inputs_sha256": "0203afb621147a5e1a63eb02467cfde47a2e37058a9790d14a52698cfd6dbd82"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          3,
+          0
+        ],
+        "held": 1,
+        "denied": 1,
+        "other_authority": false
+      },
+      "inputs_sha256": "4a0986d6811b630df7ed68e6333a3f9ec8b19919f5c47dc80734439d3023f755"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          3,
+          0
+        ],
+        "held": 1,
+        "denied": 1,
+        "other_authority": true
+      },
+      "inputs_sha256": "0203afb621147a5e1a63eb02467cfde47a2e37058a9790d14a52698cfd6dbd82"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          3,
+          0
+        ],
+        "held": 1,
+        "denied": 2,
+        "other_authority": false
+      },
+      "inputs_sha256": "4a0986d6811b630df7ed68e6333a3f9ec8b19919f5c47dc80734439d3023f755"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          3,
+          0
+        ],
+        "held": 1,
+        "denied": 2,
+        "other_authority": true
+      },
+      "inputs_sha256": "0203afb621147a5e1a63eb02467cfde47a2e37058a9790d14a52698cfd6dbd82"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          3,
+          0
+        ],
+        "held": 1,
+        "denied": 3,
+        "other_authority": false
+      },
+      "inputs_sha256": "4a0986d6811b630df7ed68e6333a3f9ec8b19919f5c47dc80734439d3023f755"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          3,
+          0
+        ],
+        "held": 1,
+        "denied": 3,
+        "other_authority": true
+      },
+      "inputs_sha256": "0203afb621147a5e1a63eb02467cfde47a2e37058a9790d14a52698cfd6dbd82"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          3,
+          0
+        ],
+        "held": 3,
+        "denied": 0,
+        "other_authority": false
+      },
+      "inputs_sha256": "4a0986d6811b630df7ed68e6333a3f9ec8b19919f5c47dc80734439d3023f755"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          3,
+          0
+        ],
+        "held": 3,
+        "denied": 0,
+        "other_authority": true
+      },
+      "inputs_sha256": "0203afb621147a5e1a63eb02467cfde47a2e37058a9790d14a52698cfd6dbd82"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          3,
+          0
+        ],
+        "held": 3,
+        "denied": 1,
+        "other_authority": false
+      },
+      "inputs_sha256": "4a0986d6811b630df7ed68e6333a3f9ec8b19919f5c47dc80734439d3023f755"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          3,
+          0
+        ],
+        "held": 3,
+        "denied": 1,
+        "other_authority": true
+      },
+      "inputs_sha256": "0203afb621147a5e1a63eb02467cfde47a2e37058a9790d14a52698cfd6dbd82"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          3,
+          0
+        ],
+        "held": 3,
+        "denied": 2,
+        "other_authority": false
+      },
+      "inputs_sha256": "4a0986d6811b630df7ed68e6333a3f9ec8b19919f5c47dc80734439d3023f755"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          3,
+          0
+        ],
+        "held": 3,
+        "denied": 2,
+        "other_authority": true
+      },
+      "inputs_sha256": "0203afb621147a5e1a63eb02467cfde47a2e37058a9790d14a52698cfd6dbd82"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          3,
+          0
+        ],
+        "held": 3,
+        "denied": 3,
+        "other_authority": false
+      },
+      "inputs_sha256": "4a0986d6811b630df7ed68e6333a3f9ec8b19919f5c47dc80734439d3023f755"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          3,
+          0
+        ],
+        "held": 3,
+        "denied": 3,
+        "other_authority": true
+      },
+      "inputs_sha256": "0203afb621147a5e1a63eb02467cfde47a2e37058a9790d14a52698cfd6dbd82"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          4,
+          7
+        ],
+        "held": 1,
+        "denied": 0,
+        "other_authority": false
+      },
+      "inputs_sha256": "dbb8366ae4a4d3cca2b87f4d4a88cc64aded29e5e4329122e6cd5e286857b1c4"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          4,
+          7
+        ],
+        "held": 1,
+        "denied": 0,
+        "other_authority": true
+      },
+      "inputs_sha256": "00976088576c5c1fb2c0f1f4532d4f4998392b0936bd4fa80852d29d642250ad"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          4,
+          7
+        ],
+        "held": 1,
+        "denied": 1,
+        "other_authority": false
+      },
+      "inputs_sha256": "dbb8366ae4a4d3cca2b87f4d4a88cc64aded29e5e4329122e6cd5e286857b1c4"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          4,
+          7
+        ],
+        "held": 1,
+        "denied": 1,
+        "other_authority": true
+      },
+      "inputs_sha256": "00976088576c5c1fb2c0f1f4532d4f4998392b0936bd4fa80852d29d642250ad"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          4,
+          7
+        ],
+        "held": 1,
+        "denied": 2,
+        "other_authority": false
+      },
+      "inputs_sha256": "dbb8366ae4a4d3cca2b87f4d4a88cc64aded29e5e4329122e6cd5e286857b1c4"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          4,
+          7
+        ],
+        "held": 1,
+        "denied": 2,
+        "other_authority": true
+      },
+      "inputs_sha256": "00976088576c5c1fb2c0f1f4532d4f4998392b0936bd4fa80852d29d642250ad"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          4,
+          7
+        ],
+        "held": 1,
+        "denied": 3,
+        "other_authority": false
+      },
+      "inputs_sha256": "dbb8366ae4a4d3cca2b87f4d4a88cc64aded29e5e4329122e6cd5e286857b1c4"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          4,
+          7
+        ],
+        "held": 1,
+        "denied": 3,
+        "other_authority": true
+      },
+      "inputs_sha256": "00976088576c5c1fb2c0f1f4532d4f4998392b0936bd4fa80852d29d642250ad"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          4,
+          7
+        ],
+        "held": 3,
+        "denied": 0,
+        "other_authority": false
+      },
+      "inputs_sha256": "dbb8366ae4a4d3cca2b87f4d4a88cc64aded29e5e4329122e6cd5e286857b1c4"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          4,
+          7
+        ],
+        "held": 3,
+        "denied": 0,
+        "other_authority": true
+      },
+      "inputs_sha256": "00976088576c5c1fb2c0f1f4532d4f4998392b0936bd4fa80852d29d642250ad"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          4,
+          7
+        ],
+        "held": 3,
+        "denied": 1,
+        "other_authority": false
+      },
+      "inputs_sha256": "dbb8366ae4a4d3cca2b87f4d4a88cc64aded29e5e4329122e6cd5e286857b1c4"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          4,
+          7
+        ],
+        "held": 3,
+        "denied": 1,
+        "other_authority": true
+      },
+      "inputs_sha256": "00976088576c5c1fb2c0f1f4532d4f4998392b0936bd4fa80852d29d642250ad"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          4,
+          7
+        ],
+        "held": 3,
+        "denied": 2,
+        "other_authority": false
+      },
+      "inputs_sha256": "dbb8366ae4a4d3cca2b87f4d4a88cc64aded29e5e4329122e6cd5e286857b1c4"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          4,
+          7
+        ],
+        "held": 3,
+        "denied": 2,
+        "other_authority": true
+      },
+      "inputs_sha256": "00976088576c5c1fb2c0f1f4532d4f4998392b0936bd4fa80852d29d642250ad"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          4,
+          7
+        ],
+        "held": 3,
+        "denied": 3,
+        "other_authority": false
+      },
+      "inputs_sha256": "dbb8366ae4a4d3cca2b87f4d4a88cc64aded29e5e4329122e6cd5e286857b1c4"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          4,
+          7
+        ],
+        "held": 3,
+        "denied": 3,
+        "other_authority": true
+      },
+      "inputs_sha256": "00976088576c5c1fb2c0f1f4532d4f4998392b0936bd4fa80852d29d642250ad"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          5,
+          6
+        ],
+        "held": 1,
+        "denied": 0,
+        "other_authority": false
+      },
+      "inputs_sha256": "104ab3510e5a87891565d08303aaab82471c6460647a221defbb876e6f38c909"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          5,
+          6
+        ],
+        "held": 1,
+        "denied": 0,
+        "other_authority": true
+      },
+      "inputs_sha256": "c21ecd6bb5a5d4c9e42bb41beaa9baccc2feedb022aedd85642efe142e295cb8"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          5,
+          6
+        ],
+        "held": 1,
+        "denied": 1,
+        "other_authority": false
+      },
+      "inputs_sha256": "104ab3510e5a87891565d08303aaab82471c6460647a221defbb876e6f38c909"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          5,
+          6
+        ],
+        "held": 1,
+        "denied": 1,
+        "other_authority": true
+      },
+      "inputs_sha256": "c21ecd6bb5a5d4c9e42bb41beaa9baccc2feedb022aedd85642efe142e295cb8"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          5,
+          6
+        ],
+        "held": 1,
+        "denied": 2,
+        "other_authority": false
+      },
+      "inputs_sha256": "104ab3510e5a87891565d08303aaab82471c6460647a221defbb876e6f38c909"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          5,
+          6
+        ],
+        "held": 1,
+        "denied": 2,
+        "other_authority": true
+      },
+      "inputs_sha256": "c21ecd6bb5a5d4c9e42bb41beaa9baccc2feedb022aedd85642efe142e295cb8"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          5,
+          6
+        ],
+        "held": 1,
+        "denied": 3,
+        "other_authority": false
+      },
+      "inputs_sha256": "104ab3510e5a87891565d08303aaab82471c6460647a221defbb876e6f38c909"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          5,
+          6
+        ],
+        "held": 1,
+        "denied": 3,
+        "other_authority": true
+      },
+      "inputs_sha256": "c21ecd6bb5a5d4c9e42bb41beaa9baccc2feedb022aedd85642efe142e295cb8"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          5,
+          6
+        ],
+        "held": 3,
+        "denied": 0,
+        "other_authority": false
+      },
+      "inputs_sha256": "104ab3510e5a87891565d08303aaab82471c6460647a221defbb876e6f38c909"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          5,
+          6
+        ],
+        "held": 3,
+        "denied": 0,
+        "other_authority": true
+      },
+      "inputs_sha256": "c21ecd6bb5a5d4c9e42bb41beaa9baccc2feedb022aedd85642efe142e295cb8"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          5,
+          6
+        ],
+        "held": 3,
+        "denied": 1,
+        "other_authority": false
+      },
+      "inputs_sha256": "104ab3510e5a87891565d08303aaab82471c6460647a221defbb876e6f38c909"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          5,
+          6
+        ],
+        "held": 3,
+        "denied": 1,
+        "other_authority": true
+      },
+      "inputs_sha256": "c21ecd6bb5a5d4c9e42bb41beaa9baccc2feedb022aedd85642efe142e295cb8"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          5,
+          6
+        ],
+        "held": 3,
+        "denied": 2,
+        "other_authority": false
+      },
+      "inputs_sha256": "104ab3510e5a87891565d08303aaab82471c6460647a221defbb876e6f38c909"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          5,
+          6
+        ],
+        "held": 3,
+        "denied": 2,
+        "other_authority": true
+      },
+      "inputs_sha256": "c21ecd6bb5a5d4c9e42bb41beaa9baccc2feedb022aedd85642efe142e295cb8"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          5,
+          6
+        ],
+        "held": 3,
+        "denied": 3,
+        "other_authority": false
+      },
+      "inputs_sha256": "104ab3510e5a87891565d08303aaab82471c6460647a221defbb876e6f38c909"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          5,
+          6
+        ],
+        "held": 3,
+        "denied": 3,
+        "other_authority": true
+      },
+      "inputs_sha256": "c21ecd6bb5a5d4c9e42bb41beaa9baccc2feedb022aedd85642efe142e295cb8"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          6,
+          5
+        ],
+        "held": 1,
+        "denied": 0,
+        "other_authority": false
+      },
+      "inputs_sha256": "0fc6c0c7652ed4c7a504ad64a194be3794161286a8e8df3c9f864190bb09e0e7"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          6,
+          5
+        ],
+        "held": 1,
+        "denied": 0,
+        "other_authority": true
+      },
+      "inputs_sha256": "56a99d8f5f3403a043b71b991a3ae1ea26cc82a6057ad3bcf8c10915bf6dae77"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          6,
+          5
+        ],
+        "held": 1,
+        "denied": 1,
+        "other_authority": false
+      },
+      "inputs_sha256": "0fc6c0c7652ed4c7a504ad64a194be3794161286a8e8df3c9f864190bb09e0e7"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          6,
+          5
+        ],
+        "held": 1,
+        "denied": 1,
+        "other_authority": true
+      },
+      "inputs_sha256": "56a99d8f5f3403a043b71b991a3ae1ea26cc82a6057ad3bcf8c10915bf6dae77"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          6,
+          5
+        ],
+        "held": 1,
+        "denied": 2,
+        "other_authority": false
+      },
+      "inputs_sha256": "0fc6c0c7652ed4c7a504ad64a194be3794161286a8e8df3c9f864190bb09e0e7"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          6,
+          5
+        ],
+        "held": 1,
+        "denied": 2,
+        "other_authority": true
+      },
+      "inputs_sha256": "56a99d8f5f3403a043b71b991a3ae1ea26cc82a6057ad3bcf8c10915bf6dae77"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          6,
+          5
+        ],
+        "held": 1,
+        "denied": 3,
+        "other_authority": false
+      },
+      "inputs_sha256": "0fc6c0c7652ed4c7a504ad64a194be3794161286a8e8df3c9f864190bb09e0e7"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          6,
+          5
+        ],
+        "held": 1,
+        "denied": 3,
+        "other_authority": true
+      },
+      "inputs_sha256": "56a99d8f5f3403a043b71b991a3ae1ea26cc82a6057ad3bcf8c10915bf6dae77"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          6,
+          5
+        ],
+        "held": 3,
+        "denied": 0,
+        "other_authority": false
+      },
+      "inputs_sha256": "0fc6c0c7652ed4c7a504ad64a194be3794161286a8e8df3c9f864190bb09e0e7"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          6,
+          5
+        ],
+        "held": 3,
+        "denied": 0,
+        "other_authority": true
+      },
+      "inputs_sha256": "56a99d8f5f3403a043b71b991a3ae1ea26cc82a6057ad3bcf8c10915bf6dae77"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          6,
+          5
+        ],
+        "held": 3,
+        "denied": 1,
+        "other_authority": false
+      },
+      "inputs_sha256": "0fc6c0c7652ed4c7a504ad64a194be3794161286a8e8df3c9f864190bb09e0e7"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          6,
+          5
+        ],
+        "held": 3,
+        "denied": 1,
+        "other_authority": true
+      },
+      "inputs_sha256": "56a99d8f5f3403a043b71b991a3ae1ea26cc82a6057ad3bcf8c10915bf6dae77"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          6,
+          5
+        ],
+        "held": 3,
+        "denied": 2,
+        "other_authority": false
+      },
+      "inputs_sha256": "0fc6c0c7652ed4c7a504ad64a194be3794161286a8e8df3c9f864190bb09e0e7"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          6,
+          5
+        ],
+        "held": 3,
+        "denied": 2,
+        "other_authority": true
+      },
+      "inputs_sha256": "56a99d8f5f3403a043b71b991a3ae1ea26cc82a6057ad3bcf8c10915bf6dae77"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          6,
+          5
+        ],
+        "held": 3,
+        "denied": 3,
+        "other_authority": false
+      },
+      "inputs_sha256": "0fc6c0c7652ed4c7a504ad64a194be3794161286a8e8df3c9f864190bb09e0e7"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          6,
+          5
+        ],
+        "held": 3,
+        "denied": 3,
+        "other_authority": true
+      },
+      "inputs_sha256": "56a99d8f5f3403a043b71b991a3ae1ea26cc82a6057ad3bcf8c10915bf6dae77"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          7,
+          4
+        ],
+        "held": 1,
+        "denied": 0,
+        "other_authority": false
+      },
+      "inputs_sha256": "65eafa0ced4b0bbe153ef87af1be4b1ec48c797fea8c314d43b3e8b679f610a7"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          7,
+          4
+        ],
+        "held": 1,
+        "denied": 0,
+        "other_authority": true
+      },
+      "inputs_sha256": "fbb19b239190f7e2e2ebcd18c2af1ab839651c27ea3bfd2726a8ce0d9c55dd2a"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          7,
+          4
+        ],
+        "held": 1,
+        "denied": 1,
+        "other_authority": false
+      },
+      "inputs_sha256": "65eafa0ced4b0bbe153ef87af1be4b1ec48c797fea8c314d43b3e8b679f610a7"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          7,
+          4
+        ],
+        "held": 1,
+        "denied": 1,
+        "other_authority": true
+      },
+      "inputs_sha256": "fbb19b239190f7e2e2ebcd18c2af1ab839651c27ea3bfd2726a8ce0d9c55dd2a"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          7,
+          4
+        ],
+        "held": 1,
+        "denied": 2,
+        "other_authority": false
+      },
+      "inputs_sha256": "65eafa0ced4b0bbe153ef87af1be4b1ec48c797fea8c314d43b3e8b679f610a7"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          7,
+          4
+        ],
+        "held": 1,
+        "denied": 2,
+        "other_authority": true
+      },
+      "inputs_sha256": "fbb19b239190f7e2e2ebcd18c2af1ab839651c27ea3bfd2726a8ce0d9c55dd2a"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          7,
+          4
+        ],
+        "held": 1,
+        "denied": 3,
+        "other_authority": false
+      },
+      "inputs_sha256": "65eafa0ced4b0bbe153ef87af1be4b1ec48c797fea8c314d43b3e8b679f610a7"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          7,
+          4
+        ],
+        "held": 1,
+        "denied": 3,
+        "other_authority": true
+      },
+      "inputs_sha256": "fbb19b239190f7e2e2ebcd18c2af1ab839651c27ea3bfd2726a8ce0d9c55dd2a"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          7,
+          4
+        ],
+        "held": 3,
+        "denied": 0,
+        "other_authority": false
+      },
+      "inputs_sha256": "65eafa0ced4b0bbe153ef87af1be4b1ec48c797fea8c314d43b3e8b679f610a7"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          7,
+          4
+        ],
+        "held": 3,
+        "denied": 0,
+        "other_authority": true
+      },
+      "inputs_sha256": "fbb19b239190f7e2e2ebcd18c2af1ab839651c27ea3bfd2726a8ce0d9c55dd2a"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          7,
+          4
+        ],
+        "held": 3,
+        "denied": 1,
+        "other_authority": false
+      },
+      "inputs_sha256": "65eafa0ced4b0bbe153ef87af1be4b1ec48c797fea8c314d43b3e8b679f610a7"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          7,
+          4
+        ],
+        "held": 3,
+        "denied": 1,
+        "other_authority": true
+      },
+      "inputs_sha256": "fbb19b239190f7e2e2ebcd18c2af1ab839651c27ea3bfd2726a8ce0d9c55dd2a"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          7,
+          4
+        ],
+        "held": 3,
+        "denied": 2,
+        "other_authority": false
+      },
+      "inputs_sha256": "65eafa0ced4b0bbe153ef87af1be4b1ec48c797fea8c314d43b3e8b679f610a7"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          7,
+          4
+        ],
+        "held": 3,
+        "denied": 2,
+        "other_authority": true
+      },
+      "inputs_sha256": "fbb19b239190f7e2e2ebcd18c2af1ab839651c27ea3bfd2726a8ce0d9c55dd2a"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          7,
+          4
+        ],
+        "held": 3,
+        "denied": 3,
+        "other_authority": false
+      },
+      "inputs_sha256": "65eafa0ced4b0bbe153ef87af1be4b1ec48c797fea8c314d43b3e8b679f610a7"
+    },
+    {
+      "configuration": {
+        "topology": "shared",
+        "grants": [
+          7,
+          4
+        ],
+        "held": 3,
+        "denied": 3,
+        "other_authority": true
+      },
+      "inputs_sha256": "fbb19b239190f7e2e2ebcd18c2af1ab839651c27ea3bfd2726a8ce0d9c55dd2a"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          0,
+          3
+        ],
+        "held": 1,
+        "denied": 0,
+        "other_authority": false
+      },
+      "inputs_sha256": "d375d66ee1059280ada3106561dfad5adfa1729f5f7efa7b5e45b539c9cd1e9f"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          0,
+          3
+        ],
+        "held": 1,
+        "denied": 0,
+        "other_authority": true
+      },
+      "inputs_sha256": "177a3fc8314f3322549fcf8bc182a08b0e1c44aa52c269977972909a658cecda"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          0,
+          3
+        ],
+        "held": 1,
+        "denied": 1,
+        "other_authority": false
+      },
+      "inputs_sha256": "d375d66ee1059280ada3106561dfad5adfa1729f5f7efa7b5e45b539c9cd1e9f"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          0,
+          3
+        ],
+        "held": 1,
+        "denied": 1,
+        "other_authority": true
+      },
+      "inputs_sha256": "177a3fc8314f3322549fcf8bc182a08b0e1c44aa52c269977972909a658cecda"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          0,
+          3
+        ],
+        "held": 1,
+        "denied": 2,
+        "other_authority": false
+      },
+      "inputs_sha256": "d375d66ee1059280ada3106561dfad5adfa1729f5f7efa7b5e45b539c9cd1e9f"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          0,
+          3
+        ],
+        "held": 1,
+        "denied": 2,
+        "other_authority": true
+      },
+      "inputs_sha256": "177a3fc8314f3322549fcf8bc182a08b0e1c44aa52c269977972909a658cecda"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          0,
+          3
+        ],
+        "held": 1,
+        "denied": 3,
+        "other_authority": false
+      },
+      "inputs_sha256": "d375d66ee1059280ada3106561dfad5adfa1729f5f7efa7b5e45b539c9cd1e9f"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          0,
+          3
+        ],
+        "held": 1,
+        "denied": 3,
+        "other_authority": true
+      },
+      "inputs_sha256": "177a3fc8314f3322549fcf8bc182a08b0e1c44aa52c269977972909a658cecda"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          0,
+          3
+        ],
+        "held": 3,
+        "denied": 0,
+        "other_authority": false
+      },
+      "inputs_sha256": "d375d66ee1059280ada3106561dfad5adfa1729f5f7efa7b5e45b539c9cd1e9f"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          0,
+          3
+        ],
+        "held": 3,
+        "denied": 0,
+        "other_authority": true
+      },
+      "inputs_sha256": "177a3fc8314f3322549fcf8bc182a08b0e1c44aa52c269977972909a658cecda"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          0,
+          3
+        ],
+        "held": 3,
+        "denied": 1,
+        "other_authority": false
+      },
+      "inputs_sha256": "d375d66ee1059280ada3106561dfad5adfa1729f5f7efa7b5e45b539c9cd1e9f"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          0,
+          3
+        ],
+        "held": 3,
+        "denied": 1,
+        "other_authority": true
+      },
+      "inputs_sha256": "177a3fc8314f3322549fcf8bc182a08b0e1c44aa52c269977972909a658cecda"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          0,
+          3
+        ],
+        "held": 3,
+        "denied": 2,
+        "other_authority": false
+      },
+      "inputs_sha256": "d375d66ee1059280ada3106561dfad5adfa1729f5f7efa7b5e45b539c9cd1e9f"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          0,
+          3
+        ],
+        "held": 3,
+        "denied": 2,
+        "other_authority": true
+      },
+      "inputs_sha256": "177a3fc8314f3322549fcf8bc182a08b0e1c44aa52c269977972909a658cecda"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          0,
+          3
+        ],
+        "held": 3,
+        "denied": 3,
+        "other_authority": false
+      },
+      "inputs_sha256": "d375d66ee1059280ada3106561dfad5adfa1729f5f7efa7b5e45b539c9cd1e9f"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          0,
+          3
+        ],
+        "held": 3,
+        "denied": 3,
+        "other_authority": true
+      },
+      "inputs_sha256": "177a3fc8314f3322549fcf8bc182a08b0e1c44aa52c269977972909a658cecda"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          1,
+          2
+        ],
+        "held": 1,
+        "denied": 0,
+        "other_authority": false
+      },
+      "inputs_sha256": "fd36c2b05767cf31d90944f51fef7299878a254cb3c4f9c8416591b4672732cb"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          1,
+          2
+        ],
+        "held": 1,
+        "denied": 0,
+        "other_authority": true
+      },
+      "inputs_sha256": "c83c00a6eacfd99962525b0d8b214daf45d6da5caa79102c7b72efbba77199c8"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          1,
+          2
+        ],
+        "held": 1,
+        "denied": 1,
+        "other_authority": false
+      },
+      "inputs_sha256": "fd36c2b05767cf31d90944f51fef7299878a254cb3c4f9c8416591b4672732cb"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          1,
+          2
+        ],
+        "held": 1,
+        "denied": 1,
+        "other_authority": true
+      },
+      "inputs_sha256": "c83c00a6eacfd99962525b0d8b214daf45d6da5caa79102c7b72efbba77199c8"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          1,
+          2
+        ],
+        "held": 1,
+        "denied": 2,
+        "other_authority": false
+      },
+      "inputs_sha256": "fd36c2b05767cf31d90944f51fef7299878a254cb3c4f9c8416591b4672732cb"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          1,
+          2
+        ],
+        "held": 1,
+        "denied": 2,
+        "other_authority": true
+      },
+      "inputs_sha256": "c83c00a6eacfd99962525b0d8b214daf45d6da5caa79102c7b72efbba77199c8"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          1,
+          2
+        ],
+        "held": 1,
+        "denied": 3,
+        "other_authority": false
+      },
+      "inputs_sha256": "fd36c2b05767cf31d90944f51fef7299878a254cb3c4f9c8416591b4672732cb"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          1,
+          2
+        ],
+        "held": 1,
+        "denied": 3,
+        "other_authority": true
+      },
+      "inputs_sha256": "c83c00a6eacfd99962525b0d8b214daf45d6da5caa79102c7b72efbba77199c8"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          1,
+          2
+        ],
+        "held": 3,
+        "denied": 0,
+        "other_authority": false
+      },
+      "inputs_sha256": "fd36c2b05767cf31d90944f51fef7299878a254cb3c4f9c8416591b4672732cb"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          1,
+          2
+        ],
+        "held": 3,
+        "denied": 0,
+        "other_authority": true
+      },
+      "inputs_sha256": "c83c00a6eacfd99962525b0d8b214daf45d6da5caa79102c7b72efbba77199c8"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          1,
+          2
+        ],
+        "held": 3,
+        "denied": 1,
+        "other_authority": false
+      },
+      "inputs_sha256": "fd36c2b05767cf31d90944f51fef7299878a254cb3c4f9c8416591b4672732cb"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          1,
+          2
+        ],
+        "held": 3,
+        "denied": 1,
+        "other_authority": true
+      },
+      "inputs_sha256": "c83c00a6eacfd99962525b0d8b214daf45d6da5caa79102c7b72efbba77199c8"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          1,
+          2
+        ],
+        "held": 3,
+        "denied": 2,
+        "other_authority": false
+      },
+      "inputs_sha256": "fd36c2b05767cf31d90944f51fef7299878a254cb3c4f9c8416591b4672732cb"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          1,
+          2
+        ],
+        "held": 3,
+        "denied": 2,
+        "other_authority": true
+      },
+      "inputs_sha256": "c83c00a6eacfd99962525b0d8b214daf45d6da5caa79102c7b72efbba77199c8"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          1,
+          2
+        ],
+        "held": 3,
+        "denied": 3,
+        "other_authority": false
+      },
+      "inputs_sha256": "fd36c2b05767cf31d90944f51fef7299878a254cb3c4f9c8416591b4672732cb"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          1,
+          2
+        ],
+        "held": 3,
+        "denied": 3,
+        "other_authority": true
+      },
+      "inputs_sha256": "c83c00a6eacfd99962525b0d8b214daf45d6da5caa79102c7b72efbba77199c8"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          2,
+          1
+        ],
+        "held": 1,
+        "denied": 0,
+        "other_authority": false
+      },
+      "inputs_sha256": "3a97494913929981e37aea1c724e6a8672fab1660b4f9c3a64b91add99e4b1c3"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          2,
+          1
+        ],
+        "held": 1,
+        "denied": 0,
+        "other_authority": true
+      },
+      "inputs_sha256": "100dc9141fd992586359854f979290d449078b8e8f50a0b94a23460b02856390"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          2,
+          1
+        ],
+        "held": 1,
+        "denied": 1,
+        "other_authority": false
+      },
+      "inputs_sha256": "3a97494913929981e37aea1c724e6a8672fab1660b4f9c3a64b91add99e4b1c3"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          2,
+          1
+        ],
+        "held": 1,
+        "denied": 1,
+        "other_authority": true
+      },
+      "inputs_sha256": "100dc9141fd992586359854f979290d449078b8e8f50a0b94a23460b02856390"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          2,
+          1
+        ],
+        "held": 1,
+        "denied": 2,
+        "other_authority": false
+      },
+      "inputs_sha256": "3a97494913929981e37aea1c724e6a8672fab1660b4f9c3a64b91add99e4b1c3"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          2,
+          1
+        ],
+        "held": 1,
+        "denied": 2,
+        "other_authority": true
+      },
+      "inputs_sha256": "100dc9141fd992586359854f979290d449078b8e8f50a0b94a23460b02856390"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          2,
+          1
+        ],
+        "held": 1,
+        "denied": 3,
+        "other_authority": false
+      },
+      "inputs_sha256": "3a97494913929981e37aea1c724e6a8672fab1660b4f9c3a64b91add99e4b1c3"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          2,
+          1
+        ],
+        "held": 1,
+        "denied": 3,
+        "other_authority": true
+      },
+      "inputs_sha256": "100dc9141fd992586359854f979290d449078b8e8f50a0b94a23460b02856390"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          2,
+          1
+        ],
+        "held": 3,
+        "denied": 0,
+        "other_authority": false
+      },
+      "inputs_sha256": "3a97494913929981e37aea1c724e6a8672fab1660b4f9c3a64b91add99e4b1c3"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          2,
+          1
+        ],
+        "held": 3,
+        "denied": 0,
+        "other_authority": true
+      },
+      "inputs_sha256": "100dc9141fd992586359854f979290d449078b8e8f50a0b94a23460b02856390"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          2,
+          1
+        ],
+        "held": 3,
+        "denied": 1,
+        "other_authority": false
+      },
+      "inputs_sha256": "3a97494913929981e37aea1c724e6a8672fab1660b4f9c3a64b91add99e4b1c3"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          2,
+          1
+        ],
+        "held": 3,
+        "denied": 1,
+        "other_authority": true
+      },
+      "inputs_sha256": "100dc9141fd992586359854f979290d449078b8e8f50a0b94a23460b02856390"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          2,
+          1
+        ],
+        "held": 3,
+        "denied": 2,
+        "other_authority": false
+      },
+      "inputs_sha256": "3a97494913929981e37aea1c724e6a8672fab1660b4f9c3a64b91add99e4b1c3"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          2,
+          1
+        ],
+        "held": 3,
+        "denied": 2,
+        "other_authority": true
+      },
+      "inputs_sha256": "100dc9141fd992586359854f979290d449078b8e8f50a0b94a23460b02856390"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          2,
+          1
+        ],
+        "held": 3,
+        "denied": 3,
+        "other_authority": false
+      },
+      "inputs_sha256": "3a97494913929981e37aea1c724e6a8672fab1660b4f9c3a64b91add99e4b1c3"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          2,
+          1
+        ],
+        "held": 3,
+        "denied": 3,
+        "other_authority": true
+      },
+      "inputs_sha256": "100dc9141fd992586359854f979290d449078b8e8f50a0b94a23460b02856390"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          3,
+          0
+        ],
+        "held": 1,
+        "denied": 0,
+        "other_authority": false
+      },
+      "inputs_sha256": "51c7f828052ecceba882e9f76a88963fee4498b9ad6eb6edd64c65e813e705fb"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          3,
+          0
+        ],
+        "held": 1,
+        "denied": 0,
+        "other_authority": true
+      },
+      "inputs_sha256": "33c5ecd1faecb98bfae30f768a19d25a4736225b73a711dc47b207dd05b9dc8e"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          3,
+          0
+        ],
+        "held": 1,
+        "denied": 1,
+        "other_authority": false
+      },
+      "inputs_sha256": "51c7f828052ecceba882e9f76a88963fee4498b9ad6eb6edd64c65e813e705fb"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          3,
+          0
+        ],
+        "held": 1,
+        "denied": 1,
+        "other_authority": true
+      },
+      "inputs_sha256": "33c5ecd1faecb98bfae30f768a19d25a4736225b73a711dc47b207dd05b9dc8e"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          3,
+          0
+        ],
+        "held": 1,
+        "denied": 2,
+        "other_authority": false
+      },
+      "inputs_sha256": "51c7f828052ecceba882e9f76a88963fee4498b9ad6eb6edd64c65e813e705fb"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          3,
+          0
+        ],
+        "held": 1,
+        "denied": 2,
+        "other_authority": true
+      },
+      "inputs_sha256": "33c5ecd1faecb98bfae30f768a19d25a4736225b73a711dc47b207dd05b9dc8e"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          3,
+          0
+        ],
+        "held": 1,
+        "denied": 3,
+        "other_authority": false
+      },
+      "inputs_sha256": "51c7f828052ecceba882e9f76a88963fee4498b9ad6eb6edd64c65e813e705fb"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          3,
+          0
+        ],
+        "held": 1,
+        "denied": 3,
+        "other_authority": true
+      },
+      "inputs_sha256": "33c5ecd1faecb98bfae30f768a19d25a4736225b73a711dc47b207dd05b9dc8e"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          3,
+          0
+        ],
+        "held": 3,
+        "denied": 0,
+        "other_authority": false
+      },
+      "inputs_sha256": "51c7f828052ecceba882e9f76a88963fee4498b9ad6eb6edd64c65e813e705fb"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          3,
+          0
+        ],
+        "held": 3,
+        "denied": 0,
+        "other_authority": true
+      },
+      "inputs_sha256": "33c5ecd1faecb98bfae30f768a19d25a4736225b73a711dc47b207dd05b9dc8e"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          3,
+          0
+        ],
+        "held": 3,
+        "denied": 1,
+        "other_authority": false
+      },
+      "inputs_sha256": "51c7f828052ecceba882e9f76a88963fee4498b9ad6eb6edd64c65e813e705fb"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          3,
+          0
+        ],
+        "held": 3,
+        "denied": 1,
+        "other_authority": true
+      },
+      "inputs_sha256": "33c5ecd1faecb98bfae30f768a19d25a4736225b73a711dc47b207dd05b9dc8e"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          3,
+          0
+        ],
+        "held": 3,
+        "denied": 2,
+        "other_authority": false
+      },
+      "inputs_sha256": "51c7f828052ecceba882e9f76a88963fee4498b9ad6eb6edd64c65e813e705fb"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          3,
+          0
+        ],
+        "held": 3,
+        "denied": 2,
+        "other_authority": true
+      },
+      "inputs_sha256": "33c5ecd1faecb98bfae30f768a19d25a4736225b73a711dc47b207dd05b9dc8e"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          3,
+          0
+        ],
+        "held": 3,
+        "denied": 3,
+        "other_authority": false
+      },
+      "inputs_sha256": "51c7f828052ecceba882e9f76a88963fee4498b9ad6eb6edd64c65e813e705fb"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          3,
+          0
+        ],
+        "held": 3,
+        "denied": 3,
+        "other_authority": true
+      },
+      "inputs_sha256": "33c5ecd1faecb98bfae30f768a19d25a4736225b73a711dc47b207dd05b9dc8e"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          4,
+          7
+        ],
+        "held": 1,
+        "denied": 0,
+        "other_authority": false
+      },
+      "inputs_sha256": "aadc0a7b3ba36bc724bb7c3d1b4ac0cb4121233b7ac2c829cf15b394c54394f9"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          4,
+          7
+        ],
+        "held": 1,
+        "denied": 0,
+        "other_authority": true
+      },
+      "inputs_sha256": "2be3ca3ab280bd2fc5f56f0ac05c74fb34439b8628c52a1fe21b090d63991572"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          4,
+          7
+        ],
+        "held": 1,
+        "denied": 1,
+        "other_authority": false
+      },
+      "inputs_sha256": "aadc0a7b3ba36bc724bb7c3d1b4ac0cb4121233b7ac2c829cf15b394c54394f9"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          4,
+          7
+        ],
+        "held": 1,
+        "denied": 1,
+        "other_authority": true
+      },
+      "inputs_sha256": "2be3ca3ab280bd2fc5f56f0ac05c74fb34439b8628c52a1fe21b090d63991572"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          4,
+          7
+        ],
+        "held": 1,
+        "denied": 2,
+        "other_authority": false
+      },
+      "inputs_sha256": "aadc0a7b3ba36bc724bb7c3d1b4ac0cb4121233b7ac2c829cf15b394c54394f9"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          4,
+          7
+        ],
+        "held": 1,
+        "denied": 2,
+        "other_authority": true
+      },
+      "inputs_sha256": "2be3ca3ab280bd2fc5f56f0ac05c74fb34439b8628c52a1fe21b090d63991572"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          4,
+          7
+        ],
+        "held": 1,
+        "denied": 3,
+        "other_authority": false
+      },
+      "inputs_sha256": "aadc0a7b3ba36bc724bb7c3d1b4ac0cb4121233b7ac2c829cf15b394c54394f9"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          4,
+          7
+        ],
+        "held": 1,
+        "denied": 3,
+        "other_authority": true
+      },
+      "inputs_sha256": "2be3ca3ab280bd2fc5f56f0ac05c74fb34439b8628c52a1fe21b090d63991572"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          4,
+          7
+        ],
+        "held": 3,
+        "denied": 0,
+        "other_authority": false
+      },
+      "inputs_sha256": "aadc0a7b3ba36bc724bb7c3d1b4ac0cb4121233b7ac2c829cf15b394c54394f9"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          4,
+          7
+        ],
+        "held": 3,
+        "denied": 0,
+        "other_authority": true
+      },
+      "inputs_sha256": "2be3ca3ab280bd2fc5f56f0ac05c74fb34439b8628c52a1fe21b090d63991572"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          4,
+          7
+        ],
+        "held": 3,
+        "denied": 1,
+        "other_authority": false
+      },
+      "inputs_sha256": "aadc0a7b3ba36bc724bb7c3d1b4ac0cb4121233b7ac2c829cf15b394c54394f9"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          4,
+          7
+        ],
+        "held": 3,
+        "denied": 1,
+        "other_authority": true
+      },
+      "inputs_sha256": "2be3ca3ab280bd2fc5f56f0ac05c74fb34439b8628c52a1fe21b090d63991572"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          4,
+          7
+        ],
+        "held": 3,
+        "denied": 2,
+        "other_authority": false
+      },
+      "inputs_sha256": "aadc0a7b3ba36bc724bb7c3d1b4ac0cb4121233b7ac2c829cf15b394c54394f9"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          4,
+          7
+        ],
+        "held": 3,
+        "denied": 2,
+        "other_authority": true
+      },
+      "inputs_sha256": "2be3ca3ab280bd2fc5f56f0ac05c74fb34439b8628c52a1fe21b090d63991572"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          4,
+          7
+        ],
+        "held": 3,
+        "denied": 3,
+        "other_authority": false
+      },
+      "inputs_sha256": "aadc0a7b3ba36bc724bb7c3d1b4ac0cb4121233b7ac2c829cf15b394c54394f9"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          4,
+          7
+        ],
+        "held": 3,
+        "denied": 3,
+        "other_authority": true
+      },
+      "inputs_sha256": "2be3ca3ab280bd2fc5f56f0ac05c74fb34439b8628c52a1fe21b090d63991572"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          5,
+          6
+        ],
+        "held": 1,
+        "denied": 0,
+        "other_authority": false
+      },
+      "inputs_sha256": "cc60a21f3859b2599c48916a97ea8424cb3660dd8fc5a34e88822a3ac3147c63"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          5,
+          6
+        ],
+        "held": 1,
+        "denied": 0,
+        "other_authority": true
+      },
+      "inputs_sha256": "b908ac1e04bada904b86fa523705641db53865459a803ac0137900fe3e2b079f"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          5,
+          6
+        ],
+        "held": 1,
+        "denied": 1,
+        "other_authority": false
+      },
+      "inputs_sha256": "cc60a21f3859b2599c48916a97ea8424cb3660dd8fc5a34e88822a3ac3147c63"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          5,
+          6
+        ],
+        "held": 1,
+        "denied": 1,
+        "other_authority": true
+      },
+      "inputs_sha256": "b908ac1e04bada904b86fa523705641db53865459a803ac0137900fe3e2b079f"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          5,
+          6
+        ],
+        "held": 1,
+        "denied": 2,
+        "other_authority": false
+      },
+      "inputs_sha256": "cc60a21f3859b2599c48916a97ea8424cb3660dd8fc5a34e88822a3ac3147c63"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          5,
+          6
+        ],
+        "held": 1,
+        "denied": 2,
+        "other_authority": true
+      },
+      "inputs_sha256": "b908ac1e04bada904b86fa523705641db53865459a803ac0137900fe3e2b079f"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          5,
+          6
+        ],
+        "held": 1,
+        "denied": 3,
+        "other_authority": false
+      },
+      "inputs_sha256": "cc60a21f3859b2599c48916a97ea8424cb3660dd8fc5a34e88822a3ac3147c63"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          5,
+          6
+        ],
+        "held": 1,
+        "denied": 3,
+        "other_authority": true
+      },
+      "inputs_sha256": "b908ac1e04bada904b86fa523705641db53865459a803ac0137900fe3e2b079f"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          5,
+          6
+        ],
+        "held": 3,
+        "denied": 0,
+        "other_authority": false
+      },
+      "inputs_sha256": "cc60a21f3859b2599c48916a97ea8424cb3660dd8fc5a34e88822a3ac3147c63"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          5,
+          6
+        ],
+        "held": 3,
+        "denied": 0,
+        "other_authority": true
+      },
+      "inputs_sha256": "b908ac1e04bada904b86fa523705641db53865459a803ac0137900fe3e2b079f"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          5,
+          6
+        ],
+        "held": 3,
+        "denied": 1,
+        "other_authority": false
+      },
+      "inputs_sha256": "cc60a21f3859b2599c48916a97ea8424cb3660dd8fc5a34e88822a3ac3147c63"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          5,
+          6
+        ],
+        "held": 3,
+        "denied": 1,
+        "other_authority": true
+      },
+      "inputs_sha256": "b908ac1e04bada904b86fa523705641db53865459a803ac0137900fe3e2b079f"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          5,
+          6
+        ],
+        "held": 3,
+        "denied": 2,
+        "other_authority": false
+      },
+      "inputs_sha256": "cc60a21f3859b2599c48916a97ea8424cb3660dd8fc5a34e88822a3ac3147c63"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          5,
+          6
+        ],
+        "held": 3,
+        "denied": 2,
+        "other_authority": true
+      },
+      "inputs_sha256": "b908ac1e04bada904b86fa523705641db53865459a803ac0137900fe3e2b079f"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          5,
+          6
+        ],
+        "held": 3,
+        "denied": 3,
+        "other_authority": false
+      },
+      "inputs_sha256": "cc60a21f3859b2599c48916a97ea8424cb3660dd8fc5a34e88822a3ac3147c63"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          5,
+          6
+        ],
+        "held": 3,
+        "denied": 3,
+        "other_authority": true
+      },
+      "inputs_sha256": "b908ac1e04bada904b86fa523705641db53865459a803ac0137900fe3e2b079f"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          6,
+          5
+        ],
+        "held": 1,
+        "denied": 0,
+        "other_authority": false
+      },
+      "inputs_sha256": "57322d1a63f463945cb041098cc3e7a5fb59873b0835d28b2ebb5e72f82ae14a"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          6,
+          5
+        ],
+        "held": 1,
+        "denied": 0,
+        "other_authority": true
+      },
+      "inputs_sha256": "bfa8aef7d93d45d993748509e30730d77c2ebd7cdb867ae7e3fe0ff2fe06dd04"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          6,
+          5
+        ],
+        "held": 1,
+        "denied": 1,
+        "other_authority": false
+      },
+      "inputs_sha256": "57322d1a63f463945cb041098cc3e7a5fb59873b0835d28b2ebb5e72f82ae14a"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          6,
+          5
+        ],
+        "held": 1,
+        "denied": 1,
+        "other_authority": true
+      },
+      "inputs_sha256": "bfa8aef7d93d45d993748509e30730d77c2ebd7cdb867ae7e3fe0ff2fe06dd04"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          6,
+          5
+        ],
+        "held": 1,
+        "denied": 2,
+        "other_authority": false
+      },
+      "inputs_sha256": "57322d1a63f463945cb041098cc3e7a5fb59873b0835d28b2ebb5e72f82ae14a"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          6,
+          5
+        ],
+        "held": 1,
+        "denied": 2,
+        "other_authority": true
+      },
+      "inputs_sha256": "bfa8aef7d93d45d993748509e30730d77c2ebd7cdb867ae7e3fe0ff2fe06dd04"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          6,
+          5
+        ],
+        "held": 1,
+        "denied": 3,
+        "other_authority": false
+      },
+      "inputs_sha256": "57322d1a63f463945cb041098cc3e7a5fb59873b0835d28b2ebb5e72f82ae14a"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          6,
+          5
+        ],
+        "held": 1,
+        "denied": 3,
+        "other_authority": true
+      },
+      "inputs_sha256": "bfa8aef7d93d45d993748509e30730d77c2ebd7cdb867ae7e3fe0ff2fe06dd04"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          6,
+          5
+        ],
+        "held": 3,
+        "denied": 0,
+        "other_authority": false
+      },
+      "inputs_sha256": "57322d1a63f463945cb041098cc3e7a5fb59873b0835d28b2ebb5e72f82ae14a"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          6,
+          5
+        ],
+        "held": 3,
+        "denied": 0,
+        "other_authority": true
+      },
+      "inputs_sha256": "bfa8aef7d93d45d993748509e30730d77c2ebd7cdb867ae7e3fe0ff2fe06dd04"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          6,
+          5
+        ],
+        "held": 3,
+        "denied": 1,
+        "other_authority": false
+      },
+      "inputs_sha256": "57322d1a63f463945cb041098cc3e7a5fb59873b0835d28b2ebb5e72f82ae14a"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          6,
+          5
+        ],
+        "held": 3,
+        "denied": 1,
+        "other_authority": true
+      },
+      "inputs_sha256": "bfa8aef7d93d45d993748509e30730d77c2ebd7cdb867ae7e3fe0ff2fe06dd04"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          6,
+          5
+        ],
+        "held": 3,
+        "denied": 2,
+        "other_authority": false
+      },
+      "inputs_sha256": "57322d1a63f463945cb041098cc3e7a5fb59873b0835d28b2ebb5e72f82ae14a"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          6,
+          5
+        ],
+        "held": 3,
+        "denied": 2,
+        "other_authority": true
+      },
+      "inputs_sha256": "bfa8aef7d93d45d993748509e30730d77c2ebd7cdb867ae7e3fe0ff2fe06dd04"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          6,
+          5
+        ],
+        "held": 3,
+        "denied": 3,
+        "other_authority": false
+      },
+      "inputs_sha256": "57322d1a63f463945cb041098cc3e7a5fb59873b0835d28b2ebb5e72f82ae14a"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          6,
+          5
+        ],
+        "held": 3,
+        "denied": 3,
+        "other_authority": true
+      },
+      "inputs_sha256": "bfa8aef7d93d45d993748509e30730d77c2ebd7cdb867ae7e3fe0ff2fe06dd04"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          7,
+          4
+        ],
+        "held": 1,
+        "denied": 0,
+        "other_authority": false
+      },
+      "inputs_sha256": "71129277051dbb49fcdb1ae4659e4496780deba49286937f9c892af4295115c2"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          7,
+          4
+        ],
+        "held": 1,
+        "denied": 0,
+        "other_authority": true
+      },
+      "inputs_sha256": "4c8e6865e26b6b902976fd36bafaf8084620cdb6e2c5b811086f0c8a0208927e"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          7,
+          4
+        ],
+        "held": 1,
+        "denied": 1,
+        "other_authority": false
+      },
+      "inputs_sha256": "71129277051dbb49fcdb1ae4659e4496780deba49286937f9c892af4295115c2"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          7,
+          4
+        ],
+        "held": 1,
+        "denied": 1,
+        "other_authority": true
+      },
+      "inputs_sha256": "4c8e6865e26b6b902976fd36bafaf8084620cdb6e2c5b811086f0c8a0208927e"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          7,
+          4
+        ],
+        "held": 1,
+        "denied": 2,
+        "other_authority": false
+      },
+      "inputs_sha256": "71129277051dbb49fcdb1ae4659e4496780deba49286937f9c892af4295115c2"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          7,
+          4
+        ],
+        "held": 1,
+        "denied": 2,
+        "other_authority": true
+      },
+      "inputs_sha256": "4c8e6865e26b6b902976fd36bafaf8084620cdb6e2c5b811086f0c8a0208927e"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          7,
+          4
+        ],
+        "held": 1,
+        "denied": 3,
+        "other_authority": false
+      },
+      "inputs_sha256": "71129277051dbb49fcdb1ae4659e4496780deba49286937f9c892af4295115c2"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          7,
+          4
+        ],
+        "held": 1,
+        "denied": 3,
+        "other_authority": true
+      },
+      "inputs_sha256": "4c8e6865e26b6b902976fd36bafaf8084620cdb6e2c5b811086f0c8a0208927e"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          7,
+          4
+        ],
+        "held": 3,
+        "denied": 0,
+        "other_authority": false
+      },
+      "inputs_sha256": "71129277051dbb49fcdb1ae4659e4496780deba49286937f9c892af4295115c2"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          7,
+          4
+        ],
+        "held": 3,
+        "denied": 0,
+        "other_authority": true
+      },
+      "inputs_sha256": "4c8e6865e26b6b902976fd36bafaf8084620cdb6e2c5b811086f0c8a0208927e"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          7,
+          4
+        ],
+        "held": 3,
+        "denied": 1,
+        "other_authority": false
+      },
+      "inputs_sha256": "71129277051dbb49fcdb1ae4659e4496780deba49286937f9c892af4295115c2"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          7,
+          4
+        ],
+        "held": 3,
+        "denied": 1,
+        "other_authority": true
+      },
+      "inputs_sha256": "4c8e6865e26b6b902976fd36bafaf8084620cdb6e2c5b811086f0c8a0208927e"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          7,
+          4
+        ],
+        "held": 3,
+        "denied": 2,
+        "other_authority": false
+      },
+      "inputs_sha256": "71129277051dbb49fcdb1ae4659e4496780deba49286937f9c892af4295115c2"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          7,
+          4
+        ],
+        "held": 3,
+        "denied": 2,
+        "other_authority": true
+      },
+      "inputs_sha256": "4c8e6865e26b6b902976fd36bafaf8084620cdb6e2c5b811086f0c8a0208927e"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          7,
+          4
+        ],
+        "held": 3,
+        "denied": 3,
+        "other_authority": false
+      },
+      "inputs_sha256": "71129277051dbb49fcdb1ae4659e4496780deba49286937f9c892af4295115c2"
+    },
+    {
+      "configuration": {
+        "topology": "distinct",
+        "grants": [
+          7,
+          4
+        ],
+        "held": 3,
+        "denied": 3,
+        "other_authority": true
+      },
+      "inputs_sha256": "4c8e6865e26b6b902976fd36bafaf8084620cdb6e2c5b811086f0c8a0208927e"
+    }
+  ],
+  "case_sha256": "356fd882de5b34e71c3233822e1d3ce7bbeb3726a7a169b24f8c59c04a7094be"
+}

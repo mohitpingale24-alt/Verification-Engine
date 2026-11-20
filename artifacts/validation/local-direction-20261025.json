@@ -1,0 +1,89 @@
+{
+  "date": "2026-10-25",
+  "local_http_checks": {
+    "cloud_disabled": true,
+    "invalid_document_rejected": true,
+    "valid_document_accepted": true,
+    "no_workspace_writes": true,
+    "schema_available": true,
+    "served_build_matches": true
+  },
+  "valid_summary": {
+    "resources": 4,
+    "principals": 3,
+    "relationships": 3,
+    "gaps": 0
+  },
+  "invalid_error_count": 5,
+  "browser": {
+    "existing_overview_observed": true,
+    "updated_import_visual_qa": false,
+    "reason": "Local browser use disabled before updated interface verification",
+    "updated_policy_explorer_visual_qa": false,
+    "updated_contract_readiness_visual_qa": false
+  },
+  "scope": "Isolated local workspace; no real provider or restore claim",
+  "normal_workspace": {
+    "health": "ok",
+    "cloud_disabled": true,
+    "setup_required": true,
+    "collection_counts_unchanged": true,
+    "html_and_assets_match": true,
+    "validation_route_present": true
+  },
+  "tests": {
+    "backend_passed": 3975,
+    "postgres_opt_in_skipped": 11,
+    "frontend_passed": 65,
+    "production_build": "passed",
+    "research_runner_separately_passed": 8,
+    "research_runner_included_in_backend_count": false
+  },
+  "source_sha256": {
+    ".env.example": "f77f7d2e7ee596b6d58dd14fe091acbb02281699ac8a92f54694d777910bfe71",
+    "backend/app/capabilities.py": "b44fa8b4f521e2d172eda33d4e6ea61da2ad34ce643e267aef359fcc13f2bb0d",
+    "backend/app/config.py": "e9e6b84398bb88b1c0f148efae494a7c62a71216fdd4bdd3e64a8849d2e8bb9d",
+    "backend/app/import_validation.py": "5d937cc1789eee00ab4bb3d2b3b989c42dfa71c8cbde68eec67daed86e3686ed",
+    "backend/app/main.py": "dfce8a22b6475dff41937c0e90fd64fafa4d0086ff45923818c840ba4e3be704",
+    "backend/tests/test_import_validation.py": "ac8e13b2544e8191ed8228e9de3189e86b3b9135f446a0dc82e60d12607779bd",
+    "backend/tests/test_local_defaults.py": "a8d313e7d6d5cd612e1a611fe1b586983b7bd7caffa98ba58bc96cd7e327099e",
+    "backend/tests/test_local_research_runner.py": "c44182eb9986bed665c3611777fd48ec8b70c002264493b65d5ab5907fa23d20",
+    "compose.yml": "5dcf1576ad0c265f5d57e96d63303dd531fefeaa8b8d2695c3a80d4c72872ebf",
+    "frontend/src/Assessments.tsx": "ef5a712567eede0c4b7a42034b0b199bb5806ad7bfa88e9e179544d94aaac51c",
+    "frontend/src/ContractReadiness.tsx": "25546a511d854db603f3423809cf93c6ecb0f074272b46ae9ad388fc47a7165f",
+    "frontend/src/Contracts.tsx": "260e3fb63f2a4582a19be855068d62d362361902921b484682be12b6df8750c5",
+    "frontend/src/Inventory.tsx": "3184c5e4be9fe4683406a9848fd378929c14546b9e8c7fde4fb34d670ce645a1",
+    "frontend/src/InventoryImport.tsx": "bb1ae03ced913410cf94292015a390b7c180a1f05f7baf42f2803ef897fe7d53",
+    "frontend/src/PolicyExplorer.tsx": "dc7f8433291ef44d43f11fd19034aae65a24e858b588b5290d017651f57cdc6e",
+    "frontend/src/types.ts": "b77d64eeec190066c3e690690f91fe803fbfc5fe80714a6066640ba31687e599",
+    "frontend/tests/contract-readiness.test.mjs": "3b4ee511b806641dbc8ab69f26767cc7ca96ff1f016cd605ef22141cb26335f6",
+    "frontend/tests/inventory-import.test.mjs": "7a299d7c7aa781c26db6ee1fe587de5453187ffb0db9f421251b02a76f075eb2",
+    "frontend/tests/policy-explorer.test.mjs": "bfefea1c6c4cb0fa64b65bbd0e7149f72e0555ce76e4ac08d5751d198af02a6e",
+    "scripts/run_local_research.py": "d1dd9e13e002a455c35086780e3a3609abb336689a5d8cfc78a03c147a535e3c"
+  },
+  "served_assets_sha256": {
+    "/assets/index-KELXUpBr.js": "1884d15b83781a2587910258b09bb849491686f59de6f6b8907cf019bd9a97f0",
+    "/assets/index-CpZI-4Kq.css": "61bb911288109d8ae95e7c6568ff2eb4c446767e2c9b52afc2f3a394bc82caea"
+  },
+  "research_run": {
+    "manifest": "artifacts/validation/research-run-20261025/manifest.json",
+    "manifest_sha256": "5aff36ceef50cc490cf669cf512e5a308ec829a3fe129c20a6b3a4a7eea7bafb",
+    "passed_suites": 9,
+    "report_hashes_rechecked": true
+  },
+  "policy_presentation": {
+    "evidence_kind": "server_render_and_graph_integrity_check",
+    "scope": "Actual saved certificate shapes and integrated component output; not browser interaction or visual QA",
+    "report_sha256": "385b461a0455fc8e5613ca4f370c19b5dff200b21153422b5236edc1fbdd84a0",
+    "certificates": 99,
+    "nodes": 5950,
+    "branches": 11865,
+    "all_passed": true
+  },
+  "contract_readiness": {
+    "selected_inventory_full_detail": true,
+    "checks_operation_principals": true,
+    "informational_only": true,
+    "tests_passed": 10
+  }
+}

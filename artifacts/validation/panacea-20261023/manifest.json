@@ -1,0 +1,78 @@
+{
+  "repository": "https://github.com/ValerioMarini/PANACEA",
+  "commit": "fdb0308be14c13d833013ffa2f4036aa37fbae2f",
+  "python": "3.12.10",
+  "runs": [
+    {
+      "input": "trees/34.xml",
+      "input_sha256": "1d58519c6f187150c4530255b78f7bfe8563638bccbb67ec5e3123d9196975ac",
+      "timed": false,
+      "output": "34-untimed.prism",
+      "sha256": "519452040da72b2c0066949255a4337b7bfda8ebfb67d3cf2119ba435046e58b",
+      "bytes": 4374,
+      "generated": true
+    },
+    {
+      "input": "trees/34.xml",
+      "input_sha256": "1d58519c6f187150c4530255b78f7bfe8563638bccbb67ec5e3123d9196975ac",
+      "timed": true,
+      "output": "34-timed.prism",
+      "sha256": "e97bc736fd723fd2723b4b2f9809fa2408976af5af778a22fe472c2df2215ac9",
+      "bytes": 13232,
+      "generated": true
+    },
+    {
+      "input": "trees/adt_nuovo.xml",
+      "input_sha256": "c80b94c606a908072d162ec1afb70db3d5acafe3010b35fcc01da08b34a797c3",
+      "timed": false,
+      "output": "adt_nuovo-untimed.prism",
+      "sha256": "757ec14a308e488c423ce50a01cece4f87d14c7b4c30fe78b8a415038b68c389",
+      "bytes": 3636,
+      "generated": true
+    },
+    {
+      "input": "trees/adt_nuovo.xml",
+      "input_sha256": "c80b94c606a908072d162ec1afb70db3d5acafe3010b35fcc01da08b34a797c3",
+      "timed": true,
+      "output": "adt_nuovo-timed.prism",
+      "sha256": "1ba8b85a4970b466304f33b98966b605284ff85da23b6b2b0b7acc7dac1bc90c",
+      "bytes": 9294,
+      "generated": true
+    },
+    {
+      "input": "trees/attacker_wins.xml",
+      "input_sha256": "79e75645383ff35c5b41abcc93fa6fb977b05380163b3b92899f14d8c2c5ec22",
+      "timed": false,
+      "output": "attacker_wins-untimed.prism",
+      "sha256": "c695cea545a8fa0d84c1f887f8858a3463ef1b82bb634e9e3b289dbc53a1590e",
+      "bytes": 3478,
+      "generated": true
+    },
+    {
+      "input": "trees/attacker_wins.xml",
+      "input_sha256": "79e75645383ff35c5b41abcc93fa6fb977b05380163b3b92899f14d8c2c5ec22",
+      "timed": true,
+      "output": "attacker_wins-timed.prism",
+      "sha256": "609350940e6bc5deb76bbb0225cb21abaa052257cabdb8b774ffdd4f6a4a929d",
+      "bytes": 8819,
+      "generated": true
+    }
+  ],
+  "source_sha256": {
+    "main.py": "0dd85b3005c0f6323a759c16612a2bf885f38bd5bbb322698a8d975e42cd9547",
+    "tree.py": "3d2b2394151043b6768cf4e107f40e474529cecd42eb0b653b43b3ba1b74ddb8",
+    "tree_to_prism.py": "e450bf66f18f3c78c3544b6d8c3c1e4bad76e498a2a6ab347afe34606ced8e38",
+    "requirements.txt": "1ab4a4ca593d56922753c88c415d95b4769f1314d1ae2edabf7192b1b39d9b6d"
+  },
+  "packages": [
+    "networkx==3.2.1",
+    "numpy==1.26.4",
+    "pandas==2.2.2",
+    "python-dateutil==3.0.0",
+    "pytz==2026.5",
+    "six==1.17.0",
+    "tzdata==2026.5"
+  ],
+  "solver_run": false,
+  "limitation": "PRISM-games not installed; translator execution only, no baseline score or reproduced solver result"
+}

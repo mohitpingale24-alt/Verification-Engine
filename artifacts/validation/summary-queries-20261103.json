@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "rows_per_table": 1001,
+  "padding_bytes_per_field": 65536,
+  "repeats": 5,
+  "generated_only": true,
+  "normal_workspace_accessed": false,
+  "measurements": {
+    "analyses": {
+      "variants": {
+        "summary_projection": {
+          "samples": [
+            {
+              "seconds": 0.005237249999481719,
+              "peak_python_bytes": 202706
+            },
+            {
+              "seconds": 0.003010541000548983,
+              "peak_python_bytes": 137015
+            },
+            {
+              "seconds": 0.0034302080021006986,
+              "peak_python_bytes": 135337
+            },
+            {
+              "seconds": 0.003365874999872176,
+              "peak_python_bytes": 135429
+            },
+            {
+              "seconds": 0.003592790999391582,
+              "peak_python_bytes": 135397
+            }
+          ],
+          "median_seconds": 0.0034302080021006986,
+          "median_peak_python_bytes": 135429
+        },
+        "eager_input_control": {
+          "samples": [
+            {
+              "seconds": 0.012808416999178007,
+              "peak_python_bytes": 19821271
+            },
+            {
+              "seconds": 0.012288000001717592,
+              "peak_python_bytes": 19785999
+            },
+            {
+              "seconds": 0.011508665997098433,
+              "peak_python_bytes": 19781927
+            },
+            {
+              "seconds": 0.01241012500031502,
+              "peak_python_bytes": 19782215
+            },
+            {
+              "seconds": 0.013750875001278473,
+              "peak_python_bytes": 19781687
+            }
+          ],
+          "median_seconds": 0.01241012500031502,
+          "median_peak_python_bytes": 19782215
+        }
+      },
+      "summary_outputs_equal": true,
+      "reachable_rows": 1001
+    },
+    "jobs": {
+      "variants": {
+        "summary_projection": {
+          "samples": [
+            {
+              "seconds": 0.006629375002376037,
+              "peak_python_bytes": 238054
+            },
+            {
+              "seconds": 0.0037807500011695083,
+              "peak_python_bytes": 166460
+            },
+            {
+              "seconds": 0.003497416000755038,
+              "peak_python_bytes": 165002
+            },
+            {
+              "seconds": 0.0030026249987713527,
+              "peak_python_bytes": 165428
+            },
+            {
+              "seconds": 0.002957542001240654,
+              "peak_python_bytes": 164442
+            }
+          ],
+          "median_seconds": 0.003497416000755038,
+          "median_peak_python_bytes": 165428
+        },
+        "eager_input_control": {
+          "samples": [
+            {
+              "seconds": 0.0076932919982937165,
+              "peak_python_bytes": 6674830
+            },
+            {
+              "seconds": 0.005623541997920256,
+              "peak_python_bytes": 6642225
+            },
+            {
+              "seconds": 0.005498332997376565,
+              "peak_python_bytes": 6640137
+            },
+            {
+              "seconds": 0.006647124999290099,
+              "peak_python_bytes": 6639977
+            },
+            {
+              "seconds": 0.006081249997805571,
+              "peak_python_bytes": 6640265
+            }
+          ],
+          "median_seconds": 0.006081249997805571,
+          "median_peak_python_bytes": 6640265
+        }
+      },
+      "summary_outputs_equal": true,
+      "reachable_rows": 1001
+    }
+  },
+  "limits": "Local SQLite warm-process summary query microbenchmark, not throughput, PostgreSQL, or production qualification",
+  "source_sha256": {
+    "backend/app/database.py": "aaf60a2416cc5f98de99760a087d1cb2bd7a51228a08ca47eabf29a43301ad63",
+    "backend/app/main.py": "b99f8adb89fc883c899feb1f03a82f76adcb89422e6285cb41ec301b9d05c245",
+    "scripts/benchmark_summary_queries.py": "7374333ccdd1ec35ddf24790126c396b01d763c880553b1a6bee306fefecba0d"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "backend_passed": 4076,
+  "backend_skipped": 11,
+  "frontend_passed": 67,
+  "production_build": "passed",
+  "research_suites": 10,
+  "research_sources_unchanged": true,
+  "browser_acceptance": "partial; see docs/browser-acceptance-20261103.md",
+  "archive_sha256": "a8af6d070eadcb2a2fe5133816f305d0b59f419ee569baed09aed47d422c8d40"
+}

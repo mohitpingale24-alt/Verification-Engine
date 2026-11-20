@@ -1,0 +1,605 @@
+{
+  "evidence_kind": "server_render_and_graph_integrity_check",
+  "scope": "Actual saved certificate shapes and integrated component output; not browser interaction or visual QA",
+  "report_sha256": "385b461a0455fc8e5613ca4f370c19b5dff200b21153422b5236edc1fbdd84a0",
+  "certificates": 99,
+  "nodes": 5950,
+  "branches": 11865,
+  "all_passed": true,
+  "rows": [
+    {
+      "id": "held2-enabled-lag0-conservative",
+      "nodes": 30,
+      "branches": 34,
+      "passed": true
+    },
+    {
+      "id": "held2-enabled-lag0-strategy_specific",
+      "nodes": 30,
+      "branches": 34,
+      "passed": true
+    },
+    {
+      "id": "held2-enabled-lag1-conservative",
+      "nodes": 116,
+      "branches": 219,
+      "passed": true
+    },
+    {
+      "id": "held2-enabled-lag1-strategy_specific",
+      "nodes": 116,
+      "branches": 219,
+      "passed": true
+    },
+    {
+      "id": "held2-enabled-lag2-conservative",
+      "nodes": 352,
+      "branches": 950,
+      "passed": true
+    },
+    {
+      "id": "held2-enabled-lag2-strategy_specific",
+      "nodes": 352,
+      "branches": 950,
+      "passed": true
+    },
+    {
+      "id": "held2-disabled-lag0-conservative",
+      "nodes": 16,
+      "branches": 17,
+      "passed": true
+    },
+    {
+      "id": "held2-disabled-lag0-strategy_specific",
+      "nodes": 16,
+      "branches": 17,
+      "passed": true
+    },
+    {
+      "id": "held2-disabled-lag1-conservative",
+      "nodes": 39,
+      "branches": 66,
+      "passed": true
+    },
+    {
+      "id": "held2-disabled-lag1-strategy_specific",
+      "nodes": 39,
+      "branches": 66,
+      "passed": true
+    },
+    {
+      "id": "held2-disabled-lag2-conservative",
+      "nodes": 79,
+      "branches": 182,
+      "passed": true
+    },
+    {
+      "id": "held2-disabled-lag2-strategy_specific",
+      "nodes": 79,
+      "branches": 182,
+      "passed": true
+    },
+    {
+      "id": "held2-pendingdeletion-lag0-conservative",
+      "nodes": 17,
+      "branches": 18,
+      "passed": true
+    },
+    {
+      "id": "held2-pendingdeletion-lag0-strategy_specific",
+      "nodes": 17,
+      "branches": 18,
+      "passed": true
+    },
+    {
+      "id": "held2-pendingdeletion-lag1-conservative",
+      "nodes": 41,
+      "branches": 70,
+      "passed": true
+    },
+    {
+      "id": "held2-pendingdeletion-lag1-strategy_specific",
+      "nodes": 41,
+      "branches": 70,
+      "passed": true
+    },
+    {
+      "id": "held2-pendingdeletion-lag2-conservative",
+      "nodes": 82,
+      "branches": 191,
+      "passed": true
+    },
+    {
+      "id": "held2-pendingdeletion-lag2-strategy_specific",
+      "nodes": 82,
+      "branches": 191,
+      "passed": true
+    },
+    {
+      "id": "held3-enabled-lag0-conservative",
+      "nodes": 32,
+      "branches": 37,
+      "passed": true
+    },
+    {
+      "id": "held3-enabled-lag0-strategy_specific",
+      "nodes": 32,
+      "branches": 37,
+      "passed": true
+    },
+    {
+      "id": "held3-enabled-lag1-conservative",
+      "nodes": 122,
+      "branches": 234,
+      "passed": true
+    },
+    {
+      "id": "held3-enabled-lag1-strategy_specific",
+      "nodes": 122,
+      "branches": 234,
+      "passed": true
+    },
+    {
+      "id": "held3-enabled-lag2-conservative",
+      "nodes": 373,
+      "branches": 1011,
+      "passed": true
+    },
+    {
+      "id": "held3-enabled-lag2-strategy_specific",
+      "nodes": 373,
+      "branches": 1011,
+      "passed": true
+    },
+    {
+      "id": "held3-disabled-lag0-conservative",
+      "nodes": 17,
+      "branches": 18,
+      "passed": true
+    },
+    {
+      "id": "held3-disabled-lag0-strategy_specific",
+      "nodes": 17,
+      "branches": 18,
+      "passed": true
+    },
+    {
+      "id": "held3-disabled-lag1-conservative",
+      "nodes": 41,
+      "branches": 70,
+      "passed": true
+    },
+    {
+      "id": "held3-disabled-lag1-strategy_specific",
+      "nodes": 41,
+      "branches": 70,
+      "passed": true
+    },
+    {
+      "id": "held3-disabled-lag2-conservative",
+      "nodes": 82,
+      "branches": 191,
+      "passed": true
+    },
+    {
+      "id": "held3-disabled-lag2-strategy_specific",
+      "nodes": 82,
+      "branches": 191,
+      "passed": true
+    },
+    {
+      "id": "held3-pendingdeletion-lag0-conservative",
+      "nodes": 18,
+      "branches": 19,
+      "passed": true
+    },
+    {
+      "id": "held3-pendingdeletion-lag0-strategy_specific",
+      "nodes": 18,
+      "branches": 19,
+      "passed": true
+    },
+    {
+      "id": "held3-pendingdeletion-lag1-conservative",
+      "nodes": 43,
+      "branches": 74,
+      "passed": true
+    },
+    {
+      "id": "held3-pendingdeletion-lag1-strategy_specific",
+      "nodes": 43,
+      "branches": 74,
+      "passed": true
+    },
+    {
+      "id": "held3-pendingdeletion-lag2-conservative",
+      "nodes": 85,
+      "branches": 200,
+      "passed": true
+    },
+    {
+      "id": "held3-pendingdeletion-lag2-strategy_specific",
+      "nodes": 85,
+      "branches": 200,
+      "passed": true
+    },
+    {
+      "id": "three-role-protected-route1-conservative",
+      "nodes": 14,
+      "branches": 15,
+      "passed": true
+    },
+    {
+      "id": "three-role-protected-route1-strategy_specific",
+      "nodes": 14,
+      "branches": 15,
+      "passed": true
+    },
+    {
+      "id": "three-role-protected-route2-conservative",
+      "nodes": 14,
+      "branches": 15,
+      "passed": true
+    },
+    {
+      "id": "three-role-protected-route2-strategy_specific",
+      "nodes": 14,
+      "branches": 15,
+      "passed": true
+    },
+    {
+      "id": "acquire-deny01-visible0-conservative",
+      "nodes": 109,
+      "branches": 206,
+      "passed": true
+    },
+    {
+      "id": "acquire-deny01-visible0-strategy_specific",
+      "nodes": 109,
+      "branches": 206,
+      "passed": true
+    },
+    {
+      "id": "acquire-deny01-visible1-conservative",
+      "nodes": 175,
+      "branches": 317,
+      "passed": true
+    },
+    {
+      "id": "acquire-deny01-visible1-strategy_specific",
+      "nodes": 175,
+      "branches": 317,
+      "passed": true
+    },
+    {
+      "id": "acquire-deny11-visible0-conservative",
+      "nodes": 109,
+      "branches": 206,
+      "passed": true
+    },
+    {
+      "id": "acquire-deny11-visible0-strategy_specific",
+      "nodes": 109,
+      "branches": 206,
+      "passed": true
+    },
+    {
+      "id": "acquire-deny11-visible1-conservative",
+      "nodes": 175,
+      "branches": 317,
+      "passed": true
+    },
+    {
+      "id": "acquire-deny11-visible1-strategy_specific",
+      "nodes": 175,
+      "branches": 317,
+      "passed": true
+    },
+    {
+      "id": "chain-visible0-conservative",
+      "nodes": 111,
+      "branches": 210,
+      "passed": true
+    },
+    {
+      "id": "chain-visible0-strategy_specific",
+      "nodes": 111,
+      "branches": 210,
+      "passed": true
+    },
+    {
+      "id": "chain-visible1-conservative",
+      "nodes": 243,
+      "branches": 433,
+      "passed": true
+    },
+    {
+      "id": "chain-visible1-strategy_specific",
+      "nodes": 243,
+      "branches": 433,
+      "passed": true
+    },
+    {
+      "id": "backup-survivor-held2-lag0-conservative",
+      "nodes": 40,
+      "branches": 45,
+      "passed": true
+    },
+    {
+      "id": "backup-survivor-held2-lag0-strategy_specific",
+      "nodes": 40,
+      "branches": 45,
+      "passed": true
+    },
+    {
+      "id": "backup-survivor-held2-lag1-conservative",
+      "nodes": 103,
+      "branches": 182,
+      "passed": true
+    },
+    {
+      "id": "backup-survivor-held2-lag1-strategy_specific",
+      "nodes": 103,
+      "branches": 182,
+      "passed": true
+    },
+    {
+      "id": "backup-survivor-held3-lag0-conservative",
+      "nodes": 41,
+      "branches": 46,
+      "passed": true
+    },
+    {
+      "id": "backup-survivor-held3-lag0-strategy_specific",
+      "nodes": 41,
+      "branches": 46,
+      "passed": true
+    },
+    {
+      "id": "backup-survivor-held3-lag1-conservative",
+      "nodes": 105,
+      "branches": 186,
+      "passed": true
+    },
+    {
+      "id": "backup-survivor-held3-lag1-strategy_specific",
+      "nodes": 105,
+      "branches": 186,
+      "passed": true
+    },
+    {
+      "id": "unused-disabled-disablekey-safeenabled-deny0",
+      "nodes": 4,
+      "branches": 3,
+      "passed": true
+    },
+    {
+      "id": "chosen-disabled-disablekey-deny1-delay0-budget0",
+      "nodes": 6,
+      "branches": 5,
+      "passed": true
+    },
+    {
+      "id": "safe-repair-interval0-0-deadline3",
+      "nodes": 5,
+      "branches": 4,
+      "passed": true
+    },
+    {
+      "id": "hidden-keys-visible1-deadline4",
+      "nodes": 12,
+      "branches": 11,
+      "passed": true
+    },
+    {
+      "id": "enabled-authority-deny1-budget0",
+      "nodes": 5,
+      "branches": 4,
+      "passed": true
+    },
+    {
+      "id": "deleted-unused-is-not-resurrected",
+      "nodes": 4,
+      "branches": 3,
+      "passed": true
+    },
+    {
+      "id": "unused-disabled-disablekey-safeenabled-deny1",
+      "nodes": 4,
+      "branches": 3,
+      "passed": true
+    },
+    {
+      "id": "chosen-disabled-disablekey-deny1-delay0-budget1",
+      "nodes": 6,
+      "branches": 5,
+      "passed": true
+    },
+    {
+      "id": "safe-repair-interval0-1-deadline3",
+      "nodes": 5,
+      "branches": 4,
+      "passed": true
+    },
+    {
+      "id": "enabled-authority-deny1-budget1",
+      "nodes": 5,
+      "branches": 4,
+      "passed": true
+    },
+    {
+      "id": "unused-disabled-disablekey-safedisabled-deny0",
+      "nodes": 5,
+      "branches": 4,
+      "passed": true
+    },
+    {
+      "id": "chosen-disabled-disablekey-deny1-delay1-budget0",
+      "nodes": 6,
+      "branches": 5,
+      "passed": true
+    },
+    {
+      "id": "safe-repair-interval1-2-deadline4",
+      "nodes": 9,
+      "branches": 8,
+      "passed": true
+    },
+    {
+      "id": "unused-disabled-disablekey-safedisabled-deny1",
+      "nodes": 5,
+      "branches": 4,
+      "passed": true
+    },
+    {
+      "id": "chosen-disabled-disablekey-deny1-delay1-budget1",
+      "nodes": 6,
+      "branches": 5,
+      "passed": true
+    },
+    {
+      "id": "safe-repair-interval2-3-deadline5",
+      "nodes": 10,
+      "branches": 9,
+      "passed": true
+    },
+    {
+      "id": "unused-disabled-disablekey-safependingdeletion-deny0",
+      "nodes": 6,
+      "branches": 5,
+      "passed": true
+    },
+    {
+      "id": "chosen-disabled-disablekey-deny1-delay2-budget0",
+      "nodes": 6,
+      "branches": 5,
+      "passed": true
+    },
+    {
+      "id": "unused-disabled-disablekey-safependingdeletion-deny1",
+      "nodes": 6,
+      "branches": 5,
+      "passed": true
+    },
+    {
+      "id": "chosen-disabled-disablekey-deny1-delay2-budget1",
+      "nodes": 11,
+      "branches": 10,
+      "passed": true
+    },
+    {
+      "id": "async-helper0-lag0-mixed0",
+      "nodes": 7,
+      "branches": 6,
+      "passed": true
+    },
+    {
+      "id": "async-helper1-lag0-mixed0",
+      "nodes": 8,
+      "branches": 7,
+      "passed": true
+    },
+    {
+      "id": "async-helper0-lag1-mixed0",
+      "nodes": 17,
+      "branches": 23,
+      "passed": true
+    },
+    {
+      "id": "async-helper0-lag0-mixed1",
+      "nodes": 18,
+      "branches": 18,
+      "passed": true
+    },
+    {
+      "id": "async-helper1-lag1-mixed1",
+      "nodes": 49,
+      "branches": 84,
+      "passed": true
+    },
+    {
+      "id": "shared-helper0-enabled",
+      "nodes": 4,
+      "branches": 3,
+      "passed": true
+    },
+    {
+      "id": "shared-helper0-disabled",
+      "nodes": 5,
+      "branches": 4,
+      "passed": true
+    },
+    {
+      "id": "shared-helper0-pendingdeletion",
+      "nodes": 6,
+      "branches": 5,
+      "passed": true
+    },
+    {
+      "id": "shared-helper1-enabled",
+      "nodes": 5,
+      "branches": 4,
+      "passed": true
+    },
+    {
+      "id": "shared-helper1-disabled",
+      "nodes": 6,
+      "branches": 5,
+      "passed": true
+    },
+    {
+      "id": "shared-helper1-pendingdeletion",
+      "nodes": 7,
+      "branches": 6,
+      "passed": true
+    },
+    {
+      "id": "held2-deny0-deadline5",
+      "nodes": 7,
+      "branches": 6,
+      "passed": true
+    },
+    {
+      "id": "held-derived-depth0-deny1",
+      "nodes": 6,
+      "branches": 5,
+      "passed": true
+    },
+    {
+      "id": "acquire-deny00-visible0-derived-deny0",
+      "nodes": 5,
+      "branches": 4,
+      "passed": true
+    },
+    {
+      "id": "caller0-trust0-td0-id0",
+      "nodes": 4,
+      "branches": 3,
+      "passed": true
+    },
+    {
+      "id": "harmless-held0-danger0",
+      "nodes": 4,
+      "branches": 3,
+      "passed": true
+    },
+    {
+      "id": "acquired-overlap1-immediate1",
+      "nodes": 5,
+      "branches": 4,
+      "passed": true
+    },
+    {
+      "id": "joint-authority-budget5",
+      "nodes": 7,
+      "branches": 6,
+      "passed": true
+    },
+    {
+      "id": "chain-visible0-depth1-final-deny0",
+      "nodes": 6,
+      "branches": 5,
+      "passed": true
+    }
+  ]
+}

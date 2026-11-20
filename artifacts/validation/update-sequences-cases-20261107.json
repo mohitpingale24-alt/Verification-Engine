@@ -1,0 +1,357 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "topology": "distinct",
+      "width": 1,
+      "original_sha256": "a79db7b1d728a8eb0b7e2c8b61fff6629d7083514980f7dcd03beb8d266e306b",
+      "updates": [
+        {
+          "id": "metadata_0",
+          "source_sha256": "ee0b8f36e2b109b6e30b13649d61cc4e9efb9e3585ed7085dce8cbb8acfb9949"
+        },
+        {
+          "id": "metadata_1",
+          "source_sha256": "3e22c69f56bf3d701f13d497fde625601d4d1a9587e71431cd2be75571ad097a"
+        },
+        {
+          "id": "metadata_2",
+          "source_sha256": "3d68478019936da1568d5285a7e846087f70f33c7c8daac771806403a247617e"
+        },
+        {
+          "id": "timing_changed",
+          "source_sha256": "4fe2ef09e40c1ca77c0102a8e46c24423f575deccc914f52635e2234b169bc12"
+        },
+        {
+          "id": "restore_revoked",
+          "source_sha256": "63d5b9c23fc94c944be47b1a6f3574993b2124d61fed399a4bef6f400f7eb7ef"
+        },
+        {
+          "id": "restore_authority_restored",
+          "source_sha256": "4fe2ef09e40c1ca77c0102a8e46c24423f575deccc914f52635e2234b169bc12"
+        },
+        {
+          "id": "failure_added",
+          "source_sha256": "7460378e4f0d6b40b31b1843bee7c7f251e05b5e9723caa76eb1f953a341d9cf"
+        },
+        {
+          "id": "timing_and_outcomes_restored",
+          "source_sha256": "3d68478019936da1568d5285a7e846087f70f33c7c8daac771806403a247617e"
+        }
+      ]
+    },
+    {
+      "topology": "distinct",
+      "width": 2,
+      "original_sha256": "2de62631b61465bac9f54960984c339bd51aec4a3d162273fc1d3065ccd795e0",
+      "updates": [
+        {
+          "id": "metadata_0",
+          "source_sha256": "e8e437533c1b379827d36c29537c262c77f0cba04d5fadc15f712f433ed3dcc1"
+        },
+        {
+          "id": "metadata_1",
+          "source_sha256": "cb9882020b27471a4d945555f14fb5a058f27fde99efd1b66f1524eb1fc887f9"
+        },
+        {
+          "id": "metadata_2",
+          "source_sha256": "880183a5475711b1f09d27a13e9963550ce3aebe854359b20470ee43a661b828"
+        },
+        {
+          "id": "timing_changed",
+          "source_sha256": "d08c771e5df116c896f510a4e4f6797c36b25969d1120f1ad987957b0e9b7d34"
+        },
+        {
+          "id": "restore_revoked",
+          "source_sha256": "b175acd3b674b46e4b42076dfa895aa869b4b0c291fbd2001bd4450710863468"
+        },
+        {
+          "id": "restore_authority_restored",
+          "source_sha256": "d08c771e5df116c896f510a4e4f6797c36b25969d1120f1ad987957b0e9b7d34"
+        },
+        {
+          "id": "failure_added",
+          "source_sha256": "5aca36d190dfb87e3fad076efa235d8457e38687bc68a9d188cbbdea36ecac9e"
+        },
+        {
+          "id": "timing_and_outcomes_restored",
+          "source_sha256": "880183a5475711b1f09d27a13e9963550ce3aebe854359b20470ee43a661b828"
+        }
+      ]
+    },
+    {
+      "topology": "distinct",
+      "width": 4,
+      "original_sha256": "3d3618017d8c32f1937aacbc2455997c86c4ac6587fd7f3c1477c401ceee2a12",
+      "updates": [
+        {
+          "id": "metadata_0",
+          "source_sha256": "14599c4acd064bd242499de0e090567ec1868e0e85c58626f9c87b482debe3a9"
+        },
+        {
+          "id": "metadata_1",
+          "source_sha256": "050b66a396fdb995c64fabd342980e9185c632436aaf8b0ca5164dedecfc95c1"
+        },
+        {
+          "id": "metadata_2",
+          "source_sha256": "a8a9a5c37a9ee463eba414ab3917fc162b30d90f1b7912157434489613b0a209"
+        },
+        {
+          "id": "timing_changed",
+          "source_sha256": "0f255f2346a31f02682c84781bc3046a91d2b5ba6f74a93cb3e9236d503abf5a"
+        },
+        {
+          "id": "restore_revoked",
+          "source_sha256": "a48fbaae54d52855d0e39301a9cfbf5f0279350633b756e8ede22693c65dd349"
+        },
+        {
+          "id": "restore_authority_restored",
+          "source_sha256": "0f255f2346a31f02682c84781bc3046a91d2b5ba6f74a93cb3e9236d503abf5a"
+        },
+        {
+          "id": "failure_added",
+          "source_sha256": "e44b3c86e3fd8966bb99b79599aa3446a6c7fe6ee77566abbdfd979ed3caae25"
+        },
+        {
+          "id": "timing_and_outcomes_restored",
+          "source_sha256": "a8a9a5c37a9ee463eba414ab3917fc162b30d90f1b7912157434489613b0a209"
+        }
+      ]
+    },
+    {
+      "topology": "shared",
+      "width": 1,
+      "original_sha256": "788c7fbe0393a0b044412c607f4cda68c543c6905edee5cada8c4115783c7d1b",
+      "updates": [
+        {
+          "id": "metadata_0",
+          "source_sha256": "512c4a1954d92179f343ea12b64f73d4d74335a10f9834b8548c3dd5b5520f1a"
+        },
+        {
+          "id": "metadata_1",
+          "source_sha256": "cb2d8fd81504c1808061327bb17ada656ae2ad5dac83c42ee4984eb2eebd732e"
+        },
+        {
+          "id": "metadata_2",
+          "source_sha256": "c9b2fcf35112a0e0869d065e18fb766d62698850146a073d741f916dc460bcf0"
+        },
+        {
+          "id": "timing_changed",
+          "source_sha256": "1876f7b29cbb0b818cc6c18722f6a774779f659b150ccdb5fe768ed727627e59"
+        },
+        {
+          "id": "restore_revoked",
+          "source_sha256": "73785024551822c88787fda89790471a890d2ed2d8af2a3405737fe9d7efe4cc"
+        },
+        {
+          "id": "restore_authority_restored",
+          "source_sha256": "1876f7b29cbb0b818cc6c18722f6a774779f659b150ccdb5fe768ed727627e59"
+        },
+        {
+          "id": "failure_added",
+          "source_sha256": "303b9e57340c5bfa71945b96f4885ccefa7eabef6fb780720d8f6d4c9a6944f9"
+        },
+        {
+          "id": "timing_and_outcomes_restored",
+          "source_sha256": "c9b2fcf35112a0e0869d065e18fb766d62698850146a073d741f916dc460bcf0"
+        }
+      ]
+    },
+    {
+      "topology": "shared",
+      "width": 2,
+      "original_sha256": "64f1cbb21c03b651edc928e4806c72ff33373233d9bc32fcf350b9e1fe69e36c",
+      "updates": [
+        {
+          "id": "metadata_0",
+          "source_sha256": "d341a2bfddeb04b16a5db9f8dd6e3a4952daedb418f4a36539daba9c6f66aebf"
+        },
+        {
+          "id": "metadata_1",
+          "source_sha256": "eff678dbb0438a6ef4b30cd2a21def2158bd6c968bb8bde7c086dacedc2fbd06"
+        },
+        {
+          "id": "metadata_2",
+          "source_sha256": "2b58575f4eeca351b5d33a71d918744a512a33da53a13eaa81f150b5f9899817"
+        },
+        {
+          "id": "timing_changed",
+          "source_sha256": "10065443678f41633827559d471988560d5468c57ddc0fac5492e71faa4e00d9"
+        },
+        {
+          "id": "restore_revoked",
+          "source_sha256": "cc59244b907255cbc8df4344a3c9fc47fe4d54e86f709f900c9ff9172a5047e4"
+        },
+        {
+          "id": "restore_authority_restored",
+          "source_sha256": "10065443678f41633827559d471988560d5468c57ddc0fac5492e71faa4e00d9"
+        },
+        {
+          "id": "failure_added",
+          "source_sha256": "e0d8247d7d1fbe49e724330e06df95afd3cc6640a2e052e46dc2b58a18c0f255"
+        },
+        {
+          "id": "timing_and_outcomes_restored",
+          "source_sha256": "2b58575f4eeca351b5d33a71d918744a512a33da53a13eaa81f150b5f9899817"
+        }
+      ]
+    },
+    {
+      "topology": "shared",
+      "width": 4,
+      "original_sha256": "5737a8b89ac0f5e32759fb51712c9b8e44871c8b02a2e2e78fab9789e0cb72f9",
+      "updates": [
+        {
+          "id": "metadata_0",
+          "source_sha256": "ba049a14e7407e7c55af1be7999c15d9a34b225c2fcb2b1c16e387d5fe7b5f49"
+        },
+        {
+          "id": "metadata_1",
+          "source_sha256": "8dd8e6964fbb4efed578d1afefa77a0646188950ee59c43334a13f428391a3c3"
+        },
+        {
+          "id": "metadata_2",
+          "source_sha256": "c449a11f91882e9b0b1f377c3a2634177e5721706fdeccd62b73c1a79d03c8a7"
+        },
+        {
+          "id": "timing_changed",
+          "source_sha256": "f6e407a59724863fecdfa2d992c42f8e3a81f6448f88603263daa6285e77123d"
+        },
+        {
+          "id": "restore_revoked",
+          "source_sha256": "574c8495ed17c8f4bfc9cf62286d069040c82a729deb34082a0c6943b6ad43ba"
+        },
+        {
+          "id": "restore_authority_restored",
+          "source_sha256": "f6e407a59724863fecdfa2d992c42f8e3a81f6448f88603263daa6285e77123d"
+        },
+        {
+          "id": "failure_added",
+          "source_sha256": "70ecfdf57ba8091481b4f54c353f5fda8ff0c03922902a2a9b350e0e00acc60f"
+        },
+        {
+          "id": "timing_and_outcomes_restored",
+          "source_sha256": "c449a11f91882e9b0b1f377c3a2634177e5721706fdeccd62b73c1a79d03c8a7"
+        }
+      ]
+    },
+    {
+      "topology": "shared_held_roles",
+      "width": 1,
+      "original_sha256": "cf171d654c0c3c4b538b22092dbf063bd14359525aa6fecfc56b4f8c533ee733",
+      "updates": [
+        {
+          "id": "metadata_0",
+          "source_sha256": "9e46a354643f9cccf3705a35c1dc6f1359425c79b63999a875c04fa70785b69d"
+        },
+        {
+          "id": "metadata_1",
+          "source_sha256": "d19969b86fbac5cf6d8c2c6e103515722938bd3f28c4a4f1532463c11e60fe07"
+        },
+        {
+          "id": "metadata_2",
+          "source_sha256": "e55de685acaf3769eebe10d6f6d0dfb8792ecceb999e0aaaa18e33a48ce1257f"
+        },
+        {
+          "id": "timing_changed",
+          "source_sha256": "19babcdf398f09283303a363556c8a20852320a8aad4f477521c1e09a69314dc"
+        },
+        {
+          "id": "restore_revoked",
+          "source_sha256": "50c5902e6464a24c46b1d1d2e632ef799f538ee112bcf024693907ebeacda2d9"
+        },
+        {
+          "id": "restore_authority_restored",
+          "source_sha256": "19babcdf398f09283303a363556c8a20852320a8aad4f477521c1e09a69314dc"
+        },
+        {
+          "id": "failure_added",
+          "source_sha256": "a82560e83518f9cf54ddd0b3e873c7fa951ca1e8412a5dcb0a2d87588aadcf67"
+        },
+        {
+          "id": "timing_and_outcomes_restored",
+          "source_sha256": "e55de685acaf3769eebe10d6f6d0dfb8792ecceb999e0aaaa18e33a48ce1257f"
+        }
+      ]
+    },
+    {
+      "topology": "shared_held_roles",
+      "width": 2,
+      "original_sha256": "a80ea88b0d288d5c48a475ae393a99aab5734771e2021a49d0ab3cc2d0cf07e2",
+      "updates": [
+        {
+          "id": "metadata_0",
+          "source_sha256": "89f23f1a4a651e530df79bad479e89a5598ab3c967bbaf9f843f98530c13bc1b"
+        },
+        {
+          "id": "metadata_1",
+          "source_sha256": "9c7d96618962c1283a5d59707d43658eb29723d5e56a3ee8771380c943db86ef"
+        },
+        {
+          "id": "metadata_2",
+          "source_sha256": "8f35e27b05ace1f1684191117f9d3fe50ae840e46f06b6e61154cecffdd0efaa"
+        },
+        {
+          "id": "timing_changed",
+          "source_sha256": "b97347d0741cb6c7463af21ca7a522404fc70423531c5d66bd032757067658a1"
+        },
+        {
+          "id": "restore_revoked",
+          "source_sha256": "fdc699da3c6f458c850b0e42978794c93a53b3dd8a48b19ac5f3f521a050fd50"
+        },
+        {
+          "id": "restore_authority_restored",
+          "source_sha256": "b97347d0741cb6c7463af21ca7a522404fc70423531c5d66bd032757067658a1"
+        },
+        {
+          "id": "failure_added",
+          "source_sha256": "74ca3ba7c6b41bb344c94a614acdd8e51e309bc9da699ae1180dbdbebe6181a8"
+        },
+        {
+          "id": "timing_and_outcomes_restored",
+          "source_sha256": "8f35e27b05ace1f1684191117f9d3fe50ae840e46f06b6e61154cecffdd0efaa"
+        }
+      ]
+    },
+    {
+      "topology": "shared_held_roles",
+      "width": 4,
+      "original_sha256": "9fca0c6147d13f24c8a0e1323617318862469e04c48f607170fefc95dc620838",
+      "updates": [
+        {
+          "id": "metadata_0",
+          "source_sha256": "c4f92e635c9b25e6a4b5cfb382c5c7c3d2536419d7bf99fc153219a31787e9a1"
+        },
+        {
+          "id": "metadata_1",
+          "source_sha256": "9abe1cabc1d0ae3fb5f6ecb71ef61bf79a393c779c086a78038ecb8c3e4cec6a"
+        },
+        {
+          "id": "metadata_2",
+          "source_sha256": "899c8ee2cab9d5f775e1df0d3a84393c898ae3328daa4e6a4236423b1c4fe6fe"
+        },
+        {
+          "id": "timing_changed",
+          "source_sha256": "e95947dd5d3b6892b133ba84220ace04b216be3da1dc6d8f2bfb584fff5047b7"
+        },
+        {
+          "id": "restore_revoked",
+          "source_sha256": "81c2a47f39bc0428bfb17c3496d31886fffb6b9936ff74cb2486e9292d2e1cc6"
+        },
+        {
+          "id": "restore_authority_restored",
+          "source_sha256": "e95947dd5d3b6892b133ba84220ace04b216be3da1dc6d8f2bfb584fff5047b7"
+        },
+        {
+          "id": "failure_added",
+          "source_sha256": "ebdfbb54856548aca8bc6a8dd0c7f6e9b402d34571b02ab1954722edfd170cee"
+        },
+        {
+          "id": "timing_and_outcomes_restored",
+          "source_sha256": "899c8ee2cab9d5f775e1df0d3a84393c898ae3328daa4e6a4236423b1c4fe6fe"
+        }
+      ]
+    }
+  ],
+  "case_sha256": "f9747871c0421e72e4c635c603b280653b131de06e6a695f82de92b94a7730dd"
+}

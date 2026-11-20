@@ -1,0 +1,83 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____ test_different_monitor_schedulers_cannot_both_take_last_postgres_slot _____
+
+postgres_store = PostgresStore(engine=Engine(postgresql+psycopg://mohit@/csx_admission_test?host=%2Fprivate%2Ftmp%2Fcsx-pg-admission-0e...efault_transaction_isolation%3Drepeatable%5C+read&port=55439', schema='csx_admission_1605b50d22db44c7bb5a3dcd618169a9')
+
+    def test_different_monitor_schedulers_cannot_both_take_last_postgres_slot(postgres_store):
+        pg = postgres_store
+        submit(pg.as_store())
+        fill_jobs(pg, 49)
+        counted, second_at_gate = Event(), Event()
+        guard, first_reader = Lock(), []
+    
+        def before_execute(connection, cursor, statement, parameters, context, executemany):
+            normalized = " ".join(statement.upper().split())
+            if normalized.startswith("LOCK TABLE JOBS") and counted.is_set():
+                second_at_gate.set()
+    
+        def after_execute(connection, cursor, statement, parameters, context, executemany):
+            normalized = " ".join(statement.lower().split())
+            if not normalized.startswith("select count(*)") or "from jobs" not in normalized:
+                return
+            with guard:
+                first = not first_reader
+                if first:
+                    first_reader.append(get_ident())
+            if first:
+                counted.set()
+                # The second producer only signals before acquiring the lock. It
+                # does not have to acquire a lock held by this transaction.
+                assert second_at_gate.wait(timeout=10), "Second scheduler did not reach admission"
+            elif get_ident() != first_reader[0]:
+                # A missing reservation reaches this path. It releases the first
+                # reader only after both unsafe counts have observed 49.
+                second_at_gate.set()
+    
+        event.listen(pg.engine, "before_cursor_execute", before_execute)
+        event.listen(pg.engine, "after_cursor_execute", after_execute)
+        try:
+            with ThreadPoolExecutor(max_workers=2) as threads:
+                first = threads.submit(queue_due_monitors, pg.factory, now=pg.origin.timestamp(), limit=1)
+                assert counted.wait(timeout=10), "First scheduler did not reach its capacity count"
+                # This earlier-due monitor did not exist in the first scheduler's
+                # candidate snapshot. The other scheduler must select a different
+                # row, so a per-monitor row lock cannot make this test pass.
+                with pg.factory() as db:
+                    db.add(EvidenceMonitor(id="other-monitor", analysis_id="analysis", source_id="source",
+                        interval_seconds=10, max_snapshot_age_seconds=60, enabled=True, revision=1,
+                        next_due_at=pg.origin.timestamp() - 1, created_by="user"))
+                    db.commit()
+                second = threads.submit(queue_due_monitors, pg.factory, now=pg.origin.timestamp(), limit=1)
+                results = [first.result(timeout=20), second.result(timeout=20)]
+        finally:
+            second_at_gate.set()
+            event.remove(pg.engine, "before_cursor_execute", before_execute)
+            event.remove(pg.engine, "after_cursor_execute", after_execute)
+>       assert list(map(len, results)) == [1, 0]
+E       assert [1, 1] == [1, 0]
+E         
+E         At index 1 diff: 1 != 0
+E         Use -v to get more diff
+
+backend/tests/test_postgres_job_admission.py:275: AssertionError
+---------------------------- Captured stderr setup -----------------------------
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial persistent application schema.
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Retain independently checked evidence freshness and drift reviews.
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Persist explicit evidence sources and durable local review schedules.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial persistent application schema.
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Retain independently checked evidence freshness and drift reviews.
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Persist explicit evidence sources and durable local review schedules.
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/mohit/College/ERI/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED backend/tests/test_postgres_job_admission.py::test_different_monitor_schedulers_cannot_both_take_last_postgres_slot
+1 failed, 1 warning in 0.58s

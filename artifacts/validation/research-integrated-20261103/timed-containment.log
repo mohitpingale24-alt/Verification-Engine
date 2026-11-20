@@ -1,0 +1,1 @@
+{"report": "/Users/mohit/College/ERI/artifacts/validation/research-integrated-20261103/timed-containment.json", "cases": 83, "families": 9, "agreements": 83, "disagreements": 0, "hand_checked_agreements": 83, "completed_reference_cases": 80, "expected_unknown_cases": 4, "atomic_wins_reversed_by_timing": 35, "false_wins": 0, "sources_unchanged_during_run": true}

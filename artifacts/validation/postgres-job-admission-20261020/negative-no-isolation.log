@@ -1,0 +1,112 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_ test_public_manual_producers_share_capacity_after_prereads[49-/api/jobs/analyze-first_body0-/api/jobs/analyze-second_body0] _
+
+postgres_store = PostgresStore(engine=Engine(postgresql+psycopg://mohit@/csx_admission_test?host=%2Fprivate%2Ftmp%2Fcsx-pg-admission-0e...efault_transaction_isolation%3Drepeatable%5C+read&port=55439', schema='csx_admission_1178387d191b44f3affb42cb59d77208')
+postgres_client = (<starlette.testclient.TestClient object at 0x1202280b0>, <fastapi.applications.FastAPI object at 0x12024c980>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1202e0e30>
+first_route = '/api/jobs/analyze', first_body = {'contract_id': 'contract'}
+second_route = '/api/jobs/analyze', second_body = {'contract_id': 'contract'}
+existing = 49
+
+    @pytest.mark.parametrize("first_route,first_body,second_route,second_body", [
+        ("/api/jobs/analyze", {"contract_id": "contract"},
+         "/api/jobs/analyze", {"contract_id": "contract"}),
+        ("/api/jobs/analyze", {"contract_id": "contract"},
+         "/api/jobs/harden", {"analysis_id": "analysis"}),
+    ])
+    @pytest.mark.parametrize("existing", [49, 50])
+    def test_public_manual_producers_share_capacity_after_prereads(
+            postgres_store, postgres_client, monkeypatch,
+            first_route, first_body, second_route, second_body, existing):
+        pg, (client, _) = postgres_store, postgres_client
+        fill_jobs(pg, existing)
+        # Both API transactions have already read their contract or analysis when
+        # they reach this barrier. REPEATABLE READ would preserve that old snapshot
+        # after waiting on the other producer; READ COMMITTED must see its commit.
+        gate_admission(monkeypatch)
+        with ThreadPoolExecutor(max_workers=2) as threads:
+            first = threads.submit(client.post, first_route, json=first_body)
+            second = threads.submit(client.post, second_route, json=second_body)
+            responses = [first.result(timeout=20), second.result(timeout=20)]
+>       assert sorted(response.status_code for response in responses) == (
+            [202, 429] if existing == 49 else [429, 429]
+        ), [response.text for response in responses]
+E       AssertionError: ['{"id":"688bab25-0b5d-493b-846c-cef1d858da29","kind":"analysis","status":"queued","progress":0,"message":"Waiting for...0T11:41:29.138609+00:00","started_at":null,"finished_at":null,"result_id":null,"error":null,"cancel_requested":false}']
+E       assert [202, 202] == [202, 429]
+E         
+E         At index 1 diff: 202 != 429
+E         Use -v to get more diff
+
+backend/tests/test_postgres_job_admission.py:179: AssertionError
+---------------------------- Captured stderr setup -----------------------------
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial persistent application schema.
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Retain independently checked evidence freshness and drift reviews.
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Persist explicit evidence sources and durable local review schedules.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial persistent application schema.
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Retain independently checked evidence freshness and drift reviews.
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Persist explicit evidence sources and durable local review schedules.
+_ test_public_manual_producers_share_capacity_after_prereads[49-/api/jobs/analyze-first_body1-/api/jobs/harden-second_body1] _
+
+postgres_store = PostgresStore(engine=Engine(postgresql+psycopg://mohit@/csx_admission_test?host=%2Fprivate%2Ftmp%2Fcsx-pg-admission-0e...efault_transaction_isolation%3Drepeatable%5C+read&port=55439', schema='csx_admission_d6d2cdf0f1654a1d89f070cc45e69e1f')
+postgres_client = (<starlette.testclient.TestClient object at 0x12045fad0>, <fastapi.applications.FastAPI object at 0x1204a1970>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12045e9f0>
+first_route = '/api/jobs/analyze', first_body = {'contract_id': 'contract'}
+second_route = '/api/jobs/harden', second_body = {'analysis_id': 'analysis'}
+existing = 49
+
+    @pytest.mark.parametrize("first_route,first_body,second_route,second_body", [
+        ("/api/jobs/analyze", {"contract_id": "contract"},
+         "/api/jobs/analyze", {"contract_id": "contract"}),
+        ("/api/jobs/analyze", {"contract_id": "contract"},
+         "/api/jobs/harden", {"analysis_id": "analysis"}),
+    ])
+    @pytest.mark.parametrize("existing", [49, 50])
+    def test_public_manual_producers_share_capacity_after_prereads(
+            postgres_store, postgres_client, monkeypatch,
+            first_route, first_body, second_route, second_body, existing):
+        pg, (client, _) = postgres_store, postgres_client
+        fill_jobs(pg, existing)
+        # Both API transactions have already read their contract or analysis when
+        # they reach this barrier. REPEATABLE READ would preserve that old snapshot
+        # after waiting on the other producer; READ COMMITTED must see its commit.
+        gate_admission(monkeypatch)
+        with ThreadPoolExecutor(max_workers=2) as threads:
+            first = threads.submit(client.post, first_route, json=first_body)
+            second = threads.submit(client.post, second_route, json=second_body)
+            responses = [first.result(timeout=20), second.result(timeout=20)]
+>       assert sorted(response.status_code for response in responses) == (
+            [202, 429] if existing == 49 else [429, 429]
+        ), [response.text for response in responses]
+E       AssertionError: ['{"id":"031c81b7-747b-4a3d-beb4-d5e4cf490240","kind":"analysis","status":"queued","progress":0,"message":"Waiting for...0T11:41:29.324872+00:00","started_at":null,"finished_at":null,"result_id":null,"error":null,"cancel_requested":false}']
+E       assert [202, 202] == [202, 429]
+E         
+E         At index 1 diff: 202 != 429
+E         Use -v to get more diff
+
+backend/tests/test_postgres_job_admission.py:179: AssertionError
+---------------------------- Captured stderr setup -----------------------------
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial persistent application schema.
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Retain independently checked evidence freshness and drift reviews.
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Persist explicit evidence sources and durable local review schedules.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial persistent application schema.
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Retain independently checked evidence freshness and drift reviews.
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Persist explicit evidence sources and durable local review schedules.
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/mohit/College/ERI/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED backend/tests/test_postgres_job_admission.py::test_public_manual_producers_share_capacity_after_prereads[49-/api/jobs/analyze-first_body0-/api/jobs/analyze-second_body0]
+FAILED backend/tests/test_postgres_job_admission.py::test_public_manual_producers_share_capacity_after_prereads[49-/api/jobs/analyze-first_body1-/api/jobs/harden-second_body1]
+2 failed, 2 deselected, 1 warning in 0.97s

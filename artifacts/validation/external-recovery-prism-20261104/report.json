@@ -1,0 +1,4037 @@
+{
+  "schema_version": 1,
+  "solver": "PRISM version 4.11",
+  "property": "A [ \"safe\" U \"goal\" ]",
+  "case_sha256": "6c73c91d5af20732295ba08a922a290adea42dbfed984fd07660c51654f63611",
+  "replay_limits": {
+    "timeout_seconds": 10.0,
+    "max_states": 200000
+  },
+  "cases": [
+    {
+      "scenario": {
+        "id": "synchronous_before",
+        "start_delay": [
+          0,
+          0
+        ],
+        "completion_delay": [
+          0,
+          0
+        ],
+        "validation_delay": [
+          0,
+          0
+        ],
+        "restore_outcomes": [
+          "COMPLETED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 1
+      },
+      "expected": false,
+      "graph": {
+        "states": 3,
+        "edges": 2,
+        "goal_states": 0,
+        "failure_states": 1,
+        "failure_reasons": [
+          "deadline_without_validated_recovery"
+        ]
+      },
+      "cloud": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "invalid",
+        "verified": false,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": false,
+        "model_recovery_strategy_verified": false,
+        "model_overall_restore_deadline_verified": false,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "6b9638378168ec8c8a11f10cda597bc4cab1d669e85e4d9d8f37457b1b2500fd",
+        "inputs_sha256": {
+          "snapshot": "5f1cdc96627952f0a1b61c79b1a8e55d23d8e6da9db1c8ed76fcce6733deb8f7",
+          "contract": "d4b1c8f605f5ca3748f715f840bd5194cb54cdbde16e648fe0ec63c75682bef9",
+          "bounds": "0051294b53f78e47c199f6bbfeb149484418329eb7303c2bfe82116aa53554a3"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "distinct_physical_keys",
+        "physical_key_count": 1,
+        "backup_count": 1,
+        "backup_key_slots": [
+          0
+        ],
+        "reason": "Selected nonterminal action exceeds the external phase deadline",
+        "visited_nodes": 3,
+        "verified_edges": 2,
+        "validated_terminals": 0,
+        "examined_states": 7,
+        "duration_seconds": 0.001264
+      },
+      "prism": {
+        "verified": false,
+        "elapsed_seconds": 1.4858753330008767,
+        "model_file": "synchronous_before.pexp",
+        "model_sha256": "d425c2582d8a054dbb5aa0f7e448f24fdd32a32d8bc610c2f6ab5b1408706f91",
+        "log_file": "synchronous_before.log"
+      },
+      "agreed": true
+    },
+    {
+      "scenario": {
+        "id": "synchronous_at",
+        "start_delay": [
+          0,
+          0
+        ],
+        "completion_delay": [
+          0,
+          0
+        ],
+        "validation_delay": [
+          0,
+          0
+        ],
+        "restore_outcomes": [
+          "COMPLETED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 2
+      },
+      "expected": true,
+      "graph": {
+        "states": 4,
+        "edges": 3,
+        "goal_states": 1,
+        "failure_states": 0,
+        "failure_reasons": []
+      },
+      "cloud": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "verified",
+        "verified": true,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": true,
+        "model_recovery_strategy_verified": true,
+        "model_overall_restore_deadline_verified": true,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "bf61e87a75cd63575b560f57de921fc7af8e45722fac207739e534dcd49af3d8",
+        "inputs_sha256": {
+          "snapshot": "5f1cdc96627952f0a1b61c79b1a8e55d23d8e6da9db1c8ed76fcce6733deb8f7",
+          "contract": "d4b1c8f605f5ca3748f715f840bd5194cb54cdbde16e648fe0ec63c75682bef9",
+          "bounds": "ec8f6311173014256de97da0bdbdde81aee63a7ab8bd2e20467ff27c1dbcd4fb"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "distinct_physical_keys",
+        "physical_key_count": 1,
+        "backup_count": 1,
+        "backup_key_slots": [
+          0
+        ],
+        "visited_nodes": 4,
+        "verified_edges": 3,
+        "validated_terminals": 1,
+        "examined_states": 9,
+        "duration_seconds": 0.002754
+      },
+      "prism": {
+        "verified": true,
+        "elapsed_seconds": 1.5080839170004765,
+        "model_file": "synchronous_at.pexp",
+        "model_sha256": "8761ebc1dc7536cc103b24a0bf67372b00619c4ab63d5d99c8a2e5fff9677043",
+        "log_file": "synchronous_at.log"
+      },
+      "agreed": true
+    },
+    {
+      "scenario": {
+        "id": "synchronous_after",
+        "start_delay": [
+          0,
+          0
+        ],
+        "completion_delay": [
+          0,
+          0
+        ],
+        "validation_delay": [
+          0,
+          0
+        ],
+        "restore_outcomes": [
+          "COMPLETED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 3
+      },
+      "expected": true,
+      "graph": {
+        "states": 4,
+        "edges": 3,
+        "goal_states": 1,
+        "failure_states": 0,
+        "failure_reasons": []
+      },
+      "cloud": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "verified",
+        "verified": true,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": true,
+        "model_recovery_strategy_verified": true,
+        "model_overall_restore_deadline_verified": true,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "59a1186747f076899109a1f3e967f03436b4f0fa3616e9e2a23ccf7cf82d6b83",
+        "inputs_sha256": {
+          "snapshot": "5f1cdc96627952f0a1b61c79b1a8e55d23d8e6da9db1c8ed76fcce6733deb8f7",
+          "contract": "d4b1c8f605f5ca3748f715f840bd5194cb54cdbde16e648fe0ec63c75682bef9",
+          "bounds": "9dc5ff159007e730e424f2c4885771326faaab9e434d62ba9d5064bd56c287fb"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "distinct_physical_keys",
+        "physical_key_count": 1,
+        "backup_count": 1,
+        "backup_key_slots": [
+          0
+        ],
+        "visited_nodes": 4,
+        "verified_edges": 3,
+        "validated_terminals": 1,
+        "examined_states": 9,
+        "duration_seconds": 0.002752
+      },
+      "prism": {
+        "verified": true,
+        "elapsed_seconds": 1.51440270799867,
+        "model_file": "synchronous_after.pexp",
+        "model_sha256": "8761ebc1dc7536cc103b24a0bf67372b00619c4ab63d5d99c8a2e5fff9677043",
+        "log_file": "synchronous_after.log"
+      },
+      "agreed": true,
+      "incremental": {
+        "status": "verified",
+        "reason": null,
+        "branch_replay": {
+          "reused_nodes": 4,
+          "recomputed_nodes": 0,
+          "reused_edges": 3,
+          "recomputed_edges": 0
+        },
+        "complete_status": "verified",
+        "agreed": true
+      }
+    },
+    {
+      "scenario": {
+        "id": "synchronous_restore_failure",
+        "start_delay": [
+          0,
+          0
+        ],
+        "completion_delay": [
+          0,
+          0
+        ],
+        "validation_delay": [
+          0,
+          0
+        ],
+        "restore_outcomes": [
+          "COMPLETED",
+          "FAILED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 3
+      },
+      "expected": false,
+      "graph": {
+        "states": 5,
+        "edges": 4,
+        "goal_states": 1,
+        "failure_states": 1,
+        "failure_reasons": [
+          "restore_failed"
+        ]
+      },
+      "cloud": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "invalid",
+        "verified": false,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": false,
+        "model_recovery_strategy_verified": false,
+        "model_overall_restore_deadline_verified": false,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "73df51113661eb1d143210e6e48a2b8fd3439e4d58c7c50af6ce76a66dcb34f0",
+        "inputs_sha256": {
+          "snapshot": "5f1cdc96627952f0a1b61c79b1a8e55d23d8e6da9db1c8ed76fcce6733deb8f7",
+          "contract": "d4b1c8f605f5ca3748f715f840bd5194cb54cdbde16e648fe0ec63c75682bef9",
+          "bounds": "2e2d3c0429f487dc7be3e710523192a84c8b6652422c5948a9549ae5b0a8da63"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "distinct_physical_keys",
+        "physical_key_count": 1,
+        "backup_count": 1,
+        "backup_key_slots": [
+          0
+        ],
+        "reason": "An opposing effect, attack or outcome defeats the selected action",
+        "visited_nodes": 2,
+        "verified_edges": 1,
+        "validated_terminals": 0,
+        "examined_states": 6,
+        "duration_seconds": 0.001215
+      },
+      "prism": {
+        "verified": false,
+        "elapsed_seconds": 1.494434291998914,
+        "model_file": "synchronous_restore_failure.pexp",
+        "model_sha256": "618c526cb62d1bedc479a6a447a7600c4330efdda0fb55db5105a3a07cbd6429",
+        "log_file": "synchronous_restore_failure.log"
+      },
+      "agreed": true,
+      "incremental": {
+        "status": "invalid",
+        "reason": "An opposing effect, attack or outcome defeats the selected action",
+        "branch_replay": {
+          "reused_nodes": 1,
+          "recomputed_nodes": 1,
+          "reused_edges": 1,
+          "recomputed_edges": 0
+        },
+        "complete_status": "invalid",
+        "agreed": true
+      }
+    },
+    {
+      "scenario": {
+        "id": "synchronous_restore_abort",
+        "start_delay": [
+          0,
+          0
+        ],
+        "completion_delay": [
+          0,
+          0
+        ],
+        "validation_delay": [
+          0,
+          0
+        ],
+        "restore_outcomes": [
+          "COMPLETED",
+          "ABORTED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 3
+      },
+      "expected": false,
+      "graph": {
+        "states": 5,
+        "edges": 4,
+        "goal_states": 1,
+        "failure_states": 1,
+        "failure_reasons": [
+          "restore_aborted"
+        ]
+      },
+      "cloud": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "invalid",
+        "verified": false,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": false,
+        "model_recovery_strategy_verified": false,
+        "model_overall_restore_deadline_verified": false,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "8dadf62701eba0cba9719733421dfaea47cf3ae8209d61486a0d4c61a1ac2791",
+        "inputs_sha256": {
+          "snapshot": "5f1cdc96627952f0a1b61c79b1a8e55d23d8e6da9db1c8ed76fcce6733deb8f7",
+          "contract": "d4b1c8f605f5ca3748f715f840bd5194cb54cdbde16e648fe0ec63c75682bef9",
+          "bounds": "689a81fe22a1fdff3860fdd628b5b454aa9cfdaa74cbf99865d7694b0abe6141"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "distinct_physical_keys",
+        "physical_key_count": 1,
+        "backup_count": 1,
+        "backup_key_slots": [
+          0
+        ],
+        "reason": "An opposing effect, attack or outcome defeats the selected action",
+        "visited_nodes": 2,
+        "verified_edges": 1,
+        "validated_terminals": 0,
+        "examined_states": 6,
+        "duration_seconds": 0.002022
+      },
+      "prism": {
+        "verified": false,
+        "elapsed_seconds": 1.5043102919989906,
+        "model_file": "synchronous_restore_abort.pexp",
+        "model_sha256": "47398195023dcc0cb9744df4b9e7bcbadd92d031dfc2498da70363a21507b5d8",
+        "log_file": "synchronous_restore_abort.log"
+      },
+      "agreed": true,
+      "incremental": {
+        "status": "invalid",
+        "reason": "An opposing effect, attack or outcome defeats the selected action",
+        "branch_replay": {
+          "reused_nodes": 1,
+          "recomputed_nodes": 1,
+          "reused_edges": 1,
+          "recomputed_edges": 0
+        },
+        "complete_status": "invalid",
+        "agreed": true
+      }
+    },
+    {
+      "scenario": {
+        "id": "synchronous_validation_failure",
+        "start_delay": [
+          0,
+          0
+        ],
+        "completion_delay": [
+          0,
+          0
+        ],
+        "validation_delay": [
+          0,
+          0
+        ],
+        "restore_outcomes": [
+          "COMPLETED"
+        ],
+        "validation_outcomes": [
+          "passed",
+          "failed"
+        ],
+        "deadline": 3
+      },
+      "expected": false,
+      "graph": {
+        "states": 5,
+        "edges": 4,
+        "goal_states": 1,
+        "failure_states": 1,
+        "failure_reasons": [
+          "validation_failed"
+        ]
+      },
+      "cloud": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "invalid",
+        "verified": false,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": false,
+        "model_recovery_strategy_verified": false,
+        "model_overall_restore_deadline_verified": false,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "9276e02de8712f7b7e7a14dcd6c837273f8b004d2e3371ff6cd2dd962226c88e",
+        "inputs_sha256": {
+          "snapshot": "5f1cdc96627952f0a1b61c79b1a8e55d23d8e6da9db1c8ed76fcce6733deb8f7",
+          "contract": "d4b1c8f605f5ca3748f715f840bd5194cb54cdbde16e648fe0ec63c75682bef9",
+          "bounds": "6e9401764293ad10dad8eeb916c213de4163e9689d8936261a9b5e4e9b9a5e5a"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "distinct_physical_keys",
+        "physical_key_count": 1,
+        "backup_count": 1,
+        "backup_key_slots": [
+          0
+        ],
+        "reason": "An opposing effect, attack or outcome defeats the selected action",
+        "visited_nodes": 3,
+        "verified_edges": 2,
+        "validated_terminals": 0,
+        "examined_states": 8,
+        "duration_seconds": 0.001521
+      },
+      "prism": {
+        "verified": false,
+        "elapsed_seconds": 1.5001100410008803,
+        "model_file": "synchronous_validation_failure.pexp",
+        "model_sha256": "9b5181b77a188b1e371f8e88601d948da330394c5cfe4ef6297860dca82878ae",
+        "log_file": "synchronous_validation_failure.log"
+      },
+      "agreed": true,
+      "incremental": {
+        "status": "invalid",
+        "reason": "An opposing effect, attack or outcome defeats the selected action",
+        "branch_replay": {
+          "reused_nodes": 2,
+          "recomputed_nodes": 1,
+          "reused_edges": 2,
+          "recomputed_edges": 0
+        },
+        "complete_status": "invalid",
+        "agreed": true
+      }
+    },
+    {
+      "scenario": {
+        "id": "synchronous_failure_only",
+        "start_delay": [
+          0,
+          0
+        ],
+        "completion_delay": [
+          0,
+          0
+        ],
+        "validation_delay": [
+          0,
+          0
+        ],
+        "restore_outcomes": [
+          "FAILED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 3
+      },
+      "expected": false,
+      "graph": {
+        "states": 3,
+        "edges": 2,
+        "goal_states": 0,
+        "failure_states": 1,
+        "failure_reasons": [
+          "restore_failed"
+        ]
+      },
+      "cloud": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "invalid",
+        "verified": false,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": false,
+        "model_recovery_strategy_verified": false,
+        "model_overall_restore_deadline_verified": false,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "1b6e9551db1bb22f7f7b67ba894642a9c04089193133474504af21d8e63bca68",
+        "inputs_sha256": {
+          "snapshot": "5f1cdc96627952f0a1b61c79b1a8e55d23d8e6da9db1c8ed76fcce6733deb8f7",
+          "contract": "d4b1c8f605f5ca3748f715f840bd5194cb54cdbde16e648fe0ec63c75682bef9",
+          "bounds": "dba5d60ac04891c71a6eea8da5edadb1fb71da5b416def7255f70c8f5595aa0f"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "distinct_physical_keys",
+        "physical_key_count": 1,
+        "backup_count": 1,
+        "backup_key_slots": [
+          0
+        ],
+        "reason": "An opposing effect, attack or outcome defeats the selected action",
+        "visited_nodes": 2,
+        "verified_edges": 1,
+        "validated_terminals": 0,
+        "examined_states": 6,
+        "duration_seconds": 0.001352
+      },
+      "prism": {
+        "verified": false,
+        "elapsed_seconds": 1.4934778749993711,
+        "model_file": "synchronous_failure_only.pexp",
+        "model_sha256": "d425c2582d8a054dbb5aa0f7e448f24fdd32a32d8bc610c2f6ab5b1408706f91",
+        "log_file": "synchronous_failure_only.log"
+      },
+      "agreed": true,
+      "incremental": {
+        "status": "invalid",
+        "reason": "An opposing effect, attack or outcome defeats the selected action",
+        "branch_replay": {
+          "reused_nodes": 1,
+          "recomputed_nodes": 1,
+          "reused_edges": 1,
+          "recomputed_edges": 0
+        },
+        "complete_status": "invalid",
+        "agreed": true
+      }
+    },
+    {
+      "scenario": {
+        "id": "narrow_before",
+        "start_delay": [
+          0,
+          1
+        ],
+        "completion_delay": [
+          0,
+          1
+        ],
+        "validation_delay": [
+          0,
+          1
+        ],
+        "restore_outcomes": [
+          "COMPLETED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 2
+      },
+      "expected": false,
+      "graph": {
+        "states": 6,
+        "edges": 5,
+        "goal_states": 1,
+        "failure_states": 1,
+        "failure_reasons": [
+          "deadline_without_validated_recovery"
+        ]
+      },
+      "cloud": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "invalid",
+        "verified": false,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": false,
+        "model_recovery_strategy_verified": false,
+        "model_overall_restore_deadline_verified": false,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "b8e1d6750038d1e08c233eab632a5ed2fbe5455b9378a97bc289456c7ec15d3b",
+        "inputs_sha256": {
+          "snapshot": "5f1cdc96627952f0a1b61c79b1a8e55d23d8e6da9db1c8ed76fcce6733deb8f7",
+          "contract": "d4b1c8f605f5ca3748f715f840bd5194cb54cdbde16e648fe0ec63c75682bef9",
+          "bounds": "78eff35e43cdf692cdd175c321d5afb75c56dbaad8818eb804f7a6ff86c001e4"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "distinct_physical_keys",
+        "physical_key_count": 1,
+        "backup_count": 1,
+        "backup_key_slots": [
+          0
+        ],
+        "reason": "Selected nonterminal action exceeds the external phase deadline",
+        "visited_nodes": 6,
+        "verified_edges": 5,
+        "validated_terminals": 1,
+        "examined_states": 16,
+        "duration_seconds": 0.002407
+      },
+      "prism": {
+        "verified": false,
+        "elapsed_seconds": 1.498673416001111,
+        "model_file": "narrow_before.pexp",
+        "model_sha256": "5ba92a81a9b65bcbee860fa0515b49ee2a9c7f26d6bad48d2f05411d188871eb",
+        "log_file": "narrow_before.log"
+      },
+      "agreed": true
+    },
+    {
+      "scenario": {
+        "id": "narrow_at",
+        "start_delay": [
+          0,
+          1
+        ],
+        "completion_delay": [
+          0,
+          1
+        ],
+        "validation_delay": [
+          0,
+          1
+        ],
+        "restore_outcomes": [
+          "COMPLETED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 3
+      },
+      "expected": true,
+      "graph": {
+        "states": 7,
+        "edges": 6,
+        "goal_states": 2,
+        "failure_states": 0,
+        "failure_reasons": []
+      },
+      "cloud": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "verified",
+        "verified": true,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": true,
+        "model_recovery_strategy_verified": true,
+        "model_overall_restore_deadline_verified": true,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "f1ae3e95c533f2d32063c5d2ffc8c4a4d84b1a3961554df96e527ac88c1c808d",
+        "inputs_sha256": {
+          "snapshot": "5f1cdc96627952f0a1b61c79b1a8e55d23d8e6da9db1c8ed76fcce6733deb8f7",
+          "contract": "d4b1c8f605f5ca3748f715f840bd5194cb54cdbde16e648fe0ec63c75682bef9",
+          "bounds": "4fd8682779e58c58b9f5bde13daae93c930c809b51b21a6bbdbda0b2315c744d"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "distinct_physical_keys",
+        "physical_key_count": 1,
+        "backup_count": 1,
+        "backup_key_slots": [
+          0
+        ],
+        "visited_nodes": 7,
+        "verified_edges": 6,
+        "validated_terminals": 2,
+        "examined_states": 19,
+        "duration_seconds": 0.003544
+      },
+      "prism": {
+        "verified": true,
+        "elapsed_seconds": 1.499827625000762,
+        "model_file": "narrow_at.pexp",
+        "model_sha256": "1abf1747dbee874c6e5736c245bed119ba6759407ad74fe1e71ad5c58860fa57",
+        "log_file": "narrow_at.log"
+      },
+      "agreed": true
+    },
+    {
+      "scenario": {
+        "id": "narrow_after",
+        "start_delay": [
+          0,
+          1
+        ],
+        "completion_delay": [
+          0,
+          1
+        ],
+        "validation_delay": [
+          0,
+          1
+        ],
+        "restore_outcomes": [
+          "COMPLETED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 4
+      },
+      "expected": true,
+      "graph": {
+        "states": 7,
+        "edges": 6,
+        "goal_states": 2,
+        "failure_states": 0,
+        "failure_reasons": []
+      },
+      "cloud": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "verified",
+        "verified": true,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": true,
+        "model_recovery_strategy_verified": true,
+        "model_overall_restore_deadline_verified": true,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "5c980e3bc5831e28419d7a4b06109cc1f7a1f930d41adcfc23cfd96b1cca0950",
+        "inputs_sha256": {
+          "snapshot": "5f1cdc96627952f0a1b61c79b1a8e55d23d8e6da9db1c8ed76fcce6733deb8f7",
+          "contract": "d4b1c8f605f5ca3748f715f840bd5194cb54cdbde16e648fe0ec63c75682bef9",
+          "bounds": "f89d1a3f850fcc523b08a93bd69e521d7b386e810966823d9ebf030779043465"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "distinct_physical_keys",
+        "physical_key_count": 1,
+        "backup_count": 1,
+        "backup_key_slots": [
+          0
+        ],
+        "visited_nodes": 7,
+        "verified_edges": 6,
+        "validated_terminals": 2,
+        "examined_states": 19,
+        "duration_seconds": 0.003142
+      },
+      "prism": {
+        "verified": true,
+        "elapsed_seconds": 1.520348792000732,
+        "model_file": "narrow_after.pexp",
+        "model_sha256": "1abf1747dbee874c6e5736c245bed119ba6759407ad74fe1e71ad5c58860fa57",
+        "log_file": "narrow_after.log"
+      },
+      "agreed": true,
+      "incremental": {
+        "status": "verified",
+        "reason": null,
+        "branch_replay": {
+          "reused_nodes": 7,
+          "recomputed_nodes": 0,
+          "reused_edges": 6,
+          "recomputed_edges": 0
+        },
+        "complete_status": "verified",
+        "agreed": true
+      }
+    },
+    {
+      "scenario": {
+        "id": "narrow_restore_failure",
+        "start_delay": [
+          0,
+          1
+        ],
+        "completion_delay": [
+          0,
+          1
+        ],
+        "validation_delay": [
+          0,
+          1
+        ],
+        "restore_outcomes": [
+          "COMPLETED",
+          "FAILED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 4
+      },
+      "expected": false,
+      "graph": {
+        "states": 9,
+        "edges": 8,
+        "goal_states": 2,
+        "failure_states": 2,
+        "failure_reasons": [
+          "restore_failed"
+        ]
+      },
+      "cloud": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "invalid",
+        "verified": false,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": false,
+        "model_recovery_strategy_verified": false,
+        "model_overall_restore_deadline_verified": false,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "502e29eece24c039347844b6959dc483e55d48237e80011680a45d41a4012e0b",
+        "inputs_sha256": {
+          "snapshot": "5f1cdc96627952f0a1b61c79b1a8e55d23d8e6da9db1c8ed76fcce6733deb8f7",
+          "contract": "d4b1c8f605f5ca3748f715f840bd5194cb54cdbde16e648fe0ec63c75682bef9",
+          "bounds": "d4b86c7efa56d9ca1f972c743889271afd35761ba66ecaecaa329dc531a7b3b0"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "distinct_physical_keys",
+        "physical_key_count": 1,
+        "backup_count": 1,
+        "backup_key_slots": [
+          0
+        ],
+        "reason": "An opposing effect, attack or outcome defeats the selected action",
+        "visited_nodes": 2,
+        "verified_edges": 1,
+        "validated_terminals": 0,
+        "examined_states": 9,
+        "duration_seconds": 0.001648
+      },
+      "prism": {
+        "verified": false,
+        "elapsed_seconds": 1.4923019999987446,
+        "model_file": "narrow_restore_failure.pexp",
+        "model_sha256": "db743b287d132251694dddecee6e9b82e8960940cec971dbd463c5555f66d77a",
+        "log_file": "narrow_restore_failure.log"
+      },
+      "agreed": true,
+      "incremental": {
+        "status": "invalid",
+        "reason": "An opposing effect, attack or outcome defeats the selected action",
+        "branch_replay": {
+          "reused_nodes": 1,
+          "recomputed_nodes": 1,
+          "reused_edges": 1,
+          "recomputed_edges": 0
+        },
+        "complete_status": "invalid",
+        "agreed": true
+      }
+    },
+    {
+      "scenario": {
+        "id": "narrow_restore_abort",
+        "start_delay": [
+          0,
+          1
+        ],
+        "completion_delay": [
+          0,
+          1
+        ],
+        "validation_delay": [
+          0,
+          1
+        ],
+        "restore_outcomes": [
+          "COMPLETED",
+          "ABORTED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 4
+      },
+      "expected": false,
+      "graph": {
+        "states": 9,
+        "edges": 8,
+        "goal_states": 2,
+        "failure_states": 2,
+        "failure_reasons": [
+          "restore_aborted"
+        ]
+      },
+      "cloud": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "invalid",
+        "verified": false,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": false,
+        "model_recovery_strategy_verified": false,
+        "model_overall_restore_deadline_verified": false,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "273d6435441f8fcd82d1625166fbdac8d6b258e9db29b53ade7c7f3aae0a5e34",
+        "inputs_sha256": {
+          "snapshot": "5f1cdc96627952f0a1b61c79b1a8e55d23d8e6da9db1c8ed76fcce6733deb8f7",
+          "contract": "d4b1c8f605f5ca3748f715f840bd5194cb54cdbde16e648fe0ec63c75682bef9",
+          "bounds": "ddfd6cf89a1964e6bacc0384b3e52ae88475600929fd3fb45c3a53ab18b239ad"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "distinct_physical_keys",
+        "physical_key_count": 1,
+        "backup_count": 1,
+        "backup_key_slots": [
+          0
+        ],
+        "reason": "An opposing effect, attack or outcome defeats the selected action",
+        "visited_nodes": 2,
+        "verified_edges": 1,
+        "validated_terminals": 0,
+        "examined_states": 9,
+        "duration_seconds": 0.00144
+      },
+      "prism": {
+        "verified": false,
+        "elapsed_seconds": 1.5191914999995788,
+        "model_file": "narrow_restore_abort.pexp",
+        "model_sha256": "9da6fbf69d857653da6bb5a7ac4dc0214351a3d1e6919bdfddbd4cd2624aa740",
+        "log_file": "narrow_restore_abort.log"
+      },
+      "agreed": true,
+      "incremental": {
+        "status": "invalid",
+        "reason": "An opposing effect, attack or outcome defeats the selected action",
+        "branch_replay": {
+          "reused_nodes": 1,
+          "recomputed_nodes": 1,
+          "reused_edges": 1,
+          "recomputed_edges": 0
+        },
+        "complete_status": "invalid",
+        "agreed": true
+      }
+    },
+    {
+      "scenario": {
+        "id": "narrow_validation_failure",
+        "start_delay": [
+          0,
+          1
+        ],
+        "completion_delay": [
+          0,
+          1
+        ],
+        "validation_delay": [
+          0,
+          1
+        ],
+        "restore_outcomes": [
+          "COMPLETED"
+        ],
+        "validation_outcomes": [
+          "passed",
+          "failed"
+        ],
+        "deadline": 4
+      },
+      "expected": false,
+      "graph": {
+        "states": 9,
+        "edges": 8,
+        "goal_states": 2,
+        "failure_states": 2,
+        "failure_reasons": [
+          "validation_failed"
+        ]
+      },
+      "cloud": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "invalid",
+        "verified": false,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": false,
+        "model_recovery_strategy_verified": false,
+        "model_overall_restore_deadline_verified": false,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "963185002461fd902c563e3ff18dc7112c662cf8cddf6cad627b582273ff9d35",
+        "inputs_sha256": {
+          "snapshot": "5f1cdc96627952f0a1b61c79b1a8e55d23d8e6da9db1c8ed76fcce6733deb8f7",
+          "contract": "d4b1c8f605f5ca3748f715f840bd5194cb54cdbde16e648fe0ec63c75682bef9",
+          "bounds": "848c4c2a2a5bb1a608f6a17c9cc5b4400194d2df61650868c9620df9aeb0754c"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "distinct_physical_keys",
+        "physical_key_count": 1,
+        "backup_count": 1,
+        "backup_key_slots": [
+          0
+        ],
+        "reason": "An opposing effect, attack or outcome defeats the selected action",
+        "visited_nodes": 3,
+        "verified_edges": 3,
+        "validated_terminals": 0,
+        "examined_states": 12,
+        "duration_seconds": 0.001656
+      },
+      "prism": {
+        "verified": false,
+        "elapsed_seconds": 1.4963907500023197,
+        "model_file": "narrow_validation_failure.pexp",
+        "model_sha256": "23ca7d64dad8566856fe8a54186711edfe6a2ebeca71c72fa23e2230d2bd6444",
+        "log_file": "narrow_validation_failure.log"
+      },
+      "agreed": true,
+      "incremental": {
+        "status": "invalid",
+        "reason": "An opposing effect, attack or outcome defeats the selected action",
+        "branch_replay": {
+          "reused_nodes": 2,
+          "recomputed_nodes": 1,
+          "reused_edges": 3,
+          "recomputed_edges": 0
+        },
+        "complete_status": "invalid",
+        "agreed": true
+      }
+    },
+    {
+      "scenario": {
+        "id": "narrow_failure_only",
+        "start_delay": [
+          0,
+          1
+        ],
+        "completion_delay": [
+          0,
+          1
+        ],
+        "validation_delay": [
+          0,
+          1
+        ],
+        "restore_outcomes": [
+          "FAILED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 4
+      },
+      "expected": false,
+      "graph": {
+        "states": 5,
+        "edges": 4,
+        "goal_states": 0,
+        "failure_states": 2,
+        "failure_reasons": [
+          "restore_failed"
+        ]
+      },
+      "cloud": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "invalid",
+        "verified": false,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": false,
+        "model_recovery_strategy_verified": false,
+        "model_overall_restore_deadline_verified": false,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "112a13379662811254b9b1c69cf7bf9876419fd3998df3b69cb11c90707645aa",
+        "inputs_sha256": {
+          "snapshot": "5f1cdc96627952f0a1b61c79b1a8e55d23d8e6da9db1c8ed76fcce6733deb8f7",
+          "contract": "d4b1c8f605f5ca3748f715f840bd5194cb54cdbde16e648fe0ec63c75682bef9",
+          "bounds": "417be8b507ebce67fcab096bab608d17def4f0e176b4586ae8d79fe5a87faea6"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "distinct_physical_keys",
+        "physical_key_count": 1,
+        "backup_count": 1,
+        "backup_key_slots": [
+          0
+        ],
+        "reason": "An opposing effect, attack or outcome defeats the selected action",
+        "visited_nodes": 2,
+        "verified_edges": 1,
+        "validated_terminals": 0,
+        "examined_states": 9,
+        "duration_seconds": 0.001476
+      },
+      "prism": {
+        "verified": false,
+        "elapsed_seconds": 1.5132632910026587,
+        "model_file": "narrow_failure_only.pexp",
+        "model_sha256": "8442fdb32875572be119ba0f6e09cb7154b2ebdf14c7b67dd64665d63e57299c",
+        "log_file": "narrow_failure_only.log"
+      },
+      "agreed": true,
+      "incremental": {
+        "status": "invalid",
+        "reason": "An opposing effect, attack or outcome defeats the selected action",
+        "branch_replay": {
+          "reused_nodes": 1,
+          "recomputed_nodes": 1,
+          "reused_edges": 1,
+          "recomputed_edges": 0
+        },
+        "complete_status": "invalid",
+        "agreed": true
+      }
+    },
+    {
+      "scenario": {
+        "id": "delayed_start_before",
+        "start_delay": [
+          1,
+          3
+        ],
+        "completion_delay": [
+          0,
+          2
+        ],
+        "validation_delay": [
+          1,
+          2
+        ],
+        "restore_outcomes": [
+          "COMPLETED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 6
+      },
+      "expected": false,
+      "graph": {
+        "states": 45,
+        "edges": 44,
+        "goal_states": 17,
+        "failure_states": 1,
+        "failure_reasons": [
+          "deadline_without_validated_recovery"
+        ]
+      },
+      "cloud": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "invalid",
+        "verified": false,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": false,
+        "model_recovery_strategy_verified": false,
+        "model_overall_restore_deadline_verified": false,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "e57d5cee3b4749a7190623b228a82fb0632f7053c0ebcb7236917377ec4552b2",
+        "inputs_sha256": {
+          "snapshot": "5f1cdc96627952f0a1b61c79b1a8e55d23d8e6da9db1c8ed76fcce6733deb8f7",
+          "contract": "d4b1c8f605f5ca3748f715f840bd5194cb54cdbde16e648fe0ec63c75682bef9",
+          "bounds": "be64d1743daf77872644819710f7cbba26fc517c217c9aaeed6d385b9b638a1a"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "distinct_physical_keys",
+        "physical_key_count": 1,
+        "backup_count": 1,
+        "backup_key_slots": [
+          0
+        ],
+        "reason": "Selected nonterminal action exceeds the external phase deadline",
+        "visited_nodes": 43,
+        "verified_edges": 44,
+        "validated_terminals": 15,
+        "examined_states": 74,
+        "duration_seconds": 0.003525
+      },
+      "prism": {
+        "verified": false,
+        "elapsed_seconds": 1.4902199579992157,
+        "model_file": "delayed_start_before.pexp",
+        "model_sha256": "6d12e8daaccf5d14dca652b035b3876866026a60700fd877e3333494222e40c0",
+        "log_file": "delayed_start_before.log"
+      },
+      "agreed": true
+    },
+    {
+      "scenario": {
+        "id": "delayed_start_at",
+        "start_delay": [
+          1,
+          3
+        ],
+        "completion_delay": [
+          0,
+          2
+        ],
+        "validation_delay": [
+          1,
+          2
+        ],
+        "restore_outcomes": [
+          "COMPLETED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 7
+      },
+      "expected": true,
+      "graph": {
+        "states": 46,
+        "edges": 45,
+        "goal_states": 18,
+        "failure_states": 0,
+        "failure_reasons": []
+      },
+      "cloud": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "verified",
+        "verified": true,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": true,
+        "model_recovery_strategy_verified": true,
+        "model_overall_restore_deadline_verified": true,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "4426197cfcf7f90fe43af7191e7b1a7b332e6811336f3f5ba41a86ed767210d5",
+        "inputs_sha256": {
+          "snapshot": "5f1cdc96627952f0a1b61c79b1a8e55d23d8e6da9db1c8ed76fcce6733deb8f7",
+          "contract": "d4b1c8f605f5ca3748f715f840bd5194cb54cdbde16e648fe0ec63c75682bef9",
+          "bounds": "a70d4ed668bf7f958b9fff275f5c2fb941c0563cca32b0add653a31a16fe9a91"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "distinct_physical_keys",
+        "physical_key_count": 1,
+        "backup_count": 1,
+        "backup_key_slots": [
+          0
+        ],
+        "visited_nodes": 46,
+        "verified_edges": 45,
+        "validated_terminals": 18,
+        "examined_states": 78,
+        "duration_seconds": 0.003922
+      },
+      "prism": {
+        "verified": true,
+        "elapsed_seconds": 1.491081625001243,
+        "model_file": "delayed_start_at.pexp",
+        "model_sha256": "58940852b991d3a531b6dbd7387268f13cb084ea66db8c51c2c9e8c5dd5a7e68",
+        "log_file": "delayed_start_at.log"
+      },
+      "agreed": true
+    },
+    {
+      "scenario": {
+        "id": "delayed_start_after",
+        "start_delay": [
+          1,
+          3
+        ],
+        "completion_delay": [
+          0,
+          2
+        ],
+        "validation_delay": [
+          1,
+          2
+        ],
+        "restore_outcomes": [
+          "COMPLETED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 8
+      },
+      "expected": true,
+      "graph": {
+        "states": 46,
+        "edges": 45,
+        "goal_states": 18,
+        "failure_states": 0,
+        "failure_reasons": []
+      },
+      "cloud": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "verified",
+        "verified": true,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": true,
+        "model_recovery_strategy_verified": true,
+        "model_overall_restore_deadline_verified": true,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "684c4c89d2e2ddaae57ecc74bfada981224f55eda34ab5cb98bec6160f61ab15",
+        "inputs_sha256": {
+          "snapshot": "5f1cdc96627952f0a1b61c79b1a8e55d23d8e6da9db1c8ed76fcce6733deb8f7",
+          "contract": "d4b1c8f605f5ca3748f715f840bd5194cb54cdbde16e648fe0ec63c75682bef9",
+          "bounds": "21ef424ccd9d3c27a0493b6a160a67e8b03a4d2ba0fc30be0330333cc3b76f74"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "distinct_physical_keys",
+        "physical_key_count": 1,
+        "backup_count": 1,
+        "backup_key_slots": [
+          0
+        ],
+        "visited_nodes": 46,
+        "verified_edges": 45,
+        "validated_terminals": 18,
+        "examined_states": 78,
+        "duration_seconds": 0.006843
+      },
+      "prism": {
+        "verified": true,
+        "elapsed_seconds": 1.5005170840013307,
+        "model_file": "delayed_start_after.pexp",
+        "model_sha256": "58940852b991d3a531b6dbd7387268f13cb084ea66db8c51c2c9e8c5dd5a7e68",
+        "log_file": "delayed_start_after.log"
+      },
+      "agreed": true,
+      "incremental": {
+        "status": "verified",
+        "reason": null,
+        "branch_replay": {
+          "reused_nodes": 46,
+          "recomputed_nodes": 0,
+          "reused_edges": 45,
+          "recomputed_edges": 0
+        },
+        "complete_status": "verified",
+        "agreed": true
+      }
+    },
+    {
+      "scenario": {
+        "id": "delayed_start_restore_failure",
+        "start_delay": [
+          1,
+          3
+        ],
+        "completion_delay": [
+          0,
+          2
+        ],
+        "validation_delay": [
+          1,
+          2
+        ],
+        "restore_outcomes": [
+          "COMPLETED",
+          "FAILED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 8
+      },
+      "expected": false,
+      "graph": {
+        "states": 55,
+        "edges": 54,
+        "goal_states": 18,
+        "failure_states": 9,
+        "failure_reasons": [
+          "restore_failed"
+        ]
+      },
+      "cloud": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "invalid",
+        "verified": false,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": false,
+        "model_recovery_strategy_verified": false,
+        "model_overall_restore_deadline_verified": false,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "7ff30a9cd28d382079758bd267996f03323de046c1c77746567f92a94b4145b8",
+        "inputs_sha256": {
+          "snapshot": "5f1cdc96627952f0a1b61c79b1a8e55d23d8e6da9db1c8ed76fcce6733deb8f7",
+          "contract": "d4b1c8f605f5ca3748f715f840bd5194cb54cdbde16e648fe0ec63c75682bef9",
+          "bounds": "6e7b14e733abcf1d2f711a3543936ff785144e4f08366a69b38504996c52be9e"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "distinct_physical_keys",
+        "physical_key_count": 1,
+        "backup_count": 1,
+        "backup_key_slots": [
+          0
+        ],
+        "reason": "An opposing effect, attack or outcome defeats the selected action",
+        "visited_nodes": 2,
+        "verified_edges": 1,
+        "validated_terminals": 0,
+        "examined_states": 6,
+        "duration_seconds": 0.002455
+      },
+      "prism": {
+        "verified": false,
+        "elapsed_seconds": 1.5077411659985955,
+        "model_file": "delayed_start_restore_failure.pexp",
+        "model_sha256": "53528e8f651fa36103faa807cf87985b0b44f8263ec5301e86c091392d11a29f",
+        "log_file": "delayed_start_restore_failure.log"
+      },
+      "agreed": true,
+      "incremental": {
+        "status": "invalid",
+        "reason": "An opposing effect, attack or outcome defeats the selected action",
+        "branch_replay": {
+          "reused_nodes": 1,
+          "recomputed_nodes": 1,
+          "reused_edges": 1,
+          "recomputed_edges": 0
+        },
+        "complete_status": "invalid",
+        "agreed": true
+      }
+    },
+    {
+      "scenario": {
+        "id": "delayed_start_restore_abort",
+        "start_delay": [
+          1,
+          3
+        ],
+        "completion_delay": [
+          0,
+          2
+        ],
+        "validation_delay": [
+          1,
+          2
+        ],
+        "restore_outcomes": [
+          "COMPLETED",
+          "ABORTED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 8
+      },
+      "expected": false,
+      "graph": {
+        "states": 55,
+        "edges": 54,
+        "goal_states": 18,
+        "failure_states": 9,
+        "failure_reasons": [
+          "restore_aborted"
+        ]
+      },
+      "cloud": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "invalid",
+        "verified": false,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": false,
+        "model_recovery_strategy_verified": false,
+        "model_overall_restore_deadline_verified": false,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "f14fa0bcbc1378164ed6470036e3a0eaa6d9b1bdcafe7fbf20ebe8f61de8832c",
+        "inputs_sha256": {
+          "snapshot": "5f1cdc96627952f0a1b61c79b1a8e55d23d8e6da9db1c8ed76fcce6733deb8f7",
+          "contract": "d4b1c8f605f5ca3748f715f840bd5194cb54cdbde16e648fe0ec63c75682bef9",
+          "bounds": "499ca304954819e08079aeadec371de0b93ce1fd1ce43cb88b19c982d8364d05"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "distinct_physical_keys",
+        "physical_key_count": 1,
+        "backup_count": 1,
+        "backup_key_slots": [
+          0
+        ],
+        "reason": "An opposing effect, attack or outcome defeats the selected action",
+        "visited_nodes": 2,
+        "verified_edges": 1,
+        "validated_terminals": 0,
+        "examined_states": 6,
+        "duration_seconds": 0.002015
+      },
+      "prism": {
+        "verified": false,
+        "elapsed_seconds": 1.5107810420013266,
+        "model_file": "delayed_start_restore_abort.pexp",
+        "model_sha256": "a099f30d21b074531a411ec823dd1135874b5ec6c1410be5f44e90e2ea84c71b",
+        "log_file": "delayed_start_restore_abort.log"
+      },
+      "agreed": true,
+      "incremental": {
+        "status": "invalid",
+        "reason": "An opposing effect, attack or outcome defeats the selected action",
+        "branch_replay": {
+          "reused_nodes": 1,
+          "recomputed_nodes": 1,
+          "reused_edges": 1,
+          "recomputed_edges": 0
+        },
+        "complete_status": "invalid",
+        "agreed": true
+      }
+    },
+    {
+      "scenario": {
+        "id": "delayed_start_validation_failure",
+        "start_delay": [
+          1,
+          3
+        ],
+        "completion_delay": [
+          0,
+          2
+        ],
+        "validation_delay": [
+          1,
+          2
+        ],
+        "restore_outcomes": [
+          "COMPLETED"
+        ],
+        "validation_outcomes": [
+          "passed",
+          "failed"
+        ],
+        "deadline": 8
+      },
+      "expected": false,
+      "graph": {
+        "states": 64,
+        "edges": 63,
+        "goal_states": 18,
+        "failure_states": 18,
+        "failure_reasons": [
+          "validation_failed"
+        ]
+      },
+      "cloud": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "invalid",
+        "verified": false,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": false,
+        "model_recovery_strategy_verified": false,
+        "model_overall_restore_deadline_verified": false,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "3ea4f885e2acb8ccfd47149806f336018d0f6540904a555cd56259aadf9a6ca1",
+        "inputs_sha256": {
+          "snapshot": "5f1cdc96627952f0a1b61c79b1a8e55d23d8e6da9db1c8ed76fcce6733deb8f7",
+          "contract": "d4b1c8f605f5ca3748f715f840bd5194cb54cdbde16e648fe0ec63c75682bef9",
+          "bounds": "e9bcf21d01f1aef851abbbd7a22acfe5e309d1abe731ba533b57b6669dd8b809"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "distinct_physical_keys",
+        "physical_key_count": 1,
+        "backup_count": 1,
+        "backup_key_slots": [
+          0
+        ],
+        "reason": "An opposing effect, attack or outcome defeats the selected action",
+        "visited_nodes": 3,
+        "verified_edges": 4,
+        "validated_terminals": 0,
+        "examined_states": 8,
+        "duration_seconds": 0.002283
+      },
+      "prism": {
+        "verified": false,
+        "elapsed_seconds": 1.5154754169998341,
+        "model_file": "delayed_start_validation_failure.pexp",
+        "model_sha256": "ee7a0ea5f4206f221c30deedc1452224a7e19fcc4eccb78642262a9e8a8608f6",
+        "log_file": "delayed_start_validation_failure.log"
+      },
+      "agreed": true,
+      "incremental": {
+        "status": "invalid",
+        "reason": "An opposing effect, attack or outcome defeats the selected action",
+        "branch_replay": {
+          "reused_nodes": 2,
+          "recomputed_nodes": 1,
+          "reused_edges": 4,
+          "recomputed_edges": 0
+        },
+        "complete_status": "invalid",
+        "agreed": true
+      }
+    },
+    {
+      "scenario": {
+        "id": "delayed_start_failure_only",
+        "start_delay": [
+          1,
+          3
+        ],
+        "completion_delay": [
+          0,
+          2
+        ],
+        "validation_delay": [
+          1,
+          2
+        ],
+        "restore_outcomes": [
+          "FAILED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 8
+      },
+      "expected": false,
+      "graph": {
+        "states": 19,
+        "edges": 18,
+        "goal_states": 0,
+        "failure_states": 9,
+        "failure_reasons": [
+          "restore_failed"
+        ]
+      },
+      "cloud": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "invalid",
+        "verified": false,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": false,
+        "model_recovery_strategy_verified": false,
+        "model_overall_restore_deadline_verified": false,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "2972a46d35a07d146baf4c2e4a7f69dab402566681b3da72f87b0891bddd6799",
+        "inputs_sha256": {
+          "snapshot": "5f1cdc96627952f0a1b61c79b1a8e55d23d8e6da9db1c8ed76fcce6733deb8f7",
+          "contract": "d4b1c8f605f5ca3748f715f840bd5194cb54cdbde16e648fe0ec63c75682bef9",
+          "bounds": "b8af673a21e8eb7529c7850b351ace8eac1f5b24b9e8a49fe6d94b46bbf534dc"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "distinct_physical_keys",
+        "physical_key_count": 1,
+        "backup_count": 1,
+        "backup_key_slots": [
+          0
+        ],
+        "reason": "An opposing effect, attack or outcome defeats the selected action",
+        "visited_nodes": 2,
+        "verified_edges": 1,
+        "validated_terminals": 0,
+        "examined_states": 6,
+        "duration_seconds": 0.001335
+      },
+      "prism": {
+        "verified": false,
+        "elapsed_seconds": 1.5159372500020254,
+        "model_file": "delayed_start_failure_only.pexp",
+        "model_sha256": "fcf16f79bbb559232154260229a3c54cc01ab4ca539c68f6f8817273f25c5d66",
+        "log_file": "delayed_start_failure_only.log"
+      },
+      "agreed": true,
+      "incremental": {
+        "status": "invalid",
+        "reason": "An opposing effect, attack or outcome defeats the selected action",
+        "branch_replay": {
+          "reused_nodes": 1,
+          "recomputed_nodes": 1,
+          "reused_edges": 1,
+          "recomputed_edges": 0
+        },
+        "complete_status": "invalid",
+        "agreed": true
+      }
+    },
+    {
+      "scenario": {
+        "id": "delayed_completion_before",
+        "start_delay": [
+          0,
+          0
+        ],
+        "completion_delay": [
+          1,
+          4
+        ],
+        "validation_delay": [
+          0,
+          1
+        ],
+        "restore_outcomes": [
+          "COMPLETED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 4
+      },
+      "expected": false,
+      "graph": {
+        "states": 12,
+        "edges": 11,
+        "goal_states": 3,
+        "failure_states": 1,
+        "failure_reasons": [
+          "deadline_without_validated_recovery"
+        ]
+      },
+      "cloud": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "invalid",
+        "verified": false,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": false,
+        "model_recovery_strategy_verified": false,
+        "model_overall_restore_deadline_verified": false,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "cb516111c9792c8fdbb61121cc4d0fe16e4c780848ab29bd8fb6c58f2217aff7",
+        "inputs_sha256": {
+          "snapshot": "5f1cdc96627952f0a1b61c79b1a8e55d23d8e6da9db1c8ed76fcce6733deb8f7",
+          "contract": "d4b1c8f605f5ca3748f715f840bd5194cb54cdbde16e648fe0ec63c75682bef9",
+          "bounds": "0db4489b372a4214fe812896aa1d4864714a08bbf65c42a3b299638ff0604163"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "distinct_physical_keys",
+        "physical_key_count": 1,
+        "backup_count": 1,
+        "backup_key_slots": [
+          0
+        ],
+        "reason": "Selected nonterminal action exceeds the external phase deadline",
+        "visited_nodes": 11,
+        "verified_edges": 11,
+        "validated_terminals": 2,
+        "examined_states": 24,
+        "duration_seconds": 0.002624
+      },
+      "prism": {
+        "verified": false,
+        "elapsed_seconds": 1.5108818330008944,
+        "model_file": "delayed_completion_before.pexp",
+        "model_sha256": "64f5a0f0e49577e482cadf91b26dd54c5231772a0ca977b69bbd3917f740086a",
+        "log_file": "delayed_completion_before.log"
+      },
+      "agreed": true
+    },
+    {
+      "scenario": {
+        "id": "delayed_completion_at",
+        "start_delay": [
+          0,
+          0
+        ],
+        "completion_delay": [
+          1,
+          4
+        ],
+        "validation_delay": [
+          0,
+          1
+        ],
+        "restore_outcomes": [
+          "COMPLETED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 5
+      },
+      "expected": true,
+      "graph": {
+        "states": 13,
+        "edges": 12,
+        "goal_states": 4,
+        "failure_states": 0,
+        "failure_reasons": []
+      },
+      "cloud": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "verified",
+        "verified": true,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": true,
+        "model_recovery_strategy_verified": true,
+        "model_overall_restore_deadline_verified": true,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "96dd2e48ebc6b2672e1814a4e014e0513a6ceb1c87a772dd9196202b9d0fb5d4",
+        "inputs_sha256": {
+          "snapshot": "5f1cdc96627952f0a1b61c79b1a8e55d23d8e6da9db1c8ed76fcce6733deb8f7",
+          "contract": "d4b1c8f605f5ca3748f715f840bd5194cb54cdbde16e648fe0ec63c75682bef9",
+          "bounds": "7184c2fa0c897d6cc0d4545880f7f65d452ed3389a323c0a084e37a45229da37"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "distinct_physical_keys",
+        "physical_key_count": 1,
+        "backup_count": 1,
+        "backup_key_slots": [
+          0
+        ],
+        "visited_nodes": 13,
+        "verified_edges": 12,
+        "validated_terminals": 4,
+        "examined_states": 28,
+        "duration_seconds": 0.004239
+      },
+      "prism": {
+        "verified": true,
+        "elapsed_seconds": 1.48054170800242,
+        "model_file": "delayed_completion_at.pexp",
+        "model_sha256": "99269f127e36a343931284a663e0edad6d3b02877997ee0ff97014ea9fde9744",
+        "log_file": "delayed_completion_at.log"
+      },
+      "agreed": true
+    },
+    {
+      "scenario": {
+        "id": "delayed_completion_after",
+        "start_delay": [
+          0,
+          0
+        ],
+        "completion_delay": [
+          1,
+          4
+        ],
+        "validation_delay": [
+          0,
+          1
+        ],
+        "restore_outcomes": [
+          "COMPLETED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 6
+      },
+      "expected": true,
+      "graph": {
+        "states": 13,
+        "edges": 12,
+        "goal_states": 4,
+        "failure_states": 0,
+        "failure_reasons": []
+      },
+      "cloud": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "verified",
+        "verified": true,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": true,
+        "model_recovery_strategy_verified": true,
+        "model_overall_restore_deadline_verified": true,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "ec9b6747464db5a49f7210795920ad978614e047ea3091cbbc1113eaf8ba72b6",
+        "inputs_sha256": {
+          "snapshot": "5f1cdc96627952f0a1b61c79b1a8e55d23d8e6da9db1c8ed76fcce6733deb8f7",
+          "contract": "d4b1c8f605f5ca3748f715f840bd5194cb54cdbde16e648fe0ec63c75682bef9",
+          "bounds": "560fee430ba4e1e3f8885105dea4d0d755ca69d9bd8d4eb084d3e5316fc0aefb"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "distinct_physical_keys",
+        "physical_key_count": 1,
+        "backup_count": 1,
+        "backup_key_slots": [
+          0
+        ],
+        "visited_nodes": 13,
+        "verified_edges": 12,
+        "validated_terminals": 4,
+        "examined_states": 28,
+        "duration_seconds": 0.001667
+      },
+      "prism": {
+        "verified": true,
+        "elapsed_seconds": 1.505838708999363,
+        "model_file": "delayed_completion_after.pexp",
+        "model_sha256": "99269f127e36a343931284a663e0edad6d3b02877997ee0ff97014ea9fde9744",
+        "log_file": "delayed_completion_after.log"
+      },
+      "agreed": true,
+      "incremental": {
+        "status": "verified",
+        "reason": null,
+        "branch_replay": {
+          "reused_nodes": 13,
+          "recomputed_nodes": 0,
+          "reused_edges": 12,
+          "recomputed_edges": 0
+        },
+        "complete_status": "verified",
+        "agreed": true
+      }
+    },
+    {
+      "scenario": {
+        "id": "delayed_completion_restore_failure",
+        "start_delay": [
+          0,
+          0
+        ],
+        "completion_delay": [
+          1,
+          4
+        ],
+        "validation_delay": [
+          0,
+          1
+        ],
+        "restore_outcomes": [
+          "COMPLETED",
+          "FAILED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 6
+      },
+      "expected": false,
+      "graph": {
+        "states": 17,
+        "edges": 16,
+        "goal_states": 4,
+        "failure_states": 4,
+        "failure_reasons": [
+          "restore_failed"
+        ]
+      },
+      "cloud": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "invalid",
+        "verified": false,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": false,
+        "model_recovery_strategy_verified": false,
+        "model_overall_restore_deadline_verified": false,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "b2aa8ba2e4f178583f7cb972598f1cd2697f466d6a1115b018037341ef0e16de",
+        "inputs_sha256": {
+          "snapshot": "5f1cdc96627952f0a1b61c79b1a8e55d23d8e6da9db1c8ed76fcce6733deb8f7",
+          "contract": "d4b1c8f605f5ca3748f715f840bd5194cb54cdbde16e648fe0ec63c75682bef9",
+          "bounds": "c712de097a7b621506472e1e0ee1969ac568fe7aacd09acf5b2a0e3ee1c5ce3d"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "distinct_physical_keys",
+        "physical_key_count": 1,
+        "backup_count": 1,
+        "backup_key_slots": [
+          0
+        ],
+        "reason": "An opposing effect, attack or outcome defeats the selected action",
+        "visited_nodes": 2,
+        "verified_edges": 1,
+        "validated_terminals": 0,
+        "examined_states": 6,
+        "duration_seconds": 0.001619
+      },
+      "prism": {
+        "verified": false,
+        "elapsed_seconds": 1.4962088329994003,
+        "model_file": "delayed_completion_restore_failure.pexp",
+        "model_sha256": "1c9057d000091f52bd7182665fb3eb971c2f18657e2323b3b306e32615db27a4",
+        "log_file": "delayed_completion_restore_failure.log"
+      },
+      "agreed": true,
+      "incremental": {
+        "status": "invalid",
+        "reason": "An opposing effect, attack or outcome defeats the selected action",
+        "branch_replay": {
+          "reused_nodes": 1,
+          "recomputed_nodes": 1,
+          "reused_edges": 1,
+          "recomputed_edges": 0
+        },
+        "complete_status": "invalid",
+        "agreed": true
+      }
+    },
+    {
+      "scenario": {
+        "id": "delayed_completion_restore_abort",
+        "start_delay": [
+          0,
+          0
+        ],
+        "completion_delay": [
+          1,
+          4
+        ],
+        "validation_delay": [
+          0,
+          1
+        ],
+        "restore_outcomes": [
+          "COMPLETED",
+          "ABORTED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 6
+      },
+      "expected": false,
+      "graph": {
+        "states": 17,
+        "edges": 16,
+        "goal_states": 4,
+        "failure_states": 4,
+        "failure_reasons": [
+          "restore_aborted"
+        ]
+      },
+      "cloud": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "invalid",
+        "verified": false,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": false,
+        "model_recovery_strategy_verified": false,
+        "model_overall_restore_deadline_verified": false,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "e5112daa5d4416732824f3a78b02b6919b5f9e364c1716804a995545a3ca8947",
+        "inputs_sha256": {
+          "snapshot": "5f1cdc96627952f0a1b61c79b1a8e55d23d8e6da9db1c8ed76fcce6733deb8f7",
+          "contract": "d4b1c8f605f5ca3748f715f840bd5194cb54cdbde16e648fe0ec63c75682bef9",
+          "bounds": "3bada4660bd0da6b79c36ef65eac8d1bb1667a3a3109bd2ed74fd51ee96b7628"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "distinct_physical_keys",
+        "physical_key_count": 1,
+        "backup_count": 1,
+        "backup_key_slots": [
+          0
+        ],
+        "reason": "An opposing effect, attack or outcome defeats the selected action",
+        "visited_nodes": 2,
+        "verified_edges": 1,
+        "validated_terminals": 0,
+        "examined_states": 6,
+        "duration_seconds": 0.001974
+      },
+      "prism": {
+        "verified": false,
+        "elapsed_seconds": 1.5007613749985467,
+        "model_file": "delayed_completion_restore_abort.pexp",
+        "model_sha256": "28cf05df9c9631dd1ba4d763c12835fd4c246d0e03c71e490706b3130598ec23",
+        "log_file": "delayed_completion_restore_abort.log"
+      },
+      "agreed": true,
+      "incremental": {
+        "status": "invalid",
+        "reason": "An opposing effect, attack or outcome defeats the selected action",
+        "branch_replay": {
+          "reused_nodes": 1,
+          "recomputed_nodes": 1,
+          "reused_edges": 1,
+          "recomputed_edges": 0
+        },
+        "complete_status": "invalid",
+        "agreed": true
+      }
+    },
+    {
+      "scenario": {
+        "id": "delayed_completion_validation_failure",
+        "start_delay": [
+          0,
+          0
+        ],
+        "completion_delay": [
+          1,
+          4
+        ],
+        "validation_delay": [
+          0,
+          1
+        ],
+        "restore_outcomes": [
+          "COMPLETED"
+        ],
+        "validation_outcomes": [
+          "passed",
+          "failed"
+        ],
+        "deadline": 6
+      },
+      "expected": false,
+      "graph": {
+        "states": 17,
+        "edges": 16,
+        "goal_states": 4,
+        "failure_states": 4,
+        "failure_reasons": [
+          "validation_failed"
+        ]
+      },
+      "cloud": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "invalid",
+        "verified": false,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": false,
+        "model_recovery_strategy_verified": false,
+        "model_overall_restore_deadline_verified": false,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "bfc9e084b6283a162987cea957fea82717fb148e7bf2da3e8ed8bac772202917",
+        "inputs_sha256": {
+          "snapshot": "5f1cdc96627952f0a1b61c79b1a8e55d23d8e6da9db1c8ed76fcce6733deb8f7",
+          "contract": "d4b1c8f605f5ca3748f715f840bd5194cb54cdbde16e648fe0ec63c75682bef9",
+          "bounds": "46318599e45047f927d82b6fdac6a743a1c3e5c9e56bf9011763249c357cbfbc"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "distinct_physical_keys",
+        "physical_key_count": 1,
+        "backup_count": 1,
+        "backup_key_slots": [
+          0
+        ],
+        "reason": "An opposing effect, attack or outcome defeats the selected action",
+        "visited_nodes": 3,
+        "verified_edges": 3,
+        "validated_terminals": 0,
+        "examined_states": 9,
+        "duration_seconds": 0.001564
+      },
+      "prism": {
+        "verified": false,
+        "elapsed_seconds": 1.4857665830022597,
+        "model_file": "delayed_completion_validation_failure.pexp",
+        "model_sha256": "b153c84fde0c52d3d40d8b3b02404ec241b8b4051bd945a7746b3e20b19e404a",
+        "log_file": "delayed_completion_validation_failure.log"
+      },
+      "agreed": true,
+      "incremental": {
+        "status": "invalid",
+        "reason": "An opposing effect, attack or outcome defeats the selected action",
+        "branch_replay": {
+          "reused_nodes": 2,
+          "recomputed_nodes": 1,
+          "reused_edges": 3,
+          "recomputed_edges": 0
+        },
+        "complete_status": "invalid",
+        "agreed": true
+      }
+    },
+    {
+      "scenario": {
+        "id": "delayed_completion_failure_only",
+        "start_delay": [
+          0,
+          0
+        ],
+        "completion_delay": [
+          1,
+          4
+        ],
+        "validation_delay": [
+          0,
+          1
+        ],
+        "restore_outcomes": [
+          "FAILED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 6
+      },
+      "expected": false,
+      "graph": {
+        "states": 9,
+        "edges": 8,
+        "goal_states": 0,
+        "failure_states": 4,
+        "failure_reasons": [
+          "restore_failed"
+        ]
+      },
+      "cloud": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "invalid",
+        "verified": false,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": false,
+        "model_recovery_strategy_verified": false,
+        "model_overall_restore_deadline_verified": false,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "06078b25c604ec28f18c8a0a409fa4eaf381a9bc9608d498cbeb4d428d630736",
+        "inputs_sha256": {
+          "snapshot": "5f1cdc96627952f0a1b61c79b1a8e55d23d8e6da9db1c8ed76fcce6733deb8f7",
+          "contract": "d4b1c8f605f5ca3748f715f840bd5194cb54cdbde16e648fe0ec63c75682bef9",
+          "bounds": "0198eabb15d996677e7207776286a7c5bf44b52dcea9c606da89272a5ab949cc"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "distinct_physical_keys",
+        "physical_key_count": 1,
+        "backup_count": 1,
+        "backup_key_slots": [
+          0
+        ],
+        "reason": "An opposing effect, attack or outcome defeats the selected action",
+        "visited_nodes": 2,
+        "verified_edges": 1,
+        "validated_terminals": 0,
+        "examined_states": 6,
+        "duration_seconds": 0.00143
+      },
+      "prism": {
+        "verified": false,
+        "elapsed_seconds": 1.5025101669998548,
+        "model_file": "delayed_completion_failure_only.pexp",
+        "model_sha256": "bcc3efc627c3994360a6246ccb56da863e5422b1f3eb7205b3e010388760d2bc",
+        "log_file": "delayed_completion_failure_only.log"
+      },
+      "agreed": true,
+      "incremental": {
+        "status": "invalid",
+        "reason": "An opposing effect, attack or outcome defeats the selected action",
+        "branch_replay": {
+          "reused_nodes": 1,
+          "recomputed_nodes": 1,
+          "reused_edges": 1,
+          "recomputed_edges": 0
+        },
+        "complete_status": "invalid",
+        "agreed": true
+      }
+    },
+    {
+      "scenario": {
+        "id": "delayed_validation_before",
+        "start_delay": [
+          0,
+          1
+        ],
+        "completion_delay": [
+          0,
+          1
+        ],
+        "validation_delay": [
+          2,
+          4
+        ],
+        "restore_outcomes": [
+          "COMPLETED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 5
+      },
+      "expected": false,
+      "graph": {
+        "states": 16,
+        "edges": 15,
+        "goal_states": 5,
+        "failure_states": 1,
+        "failure_reasons": [
+          "deadline_without_validated_recovery"
+        ]
+      },
+      "cloud": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "invalid",
+        "verified": false,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": false,
+        "model_recovery_strategy_verified": false,
+        "model_overall_restore_deadline_verified": false,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "cad1fd44f8c4c50a19e1a273b1aa08f4fe0d00c3cfa77ab60fc532c5d824f308",
+        "inputs_sha256": {
+          "snapshot": "5f1cdc96627952f0a1b61c79b1a8e55d23d8e6da9db1c8ed76fcce6733deb8f7",
+          "contract": "d4b1c8f605f5ca3748f715f840bd5194cb54cdbde16e648fe0ec63c75682bef9",
+          "bounds": "c9844292c61965095ce766dc876625ca02d2ef653f0c5f0f136a48cc1f2e3ad8"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "distinct_physical_keys",
+        "physical_key_count": 1,
+        "backup_count": 1,
+        "backup_key_slots": [
+          0
+        ],
+        "reason": "Selected nonterminal action exceeds the external phase deadline",
+        "visited_nodes": 16,
+        "verified_edges": 15,
+        "validated_terminals": 5,
+        "examined_states": 29,
+        "duration_seconds": 0.003784
+      },
+      "prism": {
+        "verified": false,
+        "elapsed_seconds": 1.5049246249982389,
+        "model_file": "delayed_validation_before.pexp",
+        "model_sha256": "0974d821103df5cfbcaeca74af34421367eebe54af5111e605363c21f85d9e4d",
+        "log_file": "delayed_validation_before.log"
+      },
+      "agreed": true
+    },
+    {
+      "scenario": {
+        "id": "delayed_validation_at",
+        "start_delay": [
+          0,
+          1
+        ],
+        "completion_delay": [
+          0,
+          1
+        ],
+        "validation_delay": [
+          2,
+          4
+        ],
+        "restore_outcomes": [
+          "COMPLETED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 6
+      },
+      "expected": true,
+      "graph": {
+        "states": 17,
+        "edges": 16,
+        "goal_states": 6,
+        "failure_states": 0,
+        "failure_reasons": []
+      },
+      "cloud": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "verified",
+        "verified": true,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": true,
+        "model_recovery_strategy_verified": true,
+        "model_overall_restore_deadline_verified": true,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "5280eb01e2b92755eb35212e47ab12c421c4c9b84ccf3ec05bc89b7c01296f8e",
+        "inputs_sha256": {
+          "snapshot": "5f1cdc96627952f0a1b61c79b1a8e55d23d8e6da9db1c8ed76fcce6733deb8f7",
+          "contract": "d4b1c8f605f5ca3748f715f840bd5194cb54cdbde16e648fe0ec63c75682bef9",
+          "bounds": "4f2e5676e608b74b55425373a49e591de1fa3faebe5028f48873c8ce5d287c4d"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "distinct_physical_keys",
+        "physical_key_count": 1,
+        "backup_count": 1,
+        "backup_key_slots": [
+          0
+        ],
+        "visited_nodes": 17,
+        "verified_edges": 16,
+        "validated_terminals": 6,
+        "examined_states": 31,
+        "duration_seconds": 0.004843
+      },
+      "prism": {
+        "verified": true,
+        "elapsed_seconds": 1.5017644590006967,
+        "model_file": "delayed_validation_at.pexp",
+        "model_sha256": "3e61d514f922c280970a70d53d3822bd77103b2dfe1cf7a2ec148e2f857ba0f9",
+        "log_file": "delayed_validation_at.log"
+      },
+      "agreed": true
+    },
+    {
+      "scenario": {
+        "id": "delayed_validation_after",
+        "start_delay": [
+          0,
+          1
+        ],
+        "completion_delay": [
+          0,
+          1
+        ],
+        "validation_delay": [
+          2,
+          4
+        ],
+        "restore_outcomes": [
+          "COMPLETED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 7
+      },
+      "expected": true,
+      "graph": {
+        "states": 17,
+        "edges": 16,
+        "goal_states": 6,
+        "failure_states": 0,
+        "failure_reasons": []
+      },
+      "cloud": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "verified",
+        "verified": true,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": true,
+        "model_recovery_strategy_verified": true,
+        "model_overall_restore_deadline_verified": true,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "fbeb3d62b56055c9bc5589f9310d9381ded26758a66f3bc51313cad81e19ae82",
+        "inputs_sha256": {
+          "snapshot": "5f1cdc96627952f0a1b61c79b1a8e55d23d8e6da9db1c8ed76fcce6733deb8f7",
+          "contract": "d4b1c8f605f5ca3748f715f840bd5194cb54cdbde16e648fe0ec63c75682bef9",
+          "bounds": "fe3cf39779a66968c2acd1b3fb3bb8f34c0955bf2adc3ce8b6391929e1901c05"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "distinct_physical_keys",
+        "physical_key_count": 1,
+        "backup_count": 1,
+        "backup_key_slots": [
+          0
+        ],
+        "visited_nodes": 17,
+        "verified_edges": 16,
+        "validated_terminals": 6,
+        "examined_states": 31,
+        "duration_seconds": 0.003972
+      },
+      "prism": {
+        "verified": true,
+        "elapsed_seconds": 1.508161083998857,
+        "model_file": "delayed_validation_after.pexp",
+        "model_sha256": "3e61d514f922c280970a70d53d3822bd77103b2dfe1cf7a2ec148e2f857ba0f9",
+        "log_file": "delayed_validation_after.log"
+      },
+      "agreed": true,
+      "incremental": {
+        "status": "verified",
+        "reason": null,
+        "branch_replay": {
+          "reused_nodes": 17,
+          "recomputed_nodes": 0,
+          "reused_edges": 16,
+          "recomputed_edges": 0
+        },
+        "complete_status": "verified",
+        "agreed": true
+      }
+    },
+    {
+      "scenario": {
+        "id": "delayed_validation_restore_failure",
+        "start_delay": [
+          0,
+          1
+        ],
+        "completion_delay": [
+          0,
+          1
+        ],
+        "validation_delay": [
+          2,
+          4
+        ],
+        "restore_outcomes": [
+          "COMPLETED",
+          "FAILED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 7
+      },
+      "expected": false,
+      "graph": {
+        "states": 19,
+        "edges": 18,
+        "goal_states": 6,
+        "failure_states": 2,
+        "failure_reasons": [
+          "restore_failed"
+        ]
+      },
+      "cloud": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "invalid",
+        "verified": false,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": false,
+        "model_recovery_strategy_verified": false,
+        "model_overall_restore_deadline_verified": false,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "0cfd77f5a74052f1f0f2bc78bf2a212ee07136d8dce87e0deff622bc0ef978ea",
+        "inputs_sha256": {
+          "snapshot": "5f1cdc96627952f0a1b61c79b1a8e55d23d8e6da9db1c8ed76fcce6733deb8f7",
+          "contract": "d4b1c8f605f5ca3748f715f840bd5194cb54cdbde16e648fe0ec63c75682bef9",
+          "bounds": "80ab67d773fec5a52711f47f15e641d97623f3d07f7713db331854d201bceef5"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "distinct_physical_keys",
+        "physical_key_count": 1,
+        "backup_count": 1,
+        "backup_key_slots": [
+          0
+        ],
+        "reason": "An opposing effect, attack or outcome defeats the selected action",
+        "visited_nodes": 2,
+        "verified_edges": 1,
+        "validated_terminals": 0,
+        "examined_states": 9,
+        "duration_seconds": 0.001558
+      },
+      "prism": {
+        "verified": false,
+        "elapsed_seconds": 1.4995803750025516,
+        "model_file": "delayed_validation_restore_failure.pexp",
+        "model_sha256": "7c8392b4f4983d5a3ada9f98727ec69c163d63f2d1096f532e5dd7a5249c6299",
+        "log_file": "delayed_validation_restore_failure.log"
+      },
+      "agreed": true,
+      "incremental": {
+        "status": "invalid",
+        "reason": "An opposing effect, attack or outcome defeats the selected action",
+        "branch_replay": {
+          "reused_nodes": 1,
+          "recomputed_nodes": 1,
+          "reused_edges": 1,
+          "recomputed_edges": 0
+        },
+        "complete_status": "invalid",
+        "agreed": true
+      }
+    },
+    {
+      "scenario": {
+        "id": "delayed_validation_restore_abort",
+        "start_delay": [
+          0,
+          1
+        ],
+        "completion_delay": [
+          0,
+          1
+        ],
+        "validation_delay": [
+          2,
+          4
+        ],
+        "restore_outcomes": [
+          "COMPLETED",
+          "ABORTED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 7
+      },
+      "expected": false,
+      "graph": {
+        "states": 19,
+        "edges": 18,
+        "goal_states": 6,
+        "failure_states": 2,
+        "failure_reasons": [
+          "restore_aborted"
+        ]
+      },
+      "cloud": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "invalid",
+        "verified": false,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": false,
+        "model_recovery_strategy_verified": false,
+        "model_overall_restore_deadline_verified": false,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "3b2c35db875abe43b4d0a3bd99f28efd00412c3b91f18981deee2d867df70298",
+        "inputs_sha256": {
+          "snapshot": "5f1cdc96627952f0a1b61c79b1a8e55d23d8e6da9db1c8ed76fcce6733deb8f7",
+          "contract": "d4b1c8f605f5ca3748f715f840bd5194cb54cdbde16e648fe0ec63c75682bef9",
+          "bounds": "923d8133dc610e827c9a36fa5941eef7ae7c4973de3b84c72d7283af95ee3a5c"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "distinct_physical_keys",
+        "physical_key_count": 1,
+        "backup_count": 1,
+        "backup_key_slots": [
+          0
+        ],
+        "reason": "An opposing effect, attack or outcome defeats the selected action",
+        "visited_nodes": 2,
+        "verified_edges": 1,
+        "validated_terminals": 0,
+        "examined_states": 9,
+        "duration_seconds": 0.001965
+      },
+      "prism": {
+        "verified": false,
+        "elapsed_seconds": 1.4909891250026703,
+        "model_file": "delayed_validation_restore_abort.pexp",
+        "model_sha256": "9ce7a42af2737b42182d4eb6a323af3b80a6a5c4b1e9a3fe41b3ea4cc6fae7e9",
+        "log_file": "delayed_validation_restore_abort.log"
+      },
+      "agreed": true,
+      "incremental": {
+        "status": "invalid",
+        "reason": "An opposing effect, attack or outcome defeats the selected action",
+        "branch_replay": {
+          "reused_nodes": 1,
+          "recomputed_nodes": 1,
+          "reused_edges": 1,
+          "recomputed_edges": 0
+        },
+        "complete_status": "invalid",
+        "agreed": true
+      }
+    },
+    {
+      "scenario": {
+        "id": "delayed_validation_validation_failure",
+        "start_delay": [
+          0,
+          1
+        ],
+        "completion_delay": [
+          0,
+          1
+        ],
+        "validation_delay": [
+          2,
+          4
+        ],
+        "restore_outcomes": [
+          "COMPLETED"
+        ],
+        "validation_outcomes": [
+          "passed",
+          "failed"
+        ],
+        "deadline": 7
+      },
+      "expected": false,
+      "graph": {
+        "states": 23,
+        "edges": 22,
+        "goal_states": 6,
+        "failure_states": 6,
+        "failure_reasons": [
+          "validation_failed"
+        ]
+      },
+      "cloud": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "invalid",
+        "verified": false,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": false,
+        "model_recovery_strategy_verified": false,
+        "model_overall_restore_deadline_verified": false,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "85a275dac6ee3bffd4d68b2e61fa0c08880502cd6fbe1d3b5e22bd5fb19a877d",
+        "inputs_sha256": {
+          "snapshot": "5f1cdc96627952f0a1b61c79b1a8e55d23d8e6da9db1c8ed76fcce6733deb8f7",
+          "contract": "d4b1c8f605f5ca3748f715f840bd5194cb54cdbde16e648fe0ec63c75682bef9",
+          "bounds": "a38fcca25a294d23f3bba570a15aa4bf42453262c04cd5d067d39fde7700c92c"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "distinct_physical_keys",
+        "physical_key_count": 1,
+        "backup_count": 1,
+        "backup_key_slots": [
+          0
+        ],
+        "reason": "An opposing effect, attack or outcome defeats the selected action",
+        "visited_nodes": 5,
+        "verified_edges": 5,
+        "validated_terminals": 0,
+        "examined_states": 14,
+        "duration_seconds": 0.002172
+      },
+      "prism": {
+        "verified": false,
+        "elapsed_seconds": 1.5015820840017113,
+        "model_file": "delayed_validation_validation_failure.pexp",
+        "model_sha256": "f60206e5a9a756faa40bab75df39d4e99fc3ca0d8ad2b0e809bb081391b5c90f",
+        "log_file": "delayed_validation_validation_failure.log"
+      },
+      "agreed": true,
+      "incremental": {
+        "status": "invalid",
+        "reason": "An opposing effect, attack or outcome defeats the selected action",
+        "branch_replay": {
+          "reused_nodes": 4,
+          "recomputed_nodes": 1,
+          "reused_edges": 5,
+          "recomputed_edges": 0
+        },
+        "complete_status": "invalid",
+        "agreed": true
+      }
+    },
+    {
+      "scenario": {
+        "id": "delayed_validation_failure_only",
+        "start_delay": [
+          0,
+          1
+        ],
+        "completion_delay": [
+          0,
+          1
+        ],
+        "validation_delay": [
+          2,
+          4
+        ],
+        "restore_outcomes": [
+          "FAILED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 7
+      },
+      "expected": false,
+      "graph": {
+        "states": 5,
+        "edges": 4,
+        "goal_states": 0,
+        "failure_states": 2,
+        "failure_reasons": [
+          "restore_failed"
+        ]
+      },
+      "cloud": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "invalid",
+        "verified": false,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": false,
+        "model_recovery_strategy_verified": false,
+        "model_overall_restore_deadline_verified": false,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "434b3279a257b0331b0ab974522b784336ab5fa52e9719a90e253dd4e203f767",
+        "inputs_sha256": {
+          "snapshot": "5f1cdc96627952f0a1b61c79b1a8e55d23d8e6da9db1c8ed76fcce6733deb8f7",
+          "contract": "d4b1c8f605f5ca3748f715f840bd5194cb54cdbde16e648fe0ec63c75682bef9",
+          "bounds": "71fd5f70f64252669876f510a348409ae44dfdaba39f18795cd0ec9bf4144b27"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "distinct_physical_keys",
+        "physical_key_count": 1,
+        "backup_count": 1,
+        "backup_key_slots": [
+          0
+        ],
+        "reason": "An opposing effect, attack or outcome defeats the selected action",
+        "visited_nodes": 2,
+        "verified_edges": 1,
+        "validated_terminals": 0,
+        "examined_states": 9,
+        "duration_seconds": 0.00191
+      },
+      "prism": {
+        "verified": false,
+        "elapsed_seconds": 1.494600250000076,
+        "model_file": "delayed_validation_failure_only.pexp",
+        "model_sha256": "8442fdb32875572be119ba0f6e09cb7154b2ebdf14c7b67dd64665d63e57299c",
+        "log_file": "delayed_validation_failure_only.log"
+      },
+      "agreed": true,
+      "incremental": {
+        "status": "invalid",
+        "reason": "An opposing effect, attack or outcome defeats the selected action",
+        "branch_replay": {
+          "reused_nodes": 1,
+          "recomputed_nodes": 1,
+          "reused_edges": 1,
+          "recomputed_edges": 0
+        },
+        "complete_status": "invalid",
+        "agreed": true
+      }
+    },
+    {
+      "scenario": {
+        "id": "widest_before",
+        "start_delay": [
+          0,
+          4
+        ],
+        "completion_delay": [
+          0,
+          4
+        ],
+        "validation_delay": [
+          0,
+          4
+        ],
+        "restore_outcomes": [
+          "COMPLETED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 11
+      },
+      "expected": false,
+      "graph": {
+        "states": 180,
+        "edges": 179,
+        "goal_states": 79,
+        "failure_states": 1,
+        "failure_reasons": [
+          "deadline_without_validated_recovery"
+        ]
+      },
+      "cloud": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "invalid",
+        "verified": false,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": false,
+        "model_recovery_strategy_verified": false,
+        "model_overall_restore_deadline_verified": false,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "58e23f596804d6808fb0ce6ff1eefe464630d11acbf77a1e716993873ef19981",
+        "inputs_sha256": {
+          "snapshot": "5f1cdc96627952f0a1b61c79b1a8e55d23d8e6da9db1c8ed76fcce6733deb8f7",
+          "contract": "d4b1c8f605f5ca3748f715f840bd5194cb54cdbde16e648fe0ec63c75682bef9",
+          "bounds": "af66ef20ccdf8774094975d1cca6fd6a1081bbf73ffe844a22b218b06255e13e"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "distinct_physical_keys",
+        "physical_key_count": 1,
+        "backup_count": 1,
+        "backup_key_slots": [
+          0
+        ],
+        "reason": "Selected nonterminal action exceeds the external phase deadline",
+        "visited_nodes": 177,
+        "verified_edges": 179,
+        "validated_terminals": 76,
+        "examined_states": 308,
+        "duration_seconds": 0.01608
+      },
+      "prism": {
+        "verified": false,
+        "elapsed_seconds": 1.492917416999262,
+        "model_file": "widest_before.pexp",
+        "model_sha256": "4d0a2a968d9f433c17d27f3c1226a72ad946a3d372caf34e4090fe167b8ab9b2",
+        "log_file": "widest_before.log"
+      },
+      "agreed": true
+    },
+    {
+      "scenario": {
+        "id": "widest_at",
+        "start_delay": [
+          0,
+          4
+        ],
+        "completion_delay": [
+          0,
+          4
+        ],
+        "validation_delay": [
+          0,
+          4
+        ],
+        "restore_outcomes": [
+          "COMPLETED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 12
+      },
+      "expected": true,
+      "graph": {
+        "states": 181,
+        "edges": 180,
+        "goal_states": 80,
+        "failure_states": 0,
+        "failure_reasons": []
+      },
+      "cloud": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "verified",
+        "verified": true,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": true,
+        "model_recovery_strategy_verified": true,
+        "model_overall_restore_deadline_verified": true,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "c657237c104be51cf11f902938049b4bb6ccbd5fd7d4e562962d0b53afae58cf",
+        "inputs_sha256": {
+          "snapshot": "5f1cdc96627952f0a1b61c79b1a8e55d23d8e6da9db1c8ed76fcce6733deb8f7",
+          "contract": "d4b1c8f605f5ca3748f715f840bd5194cb54cdbde16e648fe0ec63c75682bef9",
+          "bounds": "13b7bd2278cb64c11ab84d1d4fd15175412b8b2a13ae26b2908df65231d4178c"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "distinct_physical_keys",
+        "physical_key_count": 1,
+        "backup_count": 1,
+        "backup_key_slots": [
+          0
+        ],
+        "visited_nodes": 181,
+        "verified_edges": 180,
+        "validated_terminals": 80,
+        "examined_states": 313,
+        "duration_seconds": 0.018759
+      },
+      "prism": {
+        "verified": true,
+        "elapsed_seconds": 1.4920652500004508,
+        "model_file": "widest_at.pexp",
+        "model_sha256": "e84445375d0f3283c3e00628e3dad8f4f98d0850988494f703129da018b49ae3",
+        "log_file": "widest_at.log"
+      },
+      "agreed": true
+    },
+    {
+      "scenario": {
+        "id": "widest_after",
+        "start_delay": [
+          0,
+          4
+        ],
+        "completion_delay": [
+          0,
+          4
+        ],
+        "validation_delay": [
+          0,
+          4
+        ],
+        "restore_outcomes": [
+          "COMPLETED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 13
+      },
+      "expected": true,
+      "graph": {
+        "states": 181,
+        "edges": 180,
+        "goal_states": 80,
+        "failure_states": 0,
+        "failure_reasons": []
+      },
+      "cloud": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "verified",
+        "verified": true,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": true,
+        "model_recovery_strategy_verified": true,
+        "model_overall_restore_deadline_verified": true,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "5ae1bac5f678e9ef8460f9700ad868b9d3c8290b8220a9a0f95325c460bb8bf0",
+        "inputs_sha256": {
+          "snapshot": "5f1cdc96627952f0a1b61c79b1a8e55d23d8e6da9db1c8ed76fcce6733deb8f7",
+          "contract": "d4b1c8f605f5ca3748f715f840bd5194cb54cdbde16e648fe0ec63c75682bef9",
+          "bounds": "37ac112e684ffc573149f9563f2a019e74586728334f492c3fdbc66aa34e6412"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "distinct_physical_keys",
+        "physical_key_count": 1,
+        "backup_count": 1,
+        "backup_key_slots": [
+          0
+        ],
+        "visited_nodes": 181,
+        "verified_edges": 180,
+        "validated_terminals": 80,
+        "examined_states": 313,
+        "duration_seconds": 0.016441
+      },
+      "prism": {
+        "verified": true,
+        "elapsed_seconds": 1.487202457999956,
+        "model_file": "widest_after.pexp",
+        "model_sha256": "e84445375d0f3283c3e00628e3dad8f4f98d0850988494f703129da018b49ae3",
+        "log_file": "widest_after.log"
+      },
+      "agreed": true,
+      "incremental": {
+        "status": "verified",
+        "reason": null,
+        "branch_replay": {
+          "reused_nodes": 181,
+          "recomputed_nodes": 0,
+          "reused_edges": 180,
+          "recomputed_edges": 0
+        },
+        "complete_status": "verified",
+        "agreed": true
+      }
+    },
+    {
+      "scenario": {
+        "id": "widest_restore_failure",
+        "start_delay": [
+          0,
+          4
+        ],
+        "completion_delay": [
+          0,
+          4
+        ],
+        "validation_delay": [
+          0,
+          4
+        ],
+        "restore_outcomes": [
+          "COMPLETED",
+          "FAILED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 13
+      },
+      "expected": false,
+      "graph": {
+        "states": 201,
+        "edges": 200,
+        "goal_states": 80,
+        "failure_states": 20,
+        "failure_reasons": [
+          "restore_failed"
+        ]
+      },
+      "cloud": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "invalid",
+        "verified": false,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": false,
+        "model_recovery_strategy_verified": false,
+        "model_overall_restore_deadline_verified": false,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "a64b4b31d54f71524a54c2c950ab55dd579ad0c91e17f932cc693b2a0fe8c075",
+        "inputs_sha256": {
+          "snapshot": "5f1cdc96627952f0a1b61c79b1a8e55d23d8e6da9db1c8ed76fcce6733deb8f7",
+          "contract": "d4b1c8f605f5ca3748f715f840bd5194cb54cdbde16e648fe0ec63c75682bef9",
+          "bounds": "fc851537196dc2a216296163da40d5b49f15256fc5e2d74c61b4d79ba1917238"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "distinct_physical_keys",
+        "physical_key_count": 1,
+        "backup_count": 1,
+        "backup_key_slots": [
+          0
+        ],
+        "reason": "An opposing effect, attack or outcome defeats the selected action",
+        "visited_nodes": 2,
+        "verified_edges": 1,
+        "validated_terminals": 0,
+        "examined_states": 9,
+        "duration_seconds": 0.003118
+      },
+      "prism": {
+        "verified": false,
+        "elapsed_seconds": 1.4825140829998418,
+        "model_file": "widest_restore_failure.pexp",
+        "model_sha256": "50e16b367f6f1de24c6ad713dffd8a9f3e4e72d868a27877b8834bda5fb53a8e",
+        "log_file": "widest_restore_failure.log"
+      },
+      "agreed": true,
+      "incremental": {
+        "status": "invalid",
+        "reason": "An opposing effect, attack or outcome defeats the selected action",
+        "branch_replay": {
+          "reused_nodes": 1,
+          "recomputed_nodes": 1,
+          "reused_edges": 1,
+          "recomputed_edges": 0
+        },
+        "complete_status": "invalid",
+        "agreed": true
+      }
+    },
+    {
+      "scenario": {
+        "id": "widest_restore_abort",
+        "start_delay": [
+          0,
+          4
+        ],
+        "completion_delay": [
+          0,
+          4
+        ],
+        "validation_delay": [
+          0,
+          4
+        ],
+        "restore_outcomes": [
+          "COMPLETED",
+          "ABORTED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 13
+      },
+      "expected": false,
+      "graph": {
+        "states": 201,
+        "edges": 200,
+        "goal_states": 80,
+        "failure_states": 20,
+        "failure_reasons": [
+          "restore_aborted"
+        ]
+      },
+      "cloud": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "invalid",
+        "verified": false,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": false,
+        "model_recovery_strategy_verified": false,
+        "model_overall_restore_deadline_verified": false,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "561f34e7298a4a866cbc0e3073a83128e37c55144566f0fa5bed2b90dc52fcc9",
+        "inputs_sha256": {
+          "snapshot": "5f1cdc96627952f0a1b61c79b1a8e55d23d8e6da9db1c8ed76fcce6733deb8f7",
+          "contract": "d4b1c8f605f5ca3748f715f840bd5194cb54cdbde16e648fe0ec63c75682bef9",
+          "bounds": "a4f79ee5b40f4fe09ed4d167c529e410bcb4bdf7aaea35981939bb337d9c3518"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "distinct_physical_keys",
+        "physical_key_count": 1,
+        "backup_count": 1,
+        "backup_key_slots": [
+          0
+        ],
+        "reason": "An opposing effect, attack or outcome defeats the selected action",
+        "visited_nodes": 2,
+        "verified_edges": 1,
+        "validated_terminals": 0,
+        "examined_states": 9,
+        "duration_seconds": 0.003236
+      },
+      "prism": {
+        "verified": false,
+        "elapsed_seconds": 1.4942472920010914,
+        "model_file": "widest_restore_abort.pexp",
+        "model_sha256": "fb2c56b210c3eec5c602b203477d58d400d402567aead502e7bf69455b5d9172",
+        "log_file": "widest_restore_abort.log"
+      },
+      "agreed": true,
+      "incremental": {
+        "status": "invalid",
+        "reason": "An opposing effect, attack or outcome defeats the selected action",
+        "branch_replay": {
+          "reused_nodes": 1,
+          "recomputed_nodes": 1,
+          "reused_edges": 1,
+          "recomputed_edges": 0
+        },
+        "complete_status": "invalid",
+        "agreed": true
+      }
+    },
+    {
+      "scenario": {
+        "id": "widest_validation_failure",
+        "start_delay": [
+          0,
+          4
+        ],
+        "completion_delay": [
+          0,
+          4
+        ],
+        "validation_delay": [
+          0,
+          4
+        ],
+        "restore_outcomes": [
+          "COMPLETED"
+        ],
+        "validation_outcomes": [
+          "passed",
+          "failed"
+        ],
+        "deadline": 13
+      },
+      "expected": false,
+      "graph": {
+        "states": 261,
+        "edges": 260,
+        "goal_states": 80,
+        "failure_states": 80,
+        "failure_reasons": [
+          "validation_failed"
+        ]
+      },
+      "cloud": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "invalid",
+        "verified": false,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": false,
+        "model_recovery_strategy_verified": false,
+        "model_overall_restore_deadline_verified": false,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "857fb62e513fa146964efaf3f76b5e4bf60c60f019e7e43b17709a1785b65b12",
+        "inputs_sha256": {
+          "snapshot": "5f1cdc96627952f0a1b61c79b1a8e55d23d8e6da9db1c8ed76fcce6733deb8f7",
+          "contract": "d4b1c8f605f5ca3748f715f840bd5194cb54cdbde16e648fe0ec63c75682bef9",
+          "bounds": "b6c06718e77178dc5935dd0195f77b690e4f1ef2c5ea24e0037f5695035ef6c5"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "distinct_physical_keys",
+        "physical_key_count": 1,
+        "backup_count": 1,
+        "backup_key_slots": [
+          0
+        ],
+        "reason": "An opposing effect, attack or outcome defeats the selected action",
+        "visited_nodes": 3,
+        "verified_edges": 4,
+        "validated_terminals": 0,
+        "examined_states": 12,
+        "duration_seconds": 0.005673
+      },
+      "prism": {
+        "verified": false,
+        "elapsed_seconds": 1.4853749579997384,
+        "model_file": "widest_validation_failure.pexp",
+        "model_sha256": "90341368e3eb41eb255350d783b2bbd983c86263c7bcbfb592e40fbff1426470",
+        "log_file": "widest_validation_failure.log"
+      },
+      "agreed": true,
+      "incremental": {
+        "status": "invalid",
+        "reason": "An opposing effect, attack or outcome defeats the selected action",
+        "branch_replay": {
+          "reused_nodes": 2,
+          "recomputed_nodes": 1,
+          "reused_edges": 4,
+          "recomputed_edges": 0
+        },
+        "complete_status": "invalid",
+        "agreed": true
+      }
+    },
+    {
+      "scenario": {
+        "id": "widest_failure_only",
+        "start_delay": [
+          0,
+          4
+        ],
+        "completion_delay": [
+          0,
+          4
+        ],
+        "validation_delay": [
+          0,
+          4
+        ],
+        "restore_outcomes": [
+          "FAILED"
+        ],
+        "validation_outcomes": [
+          "passed"
+        ],
+        "deadline": 13
+      },
+      "expected": false,
+      "graph": {
+        "states": 41,
+        "edges": 40,
+        "goal_states": 0,
+        "failure_states": 20,
+        "failure_reasons": [
+          "restore_failed"
+        ]
+      },
+      "cloud": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "invalid",
+        "verified": false,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": false,
+        "model_recovery_strategy_verified": false,
+        "model_overall_restore_deadline_verified": false,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "a8be53d8555e19d907f45dcbdb43a28bafb334ec3c48178743fe9cb4a55fe334",
+        "inputs_sha256": {
+          "snapshot": "5f1cdc96627952f0a1b61c79b1a8e55d23d8e6da9db1c8ed76fcce6733deb8f7",
+          "contract": "d4b1c8f605f5ca3748f715f840bd5194cb54cdbde16e648fe0ec63c75682bef9",
+          "bounds": "01cb5f7234b00456266ae0d6572ba8f1b3841dae61cacb96495ae739dabaf097"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "distinct_physical_keys",
+        "physical_key_count": 1,
+        "backup_count": 1,
+        "backup_key_slots": [
+          0
+        ],
+        "reason": "An opposing effect, attack or outcome defeats the selected action",
+        "visited_nodes": 2,
+        "verified_edges": 1,
+        "validated_terminals": 0,
+        "examined_states": 9,
+        "duration_seconds": 0.001403
+      },
+      "prism": {
+        "verified": false,
+        "elapsed_seconds": 1.5082544169999892,
+        "model_file": "widest_failure_only.pexp",
+        "model_sha256": "b4f233e02a582db5cf4891a7d3e88f0bae4da8e3a487f9fef5234d1d1e65ca08",
+        "log_file": "widest_failure_only.log"
+      },
+      "agreed": true,
+      "incremental": {
+        "status": "invalid",
+        "reason": "An opposing effect, attack or outcome defeats the selected action",
+        "branch_replay": {
+          "reused_nodes": 1,
+          "recomputed_nodes": 1,
+          "reused_edges": 1,
+          "recomputed_edges": 0
+        },
+        "complete_status": "invalid",
+        "agreed": true
+      }
+    }
+  ],
+  "integrity_controls": [
+    {
+      "case": "narrow_at",
+      "changed_node": "external-1",
+      "cloud": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "invalid",
+        "verified": false,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": false,
+        "model_recovery_strategy_verified": false,
+        "model_overall_restore_deadline_verified": false,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "cf4abd7be0ce9ceb0feebae5086671b4bd5fde0afa16237c2d30992fa0058a2f",
+        "inputs_sha256": {
+          "snapshot": "5f1cdc96627952f0a1b61c79b1a8e55d23d8e6da9db1c8ed76fcce6733deb8f7",
+          "contract": "d4b1c8f605f5ca3748f715f840bd5194cb54cdbde16e648fe0ec63c75682bef9",
+          "bounds": "4fd8682779e58c58b9f5bde13daae93c930c809b51b21a6bbdbda0b2315c744d"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "distinct_physical_keys",
+        "physical_key_count": 1,
+        "backup_count": 1,
+        "backup_key_slots": [
+          0
+        ],
+        "reason": "Selected graph omits or invents an opposing observation branch",
+        "visited_nodes": 2,
+        "verified_edges": 1,
+        "validated_terminals": 0,
+        "examined_states": 9,
+        "duration_seconds": 0.00304
+      },
+      "original_prism_verified": true,
+      "passed": true
+    },
+    {
+      "case": "narrow_after",
+      "changed_node": "external-1",
+      "cloud": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "invalid",
+        "verified": false,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": false,
+        "model_recovery_strategy_verified": false,
+        "model_overall_restore_deadline_verified": false,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "cd718ee4372fdf7aea0964cf2f6a1a9598cc9fd91295ffac91f8eea895758752",
+        "inputs_sha256": {
+          "snapshot": "5f1cdc96627952f0a1b61c79b1a8e55d23d8e6da9db1c8ed76fcce6733deb8f7",
+          "contract": "d4b1c8f605f5ca3748f715f840bd5194cb54cdbde16e648fe0ec63c75682bef9",
+          "bounds": "f89d1a3f850fcc523b08a93bd69e521d7b386e810966823d9ebf030779043465"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "distinct_physical_keys",
+        "physical_key_count": 1,
+        "backup_count": 1,
+        "backup_key_slots": [
+          0
+        ],
+        "reason": "Selected graph omits or invents an opposing observation branch",
+        "visited_nodes": 2,
+        "verified_edges": 1,
+        "validated_terminals": 0,
+        "examined_states": 9,
+        "duration_seconds": 0.001875
+      },
+      "original_prism_verified": true,
+      "passed": true
+    },
+    {
+      "case": "delayed_start_at",
+      "changed_node": "external-1",
+      "cloud": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "invalid",
+        "verified": false,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": false,
+        "model_recovery_strategy_verified": false,
+        "model_overall_restore_deadline_verified": false,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "4eda54ab3292a31884b71752726568fae03080866789e9f71443a89984b6e39c",
+        "inputs_sha256": {
+          "snapshot": "5f1cdc96627952f0a1b61c79b1a8e55d23d8e6da9db1c8ed76fcce6733deb8f7",
+          "contract": "d4b1c8f605f5ca3748f715f840bd5194cb54cdbde16e648fe0ec63c75682bef9",
+          "bounds": "a70d4ed668bf7f958b9fff275f5c2fb941c0563cca32b0add653a31a16fe9a91"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "distinct_physical_keys",
+        "physical_key_count": 1,
+        "backup_count": 1,
+        "backup_key_slots": [
+          0
+        ],
+        "reason": "Selected graph omits or invents an opposing observation branch",
+        "visited_nodes": 2,
+        "verified_edges": 1,
+        "validated_terminals": 0,
+        "examined_states": 6,
+        "duration_seconds": 0.004565
+      },
+      "original_prism_verified": true,
+      "passed": true
+    },
+    {
+      "case": "delayed_start_after",
+      "changed_node": "external-1",
+      "cloud": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "invalid",
+        "verified": false,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": false,
+        "model_recovery_strategy_verified": false,
+        "model_overall_restore_deadline_verified": false,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "fb7690beaa4042c95ec8e13e593f5e19efb5648e63cd0804a553e4dca4f8e41d",
+        "inputs_sha256": {
+          "snapshot": "5f1cdc96627952f0a1b61c79b1a8e55d23d8e6da9db1c8ed76fcce6733deb8f7",
+          "contract": "d4b1c8f605f5ca3748f715f840bd5194cb54cdbde16e648fe0ec63c75682bef9",
+          "bounds": "21ef424ccd9d3c27a0493b6a160a67e8b03a4d2ba0fc30be0330333cc3b76f74"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "distinct_physical_keys",
+        "physical_key_count": 1,
+        "backup_count": 1,
+        "backup_key_slots": [
+          0
+        ],
+        "reason": "Selected graph omits or invents an opposing observation branch",
+        "visited_nodes": 2,
+        "verified_edges": 1,
+        "validated_terminals": 0,
+        "examined_states": 6,
+        "duration_seconds": 0.003056
+      },
+      "original_prism_verified": true,
+      "passed": true
+    },
+    {
+      "case": "delayed_completion_at",
+      "changed_node": "external-1",
+      "cloud": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "invalid",
+        "verified": false,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": false,
+        "model_recovery_strategy_verified": false,
+        "model_overall_restore_deadline_verified": false,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "462da9eedace45317a1fd4dba5030347be33a9bc16e18eca7be6c5e974ac7444",
+        "inputs_sha256": {
+          "snapshot": "5f1cdc96627952f0a1b61c79b1a8e55d23d8e6da9db1c8ed76fcce6733deb8f7",
+          "contract": "d4b1c8f605f5ca3748f715f840bd5194cb54cdbde16e648fe0ec63c75682bef9",
+          "bounds": "7184c2fa0c897d6cc0d4545880f7f65d452ed3389a323c0a084e37a45229da37"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "distinct_physical_keys",
+        "physical_key_count": 1,
+        "backup_count": 1,
+        "backup_key_slots": [
+          0
+        ],
+        "reason": "Selected graph omits or invents an opposing observation branch",
+        "visited_nodes": 2,
+        "verified_edges": 1,
+        "validated_terminals": 0,
+        "examined_states": 6,
+        "duration_seconds": 0.001411
+      },
+      "original_prism_verified": true,
+      "passed": true
+    },
+    {
+      "case": "delayed_completion_after",
+      "changed_node": "external-1",
+      "cloud": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "invalid",
+        "verified": false,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": false,
+        "model_recovery_strategy_verified": false,
+        "model_overall_restore_deadline_verified": false,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "d563298aabc88a04d24e6fe13c799b17e06f5d1b3644b5d5b9957380b0e4b351",
+        "inputs_sha256": {
+          "snapshot": "5f1cdc96627952f0a1b61c79b1a8e55d23d8e6da9db1c8ed76fcce6733deb8f7",
+          "contract": "d4b1c8f605f5ca3748f715f840bd5194cb54cdbde16e648fe0ec63c75682bef9",
+          "bounds": "560fee430ba4e1e3f8885105dea4d0d755ca69d9bd8d4eb084d3e5316fc0aefb"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "distinct_physical_keys",
+        "physical_key_count": 1,
+        "backup_count": 1,
+        "backup_key_slots": [
+          0
+        ],
+        "reason": "Selected graph omits or invents an opposing observation branch",
+        "visited_nodes": 2,
+        "verified_edges": 1,
+        "validated_terminals": 0,
+        "examined_states": 6,
+        "duration_seconds": 0.001571
+      },
+      "original_prism_verified": true,
+      "passed": true
+    },
+    {
+      "case": "delayed_validation_at",
+      "changed_node": "external-1",
+      "cloud": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "invalid",
+        "verified": false,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": false,
+        "model_recovery_strategy_verified": false,
+        "model_overall_restore_deadline_verified": false,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "9e95c12547b9e520132c57418f33601eb1b418ce3391b03451406185b970a7ef",
+        "inputs_sha256": {
+          "snapshot": "5f1cdc96627952f0a1b61c79b1a8e55d23d8e6da9db1c8ed76fcce6733deb8f7",
+          "contract": "d4b1c8f605f5ca3748f715f840bd5194cb54cdbde16e648fe0ec63c75682bef9",
+          "bounds": "4f2e5676e608b74b55425373a49e591de1fa3faebe5028f48873c8ce5d287c4d"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "distinct_physical_keys",
+        "physical_key_count": 1,
+        "backup_count": 1,
+        "backup_key_slots": [
+          0
+        ],
+        "reason": "Selected graph omits or invents an opposing observation branch",
+        "visited_nodes": 2,
+        "verified_edges": 1,
+        "validated_terminals": 0,
+        "examined_states": 9,
+        "duration_seconds": 0.003894
+      },
+      "original_prism_verified": true,
+      "passed": true
+    },
+    {
+      "case": "delayed_validation_after",
+      "changed_node": "external-1",
+      "cloud": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "invalid",
+        "verified": false,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": false,
+        "model_recovery_strategy_verified": false,
+        "model_overall_restore_deadline_verified": false,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "43ac64510e8546bafbd9e55807222cfaef445dcd05d66c3ee97b9207377becc1",
+        "inputs_sha256": {
+          "snapshot": "5f1cdc96627952f0a1b61c79b1a8e55d23d8e6da9db1c8ed76fcce6733deb8f7",
+          "contract": "d4b1c8f605f5ca3748f715f840bd5194cb54cdbde16e648fe0ec63c75682bef9",
+          "bounds": "fe3cf39779a66968c2acd1b3fb3bb8f34c0955bf2adc3ce8b6391929e1901c05"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "distinct_physical_keys",
+        "physical_key_count": 1,
+        "backup_count": 1,
+        "backup_key_slots": [
+          0
+        ],
+        "reason": "Selected graph omits or invents an opposing observation branch",
+        "visited_nodes": 2,
+        "verified_edges": 1,
+        "validated_terminals": 0,
+        "examined_states": 9,
+        "duration_seconds": 0.001834
+      },
+      "original_prism_verified": true,
+      "passed": true
+    },
+    {
+      "case": "widest_at",
+      "changed_node": "external-1",
+      "cloud": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "invalid",
+        "verified": false,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": false,
+        "model_recovery_strategy_verified": false,
+        "model_overall_restore_deadline_verified": false,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "ead74f3ad5463af0582d5c5661fa6a524f742eb32fc3cea5e506e9a7e41620da",
+        "inputs_sha256": {
+          "snapshot": "5f1cdc96627952f0a1b61c79b1a8e55d23d8e6da9db1c8ed76fcce6733deb8f7",
+          "contract": "d4b1c8f605f5ca3748f715f840bd5194cb54cdbde16e648fe0ec63c75682bef9",
+          "bounds": "13b7bd2278cb64c11ab84d1d4fd15175412b8b2a13ae26b2908df65231d4178c"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "distinct_physical_keys",
+        "physical_key_count": 1,
+        "backup_count": 1,
+        "backup_key_slots": [
+          0
+        ],
+        "reason": "Selected graph omits or invents an opposing observation branch",
+        "visited_nodes": 2,
+        "verified_edges": 1,
+        "validated_terminals": 0,
+        "examined_states": 9,
+        "duration_seconds": 0.007211
+      },
+      "original_prism_verified": true,
+      "passed": true
+    },
+    {
+      "case": "widest_after",
+      "changed_node": "external-1",
+      "cloud": {
+        "verifier_version": "1.4.0",
+        "reference_version": "1.0.0",
+        "status": "invalid",
+        "verified": false,
+        "supported": true,
+        "complete": true,
+        "model_policy_verified": false,
+        "model_recovery_strategy_verified": false,
+        "model_overall_restore_deadline_verified": false,
+        "live_cloud_verified": false,
+        "provider_conformance_verified": false,
+        "certificate_authenticity_verified": false,
+        "validation_observation_semantics": "completion_only",
+        "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+        "certificate_sha256": "c85a40f143d24999ff6585a38681f5a97eb30620a46a0f25d0b3d52bcc974a97",
+        "inputs_sha256": {
+          "snapshot": "5f1cdc96627952f0a1b61c79b1a8e55d23d8e6da9db1c8ed76fcce6733deb8f7",
+          "contract": "d4b1c8f605f5ca3748f715f840bd5194cb54cdbde16e648fe0ec63c75682bef9",
+          "bounds": "37ac112e684ffc573149f9563f2a019e74586728334f492c3fdbc66aa34e6412"
+        },
+        "objective": "strategy_specific",
+        "reference_fragment": "distinct_physical_keys",
+        "physical_key_count": 1,
+        "backup_count": 1,
+        "backup_key_slots": [
+          0
+        ],
+        "reason": "Selected graph omits or invents an opposing observation branch",
+        "visited_nodes": 2,
+        "verified_edges": 1,
+        "validated_terminals": 0,
+        "examined_states": 9,
+        "duration_seconds": 0.003162
+      },
+      "original_prism_verified": true,
+      "passed": true
+    }
+  ],
+  "source_manifest": {
+    "files": {
+      "backend/app/engine/__init__.py": "d3fdfa4c76df07ace48945a8961cfa1ce10125768dc6d9253f80267f44fa6e6d",
+      "backend/app/engine/analysis.py": "57863ed6b3d13d08b94fc482699d8a4582db771d0545d0bb0baac15b47204912",
+      "backend/app/engine/certificates.py": "ce9c0d1d0685d56543f8deec434afc2323e8a86e12c93cdabe24aa5733b11092",
+      "backend/app/engine/common_recovery.py": "4feb70bfe06aa5f5fd8b5a587d4c75b3798102fbb6ec4825850928a453426a26",
+      "backend/app/engine/containment.py": "a6aaf94f2a7257f59fb318519ab99f80fffcc51c57b5ab5761986fd14417b873",
+      "backend/app/engine/hardening.py": "9ce041980d19140756520c6f0eced6d008a705aeddaea7b9c6af3c2284cc34f3",
+      "backend/app/engine/inventory.py": "cd1da37a613861811939881917d1697b6ebd5ff79b0dbaaeaf1b48165a140b50",
+      "backend/app/engine/policy.py": "31763dbc622dc4b935009081e1d54d87b7337005bbf8cef26efbca4144d85758",
+      "backend/app/engine/timed.py": "1c91819d5aa0be46fa01b70cd78a0c8990db392fda840ee49da6d8dd780cfea7",
+      "backend/validation/__init__.py": "7a5e3fb7d1db5ebb1756edc5ac5aa34585b6eb5d8ce49a139f4e5dc9f798adbf",
+      "backend/validation/authority_mutations.py": "a07aecdbfb2c7082ae925e3b821beb261c634ae7e7c841a6db697f832d507023",
+      "backend/validation/authority_recovery.py": "f36bdca5116e5ee9e5e338d9ed9bca4d180e863d7fabf0d38730f40360cde171",
+      "backend/validation/branch_recheck_cases.py": "1624d36774e83ad9d529fb3908403a10361544ef3a5ebdd8687243dc4240187b",
+      "backend/validation/certificates.py": "5d5033e194ae100947c73406dea5b0936b926648e677c59ea56afdd37be9f8b2",
+      "backend/validation/external_recovery_model.py": "9c8d8e402ec5c479869c30a0ed1d81cad54e00fddaae3c921b4e8c9bf25d114a",
+      "backend/validation/hardening.py": "4826197122b118f1fbb8b592c6b797cd8fd62fe307d827cea85ddb397c80b760",
+      "backend/validation/joint_recovery.py": "821dc2a1244b203f70a6ab35859e748be283f559cef6314ccf640eeb65d82e94",
+      "backend/validation/performance.py": "756ad7e29c9e5ded92448aec1dfd72f7d71dcd1f28609c488353bb3adcc742e5",
+      "backend/validation/recovery.py": "80a31b5752c88664d097f5b18981552de682bac198f811e432bd5ffd64f0a42f",
+      "backend/validation/recovery_closure.py": "71d136659a88065519c4e3cdee9b633af352bb81c4103d8d7e058d1c386c11e5",
+      "backend/validation/reference.py": "1465ce2d2b4b5134ee7b5d46d866d49227f1253000ee213b6a63140e486e19b7",
+      "backend/validation/reporting.py": "38840dd3e42845db32c89c25de8c97711cf048cd43a0ce23c7d43efc5034fb1e",
+      "backend/validation/requalification.py": "ea60ba4476dae3fb94e75fb0aa90376d0b2edecf1fff1e9bddcb56a4bdc7ab58",
+      "backend/validation/requalification_cases.py": "d3e0781bdbe35ccea232af2ea999ebfe364c484689bc4ba069e6965cf4641577",
+      "backend/validation/requalification_extended.py": "1dc71f3a58adfecf2d494611bd351e6b1976a156c567c1a97d09701f87a04a4d",
+      "backend/validation/shared_key_recovery.py": "87ebb6e8df73714e0fce243fd058fec24cb63b933a076bd23d69f6b6d1a18aaf",
+      "backend/validation/timing.py": "3fc6de0ae8b429d058d844dc34fc828328cd630598096f11d891d69f6918c473",
+      "scripts/validate_external_recovery.py": "6459edc88c687e9402976d29b13b09f456aa63cb21eb18b7aed1d3e09a4393e4"
+    },
+    "combined_sha256": "4243a0b210a9523128c041434913b8495be36cb9319d32b141418ced4e589f20"
+  },
+  "agreed": 42,
+  "incremental_agreed": 30,
+  "incremental_attempts": 30,
+  "status": "passed"
+}

@@ -1,0 +1,5 @@
+// Minimum expected value for the attacker
+<<attacker>>R{"attacker"}min=? [ F "terminate" ];
+
+// Minimum expected value for the defender
+<<defender>>R{"defender"}min=? [ F "deadlock" ];

@@ -1,0 +1,345 @@
+{
+  "generated_at": "2026-10-11T13:12:24.247860+00:00",
+  "evidence_kind": "local_automated_and_readonly_runtime_verification",
+  "engine_version": "1.3.2",
+  "backend_tests": {
+    "command": ".venv/bin/python -m pytest -q",
+    "passed": 2185,
+    "failed": 0,
+    "warnings": 1,
+    "duration_seconds": 19.64,
+    "warning_scope": "Installed Starlette/httpx test-client deprecation; no test failure"
+  },
+  "validation_reports": {
+    "reference.json": {
+      "file_sha256": "70239fe7fddfb5f748621f0e257d0dc982a37307b22d88b6914fda9a83665eb6",
+      "bytes": 1007927,
+      "summary": {
+        "cases": 42,
+        "families": 14,
+        "mode_a_agreements": 42,
+        "mode_b_agreements": 42,
+        "mode_a_disagreements": 0,
+        "mode_b_disagreements": 0,
+        "mode_a_unknown_or_unsupported": 0,
+        "mode_b_unknown_or_unsupported": 0,
+        "mode_a_false_holds": 0,
+        "mode_b_false_wins": 0
+      },
+      "report_payload_sha256": null
+    },
+    "hardening.json": {
+      "file_sha256": "20105707b806dd620d240c3b487469fec673372335b5095ddc64adb34c84aec5",
+      "bytes": 93068,
+      "summary": {
+        "case_count": 8,
+        "agreement_count": 8,
+        "disagreement_count": 0,
+        "unknown_count": 0,
+        "enumerated_subsets": 40
+      },
+      "report_payload_sha256": null
+    },
+    "timing-20261011.json": {
+      "file_sha256": "bbf5d0e3e303c5fdd72630d4060066bd8dd8f0f7f048d10aff5d680bdaae5bbf",
+      "bytes": 2297854,
+      "summary": {
+        "cases": 83,
+        "families": 9,
+        "agreements": 83,
+        "disagreements": 0,
+        "hand_checked_agreements": 83,
+        "completed_reference_cases": 80,
+        "expected_unknown_cases": 4,
+        "atomic_wins_reversed_by_timing": 35,
+        "false_wins": 0
+      },
+      "report_payload_sha256": null
+    },
+    "recovery-20261011.json": {
+      "file_sha256": "8db68aa6f9709290bf2587e41ee4763b7135c528b6aca6c2b7b02eb9c01ddef4",
+      "bytes": 2204224,
+      "summary": {
+        "cases": 60,
+        "families": 12,
+        "agreements": 60,
+        "disagreements": 0,
+        "hand_checked_agreements": 60,
+        "conditional_flag_agreements": 60,
+        "provider_flags_unverified_cases": 60,
+        "completed_reference_cases": 59,
+        "expected_unknown_cases": 9,
+        "false_wins": 0
+      },
+      "report_payload_sha256": null
+    },
+    "joint-recovery-20261011.json": {
+      "file_sha256": "af85c9b1a5639fca0627659e380b66ad60e26a88ebd547e6d4a24d99f91953f3",
+      "bytes": 8992378,
+      "summary": {
+        "cases": 194,
+        "families": 17,
+        "agreements": 194,
+        "disagreements": 0,
+        "hand_checked_agreements": 194,
+        "conditional_flag_agreements": 194,
+        "provider_flags_unverified_cases": 194,
+        "completed_reference_cases": 194,
+        "expected_unknown_cases": 6,
+        "false_wins": 0,
+        "multi_alternative_cases": 81,
+        "helper_role_cases": 81,
+        "nontrivial_containment_cases": 69,
+        "uncertain_belief_cases": 38
+      },
+      "report_payload_sha256": "e581efd33a231a218928eeafb7cda9da85ac4037346dd0fd39269396da3ab719"
+    },
+    "authority-recovery-20261011.json": {
+      "file_sha256": "6479c2418bf6561dd528fd5da18344dfdc240e8930d839bb0e8baa385991590c",
+      "bytes": 5740285,
+      "summary": {
+        "cases": 105,
+        "families": 11,
+        "agreements": 105,
+        "disagreements": 0,
+        "hand_checked_agreements": 105,
+        "conditional_flag_agreements": 105,
+        "completed_reference_cases": 105,
+        "false_wins": 0,
+        "uncertain_belief_cases": 30
+      },
+      "report_payload_sha256": "8bc4c611894b5f59bb05811c82928d8e4c05e85d87cdbe125f42087cb668ef9d"
+    },
+    "shared-key-recovery-20261011.json": {
+      "file_sha256": "2b704c6ef4bee42afe38c94b3231af0c34d3f6e0a195377cca07032c94e08300",
+      "bytes": 5931961,
+      "summary": {
+        "cases": 155,
+        "families": 8,
+        "supported_comparisons": 151,
+        "supported_agreements": 151,
+        "supported_disagreements": 0,
+        "unsupported_refusals": 4,
+        "refusal_application_label_differences": 1,
+        "hand_checked_agreements": 155,
+        "conditional_flag_agreements": 151,
+        "provider_flags_unverified_cases": 155,
+        "completed_reference_cases": 151,
+        "expected_unknown_cases": 10,
+        "supported_false_wins": 0,
+        "shared_key_cases": 56,
+        "distinct_key_cases": 56,
+        "single_backup_cases": 43,
+        "distinguishing_comparison_groups": 4,
+        "uncertain_belief_cases": 8,
+        "validation_passed_cases": 155
+      },
+      "report_payload_sha256": "a905615e0441840e8fa384961558e27d5722129decd18e4cd65d85402c62256d"
+    },
+    "joint-scaling-20261011.json": {
+      "file_sha256": "a393e4b43c4c4b8341b5f333f2549eb6afd9fcb4efcbf07abd7991a3018c56db",
+      "bytes": 37905,
+      "summary": {
+        "runs": 24,
+        "completed_runs": 24,
+        "joint_model_wins": 24,
+        "unknown_runs": 0,
+        "all_initial_plans_retained": true
+      },
+      "report_payload_sha256": "39cfadfa7c0fb80893b8b3c17a0f2785ccf97b92fb90f82d113587af125ddb15"
+    },
+    "joint-scaling-comparison-20261011.json": {
+      "file_sha256": "aaaff4252ffd47dc2488e030ae8a883ab5d70e1c0c06c625a1bcfb312deb1c05",
+      "bytes": 9745,
+      "summary": {},
+      "report_payload_sha256": "2f8327f07b9d6e6026865520bb39c7b1345c28483bb84577a4fd4ca228fc558f"
+    },
+    "joint-cache-conservation-20261011.json": {
+      "file_sha256": "ad9e17372eec86310efb3164e1576a6d7a6ee1be873681fa27c3ec11b2e23510",
+      "bytes": 56262218,
+      "summary": {
+        "cases": 460,
+        "suite_counts": {
+          "joint": 194,
+          "shared": 155,
+          "acquired_role": 105,
+          "generated_size": 6
+        },
+        "complete_output_agreements": 460,
+        "complete_output_disagreements": 0,
+        "inputs_unchanged_cases": 460,
+        "provider_flags_unverified_cases": 460,
+        "baseline_timed_unknown_cases": 20,
+        "current_timed_unknown_cases": 20,
+        "validation_passed_cases": 460
+      },
+      "report_payload_sha256": "51f0af05f61a4e148020dd5d9ba65875cfef8d534d057d5e81aa872eaa52cc0f"
+    }
+  },
+  "sources": {
+    "files": {
+      "README.md": "9d47b87934ce701f4b72dca10624023d2bbefd6ef9a03ae5f7a8fe29844f0660",
+      "backend/app/engine/__init__.py": "d3fdfa4c76df07ace48945a8961cfa1ce10125768dc6d9253f80267f44fa6e6d",
+      "backend/app/engine/analysis.py": "97d43306ffb9643f0bf8eb634fc157c85bae24bfdc1d6ab730cce29387f7863a",
+      "backend/app/engine/common_recovery.py": "67c2861c752ffb6787745b3f3c4e741520be4873c28889af016b3b236c13cfd3",
+      "backend/app/engine/containment.py": "36608b3236b8298aa71409f1f1a389b65ab118952a19278c741b47a990425812",
+      "backend/app/engine/hardening.py": "9ce041980d19140756520c6f0eced6d008a705aeddaea7b9c6af3c2284cc34f3",
+      "backend/app/engine/inventory.py": "cd1da37a613861811939881917d1697b6ebd5ff79b0dbaaeaf1b48165a140b50",
+      "backend/app/engine/policy.py": "31763dbc622dc4b935009081e1d54d87b7337005bbf8cef26efbca4144d85758",
+      "backend/app/engine/timed.py": "9b776948db2023da05343523e17f616b8041b7733646b32c483b3a4cbd58ee68",
+      "backend/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "backend/tests/test_application.py": "15cd5266b38fe2a7e6d582aca3f5e20d2f2d883b951a9eefa5065d97788a39da",
+      "backend/tests/test_authority_recovery_edges.py": "1870e19a4d0dbb06ed62c9add51777d96e6d4710380fa9af9d62a10c856e02fb",
+      "backend/tests/test_authority_recovery_validation.py": "56a066088479fe1c241d942b827999246cd9de898fbd968a0d4b6a42a5fd82fa",
+      "backend/tests/test_aws_collector.py": "7b4adcff9cfcb4132a620819b03e8ef5160d95d59411d890239e0e823756ac38",
+      "backend/tests/test_aws_cost_guard.py": "8e64bc639b1e8fe2c9360886f0d36f2dd91a726d17a02e13a51fa22e35d8c4af",
+      "backend/tests/test_common_recovery.py": "0305fc2dc3d23f30ee113616f3179076af1c9f711c427b1ce8c3b11e930147b7",
+      "backend/tests/test_engine.py": "a0791fe108e0f243efa443dd863e09f23d19d5747241abb42b1fa0d112385914",
+      "backend/tests/test_hardening_validation.py": "2427bc14e2c4b08ab3c0236a5686c28ebaba2774141759e6c0d1cef4509099dc",
+      "backend/tests/test_inventory_indexing.py": "23f5a9644b909146fc23629b7045ac60fe8a692ed139d95f5dbaa7954cae43b4",
+      "backend/tests/test_joint_cache_validation.py": "ad52a4076c804cd21ee3809cd25dbdf18ab0f440af01af068d8e7405abd9558e",
+      "backend/tests/test_joint_recovery_edges.py": "a56bde1419f3ba7d5c64ed770525170467777ce1d2c72487eac86bdae7070b42",
+      "backend/tests/test_joint_recovery_metamorphic.py": "7750e28299c329dc64fe77a0754302fb1aa221035755003ea357a65b9c2ab317",
+      "backend/tests/test_joint_recovery_validation.py": "86924f8f91df314ccc715ed10d12ca2e729d82b7e6919fca65eccf6776eabf9b",
+      "backend/tests/test_performance_validation.py": "146af0583eda2f7dfa560dadbc8b750b33a3d106e2c412fe58ceb800b6de87ce",
+      "backend/tests/test_policy_resource_index.py": "9e24831f7fcc1f5ae2cd763a37b35744421c7fad1089161ccf437e5f140c9b43",
+      "backend/tests/test_recovery_performance.py": "4f3585c4e7de6abb54be215b87bcb991ecb894488364acadcab1c106bfb25fa7",
+      "backend/tests/test_recovery_timing_schema.py": "42ae2d7ba1f538981be77450ec74ae03f3ea70bcccc9dc81f12683f378b9472b",
+      "backend/tests/test_recovery_validation.py": "927997e5a49f14d9bc9b041f3e3b60305e42ac38b4814c53a878f42998792486",
+      "backend/tests/test_reference_validation.py": "63ecbaeb6c7a314214ee9441cc6e5a137880f308eb4133fab484c908238a8aaf",
+      "backend/tests/test_shared_key_recovery_validation.py": "f014c2f11d4ed4a97bd785032c6f990c9c2382bdcbdb48f439a53b2f6899319e",
+      "backend/tests/test_timed_containment.py": "1582c941a0bfb3b41393cc9a2594f5c3b3f339a28fb9f36e7f87c0cb7ccde9c3",
+      "backend/tests/test_timing_validation.py": "8cf95a7299c10665f29259fea62d16f6daa744f11d77aed5bd820db20afad5f0",
+      "backend/validation/__init__.py": "7a5e3fb7d1db5ebb1756edc5ac5aa34585b6eb5d8ce49a139f4e5dc9f798adbf",
+      "backend/validation/authority_recovery.py": "f36bdca5116e5ee9e5e338d9ed9bca4d180e863d7fabf0d38730f40360cde171",
+      "backend/validation/hardening.py": "4826197122b118f1fbb8b592c6b797cd8fd62fe307d827cea85ddb397c80b760",
+      "backend/validation/joint_recovery.py": "821dc2a1244b203f70a6ab35859e748be283f559cef6314ccf640eeb65d82e94",
+      "backend/validation/performance.py": "756ad7e29c9e5ded92448aec1dfd72f7d71dcd1f28609c488353bb3adcc742e5",
+      "backend/validation/recovery.py": "80a31b5752c88664d097f5b18981552de682bac198f811e432bd5ffd64f0a42f",
+      "backend/validation/reference.py": "1465ce2d2b4b5134ee7b5d46d866d49227f1253000ee213b6a63140e486e19b7",
+      "backend/validation/reporting.py": "38840dd3e42845db32c89c25de8c97711cf048cd43a0ce23c7d43efc5034fb1e",
+      "backend/validation/shared_key_recovery.py": "87ebb6e8df73714e0fce243fd058fec24cb63b933a076bd23d69f6b6d1a18aaf",
+      "backend/validation/timing.py": "3fc6de0ae8b429d058d844dc34fc828328cd630598096f11d891d69f6918c473",
+      "docs/account-free-validation.md": "cf65a7b79d08ffb8d9bb58356fe605b2e0c0bc73321f394916b88b3ea29cf1c3",
+      "docs/api-contract.md": "89e48d2093f54397826880f642d151f1e66c73d617efdc0286122a8c6e08cf14",
+      "docs/architecture.md": "0031a2caec49f3a4a2b1e363e9fcb86b8e071939b8a7f690d26ee1c1d847cc25",
+      "docs/aws-connection.md": "0a8f80d5a2f6f7055174286da230061da6e63d4758c610f8610d07db03253b73",
+      "docs/implementation-status.md": "4fe1c35ea08756165a0f622e078aaf4f4c796b4621a2314933eb09fac2881823",
+      "docs/joint-composition.md": "91437d9c4f706a37c5c19591cc052dfb89eb995a4156d6e39545ba639159eb53",
+      "docs/scalability.md": "f83523e83230cc016c84b1d4718059c480f73bd0a103e7dbf79b55f0a083dd9f",
+      "docs/timed-containment.md": "7eb6db46563ac00c771a5faf0354ddd321deee41b29f3b6d0a86f2f64477953d",
+      "docs/verification.md": "65073e04999c8f86aaa0b3d25df07e19decdac67e5ff70ddc0c48b5433fc5eff",
+      "scripts/benchmark_engine.py": "22d61f4149226da9110cc3bd51e4d9d340aa355c374db2f07e8bd7ba9dca757c",
+      "scripts/benchmark_joint_recovery.py": "0cdafa27d5ae42f747dd4d797ac43f576ff931b9a86db9da74fb851823252305",
+      "scripts/compare_engine.py": "ca7179e2eaecaa8c7a2469a54d628e8904f2baa67bf32bf82c5b5b702611f371",
+      "scripts/compare_joint_cache.py": "bd48b10d00e787f170d0c7429e8dc1039851008f5d1ee95d8eec21d1a3665295",
+      "scripts/compare_joint_scaling.py": "bd9ed9d937b9f30b275e70eeb9e687164c8eecacae90e213ec48fe006420be2c",
+      "scripts/compare_scalability.py": "334315892a5611e0c870133085d32cd56835534addfa6a4d587e7d475b0b5ccf",
+      "scripts/start.py": "3f9162fd46a50164703bf8016f21209bc240e4114986e34c41c90591f1bde6e3",
+      "scripts/validate_authority_recovery.py": "36ac4a7ffcbf48824c620901daff7881d45afc5d55998b7a0116b79276535939",
+      "scripts/validate_hardening.py": "088c32154e04c67fb249a33658f39e9c69d8b98e3f2f4b0d27fd955b283c6c6a",
+      "scripts/validate_joint_recovery.py": "df5732b38f90ff32bc360eea49c237fa53a60bdb35cb441ccfbaa2b1751f53c1",
+      "scripts/validate_recovery.py": "308382c284095d13176f2ee03f18495cb880be314e3c32b56cfe1d5ae3a1ec39",
+      "scripts/validate_reference.py": "499ca303ee78499658e2dfb2ed78484fe8a64ff216f2e2dbc7594a5c51cc34cf",
+      "scripts/validate_shared_key_recovery.py": "774ec9c0a1c47c9a76606fec9d26d4ba42c1a16f9c539089559348236d24476f",
+      "scripts/validate_timing.py": "790e3c2bd3d18113cf420bc7c6a92ca4c3609a6edc3c7fc4f8a04fa663ab00fa",
+      "workflow.md": "4f60293fbcbdb82eb0b4a8c2fe17aec06c2ccc7c32e957e2c980bccf3b84cc19"
+    },
+    "combined_sha256": "1c523a58fcf75f473a97c25bfeaa63bbf88905dbd8d472672d77b387e0e49eae"
+  },
+  "runtime": {
+    "pid": 12882,
+    "health": {
+      "status": "ok",
+      "version": "1.0.0",
+      "mode": "free_aws_metadata",
+      "cloud_access_enabled": true,
+      "cloud_cost_policy": {
+        "id": "documented_free_metadata_v1",
+        "checked_on": "2026-10-11",
+        "allowed_services": [
+          "iam",
+          "sts"
+        ],
+        "blocked_services": [
+          "ec2",
+          "backup",
+          "kms"
+        ],
+        "allowed_operations": {
+          "iam": [
+            "GetInstanceProfile",
+            "GetPolicy",
+            "GetPolicyVersion",
+            "GetRole",
+            "GetRolePolicy",
+            "ListAttachedRolePolicies",
+            "ListRolePolicies",
+            "ListRoles"
+          ],
+          "sts": [
+            "AssumeRole",
+            "GetCallerIdentity"
+          ]
+        },
+        "references": {
+          "iam": {
+            "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+            "checked_on": "2026-10-11"
+          },
+          "sts": {
+            "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+            "checked_on": "2026-10-11"
+          }
+        },
+        "supported_partitions": [
+          "aws"
+        ],
+        "credential_sources": [
+          "environment",
+          "shared static credentials",
+          "static profile credentials",
+          "explicit existing STS role"
+        ],
+        "endpoint_scope": "Configured endpoint overrides are ignored; only commercial AWS HTTPS endpoints are permitted.",
+        "direct_api_cost_scope": "Only these documented-free IAM and STS API requests are permitted. Existing AWS resources, separately configured logging and other account activity can still generate charges. EC2, Backup and KMS collection is blocked because zero-cost requests were not established; free-tier credits and request allowances are not used as a guarantee."
+      }
+    },
+    "engine_version": "1.3.2",
+    "session": {
+      "authenticated": false,
+      "setup_required": true
+    },
+    "built_dashboard_matches_http": true,
+    "normal_workspace_counts": {
+      "users": 0,
+      "inventories": 0,
+      "recovery_contracts": 0,
+      "analyses": 0,
+      "jobs": 0
+    },
+    "engine_sources_sha256": {
+      "backend/app/engine/__init__.py": "d3fdfa4c76df07ace48945a8961cfa1ce10125768dc6d9253f80267f44fa6e6d",
+      "backend/app/engine/analysis.py": "97d43306ffb9643f0bf8eb634fc157c85bae24bfdc1d6ab730cce29387f7863a",
+      "backend/app/engine/common_recovery.py": "67c2861c752ffb6787745b3f3c4e741520be4873c28889af016b3b236c13cfd3",
+      "backend/app/engine/containment.py": "36608b3236b8298aa71409f1f1a389b65ab118952a19278c741b47a990425812",
+      "backend/app/engine/hardening.py": "9ce041980d19140756520c6f0eced6d008a705aeddaea7b9c6af3c2284cc34f3",
+      "backend/app/engine/inventory.py": "cd1da37a613861811939881917d1697b6ebd5ff79b0dbaaeaf1b48165a140b50",
+      "backend/app/engine/policy.py": "31763dbc622dc4b935009081e1d54d87b7337005bbf8cef26efbca4144d85758",
+      "backend/app/engine/timed.py": "9b776948db2023da05343523e17f616b8041b7733646b32c483b3a4cbd58ee68"
+    },
+    "actual_aws_scan_performed": false,
+    "verification_scope": "HTTP health, session/setup, dashboard bytes and readonly normal-database counts after restarting the local process; no new browser check or scan submitted."
+  },
+  "workflow": {
+    "completed_gates": 12,
+    "pending_gates": 6,
+    "next_account_free_step": "Independent policy/trust/boundary mutation coverage and adversarial nonzero-delay searches"
+  },
+  "aws_calls": 0,
+  "payments_or_purchases": 0,
+  "normal_application_data_insertions": 0,
+  "ui_scope": "No dashboard source change or new browser validation in this build; existing built dashboard matches HTTP. Earlier browser evidence remains historical.",
+  "claim_scope": "Independent closed model extensions share the earlier independent graph; archived-engine comparisons are regression evidence. Direct-solver generated scaling beyond API100backup admission does not qualify production capacity or provider timing. Formal refinement, live provider/restore evidence and PostgreSQL/hosted qualification remain pending.",
+  "report_payload_sha256": "73cfbc88e786b394208688cc5b9cd27dbdb7061095d40cf5f92d92cbd57976d0"
+}

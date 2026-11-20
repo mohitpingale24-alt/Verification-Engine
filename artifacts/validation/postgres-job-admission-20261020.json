@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-10-20T11:43:51.747693+00:00",
+  "milestone": "Shared transaction admission for manual and scheduled jobs on SQLite and PostgreSQL",
+  "backend_regression": {
+    "passed": 3933,
+    "failed": 0,
+    "duration_seconds": 107.36
+  },
+  "postgresql_tests": {
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 2.55,
+    "case_names": [
+      "test_postgres_migration_and_read_committed_override",
+      "test_public_manual_producers_share_capacity_after_prereads[49-/api/jobs/analyze-first_body0-/api/jobs/analyze-second_body0]",
+      "test_public_manual_producers_share_capacity_after_prereads[49-/api/jobs/analyze-first_body1-/api/jobs/harden-second_body1]",
+      "test_public_manual_producers_share_capacity_after_prereads[50-/api/jobs/analyze-first_body0-/api/jobs/analyze-second_body0]",
+      "test_public_manual_producers_share_capacity_after_prereads[50-/api/jobs/analyze-first_body1-/api/jobs/harden-second_body1]",
+      "test_scheduler_and_public_manual_producer_share_one_reservation[49]",
+      "test_scheduler_and_public_manual_producer_share_one_reservation[50]",
+      "test_same_monitor_cannot_be_queued_twice_by_competing_postgres_schedulers",
+      "test_different_monitor_schedulers_cannot_both_take_last_postgres_slot",
+      "test_postgres_rollback_releases_reservation_and_uncommitted_capacity",
+      "test_postgres_worker_persists_a_real_local_evidence_review"
+    ],
+    "server_version": "PostgreSQL 16.15 (Homebrew) on aarch64-apple-darwin25.6.0, compiled by Apple clang version 21.0.0 (clang-2100.1.1.101), 64-bit",
+    "server_default_isolation": "repeatable read",
+    "application_isolation": "READ COMMITTED",
+    "schema_migration": "0003",
+    "database_scope": "Isolated local test database; unique temporary schema per case; generated facts only",
+    "worker_review_clock": "Explicit test clock from fixture evidence; no current-cloud observation claimed"
+  },
+  "negative_controls": [
+    {
+      "disabled": "PostgreSQL jobs table admission lock",
+      "expected_failures": 1,
+      "observed": "Different-monitor competing schedulers returned [1, 1], expected [1, 0]",
+      "production_files_modified": false
+    },
+    {
+      "disabled": "READ COMMITTED connection override",
+      "expected_failures": 2,
+      "observed": "Both preread API variants returned [202, 202], expected [202, 429]",
+      "production_files_modified": false
+    }
+  ],
+  "temporary_postgres_stopped": true,
+  "temporary_schemas_remaining": [],
+  "normal_service": {
+    "checked_at": "2026-10-20T11:41:43.918316+00:00",
+    "pid": 10885,
+    "health": {
+      "status": "ok",
+      "version": "1.0.0",
+      "mode": "free_aws_metadata",
+      "cloud_access_enabled": true,
+      "cloud_cost_policy": {
+        "id": "documented_free_metadata_v1",
+        "checked_on": "2026-10-11",
+        "allowed_services": [
+          "iam",
+          "sts"
+        ],
+        "blocked_services": [
+          "ec2",
+          "backup",
+          "kms"
+        ],
+        "allowed_operations": {
+          "iam": [
+            "GetInstanceProfile",
+            "GetPolicy",
+            "GetPolicyVersion",
+            "GetRole",
+            "GetRolePolicy",
+            "ListAttachedRolePolicies",
+            "ListRolePolicies",
+            "ListRoles"
+          ],
+          "sts": [
+            "AssumeRole",
+            "GetCallerIdentity"
+          ]
+        },
+        "references": {
+          "iam": {
+            "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+            "checked_on": "2026-10-11"
+          },
+          "sts": {
+            "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+            "checked_on": "2026-10-11"
+          }
+        },
+        "supported_partitions": [
+          "aws"
+        ],
+        "credential_sources": [
+          "environment",
+          "shared static credentials",
+          "static profile credentials",
+          "explicit existing STS role"
+        ],
+        "endpoint_scope": "Configured endpoint overrides are ignored; only commercial AWS HTTPS endpoints are permitted.",
+        "direct_api_cost_scope": "Only these documented-free IAM and STS API requests are permitted. Existing AWS resources, separately configured logging and other account activity can still generate charges. EC2, Backup and KMS collection is blocked because zero-cost requests were not established; free-tier credits and request allowances are not used as a guarantee."
+      }
+    },
+    "session": {
+      "authenticated": false,
+      "setup_required": true
+    },
+    "normal_workspace_counts_before": {
+      "users": 0,
+      "inventories": 0,
+      "recovery_contracts": 0,
+      "analyses": 0,
+      "jobs": 0,
+      "evidence_reviews": 0,
+      "evidence_sources": 0,
+      "evidence_submissions": 0,
+      "evidence_monitors": 0,
+      "evidence_monitor_runs": 0
+    },
+    "normal_workspace_counts_after": {
+      "users": 0,
+      "inventories": 0,
+      "recovery_contracts": 0,
+      "analyses": 0,
+      "jobs": 0,
+      "evidence_reviews": 0,
+      "evidence_sources": 0,
+      "evidence_submissions": 0,
+      "evidence_monitors": 0,
+      "evidence_monitor_runs": 0
+    },
+    "dashboard_assets_match_http": true,
+    "frontend_unchanged_since_monitoring": true,
+    "application_source_sha256": {
+      "backend/app/main.py": "3f1c3f58c075085685935ad565abb806e9209ecad0627378bb7e3bc9650bb2e3",
+      "backend/app/database.py": "9f6f2844f5a9a7cf97bb9b269e37e4757cefcd30ad7ed855de1fda4d3117cf4d",
+      "backend/app/evidence_monitoring.py": "042ad71b99221f8d11ca10a0267a3171be2ae5e9c738248ede2ca539b86c5252",
+      "backend/app/job_admission.py": "2937dcd34d0797fec97a275d3239f5fff87421edb7f8b55fbcadd9e9050515b7"
+    },
+    "aws_calls": 0,
+    "paid_services_used": false,
+    "browser_check_performed": false
+  },
+  "workflow_completed_gates": 12,
+  "workflow_total_gates": 18,
+  "source_sha256": {
+    "backend/app/job_admission.py": "2937dcd34d0797fec97a275d3239f5fff87421edb7f8b55fbcadd9e9050515b7",
+    "backend/app/main.py": "3f1c3f58c075085685935ad565abb806e9209ecad0627378bb7e3bc9650bb2e3",
+    "backend/app/database.py": "9f6f2844f5a9a7cf97bb9b269e37e4757cefcd30ad7ed855de1fda4d3117cf4d",
+    "backend/app/evidence_monitoring.py": "042ad71b99221f8d11ca10a0267a3171be2ae5e9c738248ede2ca539b86c5252",
+    "backend/app/worker.py": "50712a01bed194b36b8d27cc8e7f7d0cc91f8a0c158b65a2149fe056a0500b70",
+    "backend/tests/test_postgres_job_admission.py": "58db14d0b9e0063e94829c128a9c6418f37bd94d98fd58df977b86f5bb9851b5",
+    "README.md": "557d8ec8f381a26b115400d09bd787bd1f2530a0c7c88b8b95b81f8a45c4d978",
+    "workflow.md": "1271020106c5ad796cb6b287503ac46756231674a1404bc4809e01b62020e801",
+    "docs/evidence-monitoring.md": "a219be4ea9b3f18466797d2ea98cab88f8e862c9ab8f0ae4a949bde2c9a02b7f",
+    "docs/postgres-job-admission.md": "1c41f6d0de9c6e961dc98ce5c61dc110b25d7795405748ab189eb0e74d8aee9c",
+    "docs/implementation-status.md": "1456eac1974a6cc52512c2e06c262a93690d53d5c7feaa4a16e71c8e48797f37",
+    "docs/verification.md": "6f66095c38544169e8282dc88c203e7f92e4adbdd8f440621331d309b9f3ca60"
+  },
+  "unchanged_model_reference_reviewer_frontend_sha256": {
+    "backend/app/engine/__init__.py": "d3fdfa4c76df07ace48945a8961cfa1ce10125768dc6d9253f80267f44fa6e6d",
+    "backend/app/engine/analysis.py": "57863ed6b3d13d08b94fc482699d8a4582db771d0545d0bb0baac15b47204912",
+    "backend/app/engine/certificates.py": "ce9c0d1d0685d56543f8deec434afc2323e8a86e12c93cdabe24aa5733b11092",
+    "backend/app/engine/common_recovery.py": "4feb70bfe06aa5f5fd8b5a587d4c75b3798102fbb6ec4825850928a453426a26",
+    "backend/app/engine/containment.py": "a6aaf94f2a7257f59fb318519ab99f80fffcc51c57b5ab5761986fd14417b873",
+    "backend/app/engine/hardening.py": "9ce041980d19140756520c6f0eced6d008a705aeddaea7b9c6af3c2284cc34f3",
+    "backend/app/engine/inventory.py": "cd1da37a613861811939881917d1697b6ebd5ff79b0dbaaeaf1b48165a140b50",
+    "backend/app/engine/policy.py": "31763dbc622dc4b935009081e1d54d87b7337005bbf8cef26efbca4144d85758",
+    "backend/app/engine/timed.py": "1c91819d5aa0be46fa01b70cd78a0c8990db392fda840ee49da6d8dd780cfea7",
+    "backend/app/evidence_reviews.py": "ee03e85026c06bb9044127c0cc892a37a5f4e68380d710f3875bf5682a1606e0",
+    "backend/validation/__init__.py": "7a5e3fb7d1db5ebb1756edc5ac5aa34585b6eb5d8ce49a139f4e5dc9f798adbf",
+    "backend/validation/authority_recovery.py": "f36bdca5116e5ee9e5e338d9ed9bca4d180e863d7fabf0d38730f40360cde171",
+    "backend/validation/certificates.py": "2bed5b796095e5cbbbb68a5300b1808b98fee7476d85ee85b48d5c3d050eb119",
+    "backend/validation/hardening.py": "4826197122b118f1fbb8b592c6b797cd8fd62fe307d827cea85ddb397c80b760",
+    "backend/validation/joint_recovery.py": "821dc2a1244b203f70a6ab35859e748be283f559cef6314ccf640eeb65d82e94",
+    "backend/validation/performance.py": "756ad7e29c9e5ded92448aec1dfd72f7d71dcd1f28609c488353bb3adcc742e5",
+    "backend/validation/recovery.py": "80a31b5752c88664d097f5b18981552de682bac198f811e432bd5ffd64f0a42f",
+    "backend/validation/recovery_closure.py": "71d136659a88065519c4e3cdee9b633af352bb81c4103d8d7e058d1c386c11e5",
+    "backend/validation/reference.py": "1465ce2d2b4b5134ee7b5d46d866d49227f1253000ee213b6a63140e486e19b7",
+    "backend/validation/reporting.py": "38840dd3e42845db32c89c25de8c97711cf048cd43a0ce23c7d43efc5034fb1e",
+    "backend/validation/shared_key_recovery.py": "87ebb6e8df73714e0fce243fd058fec24cb63b933a076bd23d69f6b6d1a18aaf",
+    "backend/validation/timing.py": "3fc6de0ae8b429d058d844dc34fc828328cd630598096f11d891d69f6918c473",
+    "frontend/dist/assets/index-CpZI-4Kq.css": "61bb911288109d8ae95e7c6568ff2eb4c446767e2c9b52afc2f3a394bc82caea",
+    "frontend/dist/assets/index-CvyTm6mw.js": "0b4b9dcfc711db081e60e154fe6ebecebfcf6694301e50617f3957ddc01f745c",
+    "frontend/dist/index.html": "8397a5b7d8531f92e4255dfe98eea7c241077087e30a92268013615a0f00f1c6",
+    "frontend/src/App.tsx": "d2044cfa5e7d02ae7531eef1bece62c6ba467c84f3c5e22128109d992df4cc52",
+    "frontend/src/Assessments.tsx": "8eafb4093dec9eb8b54730e2a60ba31cc00817c0ebb75a51603bcbfbf41f1b7c",
+    "frontend/src/Auth.tsx": "4c344ba0f011be6383f5ede3aca88df1baf0d3c51a58edada1e243473068f085",
+    "frontend/src/Contracts.tsx": "19319df4767cd67d85cdc51b92177c765e7819ca2a7f16fd501033486055f557",
+    "frontend/src/EvidenceMonitoring.tsx": "74a41dcffa7895eb5be5c8c628decfb7a353c006e228373ce1b9cb8c4b4f59d6",
+    "frontend/src/EvidenceReviews.tsx": "73b2b8765853e3da1f4aea70e2eaf41cb7f63e39cd3de72e33e8ebe02cc5dcaf",
+    "frontend/src/Inventory.tsx": "81693b18224b55b598893a684d760813ef378d077a435786f369c4c61c07c37b",
+    "frontend/src/api.ts": "50855d46c4a072bd2f02ce407e5a009ea0084a20b05959052fdf63c5e11a00d7",
+    "frontend/src/components.tsx": "41cfea9efb12fb0484b315c8c97c059eedfbdb5e64ce0cbce123c3376ac7d620",
+    "frontend/src/main.tsx": "e81aec37c1befe991a35934ed8b90b73e7262a01e4dffae60e1ce87967ff09b4",
+    "frontend/src/styles.css": "a0b53f9d5a435627bdea1167c3e44dc1e095a14f069004ea321c69f7479249b7",
+    "frontend/src/types.ts": "ba6a0cd95ab98c95fdc63e7157310c8acac09bdffe59df4e85cc2115c51a4060",
+    "frontend/tests/certificate.test.mjs": "8932c6e6876a5a66e24021f768ebfe843e832665bf266618c8d3c2f03cdea0fd",
+    "frontend/tests/collection.test.mjs": "ab053170cd2864860a984097da62cfc1bd029517bd1b0b1355f15d3dcb22a8a1",
+    "frontend/tests/evidence-monitoring.test.mjs": "a6001057767aca406d088fd1b4e3b4aac3933c6585e4f0bdebaeb91835ee0fd5",
+    "frontend/tests/evidence-reviews.test.mjs": "10c4b41b49e2d7623cd6a47c53fb8051af04fd7d1fc1f78a97b0c70ae5fb2283",
+    "frontend/tests/recovery-safety.test.mjs": "2b5b9ff967291f3e6fca2ebe5e5335863e096423ca290c184f3b27b51d53e5a6"
+  },
+  "changed_baseline_sources": [
+    "README.md",
+    "backend/app/database.py",
+    "backend/app/evidence_monitoring.py",
+    "backend/app/main.py",
+    "docs/evidence-monitoring.md",
+    "docs/implementation-status.md",
+    "docs/verification.md",
+    "workflow.md"
+  ],
+  "evidence_sha256": {
+    "artifacts/validation/postgres-job-admission-20261020/regression.log": "eb4243f6e17bac325f4e7ec12191e31ab6f8bcf24a3e566192087ac85955de80",
+    "artifacts/validation/postgres-job-admission-20261020/postgres-tests.log": "42a8acfda15877f6a82b4cb059f00636b33eccb4d60f2314d444342549f4f5ea",
+    "artifacts/validation/postgres-job-admission-20261020/postgres-tests.xml": "dad9d0ebe3156448ba0ade3314b5c47acfaa20a9f6fc78d94a262f0d60303fc1",
+    "artifacts/validation/postgres-job-admission-20261020/negative-no-lock.log": "0ae06870bb7a9383478ceee017db1f4a017db91569c4022ab0a25331aeb88535",
+    "artifacts/validation/postgres-job-admission-20261020/negative-no-isolation.log": "1cd76e0ad70d13066acdf14d916363ab33b01b5fb5dafd2fac743cecfb3fbbac",
+    "artifacts/validation/postgres-job-admission-20261020/csx_negative_no_pg_admission.py": "a2bfd79ba5410ce4b780c9c9e05bd61306b1b89ae318dc6c40d99dffaab114ec",
+    "artifacts/validation/postgres-job-admission-20261020/csx_negative_no_pg_isolation_override.py": "7ad4313e386ff7f821c01e1ede86dc7c96bd210ae37d22593e6307f7ad93c6fd"
+  },
+  "limits": [
+    "Local PostgreSQL 16.15 correctness checks; no hosted/container deployment or team-access qualification",
+    "No throughput, sustained-load, soak, or direct overlapping worker heartbeat/completion contention test",
+    "Table reservation delays job writes while scheduling; limits apply to cooperating application producers",
+    "No AWS calls, paid services, actual cloud inventory, provider conformance, restore evidence or new novelty proof",
+    "Frontend source/assets unchanged; no repeated frontend build or browser visual check"
+  ],
+  "record_sha256": "4000ddde782ed09191b0e0d8c3999e3eec38644acdae470f0f96f83ccb0a2584"
+}

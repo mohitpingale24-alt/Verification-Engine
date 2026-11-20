@@ -1,0 +1,338 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "configuration": {
+        "shared": false,
+        "child_held": false,
+        "delayed": false
+      },
+      "source_sha256": "9ac32feb42a9fae2abdfe1a385f977b66d153df696d5990952e53fa02b0808cd",
+      "spec": {
+        "keys": [
+          "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+          "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555556"
+        ],
+        "roles": [
+          "arn:aws:iam::123456789012:role/ModelAttacker",
+          "arn:aws:iam::123456789012:role/ModelAttackerRetained"
+        ],
+        "responder": "arn:aws:iam::123456789012:role/ModelRecovery",
+        "workload": "arn:aws:ec2:us-east-1:123456789012:volume/vol-00000000000000001",
+        "backups": [
+          "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+          "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000002"
+        ],
+        "slots": [
+          0,
+          1
+        ],
+        "held": 1,
+        "acquire": true,
+        "attack_budget": 1,
+        "response_budget": 8,
+        "horizon": 4,
+        "deadline": 12,
+        "delay": 0,
+        "lag": 0,
+        "restores": [
+          "COMPLETED"
+        ],
+        "validations": [
+          "passed"
+        ]
+      }
+    },
+    {
+      "configuration": {
+        "shared": false,
+        "child_held": false,
+        "delayed": true
+      },
+      "source_sha256": "63354b6a26348556bbd847526d590cb061283cbd23d0f90f0c6d6a5a54acf24b",
+      "spec": {
+        "keys": [
+          "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+          "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555556"
+        ],
+        "roles": [
+          "arn:aws:iam::123456789012:role/ModelAttacker",
+          "arn:aws:iam::123456789012:role/ModelAttackerRetained"
+        ],
+        "responder": "arn:aws:iam::123456789012:role/ModelRecovery",
+        "workload": "arn:aws:ec2:us-east-1:123456789012:volume/vol-00000000000000001",
+        "backups": [
+          "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+          "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000002"
+        ],
+        "slots": [
+          0,
+          1
+        ],
+        "held": 1,
+        "acquire": true,
+        "attack_budget": 1,
+        "response_budget": 8,
+        "horizon": 4,
+        "deadline": 12,
+        "delay": 1,
+        "lag": 1,
+        "restores": [
+          "COMPLETED"
+        ],
+        "validations": [
+          "passed"
+        ]
+      }
+    },
+    {
+      "configuration": {
+        "shared": false,
+        "child_held": true,
+        "delayed": false
+      },
+      "source_sha256": "87c40c6e81b095b9256b0f35d470013d60f8964a225f8781ca8ba0839ac44199",
+      "spec": {
+        "keys": [
+          "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+          "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555556"
+        ],
+        "roles": [
+          "arn:aws:iam::123456789012:role/ModelAttacker",
+          "arn:aws:iam::123456789012:role/ModelAttackerRetained"
+        ],
+        "responder": "arn:aws:iam::123456789012:role/ModelRecovery",
+        "workload": "arn:aws:ec2:us-east-1:123456789012:volume/vol-00000000000000001",
+        "backups": [
+          "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+          "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000002"
+        ],
+        "slots": [
+          0,
+          1
+        ],
+        "held": 3,
+        "acquire": true,
+        "attack_budget": 1,
+        "response_budget": 8,
+        "horizon": 4,
+        "deadline": 12,
+        "delay": 0,
+        "lag": 0,
+        "restores": [
+          "COMPLETED"
+        ],
+        "validations": [
+          "passed"
+        ]
+      }
+    },
+    {
+      "configuration": {
+        "shared": false,
+        "child_held": true,
+        "delayed": true
+      },
+      "source_sha256": "c3c88bf106792e479a38c8555ef689c7021ca82c9193d4dcb8ec485d086fc2d0",
+      "spec": {
+        "keys": [
+          "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+          "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555556"
+        ],
+        "roles": [
+          "arn:aws:iam::123456789012:role/ModelAttacker",
+          "arn:aws:iam::123456789012:role/ModelAttackerRetained"
+        ],
+        "responder": "arn:aws:iam::123456789012:role/ModelRecovery",
+        "workload": "arn:aws:ec2:us-east-1:123456789012:volume/vol-00000000000000001",
+        "backups": [
+          "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+          "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000002"
+        ],
+        "slots": [
+          0,
+          1
+        ],
+        "held": 3,
+        "acquire": true,
+        "attack_budget": 1,
+        "response_budget": 8,
+        "horizon": 4,
+        "deadline": 12,
+        "delay": 1,
+        "lag": 1,
+        "restores": [
+          "COMPLETED"
+        ],
+        "validations": [
+          "passed"
+        ]
+      }
+    },
+    {
+      "configuration": {
+        "shared": true,
+        "child_held": false,
+        "delayed": false
+      },
+      "source_sha256": "3de18005bef870beefe87f368eaee82becb23886b369ece25c402cb23c18b881",
+      "spec": {
+        "keys": [
+          "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555"
+        ],
+        "roles": [
+          "arn:aws:iam::123456789012:role/ModelAttacker",
+          "arn:aws:iam::123456789012:role/ModelAttackerRetained"
+        ],
+        "responder": "arn:aws:iam::123456789012:role/ModelRecovery",
+        "workload": "arn:aws:ec2:us-east-1:123456789012:volume/vol-00000000000000001",
+        "backups": [
+          "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+          "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000002"
+        ],
+        "slots": [
+          0,
+          0
+        ],
+        "held": 1,
+        "acquire": true,
+        "attack_budget": 1,
+        "response_budget": 8,
+        "horizon": 4,
+        "deadline": 12,
+        "delay": 0,
+        "lag": 0,
+        "restores": [
+          "COMPLETED"
+        ],
+        "validations": [
+          "passed"
+        ]
+      }
+    },
+    {
+      "configuration": {
+        "shared": true,
+        "child_held": false,
+        "delayed": true
+      },
+      "source_sha256": "e6eeaa39f6d9a7a514e5475c5e9b78c5abd2072bfc8fbb812c949bb53bc6e898",
+      "spec": {
+        "keys": [
+          "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555"
+        ],
+        "roles": [
+          "arn:aws:iam::123456789012:role/ModelAttacker",
+          "arn:aws:iam::123456789012:role/ModelAttackerRetained"
+        ],
+        "responder": "arn:aws:iam::123456789012:role/ModelRecovery",
+        "workload": "arn:aws:ec2:us-east-1:123456789012:volume/vol-00000000000000001",
+        "backups": [
+          "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+          "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000002"
+        ],
+        "slots": [
+          0,
+          0
+        ],
+        "held": 1,
+        "acquire": true,
+        "attack_budget": 1,
+        "response_budget": 8,
+        "horizon": 4,
+        "deadline": 12,
+        "delay": 1,
+        "lag": 1,
+        "restores": [
+          "COMPLETED"
+        ],
+        "validations": [
+          "passed"
+        ]
+      }
+    },
+    {
+      "configuration": {
+        "shared": true,
+        "child_held": true,
+        "delayed": false
+      },
+      "source_sha256": "aee55e7081a35df9e7f7bf96d1e17bb5b895bd51638bbea609bde1f1c880e4f6",
+      "spec": {
+        "keys": [
+          "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555"
+        ],
+        "roles": [
+          "arn:aws:iam::123456789012:role/ModelAttacker",
+          "arn:aws:iam::123456789012:role/ModelAttackerRetained"
+        ],
+        "responder": "arn:aws:iam::123456789012:role/ModelRecovery",
+        "workload": "arn:aws:ec2:us-east-1:123456789012:volume/vol-00000000000000001",
+        "backups": [
+          "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+          "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000002"
+        ],
+        "slots": [
+          0,
+          0
+        ],
+        "held": 3,
+        "acquire": true,
+        "attack_budget": 1,
+        "response_budget": 8,
+        "horizon": 4,
+        "deadline": 12,
+        "delay": 0,
+        "lag": 0,
+        "restores": [
+          "COMPLETED"
+        ],
+        "validations": [
+          "passed"
+        ]
+      }
+    },
+    {
+      "configuration": {
+        "shared": true,
+        "child_held": true,
+        "delayed": true
+      },
+      "source_sha256": "fc13162dd8ef4e5ace9c90dd0065e9998b0c9aba40a15909a66a97581a6ef469",
+      "spec": {
+        "keys": [
+          "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555"
+        ],
+        "roles": [
+          "arn:aws:iam::123456789012:role/ModelAttacker",
+          "arn:aws:iam::123456789012:role/ModelAttackerRetained"
+        ],
+        "responder": "arn:aws:iam::123456789012:role/ModelRecovery",
+        "workload": "arn:aws:ec2:us-east-1:123456789012:volume/vol-00000000000000001",
+        "backups": [
+          "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000001",
+          "recovery-point::arn:aws:ec2:us-east-1:123456789012:snapshot/snap-00000000000000002"
+        ],
+        "slots": [
+          0,
+          0
+        ],
+        "held": 3,
+        "acquire": true,
+        "attack_budget": 1,
+        "response_budget": 8,
+        "horizon": 4,
+        "deadline": 12,
+        "delay": 1,
+        "lag": 1,
+        "restores": [
+          "COMPLETED"
+        ],
+        "validations": [
+          "passed"
+        ]
+      }
+    }
+  ],
+  "case_sha256": "cbd7b82e00a73228181f1995db583e344296e8d77ef25ec318fe8ddbc08dadc8"
+}

@@ -1,0 +1,40 @@
+{
+  "analysis_id": "b088a143-6bb2-4fca-b671-d70dc5afe585",
+  "backup_count": 2,
+  "backup_key_slots": [
+    0,
+    1
+  ],
+  "bundle_schema_version": 1,
+  "certificate_authenticity_verified": false,
+  "certificate_sha256": "ff27bc1d33368a4c95e7a5c7c04c19b68f702867121b84cf7e6087b55d016a82",
+  "complete": true,
+  "duration_seconds": 0.00247,
+  "examined_states": 16,
+  "expected_inputs_independently_supplied": false,
+  "input_anchor": "bundled_facts",
+  "input_authenticity_verified": false,
+  "inputs_sha256": {
+    "bounds": "1045fd5c42a803bcfa4218a0a71718be432c8022a8a59f3ee98a5a6a5d9c10eb",
+    "contract": "566ba4d66ebfe958c155f948ef5aac26896f343c912791a800148f70ff93bdbd",
+    "snapshot": "b1114d8261a5d5014535eab713e68f1cb3c8c79189d29f6f58b5ad9936be9912"
+  },
+  "live_cloud_verified": false,
+  "model_overall_restore_deadline_verified": true,
+  "model_policy_verified": true,
+  "model_recovery_strategy_verified": true,
+  "objective": "strategy_specific",
+  "physical_key_count": 2,
+  "provider_conformance_verified": false,
+  "reference_fragment": "distinct_physical_keys",
+  "reference_version": "1.0.0",
+  "scope": "Replay of a supplied selected finite-model policy, including every opposing branch",
+  "status": "verified",
+  "supported": true,
+  "validated_terminals": 3,
+  "validation_observation_semantics": "completion_only",
+  "verified": true,
+  "verified_edges": 9,
+  "verifier_version": "1.4.0",
+  "visited_nodes": 8
+}

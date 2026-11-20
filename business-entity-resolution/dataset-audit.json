@@ -1,0 +1,342 @@
+{
+  "root": "/Users/mohit/Downloads/student_resource",
+  "created": "2026-10-18",
+  "sources": {
+    "train_source1": {
+      "rows": 2206821,
+      "bytes": 210069713,
+      "columns": [
+        "entity_id",
+        "business_name",
+        "business_address",
+        "country"
+      ],
+      "countries": {
+        "US": 1323633,
+        "India": 883188
+      },
+      "missing": {},
+      "duplicate_ids": 0,
+      "bad_prefixes": 0,
+      "first_example_by_country": {
+        "US": {
+          "entity_id": "S1-925783039",
+          "business_name": "Orelee's Barbershop",
+          "business_address": "1795 Westchester Drive, High Point, NC",
+          "country": "US"
+        },
+        "India": {
+          "entity_id": "S1-755362802",
+          "business_name": "Prabhav Business Center",
+          "business_address": "797, Lake Town Block A, Kolkata, Howrah, West Bengal",
+          "country": "India"
+        }
+      },
+      "sha256": "591af0e1dfeb65cab71ea6ee8cb69df00f92d6ba6fa79e05746c938775d14973",
+      "mtime_ns": 1789735670000000000
+    },
+    "train_source2": {
+      "rows": 5034616,
+      "bytes": 489301488,
+      "columns": [
+        "entity_id",
+        "business_name",
+        "business_address",
+        "country"
+      ],
+      "countries": {
+        "India": 2017799,
+        "US": 3016817
+      },
+      "missing": {
+        "business_address": 168967
+      },
+      "duplicate_ids": 0,
+      "bad_prefixes": 0,
+      "first_example_by_country": {
+        "India": {
+          "entity_id": "S2-166376419",
+          "business_name": "राम मार्केटिंग प्राइवेट लिमिटेड",
+          "business_address": "KH NO. -570/13, NEW DELHI, WEST DELHI, Delhi",
+          "country": "India"
+        },
+        "US": {
+          "entity_id": "S2-764573417",
+          "business_name": "-- Holloway Peak Inc Seafood",
+          "business_address": "105 ELM ST, MORGANTON, NC",
+          "country": "US"
+        }
+      },
+      "sha256": "6336c1a055eec79cf8a6d99fdc8d32a2e4d9dc2662e00963cb35d66b89ed09ed",
+      "mtime_ns": 1789735670000000000
+    },
+    "train_source3": {
+      "rows": 5285603,
+      "bytes": 503705637,
+      "columns": [
+        "entity_id",
+        "business_name",
+        "business_address",
+        "country"
+      ],
+      "countries": {
+        "US": 3170056,
+        "India": 2115547
+      },
+      "missing": {
+        "business_address": 175916
+      },
+      "duplicate_ids": 0,
+      "bad_prefixes": 0,
+      "first_example_by_country": {
+        "US": {
+          "entity_id": "S3-202863386",
+          "business_name": "wilfordhancock.com",
+          "business_address": "Mack Rd, Haltom City, Texas",
+          "country": "US"
+        },
+        "India": {
+          "entity_id": "S3-859268022",
+          "business_name": "International South Consultants Private Ltd",
+          "business_address": "",
+          "country": "India"
+        }
+      },
+      "sha256": "67da22f5151898ff3006febd836c1a159e97ae95efa7257a5aff4fda685e58e9",
+      "mtime_ns": 1789735670000000000
+    },
+    "test_source1": {
+      "rows": 1732544,
+      "bytes": 175022086,
+      "columns": [
+        "entity_id",
+        "business_name",
+        "business_address",
+        "country"
+      ],
+      "countries": {
+        "US": 663106,
+        "France": 259452,
+        "India": 809986
+      },
+      "missing": {},
+      "duplicate_ids": 0,
+      "bad_prefixes": 0,
+      "first_example_by_country": {
+        "US": {
+          "entity_id": "S1-714132312",
+          "business_name": "Zephay Labs Inc",
+          "business_address": "2621 Cotten Road, Tyler, TX",
+          "country": "US"
+        },
+        "France": {
+          "entity_id": "S1-156285671",
+          "business_name": "<< Team Ecole",
+          "business_address": "175 Boulevard du Président Franklin Roosevelt, Bordeaux, Nouvelle-Aquitaine",
+          "country": "France"
+        },
+        "India": {
+          "entity_id": "S1-689823050",
+          "business_name": "Red Perfect Trading",
+          "business_address": "Mirzapur, Ews 12, Uttar Pradesh, Mirzapursadar, Awas Vikas Colony",
+          "country": "India"
+        }
+      },
+      "sha256": "3d4a32c54c2ca9c53fd7c2be105bf26f708f94c4d2f88eb370972a195665c2f5",
+      "mtime_ns": 1789735670000000000
+    },
+    "test_source2": {
+      "rows": 4887273,
+      "bytes": 509456422,
+      "columns": [
+        "entity_id",
+        "business_name",
+        "business_address",
+        "country"
+      ],
+      "countries": {
+        "India": 2312565,
+        "France": 703378,
+        "US": 1871330
+      },
+      "missing": {
+        "business_address": 129408
+      },
+      "duplicate_ids": 0,
+      "bad_prefixes": 0,
+      "first_example_by_country": {
+        "India": {
+          "entity_id": "S2-192345572",
+          "business_name": "Brahma Infosoft",
+          "business_address": "COIMATORE COLONY, HUNSUR TQMYSORE DIST., Karnataka",
+          "country": "India"
+        },
+        "France": {
+          "entity_id": "S2-566025912",
+          "business_name": "Marina Ecole France Sarl",
+          "business_address": "63 R. DE DIEPPE, LILLE, Hauts-de-France",
+          "country": "France"
+        },
+        "US": {
+          "entity_id": "S2-89663826",
+          "business_name": "Apex Summit",
+          "business_address": "67 KENTUCKY ST, SALYERSVILLE, KY",
+          "country": "US"
+        }
+      },
+      "sha256": "79d906c7497af2ace70aa277f6e334a652094909de99bd6c57b53420b6a7b2dd",
+      "mtime_ns": 1789735670000000000
+    },
+    "test_source3": {
+      "rows": 5082316,
+      "bytes": 506002772,
+      "columns": [
+        "entity_id",
+        "business_name",
+        "business_address",
+        "country"
+      ],
+      "countries": {
+        "India": 2405000,
+        "France": 731615,
+        "US": 1945701
+      },
+      "missing": {
+        "business_address": 136098
+      },
+      "duplicate_ids": 0,
+      "bad_prefixes": 0,
+      "first_example_by_country": {
+        "India": {
+          "entity_id": "S3-462677478",
+          "business_name": "मॉडर्न फाइनेंस",
+          "business_address": "No 10 Enkay Square, 448A, Udyog Vihar Phase V, Gurugram, Gurgaon, HR",
+          "country": "India"
+        },
+        "France": {
+          "entity_id": "S3-198586129",
+          "business_name": "Fractales Amis Groupe S.A.S",
+          "business_address": "23 Rue Icmre, La Teste-de-buch, Gironde",
+          "country": "France"
+        },
+        "US": {
+          "entity_id": "S3-150632472",
+          "business_name": "Pace Mfa PC",
+          "business_address": "2132 Thomas Run Road, Bel Air, Maryland",
+          "country": "US"
+        }
+      },
+      "sha256": "850942b11d2a4343486ed0834e28bce9f3b385f3fd497fd60ccf4ea3b8bda035",
+      "mtime_ns": 1789735671000000000
+    }
+  },
+  "ground_truth": {
+    "rows": 2206821,
+    "columns": [
+      "source1_entity_id",
+      "matched_entity_ids"
+    ],
+    "singleton_rows": 123247,
+    "singleton_fraction": 0.05584820880352326,
+    "positive_pairs": 7638365,
+    "matches_per_anchor_histogram": {
+      "0": 123247,
+      "1": 119157,
+      "2": 375212,
+      "3": 530841,
+      "4": 484115,
+      "5": 321957,
+      "6": 164868,
+      "7": 63968,
+      "8": 18680,
+      "9": 4205,
+      "10": 534,
+      "11": 37
+    },
+    "target_prefix_counts": {
+      "S2-": 3693619,
+      "S3-": 3944746
+    },
+    "duplicate_anchor_ids": 0,
+    "duplicate_targets_within_rows": 0,
+    "bad_target_prefixes": 0,
+    "sha256": "70bc1d8a16c667e0155c2105d0ab2ebe41d7e7a85d8a529e3ca81c6c3a5af037",
+    "bytes": 127015583,
+    "mtime_ns": 1789735670000000000
+  },
+  "elapsed_seconds": 39.71,
+  "problem_statement": {
+    "path": "/Users/mohit/Downloads/Problem Statement.pdf",
+    "bytes": 173220,
+    "sha256": "084168f9af69d3f8e7f1bf9d86f917bd2c736bc30278469cfb1916a217350dc4"
+  },
+  "referential_audit": {
+    "errors": {
+      "unknown_anchor_ids": 0,
+      "unknown_target_ids": 0,
+      "cross_country_positive_pairs": 0
+    },
+    "by_country": {
+      "US": {
+        "anchors": 1323633,
+        "singletons": 73896,
+        "positive_pairs": 4578522
+      },
+      "India": {
+        "anchors": 883188,
+        "singletons": 49351,
+        "positive_pairs": 3059843
+      }
+    },
+    "positive_pairs_with_blank_target_address": 337018,
+    "anchors_without_ground_truth": 0,
+    "target_source_usage": {
+      "S2": {
+        "unmatched_records": 1340997,
+        "matched_records": 3693619,
+        "targets_linked_more_than_once": 0,
+        "max_anchor_links": 1
+      },
+      "S3": {
+        "unmatched_records": 1340857,
+        "matched_records": 3944746,
+        "targets_linked_more_than_once": 0,
+        "max_anchor_links": 1
+      }
+    },
+    "elapsed_seconds": 22.97,
+    "canonical_source_id_failures": {
+      "S1": 0,
+      "S2": 0,
+      "S3": 0
+    },
+    "canonical_label_id_failures": {
+      "noncanonical_anchor_ids": 0,
+      "noncanonical_target_lists": 0
+    }
+  },
+  "scope": {
+    "method": "Full-file scans; exact string sets for source ID uniqueness; sorted numeric indexes for training label membership, with all source and label IDs verified to have canonical positive-decimal suffixes and correct prefixes.",
+    "measured": [
+      "row counts",
+      "headers",
+      "blank fields",
+      "country distributions",
+      "ID uniqueness and source prefixes",
+      "label cardinalities",
+      "training foreign-key coverage",
+      "positive-pair country consistency",
+      "target reuse across labeled anchors",
+      "positive matches with blank target address"
+    ],
+    "not_measured": [
+      "semantic label correctness",
+      "train-test semantic duplicates",
+      "noise prevalence",
+      "candidate recall",
+      "model performance",
+      "France accuracy",
+      "runtime capacity"
+    ]
+  }
+}

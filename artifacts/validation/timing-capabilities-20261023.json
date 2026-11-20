@@ -1,0 +1,19 @@
+{
+  "milestone": "Section 13 schema-derived numeric timing limits",
+  "date": "2026-10-23",
+  "backend_focused_tests_passed": 2,
+  "frontend_tests_passed": 33,
+  "production_build": "passed",
+  "browser_visual_qa": false,
+  "live_service_restarted": false,
+  "aws_requests": false,
+  "workflow_gates_completed": 12,
+  "workflow_gates_total": 18,
+  "source_sha256": {
+    "backend/app/capabilities.py": "846053df8e9ca6d26d6ad8f3e2e115b3c301641528b9a942284e14f1bea31979",
+    "backend/tests/test_capabilities.py": "c40cedfff356ba36e1bd30a04dcaf6e5753419665550465bed61d92cc8eb8ef7",
+    "frontend/src/capabilities.ts": "e27d1a11da47e63f977f423bb3d06dd9c1181c0fbac9d0e20cb1f4fcb30df84a",
+    "frontend/src/Assessments.tsx": "9d3f86772f9961b4379032d88eb277a072a7c8bd0bd72c796e3f1e25c1c3f110",
+    "frontend/tests/capabilities.test.mjs": "1979450b7ca957641eeedcebaf4b506b25581c3dbaaf140236581e709a3a7669"
+  }
+}

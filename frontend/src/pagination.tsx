@@ -1,0 +1,57 @@
+import { useCallback, useEffect, useState } from 'react';
+import { api } from './api';
+import { ErrorBanner, Spinner } from './components';
+
+export type Page<T> = {items: T[]; next_cursor: string | null; has_more: boolean};
+export function pagePath(path: string, query: string, cursor: string | null) {
+  const [base, search] = path.split('?');
+  const params = new URLSearchParams(search);
+  params.set('limit', '50');
+  if (query.trim()) params.set('q', query.trim()); else params.delete('q');
+  if (cursor) params.set('cursor', cursor); else params.delete('cursor');
+  return `${base}?${params}`;
+}
+export function checkedPage<T>(page: Page<T>): Page<T> {
+  if (!page || !Array.isArray(page.items) || typeof page.has_more !== 'boolean' ||
+      !(page.next_cursor === null || (typeof page.next_cursor === 'string' && page.next_cursor.length > 0)) ||
+      page.has_more !== Boolean(page.next_cursor)) throw new Error('Incomplete pagination information. Refresh this list.');
+  return page;
+}
+export function useCollectionPage<T>(path: string, query = '') {
+  const [navigation, setNavigation] = useState<{scope: string; cursors: (string | null)[]}>({scope: '', cursors: [null]});
+  const scope = `${path}\n${query.trim()}`;
+  const cursors = navigation.scope === scope ? navigation.cursors : [null];
+  const cursor = cursors[cursors.length - 1];
+  const request = pagePath(path, query, cursor);
+  const [result, setResult] = useState<{request: string; page: Page<T>}>();
+  const [error, setError] = useState(''), [loading, setLoading] = useState(true), [revision, setRevision] = useState(0);
+  const refresh = useCallback(() => setRevision(x => x + 1), []);
+  useEffect(() => {
+    const controller = new AbortController();
+    setLoading(true); setError('');
+    const timer = window.setTimeout(() => {
+      void api<Page<T>>(request, {signal: controller.signal}).then(checkedPage).then(page => {
+        if (!controller.signal.aborted) { setResult({request, page}); setError(''); }
+      }).catch(e => {if (!controller.signal.aborted) setError(e.message);})
+        .finally(() => {if (!controller.signal.aborted) setLoading(false);});
+    }, query ? 200 : 0);
+    return () => {window.clearTimeout(timer); controller.abort();};
+  }, [request, revision, query]);
+  useEffect(() => {
+    const timer = window.setInterval(() => {if (document.visibilityState === 'visible') refresh();}, 5000);
+    return () => window.clearInterval(timer);
+  }, [refresh]);
+  const page = result?.request === request ? result.page : undefined;
+  return {items: page?.items ?? [], loading, error, refresh, pageNumber: cursors.length,
+    previous: () => setNavigation({scope, cursors: cursors.slice(0, -1)}),
+    next: () => {if (page?.next_cursor && !cursors.includes(page.next_cursor)) setNavigation({scope, cursors: [...cursors, page.next_cursor]});},
+    hasPrevious: cursors.length > 1, hasNext: !!page?.has_more};
+}
+export function PageControls({page}: {page: ReturnType<typeof useCollectionPage>}) {
+  return <div className="panel-padding"><ErrorBanner message={page.error} onRetry={page.refresh} />
+    <div className="table-toolbar"><span className="muted small" role="status">Page {page.pageNumber} · {page.items.length} records shown · {page.error ? 'Refresh required' : page.loading ? 'Loading' : page.hasNext ? 'More records available' : 'End of results'}</span>
+      <button className="button" onClick={page.previous} disabled={!page.hasPrevious || page.loading}>Previous</button>
+      <button className="button" onClick={page.next} disabled={!page.hasNext || page.loading || !!page.error}>Next</button>
+      <button className="button" onClick={page.refresh} disabled={page.loading}>{page.loading ? <Spinner text="Loading" /> : 'Refresh list'}</button>
+    </div></div>;
+}

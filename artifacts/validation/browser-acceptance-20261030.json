@@ -1,0 +1,47 @@
+{
+  "date": "2026-10-30",
+  "status": "partial_browser_access_disabled",
+  "evidence_kind": "isolated_generated_ui_acceptance",
+  "base_url": "http://127.0.0.1:18030",
+  "normal_workspace_modified": false,
+  "cloud_access_enabled": false,
+  "checks": {
+    "test_account_sign_in": "passed",
+    "cloud_disabled_presentation": "passed",
+    "import_dialog": "passed",
+    "invalid_preflight": "passed",
+    "valid_preflight": "passed",
+    "edit_invalidates_validation": "not_completed",
+    "contract_readiness": "not_completed",
+    "policy_explorer_navigation": "not_completed"
+  },
+  "invalid_input_errors": 5,
+  "valid_input_counts": {
+    "resources": 0,
+    "principals": 0,
+    "relationships": 0,
+    "gaps": 0
+  },
+  "generated_policy": {
+    "nodes": 8,
+    "branches": 9
+  },
+  "blocker": "Local browser use is disabled in Work settings",
+  "browser_visual_scope": "One import-error desktop viewport inspected; remaining interfaces and responsive/keyboard behavior unverified",
+  "screenshots": [
+    {
+      "path": "artifacts/validation/browser-20261030/import-errors.jpg",
+      "sha256": "0c66ba00fdaf6b05182afe6332e9741be34bd117a774b588c1b7bdc997938659",
+      "width": 1280,
+      "height": 720
+    }
+  ],
+  "source_sha256": {
+    "frontend/dist/index.html": "8a0f0935ce492cef2f0eaa55d8056eb36eabdfee758aa2089aa911daa9a5f321",
+    "frontend/src/InventoryImport.tsx": "bb1ae03ced913410cf94292015a390b7c180a1f05f7baf42f2803ef897fe7d53",
+    "frontend/src/ContractReadiness.tsx": "25546a511d854db603f3423809cf93c6ecb0f074272b46ae9ad388fc47a7165f",
+    "frontend/src/PolicyExplorer.tsx": "dc7f8433291ef44d43f11fd19034aae65a24e858b588b5290d017651f57cdc6e",
+    "scripts/prepare_ui_qa.py": "83303fce9117246122acc5d3fdf6b5031706d033847e2cde226a7cfec78950b8"
+  },
+  "isolated_service_stopped": true
+}

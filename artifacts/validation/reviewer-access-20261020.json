@@ -1,0 +1,124 @@
+{
+  "milestone": "Read-only reviewer access",
+  "backend_regression_passed": 3939,
+  "postgres_cases_skipped": 11,
+  "additional_role_constraint_case_passed": 1,
+  "focused_role_tests_passed": 3,
+  "frontend_existing_checks_passed": 30,
+  "production_build": "passed",
+  "migration": "0004",
+  "postgres_migration_tested": false,
+  "browser_visual_check": false,
+  "aws_calls": 0,
+  "paid_services_used": false,
+  "runtime": {
+    "checked_at": "2026-10-20T12:10:44.466247+00:00",
+    "pid": 11787,
+    "health": {
+      "status": "ok",
+      "version": "1.0.0",
+      "mode": "free_aws_metadata",
+      "cloud_access_enabled": true,
+      "cloud_cost_policy": {
+        "id": "documented_free_metadata_v1",
+        "checked_on": "2026-10-11",
+        "allowed_services": [
+          "iam",
+          "sts"
+        ],
+        "blocked_services": [
+          "ec2",
+          "backup",
+          "kms"
+        ],
+        "allowed_operations": {
+          "iam": [
+            "GetInstanceProfile",
+            "GetPolicy",
+            "GetPolicyVersion",
+            "GetRole",
+            "GetRolePolicy",
+            "ListAttachedRolePolicies",
+            "ListRolePolicies",
+            "ListRoles"
+          ],
+          "sts": [
+            "AssumeRole",
+            "GetCallerIdentity"
+          ]
+        },
+        "references": {
+          "iam": {
+            "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+            "checked_on": "2026-10-11"
+          },
+          "sts": {
+            "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+            "checked_on": "2026-10-11"
+          }
+        },
+        "supported_partitions": [
+          "aws"
+        ],
+        "credential_sources": [
+          "environment",
+          "shared static credentials",
+          "static profile credentials",
+          "explicit existing STS role"
+        ],
+        "endpoint_scope": "Configured endpoint overrides are ignored; only commercial AWS HTTPS endpoints are permitted.",
+        "direct_api_cost_scope": "Only these documented-free IAM and STS API requests are permitted. Existing AWS resources, separately configured logging and other account activity can still generate charges. EC2, Backup and KMS collection is blocked because zero-cost requests were not established; free-tier credits and request allowances are not used as a guarantee."
+      }
+    },
+    "session": {
+      "authenticated": false,
+      "setup_required": true
+    },
+    "normal_workspace_counts_before": {
+      "users": 0,
+      "inventories": 0,
+      "recovery_contracts": 0,
+      "analyses": 0,
+      "jobs": 0,
+      "evidence_reviews": 0,
+      "evidence_sources": 0,
+      "evidence_submissions": 0,
+      "evidence_monitors": 0,
+      "evidence_monitor_runs": 0
+    },
+    "normal_workspace_counts_after": {
+      "users": 0,
+      "inventories": 0,
+      "recovery_contracts": 0,
+      "analyses": 0,
+      "jobs": 0,
+      "evidence_reviews": 0,
+      "evidence_sources": 0,
+      "evidence_submissions": 0,
+      "evidence_monitors": 0,
+      "evidence_monitor_runs": 0
+    },
+    "dashboard_assets_match_http": true,
+    "application_source_sha256": {
+      "backend/app/main.py": "c8bf7633b25f7e452a81d26ba2c815f8fbd9d710cc799f71dac3adb72bf20fee",
+      "backend/app/database.py": "db5397a4387cd143b453c982fc3c00fb302cb3d7a7f9347e5cb4b24d4c2b77ed",
+      "backend/app/evidence_monitoring.py": "042ad71b99221f8d11ca10a0267a3171be2ae5e9c738248ede2ca539b86c5252",
+      "backend/app/job_admission.py": "2937dcd34d0797fec97a275d3239f5fff87421edb7f8b55fbcadd9e9050515b7"
+    },
+    "aws_calls": 0,
+    "paid_services_used": false,
+    "browser_check_performed": false
+  },
+  "source_sha256": {
+    "backend/app/auth.py": "b85313a7762899349ee1ea5cd6ea42736229532473c0ec85d63217818403d5ef",
+    "backend/app/database.py": "db5397a4387cd143b453c982fc3c00fb302cb3d7a7f9347e5cb4b24d4c2b77ed",
+    "backend/app/main.py": "c8bf7633b25f7e452a81d26ba2c815f8fbd9d710cc799f71dac3adb72bf20fee",
+    "backend/app/schemas.py": "d3b5722a8208abe4f4de92cea136bedcf70ebb888e5a3671e618ee7f35b38a47",
+    "backend/migrations/versions/0004_reviewer_role.py": "dd30ec88b13c02089f8515a98ccde407df57777dbf09ddecbc6cbee98d1065e3",
+    "backend/tests/test_reviewer_access.py": "fbd911d17405750b7f136d22320b487ab5b2d2261d6c4729b0495cb8d2ece8dd",
+    "frontend/src/App.tsx": "280f8930e369f3f20c7fdd2a00908b7483de72c7fdbc33710d3e827313a424ff",
+    "frontend/src/TeamAccess.tsx": "59a16e817f5bb631985823593b75a2b62a8f2721e7882ab571b188f7aa5f0b1d",
+    "workflow.md": "9af9347e545a5c4288eae47eb98c0e180000e3974fa682f7c21ff1486f98d7d0",
+    "docs/team-access.md": "9f4d07e7718bb997eaff4abf0c32c7ee3aa12b3aca791272e079b4d827c7f14f"
+  }
+}

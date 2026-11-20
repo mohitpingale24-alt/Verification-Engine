@@ -1,0 +1,408 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-10-17T10:31:59.889960+00:00",
+  "engine_version": "1.5.0",
+  "verifier_version": "1.2.0",
+  "milestone": "Shared physical-key selected-policy certificate replay with strict topology validation",
+  "backend_tests": {
+    "command": ".venv/bin/python -m pytest -q",
+    "passed": 3356,
+    "failed": 0,
+    "duration_seconds": 60.76,
+    "new_verifier_tests": 224,
+    "new_application_tests": 11,
+    "warnings": 1,
+    "warning": "Existing Starlette/httpx TestClient deprecation"
+  },
+  "frontend_tests": {
+    "command": "node --test tests/*.test.mjs",
+    "passed": 20,
+    "failed": 0
+  },
+  "frontend_source_and_built_assets_unchanged": true,
+  "frontend_asset_evidence_baseline": "artifacts/validation/evidence-reviews-build-20261017.json",
+  "new_frontend_build_performed": false,
+  "production_engine_files_unchanged": [
+    "backend/app/engine/__init__.py",
+    "backend/app/engine/analysis.py",
+    "backend/app/engine/certificates.py",
+    "backend/app/engine/common_recovery.py",
+    "backend/app/engine/containment.py",
+    "backend/app/engine/hardening.py",
+    "backend/app/engine/inventory.py",
+    "backend/app/engine/policy.py",
+    "backend/app/engine/timed.py"
+  ],
+  "historic_numeric_reference_files_unchanged": [
+    "backend/validation/joint_recovery.py",
+    "backend/validation/recovery_closure.py",
+    "backend/validation/reference.py",
+    "backend/validation/shared_key_recovery.py"
+  ],
+  "report_summary": {
+    "cohorts": {
+      "shared_predeclared_winners": {
+        "attempted_policies": 38,
+        "production_statuses": {
+          "winning_within_model": 38
+        },
+        "capture_statuses": {
+          "available": 38
+        },
+        "verified_policies": 38,
+        "branching_policies": 10
+      },
+      "shared_stress": {
+        "attempted_policies": 36,
+        "production_statuses": {
+          "winning_within_model": 36
+        },
+        "capture_statuses": {
+          "available": 36
+        },
+        "verified_policies": 36,
+        "branching_policies": 36
+      },
+      "distinct_or_single_baseline": {
+        "attempted_policies": 25,
+        "production_statuses": {
+          "winning_within_model": 25
+        },
+        "capture_statuses": {
+          "available": 25
+        },
+        "verified_policies": 25,
+        "branching_policies": 9
+      }
+    },
+    "attempted_positive_policies": 99,
+    "complete_production_certificates": 99,
+    "verified_positive_policies": 99,
+    "incomplete_or_unavailable_positive_captures": 0,
+    "shared_policies": 74,
+    "shared_physical_slot_maps_as_expected": 74,
+    "shared_policies_with_nonempty_deletion_observations": 2,
+    "mutation_checks": 2527,
+    "mutation_families": 28,
+    "mutations_rejected_as_expected": 2527,
+    "accepted_mutations": 0,
+    "same_state_external_topology_rebindings": 74,
+    "same_state_external_rebinding_statuses": {
+      "invalid": 72,
+      "verified": 2
+    },
+    "same_state_external_rebindings_as_expected": 74,
+    "negative_cases": 8,
+    "negative_statuses": {
+      "no_winning_strategy": 7,
+      "unknown": 1
+    },
+    "negative_statuses_as_expected": 8,
+    "negative_capture_refusals": 8,
+    "structural_or_authority_refusals": 6,
+    "structural_or_authority_refusals_as_expected": 6,
+    "all_inputs_unchanged": true,
+    "provider_and_authenticity_flags_remain_false": true
+  },
+  "rules_summary": {
+    "total_cases": 48,
+    "families": 13,
+    "rule_agreements": 48,
+    "rule_disagreements": 0,
+    "status_denominators": {
+      "evidence_matches": {
+        "expected_cases": 4,
+        "actual_cases": 4,
+        "agreements": 4
+      },
+      "reanalysis_required": {
+        "expected_cases": 35,
+        "actual_cases": 35,
+        "agreements": 35
+      },
+      "unknown": {
+        "expected_cases": 9,
+        "actual_cases": 9,
+        "agreements": 9
+      }
+    },
+    "independent_check_statuses": {
+      "verified": 43,
+      "invalid": 1,
+      "unsupported": 2,
+      "unknown": 2
+    },
+    "independent_state_limited_unknown_cases": 2,
+    "total_review_time_limited_unknown_cases": 0,
+    "all_inputs_unchanged": true,
+    "no_execution_provider_or_authenticity_claim": true
+  },
+  "report_payload_sha256": "1386c85b3ee4290d1485ff7ec4be8620f2f693fdf689185dcc57580d19b69cb0",
+  "rules_payload_sha256": "4d518ba8547d7be62fa35bce307fec42f3f299190cb086e575a2536d2180c185",
+  "all_source_hashes_current": true,
+  "independent_read_only_audit": "No blocking issue in MRO, shared physical-key slots, backup indices, strict original validation, recovery safety or completion-only events",
+  "reproduction_audit": "All 99 certificates, 2527 mutation descriptors/hashes/replays, 74 same-state external topology rebindings, eight negative inputs and six structural refusals retained and checked",
+  "integration": {
+    "actual_saved_job_and_worker_verification": true,
+    "api_and_full_export_checks": true,
+    "offline_cli_with_separately_read_saved_inputs": true,
+    "invented_physical_key_rejected": true,
+    "original_result_unchanged": true,
+    "original_expired_window_not_reset": true,
+    "out_of_fragment_18_tick_attempt_preserved_as_unsupported": true,
+    "supported_16_tick_policy": {
+      "nodes": 39,
+      "edges": 66,
+      "physical_keys": 1,
+      "backups": 2,
+      "backup_key_slots": [
+        0,
+        0
+      ]
+    },
+    "browser_check_performed": false,
+    "browser_limitation": "Prior browser access disabled in Work settings; not retried and no personal browser used"
+  },
+  "main_service": {
+    "checked_at": "2026-10-17T10:31:31.004660+00:00",
+    "pid": 38531,
+    "engine_version": "1.5.0",
+    "reviewer_version": "1.0.0",
+    "verifier_version": "1.2.0",
+    "migration_revision": "0002",
+    "health": {
+      "status": "ok",
+      "version": "1.0.0",
+      "mode": "free_aws_metadata",
+      "cloud_access_enabled": true,
+      "cloud_cost_policy": {
+        "id": "documented_free_metadata_v1",
+        "checked_on": "2026-10-11",
+        "allowed_services": [
+          "iam",
+          "sts"
+        ],
+        "blocked_services": [
+          "ec2",
+          "backup",
+          "kms"
+        ],
+        "allowed_operations": {
+          "iam": [
+            "GetInstanceProfile",
+            "GetPolicy",
+            "GetPolicyVersion",
+            "GetRole",
+            "GetRolePolicy",
+            "ListAttachedRolePolicies",
+            "ListRolePolicies",
+            "ListRoles"
+          ],
+          "sts": [
+            "AssumeRole",
+            "GetCallerIdentity"
+          ]
+        },
+        "references": {
+          "iam": {
+            "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+            "checked_on": "2026-10-11"
+          },
+          "sts": {
+            "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+            "checked_on": "2026-10-11"
+          }
+        },
+        "supported_partitions": [
+          "aws"
+        ],
+        "credential_sources": [
+          "environment",
+          "shared static credentials",
+          "static profile credentials",
+          "explicit existing STS role"
+        ],
+        "endpoint_scope": "Configured endpoint overrides are ignored; only commercial AWS HTTPS endpoints are permitted.",
+        "direct_api_cost_scope": "Only these documented-free IAM and STS API requests are permitted. Existing AWS resources, separately configured logging and other account activity can still generate charges. EC2, Backup and KMS collection is blocked because zero-cost requests were not established; free-tier credits and request allowances are not used as a guarantee."
+      }
+    },
+    "session": {
+      "authenticated": false,
+      "setup_required": true
+    },
+    "normal_workspace_counts": {
+      "analyses": 0,
+      "evidence_reviews": 0,
+      "inventories": 0,
+      "jobs": 0,
+      "recovery_contracts": 0,
+      "users": 0
+    },
+    "new_review_routes_in_live_schema": true,
+    "required_declarations_in_live_schema": true,
+    "dashboard_and_assets_match_http": true,
+    "assets": [
+      "/assets/index-aw2ynN7Z.js",
+      "/assets/index-CpZI-4Kq.css"
+    ],
+    "qa_service_stopped": true,
+    "browser_check_performed": false,
+    "browser_check_limitation": "Local browser use is disabled in Work settings",
+    "aws_calls": 0,
+    "paid_services_used": false
+  },
+  "workflow_gates": {
+    "complete": 12,
+    "total": 18
+  },
+  "artifact_sha256": {
+    "artifacts/validation/shared-key-certificates-20261017.json": "01dabb9da0b7c5538198775406283e48fca7e9310c650685b8a8aded7e9c54b0",
+    "artifacts/validation/evidence-reviews-v1.2-20261017.json": "4fe250ffddac3728c7f485624a40dce90f0d6ebb3963e74b258312642cfb4b57",
+    "artifacts/validation/shared-key-certificates-integration-20261017.json": "a4f38f51354b10f9ae56781673912416fe3da8f5cbe3fb8eee6d3cd6f78434c2",
+    "runtime/shared-key-certificates-main-20261017.json": "fa343bb8320e818adeb6044aef0ee3ee7c47a9c368e5686dc1899d000df3078e"
+  },
+  "sources": {
+    "README.md": "ff0e15cca22d73b817876e8d2e37d838126e479b0e06b0518534559bc0d9d132",
+    "backend/app/__init__.py": "27e8febb48ada44153ea2add9969a2c50a9831a74d9755fdd53c549a888b1cc2",
+    "backend/app/auth.py": "d63bf6bb2461d3b60c57940086f4636035d42c66de75c42a8ee4d8583a498afa",
+    "backend/app/aws_collector.py": "93fb4753b9b2ccf47af913bad3902698011d99690899270d1bf16893f20cbd16",
+    "backend/app/aws_cost_guard.py": "9e3cc01b1e7b99863b11c928c4241ebafe57b5078e77d91730fbd31e39fe370b",
+    "backend/app/config.py": "77e5e1fbfcb063042308edc163c7dba6c5c4d9f09f0c8a88965edfe150ba8656",
+    "backend/app/database.py": "29c72065b8a05f6bbf55314ee9a684410fafa4bfb07c231551c9647f868d59c4",
+    "backend/app/engine/__init__.py": "d3fdfa4c76df07ace48945a8961cfa1ce10125768dc6d9253f80267f44fa6e6d",
+    "backend/app/engine/analysis.py": "57863ed6b3d13d08b94fc482699d8a4582db771d0545d0bb0baac15b47204912",
+    "backend/app/engine/certificates.py": "ce9c0d1d0685d56543f8deec434afc2323e8a86e12c93cdabe24aa5733b11092",
+    "backend/app/engine/common_recovery.py": "4feb70bfe06aa5f5fd8b5a587d4c75b3798102fbb6ec4825850928a453426a26",
+    "backend/app/engine/containment.py": "a6aaf94f2a7257f59fb318519ab99f80fffcc51c57b5ab5761986fd14417b873",
+    "backend/app/engine/hardening.py": "9ce041980d19140756520c6f0eced6d008a705aeddaea7b9c6af3c2284cc34f3",
+    "backend/app/engine/inventory.py": "cd1da37a613861811939881917d1697b6ebd5ff79b0dbaaeaf1b48165a140b50",
+    "backend/app/engine/policy.py": "31763dbc622dc4b935009081e1d54d87b7337005bbf8cef26efbca4144d85758",
+    "backend/app/engine/timed.py": "1c91819d5aa0be46fa01b70cd78a0c8990db392fda840ee49da6d8dd780cfea7",
+    "backend/app/evidence_reviews.py": "ee03e85026c06bb9044127c0cc892a37a5f4e68380d710f3875bf5682a1606e0",
+    "backend/app/main.py": "bdffde62fc77328a9fbfac6c7f3a48c1af16f0c8d2f07f18f38ca5b4cf529081",
+    "backend/app/schemas.py": "0ca9712396227b78d2c5ff9c29ee3a797e5c0d35f014d883eed97e3c4b277aa2",
+    "backend/app/secrets.py": "d23e1a33f8f9d9269141e8ed7c253133daead3077e1553fd6ac0d88577da9c3b",
+    "backend/app/worker.py": "248341568b5fa9a2271b4c932eac7288d1ff072f0606f5ff41fc3608ec54ddc7",
+    "backend/migrations/env.py": "1f8cc1e0abd2056e657ed0d875ac1ba369ea5c02c58e2c3ab85afd9d08e99692",
+    "backend/migrations/versions/0001_application.py": "019060bed8ceba375fa5ac602140bd339ede57dfd4321bd54e30668e6ce10b10",
+    "backend/migrations/versions/0002_evidence_reviews.py": "0cc4323594a40ccf28b0c8c3c62feafd741a8c982bbef2a2f964c43051d4ba12",
+    "backend/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/tests/test_application.py": "15cd5266b38fe2a7e6d582aca3f5e20d2f2d883b951a9eefa5065d97788a39da",
+    "backend/tests/test_authority_recovery_edges.py": "1870e19a4d0dbb06ed62c9add51777d96e6d4710380fa9af9d62a10c856e02fb",
+    "backend/tests/test_authority_recovery_validation.py": "56a066088479fe1c241d942b827999246cd9de898fbd968a0d4b6a42a5fd82fa",
+    "backend/tests/test_aws_collector.py": "7b4adcff9cfcb4132a620819b03e8ef5160d95d59411d890239e0e823756ac38",
+    "backend/tests/test_aws_cost_guard.py": "8e64bc639b1e8fe2c9360886f0d36f2dd91a726d17a02e13a51fa22e35d8c4af",
+    "backend/tests/test_certificate_application.py": "2edbb2bf7e8e476926b47e92e4aa3a7b6675b2a9cf539915ace2ddb869afbf27",
+    "backend/tests/test_certificate_capture_edges.py": "5c1235d34eec9454091dfe0b435dfe949c46dbb8c1278fa379e83162ec1b1063",
+    "backend/tests/test_certificate_cli.py": "47f66a575f4a98bc00a8584e8d60248a41c4bd987a0a670180ae703ed4fc5d5a",
+    "backend/tests/test_certificate_delayed_application.py": "afa1edf8b28e5a1441f32dd5920aa9c154c11901a34875a5019f9d3500fb04b4",
+    "backend/tests/test_certificate_delayed_validation.py": "e76d630fc87808c1c2296729c29f3614e343a2c6fa6e31c37e91455ddbf47f4b",
+    "backend/tests/test_certificate_mutations.py": "85e92a7d868e62e5e2f371fda6adfcdffc54137e44e8b24814a0ae3372eb71ba",
+    "backend/tests/test_certificate_shared_application.py": "93f5bf74237ab3ba834649c1a1e6fbfecca86f18f2f5fbdc1d4567e821eacbcb",
+    "backend/tests/test_certificate_shared_keys.py": "a5da34a646fa9a43f81cd38d75c14dd71b8bb354703e2a912b9349861efae012",
+    "backend/tests/test_certificate_verifier.py": "8ef33a8fba06ef33943ce9991afffa8273450ccd459d29649c20f705db55aa67",
+    "backend/tests/test_collection_pagination.py": "4328b68ff0c8f2ba3c5aa54c6238872ad76b44461e3f473da2811626a2201153",
+    "backend/tests/test_common_recovery.py": "0305fc2dc3d23f30ee113616f3179076af1c9f711c427b1ce8c3b11e930147b7",
+    "backend/tests/test_engine.py": "a0791fe108e0f243efa443dd863e09f23d19d5747241abb42b1fa0d112385914",
+    "backend/tests/test_evidence_review_application.py": "167d9cc0d776428516b7fd4a39031935eeeb571368fb565d6342e71d08aa7566",
+    "backend/tests/test_evidence_review_migration.py": "e03ad3a1323dc68eab0618a415466c2b75b2a931cbc79c7e66f01067f4a76444",
+    "backend/tests/test_evidence_reviews.py": "0ac8d886a627300fe53c747164b9315428b8b181a1f2fdce17468a1fedf13963",
+    "backend/tests/test_hardening_validation.py": "2427bc14e2c4b08ab3c0236a5686c28ebaba2774141759e6c0d1cef4509099dc",
+    "backend/tests/test_inventory_indexing.py": "23f5a9644b909146fc23629b7045ac60fe8a692ed139d95f5dbaa7954cae43b4",
+    "backend/tests/test_joint_cache_validation.py": "ad52a4076c804cd21ee3809cd25dbdf18ab0f440af01af068d8e7405abd9558e",
+    "backend/tests/test_joint_recovery_edges.py": "a56bde1419f3ba7d5c64ed770525170467777ce1d2c72487eac86bdae7070b42",
+    "backend/tests/test_joint_recovery_metamorphic.py": "7750e28299c329dc64fe77a0754302fb1aa221035755003ea357a65b9c2ab317",
+    "backend/tests/test_joint_recovery_validation.py": "86924f8f91df314ccc715ed10d12ca2e729d82b7e6919fca65eccf6776eabf9b",
+    "backend/tests/test_performance_validation.py": "146af0583eda2f7dfa560dadbc8b750b33a3d106e2c412fe58ceb800b6de87ce",
+    "backend/tests/test_policy_resource_index.py": "9e24831f7fcc1f5ae2cd763a37b35744421c7fad1089161ccf437e5f140c9b43",
+    "backend/tests/test_recovery_closure_application.py": "32d929fe760c50fccd9f3e619f57513030fbb996bae2ae1d3ac01a5cdd18383d",
+    "backend/tests/test_recovery_closure_edges.py": "a0c0a764197c991c1bba93702dd3fe55de3102f542276321ab47941e676d6aab",
+    "backend/tests/test_recovery_closure_validation.py": "f81fddfc63956c3d9ff09f188ffb2767fdf5181ab3043bc918a8a6cf4ddc8d1e",
+    "backend/tests/test_recovery_performance.py": "4f3585c4e7de6abb54be215b87bcb991ecb894488364acadcab1c106bfb25fa7",
+    "backend/tests/test_recovery_timing_schema.py": "42ae2d7ba1f538981be77450ec74ae03f3ea70bcccc9dc81f12683f378b9472b",
+    "backend/tests/test_recovery_validation.py": "927997e5a49f14d9bc9b041f3e3b60305e42ac38b4814c53a878f42998792486",
+    "backend/tests/test_reference_validation.py": "63ecbaeb6c7a314214ee9441cc6e5a137880f308eb4133fab484c908238a8aaf",
+    "backend/tests/test_shared_key_recovery_validation.py": "f014c2f11d4ed4a97bd785032c6f990c9c2382bdcbdb48f439a53b2f6899319e",
+    "backend/tests/test_timed_containment.py": "1582c941a0bfb3b41393cc9a2594f5c3b3f339a28fb9f36e7f87c0cb7ccde9c3",
+    "backend/tests/test_timing_validation.py": "8cf95a7299c10665f29259fea62d16f6daa744f11d77aed5bd820db20afad5f0",
+    "backend/validation/__init__.py": "7a5e3fb7d1db5ebb1756edc5ac5aa34585b6eb5d8ce49a139f4e5dc9f798adbf",
+    "backend/validation/authority_recovery.py": "f36bdca5116e5ee9e5e338d9ed9bca4d180e863d7fabf0d38730f40360cde171",
+    "backend/validation/certificates.py": "de42401bffefb844915b16f82eb90d908c976c92efd531de9f38af4b0fa00886",
+    "backend/validation/hardening.py": "4826197122b118f1fbb8b592c6b797cd8fd62fe307d827cea85ddb397c80b760",
+    "backend/validation/joint_recovery.py": "821dc2a1244b203f70a6ab35859e748be283f559cef6314ccf640eeb65d82e94",
+    "backend/validation/performance.py": "756ad7e29c9e5ded92448aec1dfd72f7d71dcd1f28609c488353bb3adcc742e5",
+    "backend/validation/recovery.py": "80a31b5752c88664d097f5b18981552de682bac198f811e432bd5ffd64f0a42f",
+    "backend/validation/recovery_closure.py": "71d136659a88065519c4e3cdee9b633af352bb81c4103d8d7e058d1c386c11e5",
+    "backend/validation/reference.py": "1465ce2d2b4b5134ee7b5d46d866d49227f1253000ee213b6a63140e486e19b7",
+    "backend/validation/reporting.py": "38840dd3e42845db32c89c25de8c97711cf048cd43a0ce23c7d43efc5034fb1e",
+    "backend/validation/shared_key_recovery.py": "87ebb6e8df73714e0fce243fd058fec24cb63b933a076bd23d69f6b6d1a18aaf",
+    "backend/validation/timing.py": "3fc6de0ae8b429d058d844dc34fc828328cd630598096f11d891d69f6918c473",
+    "docs/account-free-validation.md": "cf65a7b79d08ffb8d9bb58356fe605b2e0c0bc73321f394916b88b3ea29cf1c3",
+    "docs/api-contract.md": "6b29d9fed13fed7b1a190112e69a86d06a9c1fbe439dfcab34948c94389b2e61",
+    "docs/architecture.md": "0031a2caec49f3a4a2b1e363e9fcb86b8e071939b8a7f690d26ee1c1d847cc25",
+    "docs/aws-connection.md": "0a8f80d5a2f6f7055174286da230061da6e63d4758c610f8610d07db03253b73",
+    "docs/delayed-validation.md": "714c338627b3f7570816b676160820fa7b86ab2de448387b0c99b2c34a68ee27",
+    "docs/evidence-reviews.md": "f3ebde49920a10b601bb8ec281d66dab1a2d9e42e756c42a7f6cd65ecf3b6e8c",
+    "docs/implementation-status.md": "9fd000acdb7cf22ccded182e7295ddd4e46781deebc8ec993d9454db627a02f6",
+    "docs/joint-composition.md": "43bc29b29542fc285d52ffa818e57a241c74528b4fccc7ed6e9cc9a1844320a1",
+    "docs/project-audit-20261013.md": "1708f60f29934214fe8dd9804cb4070d7e8463ce31efa61783f5c774f37817f0",
+    "docs/recovery-safety.md": "db9ba66608be6ef6715d5202ce6889ba212126ce12d155717baede08f05bb38a",
+    "docs/research-gap.md": "5d0dcb3892ca81e0f3e3707adb25247729cbec209485dbff8f523588545c57e2",
+    "docs/scalability.md": "f83523e83230cc016c84b1d4718059c480f73bd0a103e7dbf79b55f0a083dd9f",
+    "docs/shared-key-certificates.md": "ba33181b69d2440d0e80d144dd8098314881ace0bb138f869373d82b3523049f",
+    "docs/strategy-certificates.md": "50f948059bbd6dc723db8efb748d24330981dee955dc12c76bb3148e4276f175",
+    "docs/timed-containment.md": "7c76c23ffcaae47c82857e5b6454f2f9a0abfd11886f1ca6acf6b2e6b28d7fc6",
+    "docs/verification.md": "2c4ccc45541442428325e27ec6f509a71dd72ba759b5145a728c5856ef87c990",
+    "frontend/dist/assets/index-CpZI-4Kq.css": "61bb911288109d8ae95e7c6568ff2eb4c446767e2c9b52afc2f3a394bc82caea",
+    "frontend/dist/assets/index-aw2ynN7Z.js": "ebf5795aff7bf5d46199f0cea313a97d7c4c48fd87c852f422d7bcac1c64505a",
+    "frontend/dist/index.html": "65de050e2a18199c3561e2d8301f7e90d30b19c3baf9780eb2b8e26e68044cb1",
+    "frontend/src/App.tsx": "9f419740c14e9cf216d36597f620ec7f4e89904dd1f7808b3515db52826fe19e",
+    "frontend/src/Assessments.tsx": "47bcb73883aa203722448a2c0b2f1e3a4b3f3922996a6d7b682a298b0a7c1471",
+    "frontend/src/Auth.tsx": "4c344ba0f011be6383f5ede3aca88df1baf0d3c51a58edada1e243473068f085",
+    "frontend/src/Contracts.tsx": "19319df4767cd67d85cdc51b92177c765e7819ca2a7f16fd501033486055f557",
+    "frontend/src/EvidenceReviews.tsx": "73b2b8765853e3da1f4aea70e2eaf41cb7f63e39cd3de72e33e8ebe02cc5dcaf",
+    "frontend/src/Inventory.tsx": "81693b18224b55b598893a684d760813ef378d077a435786f369c4c61c07c37b",
+    "frontend/src/api.ts": "50855d46c4a072bd2f02ce407e5a009ea0084a20b05959052fdf63c5e11a00d7",
+    "frontend/src/components.tsx": "41cfea9efb12fb0484b315c8c97c059eedfbdb5e64ce0cbce123c3376ac7d620",
+    "frontend/src/main.tsx": "e81aec37c1befe991a35934ed8b90b73e7262a01e4dffae60e1ce87967ff09b4",
+    "frontend/src/styles.css": "a0b53f9d5a435627bdea1167c3e44dc1e095a14f069004ea321c69f7479249b7",
+    "frontend/src/types.ts": "79c8f57b8654069ac2e4f1a42effc37e76d17014e60cad10a7d16e32fdcb458a",
+    "frontend/tests/certificate.test.mjs": "8932c6e6876a5a66e24021f768ebfe843e832665bf266618c8d3c2f03cdea0fd",
+    "frontend/tests/collection.test.mjs": "ab053170cd2864860a984097da62cfc1bd029517bd1b0b1355f15d3dcb22a8a1",
+    "frontend/tests/evidence-reviews.test.mjs": "10c4b41b49e2d7623cd6a47c53fb8051af04fd7d1fc1f78a97b0c70ae5fb2283",
+    "frontend/tests/recovery-safety.test.mjs": "2b5b9ff967291f3e6fca2ebe5e5335863e096423ca290c184f3b27b51d53e5a6",
+    "scripts/benchmark_engine.py": "22d61f4149226da9110cc3bd51e4d9d340aa355c374db2f07e8bd7ba9dca757c",
+    "scripts/benchmark_joint_recovery.py": "0cdafa27d5ae42f747dd4d797ac43f576ff931b9a86db9da74fb851823252305",
+    "scripts/compare_engine.py": "ca7179e2eaecaa8c7a2469a54d628e8904f2baa67bf32bf82c5b5b702611f371",
+    "scripts/compare_joint_cache.py": "bd48b10d00e787f170d0c7429e8dc1039851008f5d1ee95d8eec21d1a3665295",
+    "scripts/compare_joint_scaling.py": "bd9ed9d937b9f30b275e70eeb9e687164c8eecacae90e213ec48fe006420be2c",
+    "scripts/compare_scalability.py": "334315892a5611e0c870133085d32cd56835534addfa6a4d587e7d475b0b5ccf",
+    "scripts/start.py": "3f9162fd46a50164703bf8016f21209bc240e4114986e34c41c90591f1bde6e3",
+    "scripts/validate_authority_recovery.py": "36ac4a7ffcbf48824c620901daff7881d45afc5d55998b7a0116b79276535939",
+    "scripts/validate_delayed_validation.py": "34072ccda2c1f6f9eb18aab8b3f541c5366cff36d4caf1a69a4236fc14e73e3e",
+    "scripts/validate_evidence_reviews.py": "5bbb641bc5f660ac75a66216f92a84d108069f897e024318a5fba8b11b5741fa",
+    "scripts/validate_hardening.py": "088c32154e04c67fb249a33658f39e9c69d8b98e3f2f4b0d27fd955b283c6c6a",
+    "scripts/validate_joint_recovery.py": "df5732b38f90ff32bc360eea49c237fa53a60bdb35cb441ccfbaa2b1751f53c1",
+    "scripts/validate_recovery.py": "308382c284095d13176f2ee03f18495cb880be314e3c32b56cfe1d5ae3a1ec39",
+    "scripts/validate_recovery_closure.py": "78a4c0fe2be69cfb7ba980612a325c5cf66be65c00a05a82d03926f5b3e6725b",
+    "scripts/validate_reference.py": "499ca303ee78499658e2dfb2ed78484fe8a64ff216f2e2dbc7594a5c51cc34cf",
+    "scripts/validate_shared_key_certificates.py": "720e170b1acf44969244b2af27b95700c1b56059609a82e484082a6493171c9a",
+    "scripts/validate_shared_key_recovery.py": "774ec9c0a1c47c9a76606fec9d26d4ba42c1a16f9c539089559348236d24476f",
+    "scripts/validate_strategy_certificates.py": "91a863c880651aecb3d21f341f5e8be26a22cfce0183b0edfc63e534ade4868c",
+    "scripts/validate_timing.py": "790e3c2bd3d18113cf420bc7c6a92ca4c3609a6edc3c7fc4f8a04fa663ab00fa",
+    "scripts/verify_strategy_certificate.py": "7645fbfbaf2302faafce94cf1cb8ecb2804ef68fd583eb334328dbe16b10598a",
+    "workflow.md": "2d59700e72a1770e14dd73b04088fe733e2ff78cb88822311c78c3ac2ad4eda3"
+  },
+  "limits": [
+    "Independent reference extension reuses numeric transitions; not another independently implemented model",
+    "Strict finite actors, policies, dependencies and profile ranges remain",
+    "A valid policy on deliberately rebound expected facts can verify; server pins and review drift rules still apply",
+    "Hashes authenticate neither facts nor producer; no cloud execution authorization",
+    "No new visual check; dashboard source and assets unchanged",
+    "General refinement, broader authority, provider conformance, real restoration and production qualification remain open"
+  ],
+  "aws_calls": 0,
+  "paid_services_used": false,
+  "normal_workspace_contains_generated_data": false,
+  "record_payload_sha256": "47382782ece4855b1353d712c25b279a2d638c6b426b2d4969db78aefa62c29f"
+}

@@ -1,0 +1,1247 @@
+{
+  "evidence_kind": "isolated_local_API_and_in_app_browser_QA",
+  "engine_version": "1.3.1",
+  "aws_calls": 0,
+  "normal_workspace_writes": 0,
+  "generated_test_inputs_only": true,
+  "qa_data_dir": "/var/folders/sb/cz5ldr3d4rb8qw2c0p1czwc00000gn/T/csx-joint-durability-ui-8qkk2ztc",
+  "browser": "Codex in-app browser",
+  "ui_checks": [
+    "Persisted accepted and rejected workflows",
+    "Durable repair gate explanation visible",
+    "Accepted policy denies attacker before recovery phase",
+    "Unsafe path has No Winning Strategy",
+    "Common recovery and deadline flags match saved API result",
+    "AWS-unverified notice visible"
+  ],
+  "browser_downloads_clicked": false,
+  "screenshots": [
+    "joint-durability-ui-20261011.png",
+    "joint-durability-rejected-ui-20261011.png"
+  ],
+  "cases": [
+    {
+      "analysis_id": "e142036f-0514-4784-99e1-8984ebd8de8c",
+      "engine_version": "1.3.1",
+      "model_status": "no_winning_strategy",
+      "can_contain": false,
+      "export_hash_verified": true,
+      "persisted_result_matches": true,
+      "timed_model": {
+        "status": "conditional_unverified",
+        "mode": "B",
+        "model_status": "no_winning_strategy",
+        "model_winning": false,
+        "synthesis_complete": true,
+        "actual_aws_mode_b_verified": false,
+        "automatically_executable": false,
+        "recovery_strategy_verified": false,
+        "overall_restore_deadline_verified": false,
+        "goal": "containment_and_validated_recovery",
+        "model_recovery_strategy_verified": false,
+        "model_overall_restore_deadline_verified": false,
+        "model_rto_verified": false,
+        "handoff_durability": {
+          "enabled": true,
+          "criterion": "Effective attacker-role denies or no supported attack in current and all-repairable-keys-Enabled states",
+          "scope": "Conservative sufficient condition across all modeled keys, including unused backup alternatives; no_winning_strategy concerns this strengthened objective, not every strategy-specific repair path",
+          "deleted_or_unknown_keys_resurrected": false
+        },
+        "contract_rto_comparison": {
+          "status": "not_requested"
+        },
+        "time_origin": {
+          "tick_zero": "inventory.collected_at",
+          "timestamp": "2026-10-11T00:00:00+00:00"
+        },
+        "recovery_workflow": {
+          "enabled": true,
+          "root_node_ids": [],
+          "policy": {
+            "nodes": [],
+            "edges": []
+          },
+          "graph_complete": true,
+          "world_evidence_complete": true,
+          "omitted_world_count": 0,
+          "omitted_target_count": 0,
+          "omitted_edge_count": 0,
+          "evaluated_belief_states": 0,
+          "evaluated_actions": 0,
+          "maximum_belief_size": 1,
+          "unknown_reasons": [],
+          "profile": {
+            "deadline_ticks": 4,
+            "sessions_valid_through_tick": 8,
+            "operation_delays": {
+              "sts:AssumeRole": {
+                "min_ticks": 0,
+                "max_ticks": 0
+              },
+              "kms:EnableKey": {
+                "min_ticks": 0,
+                "max_ticks": 0
+              },
+              "kms:CancelKeyDeletion": {
+                "min_ticks": 0,
+                "max_ticks": 0
+              },
+              "backup:StartRestoreJob": {
+                "min_ticks": 0,
+                "max_ticks": 0
+              },
+              "backup:WaitForRestoreCompletion": {
+                "min_ticks": 0,
+                "max_ticks": 0
+              },
+              "application:Validate": {
+                "min_ticks": 0,
+                "max_ticks": 0
+              }
+            },
+            "observation_fields": [
+              "keys",
+              "restore_jobs",
+              "application_validation"
+            ],
+            "restore_outcomes": [
+              "COMPLETED"
+            ],
+            "validation_outcomes": [
+              "passed"
+            ],
+            "assumptions_reference": "Generated verification assumptions; no actual execution evidence"
+          },
+          "scope": "One restore job per branch; serialized requests; automatic environment completion; no retry, session renewal or new attacker operation after effective containment",
+          "validation_execution_assumption": "An available authenticated common actor can execute the reviewed application check; named nonservice required-action actors must have available credentials. application:Validate is a contract abstraction, not an IAM action.",
+          "root_selection": "Evaluated recovery leaves for rejected or unresolved containment choices",
+          "omitted_root_count": 0,
+          "model_status": "no_winning_strategy",
+          "synthesis_complete": true
+        },
+        "horizon_ticks": 4,
+        "tick_seconds": 1.0,
+        "profile": {
+          "tick_seconds": 1.0,
+          "horizon_ticks": 4,
+          "operation_delays": {
+            "iam:PutRolePolicy": {
+              "min_ticks": 0,
+              "max_ticks": 0
+            },
+            "kms:EnableKey": {
+              "min_ticks": 0,
+              "max_ticks": 0
+            },
+            "kms:CancelKeyDeletion": {
+              "min_ticks": 0,
+              "max_ticks": 0
+            }
+          },
+          "observation_lag_ticks": 0,
+          "observation_fields": [
+            "keys",
+            "deleted",
+            "unlocked",
+            "denied_roles",
+            "denied_keys",
+            "attacker_roles",
+            "changed_trust",
+            "removed_boundaries"
+          ],
+          "initial_attacker_role_arns": [
+            "arn:aws:iam::123456789012:role/Production"
+          ],
+          "sessions_complete": true,
+          "assumptions_reference": "Generated local software-check assumptions; no cloud evidence",
+          "max_belief_states": 1000,
+          "recovery": {
+            "deadline_ticks": 4,
+            "sessions_valid_through_tick": 8,
+            "operation_delays": {
+              "sts:AssumeRole": {
+                "min_ticks": 0,
+                "max_ticks": 0
+              },
+              "kms:EnableKey": {
+                "min_ticks": 0,
+                "max_ticks": 0
+              },
+              "kms:CancelKeyDeletion": {
+                "min_ticks": 0,
+                "max_ticks": 0
+              },
+              "backup:StartRestoreJob": {
+                "min_ticks": 0,
+                "max_ticks": 0
+              },
+              "backup:WaitForRestoreCompletion": {
+                "min_ticks": 0,
+                "max_ticks": 0
+              },
+              "application:Validate": {
+                "min_ticks": 0,
+                "max_ticks": 0
+              }
+            },
+            "observation_fields": [
+              "keys",
+              "restore_jobs",
+              "application_validation"
+            ],
+            "restore_outcomes": [
+              "COMPLETED"
+            ],
+            "validation_outcomes": [
+              "passed"
+            ],
+            "assumptions_reference": "Generated verification assumptions; no actual execution evidence"
+          }
+        },
+        "evaluated_belief_states": 15,
+        "evaluated_defender_actions": 20,
+        "evaluated_world_transitions": 29,
+        "maximum_belief_size": 1,
+        "root_node_id": "belief-7d3fee949bc14eea9a06",
+        "policy": {
+          "nodes": [
+            {
+              "id": "belief-7d3fee949bc14eea9a06",
+              "elapsed_ticks": 0,
+              "elapsed_seconds": 0.0,
+              "response_actions_remaining": 8,
+              "observation": {
+                "observed_tick": 0,
+                "fields": {
+                  "attacker_roles": [
+                    "arn:aws:iam::123456789012:role/Production"
+                  ],
+                  "changed_trust": [],
+                  "deleted": [],
+                  "denied_keys": [],
+                  "denied_roles": [],
+                  "keys": [
+                    [
+                      "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                      "Disabled"
+                    ]
+                  ],
+                  "removed_boundaries": [],
+                  "unlocked": []
+                }
+              },
+              "belief_size": 1,
+              "possible_worlds": [
+                {
+                  "state": {
+                    "key_states": [
+                      {
+                        "resource_id": "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                        "state": "Disabled"
+                      }
+                    ],
+                    "deleted_resources": [],
+                    "removed_vault_locks": [],
+                    "effective_denied_roles": [],
+                    "key_policy_recovery_denies": [],
+                    "attacker_roles": [
+                      "arn:aws:iam::123456789012:role/Production"
+                    ],
+                    "modified_role_trust": [],
+                    "removed_permissions_boundaries": []
+                  },
+                  "pending_effects": [],
+                  "attacker_actions_remaining": 3
+                }
+              ],
+              "omitted_world_count": 0,
+              "outcome": "losing",
+              "reason": "No common observation-compatible bounded containment action succeeds",
+              "rejected_choices": [
+                {
+                  "action": {
+                    "actor": "arn:aws:iam::123456789012:role/Recovery",
+                    "action": "kms:EnableKey",
+                    "resource_id": "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                    "resource_arn": "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                    "effect": "Request an operation whose effectiveness is delayed within the supplied interval",
+                    "guards": [
+                      {
+                        "type": "authorization",
+                        "principal_arn": "arn:aws:iam::123456789012:role/Recovery",
+                        "action": "kms:EnableKey",
+                        "resource_arn": "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                        "decision": "allow",
+                        "context": {}
+                      },
+                      {
+                        "type": "service_state",
+                        "resource_id": "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                        "expected": "Disabled"
+                      }
+                    ],
+                    "delay_ticks": {
+                      "min_ticks": 0,
+                      "max_ticks": 0
+                    }
+                  },
+                  "reason": "An indistinguishable observation branch defeats this common choice",
+                  "observation": {
+                    "observed_tick": 1,
+                    "fields": {
+                      "attacker_roles": [
+                        "arn:aws:iam::123456789012:role/Production"
+                      ],
+                      "changed_trust": [],
+                      "deleted": [],
+                      "denied_keys": [],
+                      "denied_roles": [],
+                      "keys": [
+                        [
+                          "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                          "Disabled"
+                        ]
+                      ],
+                      "removed_boundaries": [],
+                      "unlocked": []
+                    }
+                  },
+                  "target": "belief-01890a84706d0b5aceb2",
+                  "child_reason": "No common observation-compatible bounded containment action succeeds"
+                },
+                {
+                  "action": {
+                    "action": "wait"
+                  },
+                  "reason": "An indistinguishable observation branch defeats this common choice",
+                  "observation": {
+                    "observed_tick": 1,
+                    "fields": {
+                      "attacker_roles": [
+                        "arn:aws:iam::123456789012:role/Production"
+                      ],
+                      "changed_trust": [],
+                      "deleted": [],
+                      "denied_keys": [],
+                      "denied_roles": [],
+                      "keys": [
+                        [
+                          "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                          "Disabled"
+                        ]
+                      ],
+                      "removed_boundaries": [],
+                      "unlocked": []
+                    }
+                  },
+                  "target": "belief-f47c90cdcc20208ef131",
+                  "child_reason": "No common observation-compatible bounded containment action succeeds"
+                }
+              ],
+              "rejected_choice_count": 2,
+              "omitted_rejected_choice_count": 0
+            }
+          ],
+          "edges": []
+        },
+        "graph_complete": true,
+        "world_evidence_complete": true,
+        "omitted_world_count": 0,
+        "omitted_target_count": 0,
+        "omitted_edge_count": 0,
+        "bounds": {
+          "response_actions": 8,
+          "attacker_actions": 3,
+          "shared_total_state_limit": 20000,
+          "shared_timeout_seconds": 10.0
+        },
+        "scheduler": "One common defender request or wait; all zero-time and delayed effect choices; one atomic attacker action or wait per tick; remaining effects delivered adversarially; timestamped observation with bounded lag",
+        "quantifiers": "One defender choice per belief must preserve pointwise recovery capability for every modeled attacker, propagation and observation branch and achieve observed completed restoration and passed validation against every declared recovery outcome before the absolute deadline",
+        "timing_scope": "Durable containment under the conservative handoff criterion followed by a common asynchronous recovery workflow within a declared absolute deadline; conditional local model only",
+        "assumptions": [
+          "Initial snapshot is the exact state at tick zero",
+          "Declared initial attacker role sessions are complete; future modeled role acquisitions remain possible",
+          "Accepted defender writes can finish after issuer authority is revoked",
+          "Attacker operations are atomic and complete once per tick at most",
+          "No initial in-flight operation, physical key destruction or other unmodeled service timer is included",
+          "Recovery credential availability is assumed through the declared tick; expiry or renewal outside that interval is unsupported",
+          "Pending key operations fail without effect if their expected service state changed",
+          "Defender effects targeting the same pending resource cannot overlap",
+          "Observations report the selected fields at a known timestamp within the supplied lag",
+          "Timing intervals are supplied model assumptions, not AWS guarantees",
+          "Recovery starts only after containment of every possible world and drainage of pending effects",
+          "Joint handoff requires denied attacker roles or no supported attack across the conservative all-repairable-keys-Enabled state; temporary key-state quiescence is insufficient",
+          "Recovery requests are serialized; one restore job per branch, with no retries or new attacker operations after effective containment",
+          "WaitForRestoreCompletion represents an autonomous environment event, not an AWS API",
+          "Job observations require a common actor authorized for backup:DescribeRestoreJob; application outcomes follow the supplied validation contract"
+        ],
+        "unknown_reasons": [],
+        "limit_reached": null,
+        "duration_seconds": 0.0037
+      }
+    },
+    {
+      "analysis_id": "96bb9787-af10-45a4-a40b-5a8f04a3f5d2",
+      "engine_version": "1.3.1",
+      "model_status": "winning_within_model",
+      "can_contain": true,
+      "export_hash_verified": true,
+      "persisted_result_matches": true,
+      "timed_model": {
+        "status": "conditional_unverified",
+        "mode": "B",
+        "model_status": "winning_within_model",
+        "model_winning": true,
+        "synthesis_complete": true,
+        "actual_aws_mode_b_verified": false,
+        "automatically_executable": false,
+        "recovery_strategy_verified": false,
+        "overall_restore_deadline_verified": false,
+        "goal": "containment_and_validated_recovery",
+        "model_recovery_strategy_verified": true,
+        "model_overall_restore_deadline_verified": true,
+        "model_rto_verified": false,
+        "handoff_durability": {
+          "enabled": true,
+          "criterion": "Effective attacker-role denies or no supported attack in current and all-repairable-keys-Enabled states",
+          "scope": "Conservative sufficient condition across all modeled keys, including unused backup alternatives; no_winning_strategy concerns this strengthened objective, not every strategy-specific repair path",
+          "deleted_or_unknown_keys_resurrected": false
+        },
+        "contract_rto_comparison": {
+          "status": "not_requested"
+        },
+        "time_origin": {
+          "tick_zero": "inventory.collected_at",
+          "timestamp": "2026-10-11T00:00:00+00:00"
+        },
+        "recovery_workflow": {
+          "enabled": true,
+          "root_node_ids": [
+            "recovery-e2f51b709da69f29fa76"
+          ],
+          "policy": {
+            "nodes": [
+              {
+                "id": "recovery-e2f51b709da69f29fa76",
+                "elapsed_ticks": 1,
+                "response_actions_remaining": 7,
+                "observation": {
+                  "observed_tick": 1,
+                  "fields": {
+                    "attacker_roles": [
+                      "arn:aws:iam::123456789012:role/Production"
+                    ],
+                    "changed_trust": [],
+                    "deleted": [],
+                    "denied_keys": [],
+                    "denied_roles": [
+                      "arn:aws:iam::123456789012:role/Production"
+                    ],
+                    "keys": [
+                      [
+                        "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                        "Disabled"
+                      ]
+                    ],
+                    "removed_boundaries": [],
+                    "unlocked": []
+                  }
+                },
+                "belief_size": 1,
+                "possible_worlds": [
+                  {
+                    "state": {
+                      "key_states": [
+                        {
+                          "resource_id": "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                          "state": "Disabled"
+                        }
+                      ],
+                      "deleted_resources": [],
+                      "removed_vault_locks": [],
+                      "effective_denied_roles": [
+                        "arn:aws:iam::123456789012:role/Production"
+                      ],
+                      "key_policy_recovery_denies": [],
+                      "attacker_roles": [
+                        "arn:aws:iam::123456789012:role/Production"
+                      ],
+                      "modified_role_trust": [],
+                      "removed_permissions_boundaries": []
+                    },
+                    "available_recovery_actors": [
+                      "arn:aws:iam::123456789012:role/Recovery"
+                    ],
+                    "restore_job": {
+                      "backup_id": "",
+                      "status": "NOT_STARTED"
+                    },
+                    "application_validation": "not_started",
+                    "pending_effects": []
+                  }
+                ],
+                "omitted_world_count": 0,
+                "outcome": "winning",
+                "defender_action": {
+                  "actor": "arn:aws:iam::123456789012:role/Recovery",
+                  "action": "kms:EnableKey",
+                  "resource_id": "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                  "delay_ticks": {
+                    "min_ticks": 0,
+                    "max_ticks": 0
+                  }
+                }
+              },
+              {
+                "id": "recovery-d04a57291274d71e9c61",
+                "elapsed_ticks": 2,
+                "response_actions_remaining": 6,
+                "observation": {
+                  "observed_tick": 2,
+                  "fields": {
+                    "application_validation": [
+                      "not_started"
+                    ],
+                    "keys": [
+                      [
+                        "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                        "Enabled"
+                      ]
+                    ],
+                    "restore_jobs": [
+                      "",
+                      "NOT_STARTED"
+                    ]
+                  }
+                },
+                "belief_size": 1,
+                "possible_worlds": [
+                  {
+                    "state": {
+                      "key_states": [
+                        {
+                          "resource_id": "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                          "state": "Enabled"
+                        }
+                      ],
+                      "deleted_resources": [],
+                      "removed_vault_locks": [],
+                      "effective_denied_roles": [
+                        "arn:aws:iam::123456789012:role/Production"
+                      ],
+                      "key_policy_recovery_denies": [],
+                      "attacker_roles": [
+                        "arn:aws:iam::123456789012:role/Production"
+                      ],
+                      "modified_role_trust": [],
+                      "removed_permissions_boundaries": []
+                    },
+                    "available_recovery_actors": [
+                      "arn:aws:iam::123456789012:role/Recovery"
+                    ],
+                    "restore_job": {
+                      "backup_id": "",
+                      "status": "NOT_STARTED"
+                    },
+                    "application_validation": "not_started",
+                    "pending_effects": []
+                  }
+                ],
+                "omitted_world_count": 0,
+                "outcome": "winning",
+                "defender_action": {
+                  "actor": "arn:aws:iam::123456789012:role/Recovery",
+                  "action": "backup:StartRestoreJob",
+                  "resource_id": "recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+                  "delay_ticks": {
+                    "min_ticks": 0,
+                    "max_ticks": 0
+                  }
+                }
+              },
+              {
+                "id": "recovery-2653022d0c2d0f4b34aa",
+                "elapsed_ticks": 3,
+                "response_actions_remaining": 5,
+                "observation": {
+                  "observed_tick": 3,
+                  "fields": {
+                    "application_validation": [
+                      "not_started"
+                    ],
+                    "keys": [
+                      [
+                        "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                        "Enabled"
+                      ]
+                    ],
+                    "restore_jobs": [
+                      "recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+                      "COMPLETED"
+                    ]
+                  }
+                },
+                "belief_size": 1,
+                "possible_worlds": [
+                  {
+                    "state": {
+                      "key_states": [
+                        {
+                          "resource_id": "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                          "state": "Enabled"
+                        }
+                      ],
+                      "deleted_resources": [],
+                      "removed_vault_locks": [],
+                      "effective_denied_roles": [
+                        "arn:aws:iam::123456789012:role/Production"
+                      ],
+                      "key_policy_recovery_denies": [],
+                      "attacker_roles": [
+                        "arn:aws:iam::123456789012:role/Production"
+                      ],
+                      "modified_role_trust": [],
+                      "removed_permissions_boundaries": []
+                    },
+                    "available_recovery_actors": [
+                      "arn:aws:iam::123456789012:role/Recovery"
+                    ],
+                    "restore_job": {
+                      "backup_id": "recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+                      "status": "COMPLETED"
+                    },
+                    "application_validation": "not_started",
+                    "pending_effects": []
+                  }
+                ],
+                "omitted_world_count": 0,
+                "outcome": "winning",
+                "defender_action": {
+                  "actor": "arn:aws:iam::123456789012:role/Recovery",
+                  "action": "application:Validate",
+                  "resource_id": "arn:aws:ec2:us-east-1:123456789012:volume/vol-001",
+                  "delay_ticks": {
+                    "min_ticks": 0,
+                    "max_ticks": 0
+                  }
+                }
+              },
+              {
+                "id": "recovery-abf78191dfe545754403",
+                "elapsed_ticks": 4,
+                "response_actions_remaining": 4,
+                "observation": {
+                  "observed_tick": 4,
+                  "fields": {
+                    "application_validation": [
+                      "passed"
+                    ],
+                    "keys": [
+                      [
+                        "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                        "Enabled"
+                      ]
+                    ],
+                    "restore_jobs": [
+                      "recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+                      "COMPLETED"
+                    ]
+                  }
+                },
+                "belief_size": 1,
+                "possible_worlds": [
+                  {
+                    "state": {
+                      "key_states": [
+                        {
+                          "resource_id": "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                          "state": "Enabled"
+                        }
+                      ],
+                      "deleted_resources": [],
+                      "removed_vault_locks": [],
+                      "effective_denied_roles": [
+                        "arn:aws:iam::123456789012:role/Production"
+                      ],
+                      "key_policy_recovery_denies": [],
+                      "attacker_roles": [
+                        "arn:aws:iam::123456789012:role/Production"
+                      ],
+                      "modified_role_trust": [],
+                      "removed_permissions_boundaries": []
+                    },
+                    "available_recovery_actors": [
+                      "arn:aws:iam::123456789012:role/Recovery"
+                    ],
+                    "restore_job": {
+                      "backup_id": "recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+                      "status": "COMPLETED"
+                    },
+                    "application_validation": "passed",
+                    "pending_effects": []
+                  }
+                ],
+                "omitted_world_count": 0,
+                "outcome": "winning",
+                "reason": "Restoration completed and application validation passed in every possible world and observation",
+                "terminal": true
+              }
+            ],
+            "edges": [
+              {
+                "source": "recovery-e2f51b709da69f29fa76",
+                "target": "recovery-d04a57291274d71e9c61",
+                "observation": {
+                  "observed_tick": 2,
+                  "fields": {
+                    "application_validation": [
+                      "not_started"
+                    ],
+                    "keys": [
+                      [
+                        "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                        "Enabled"
+                      ]
+                    ],
+                    "restore_jobs": [
+                      "",
+                      "NOT_STARTED"
+                    ]
+                  }
+                }
+              },
+              {
+                "source": "recovery-d04a57291274d71e9c61",
+                "target": "recovery-2653022d0c2d0f4b34aa",
+                "observation": {
+                  "observed_tick": 3,
+                  "fields": {
+                    "application_validation": [
+                      "not_started"
+                    ],
+                    "keys": [
+                      [
+                        "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                        "Enabled"
+                      ]
+                    ],
+                    "restore_jobs": [
+                      "recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+                      "COMPLETED"
+                    ]
+                  }
+                }
+              },
+              {
+                "source": "recovery-2653022d0c2d0f4b34aa",
+                "target": "recovery-abf78191dfe545754403",
+                "observation": {
+                  "observed_tick": 4,
+                  "fields": {
+                    "application_validation": [
+                      "passed"
+                    ],
+                    "keys": [
+                      [
+                        "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                        "Enabled"
+                      ]
+                    ],
+                    "restore_jobs": [
+                      "recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+                      "COMPLETED"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "graph_complete": true,
+          "world_evidence_complete": true,
+          "omitted_world_count": 0,
+          "omitted_target_count": 0,
+          "omitted_edge_count": 0,
+          "evaluated_belief_states": 4,
+          "evaluated_actions": 3,
+          "maximum_belief_size": 1,
+          "unknown_reasons": [],
+          "profile": {
+            "deadline_ticks": 4,
+            "sessions_valid_through_tick": 8,
+            "operation_delays": {
+              "sts:AssumeRole": {
+                "min_ticks": 0,
+                "max_ticks": 0
+              },
+              "kms:EnableKey": {
+                "min_ticks": 0,
+                "max_ticks": 0
+              },
+              "kms:CancelKeyDeletion": {
+                "min_ticks": 0,
+                "max_ticks": 0
+              },
+              "backup:StartRestoreJob": {
+                "min_ticks": 0,
+                "max_ticks": 0
+              },
+              "backup:WaitForRestoreCompletion": {
+                "min_ticks": 0,
+                "max_ticks": 0
+              },
+              "application:Validate": {
+                "min_ticks": 0,
+                "max_ticks": 0
+              }
+            },
+            "observation_fields": [
+              "keys",
+              "restore_jobs",
+              "application_validation"
+            ],
+            "restore_outcomes": [
+              "COMPLETED"
+            ],
+            "validation_outcomes": [
+              "passed"
+            ],
+            "assumptions_reference": "Generated verification assumptions; no actual execution evidence"
+          },
+          "scope": "One restore job per branch; serialized requests; automatic environment completion; no retry, session renewal or new attacker operation after effective containment",
+          "validation_execution_assumption": "An available authenticated common actor can execute the reviewed application check; named nonservice required-action actors must have available credentials. application:Validate is a contract abstraction, not an IAM action.",
+          "root_selection": "Selected containment policy leaves",
+          "omitted_root_count": 0,
+          "model_status": "winning_within_model",
+          "synthesis_complete": true
+        },
+        "horizon_ticks": 4,
+        "tick_seconds": 1.0,
+        "profile": {
+          "tick_seconds": 1.0,
+          "horizon_ticks": 4,
+          "operation_delays": {
+            "iam:PutRolePolicy": {
+              "min_ticks": 0,
+              "max_ticks": 0
+            },
+            "kms:EnableKey": {
+              "min_ticks": 0,
+              "max_ticks": 0
+            },
+            "kms:CancelKeyDeletion": {
+              "min_ticks": 0,
+              "max_ticks": 0
+            }
+          },
+          "observation_lag_ticks": 0,
+          "observation_fields": [
+            "keys",
+            "deleted",
+            "unlocked",
+            "denied_roles",
+            "denied_keys",
+            "attacker_roles",
+            "changed_trust",
+            "removed_boundaries"
+          ],
+          "initial_attacker_role_arns": [
+            "arn:aws:iam::123456789012:role/Production"
+          ],
+          "sessions_complete": true,
+          "assumptions_reference": "Generated local software-check assumptions; no cloud evidence",
+          "max_belief_states": 1000,
+          "recovery": {
+            "deadline_ticks": 4,
+            "sessions_valid_through_tick": 8,
+            "operation_delays": {
+              "sts:AssumeRole": {
+                "min_ticks": 0,
+                "max_ticks": 0
+              },
+              "kms:EnableKey": {
+                "min_ticks": 0,
+                "max_ticks": 0
+              },
+              "kms:CancelKeyDeletion": {
+                "min_ticks": 0,
+                "max_ticks": 0
+              },
+              "backup:StartRestoreJob": {
+                "min_ticks": 0,
+                "max_ticks": 0
+              },
+              "backup:WaitForRestoreCompletion": {
+                "min_ticks": 0,
+                "max_ticks": 0
+              },
+              "application:Validate": {
+                "min_ticks": 0,
+                "max_ticks": 0
+              }
+            },
+            "observation_fields": [
+              "keys",
+              "restore_jobs",
+              "application_validation"
+            ],
+            "restore_outcomes": [
+              "COMPLETED"
+            ],
+            "validation_outcomes": [
+              "passed"
+            ],
+            "assumptions_reference": "Generated verification assumptions; no actual execution evidence"
+          }
+        },
+        "evaluated_belief_states": 2,
+        "evaluated_defender_actions": 1,
+        "evaluated_world_transitions": 1,
+        "maximum_belief_size": 1,
+        "root_node_id": "belief-7d3fee949bc14eea9a06",
+        "policy": {
+          "nodes": [
+            {
+              "id": "belief-7d3fee949bc14eea9a06",
+              "elapsed_ticks": 0,
+              "elapsed_seconds": 0.0,
+              "response_actions_remaining": 8,
+              "observation": {
+                "observed_tick": 0,
+                "fields": {
+                  "attacker_roles": [
+                    "arn:aws:iam::123456789012:role/Production"
+                  ],
+                  "changed_trust": [],
+                  "deleted": [],
+                  "denied_keys": [],
+                  "denied_roles": [],
+                  "keys": [
+                    [
+                      "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                      "Disabled"
+                    ]
+                  ],
+                  "removed_boundaries": [],
+                  "unlocked": []
+                }
+              },
+              "belief_size": 1,
+              "possible_worlds": [
+                {
+                  "state": {
+                    "key_states": [
+                      {
+                        "resource_id": "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                        "state": "Disabled"
+                      }
+                    ],
+                    "deleted_resources": [],
+                    "removed_vault_locks": [],
+                    "effective_denied_roles": [],
+                    "key_policy_recovery_denies": [],
+                    "attacker_roles": [
+                      "arn:aws:iam::123456789012:role/Production"
+                    ],
+                    "modified_role_trust": [],
+                    "removed_permissions_boundaries": []
+                  },
+                  "pending_effects": [],
+                  "attacker_actions_remaining": 3
+                }
+              ],
+              "omitted_world_count": 0,
+              "outcome": "winning",
+              "defender_action": {
+                "actor": "arn:aws:iam::123456789012:role/Recovery",
+                "action": "iam:PutRolePolicy",
+                "resource_id": "arn:aws:iam::123456789012:role/Production",
+                "resource_arn": "arn:aws:iam::123456789012:role/Production",
+                "effect": "Request an operation whose effectiveness is delayed within the supplied interval",
+                "policy_document": {
+                  "Version": "2012-10-17",
+                  "Statement": [
+                    {
+                      "Sid": "ContainmentDeny",
+                      "Effect": "Deny",
+                      "Action": "*",
+                      "Resource": "*"
+                    }
+                  ]
+                },
+                "guards": [
+                  {
+                    "type": "authorization",
+                    "principal_arn": "arn:aws:iam::123456789012:role/Recovery",
+                    "action": "iam:PutRolePolicy",
+                    "resource_arn": "arn:aws:iam::123456789012:role/Production",
+                    "decision": "allow",
+                    "context": {}
+                  },
+                  {
+                    "type": "actor_retention",
+                    "details": "Target differs from the acting recovery identity"
+                  }
+                ],
+                "delay_ticks": {
+                  "min_ticks": 0,
+                  "max_ticks": 0
+                }
+              },
+              "guards": [
+                {
+                  "type": "uniform_authorization",
+                  "details": "The same operation is permitted in every possible actual state"
+                },
+                {
+                  "type": "pointwise_recovery",
+                  "details": "Recovery capability checked after every issue, attacker move and effect arrival"
+                }
+              ]
+            },
+            {
+              "id": "belief-e55be8946e3f168b891e",
+              "elapsed_ticks": 1,
+              "elapsed_seconds": 1.0,
+              "response_actions_remaining": 7,
+              "observation": {
+                "observed_tick": 1,
+                "fields": {
+                  "attacker_roles": [
+                    "arn:aws:iam::123456789012:role/Production"
+                  ],
+                  "changed_trust": [],
+                  "deleted": [],
+                  "denied_keys": [],
+                  "denied_roles": [
+                    "arn:aws:iam::123456789012:role/Production"
+                  ],
+                  "keys": [
+                    [
+                      "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                      "Disabled"
+                    ]
+                  ],
+                  "removed_boundaries": [],
+                  "unlocked": []
+                }
+              },
+              "belief_size": 1,
+              "possible_worlds": [
+                {
+                  "state": {
+                    "key_states": [
+                      {
+                        "resource_id": "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                        "state": "Disabled"
+                      }
+                    ],
+                    "deleted_resources": [],
+                    "removed_vault_locks": [],
+                    "effective_denied_roles": [
+                      "arn:aws:iam::123456789012:role/Production"
+                    ],
+                    "key_policy_recovery_denies": [],
+                    "attacker_roles": [
+                      "arn:aws:iam::123456789012:role/Production"
+                    ],
+                    "modified_role_trust": [],
+                    "removed_permissions_boundaries": []
+                  },
+                  "pending_effects": [],
+                  "attacker_actions_remaining": 3
+                }
+              ],
+              "omitted_world_count": 0,
+              "outcome": "winning",
+              "containment_complete": true,
+              "recovery_root_node_id": "recovery-e2f51b709da69f29fa76",
+              "reason": "Authority remains contained across modeled key repairs and effects are drained; common recovery workflow winning"
+            }
+          ],
+          "edges": [
+            {
+              "source": "belief-7d3fee949bc14eea9a06",
+              "target": "belief-e55be8946e3f168b891e",
+              "observation": {
+                "observed_tick": 1,
+                "fields": {
+                  "attacker_roles": [
+                    "arn:aws:iam::123456789012:role/Production"
+                  ],
+                  "changed_trust": [],
+                  "deleted": [],
+                  "denied_keys": [],
+                  "denied_roles": [
+                    "arn:aws:iam::123456789012:role/Production"
+                  ],
+                  "keys": [
+                    [
+                      "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+                      "Disabled"
+                    ]
+                  ],
+                  "removed_boundaries": [],
+                  "unlocked": []
+                }
+              },
+              "example_environment_outcomes": [
+                {
+                  "attacker_action": {
+                    "action": "wait"
+                  },
+                  "completed_effects": []
+                }
+              ]
+            }
+          ]
+        },
+        "graph_complete": true,
+        "world_evidence_complete": true,
+        "omitted_world_count": 0,
+        "omitted_target_count": 0,
+        "omitted_edge_count": 0,
+        "bounds": {
+          "response_actions": 8,
+          "attacker_actions": 3,
+          "shared_total_state_limit": 20000,
+          "shared_timeout_seconds": 10.0
+        },
+        "scheduler": "One common defender request or wait; all zero-time and delayed effect choices; one atomic attacker action or wait per tick; remaining effects delivered adversarially; timestamped observation with bounded lag",
+        "quantifiers": "One defender choice per belief must preserve pointwise recovery capability for every modeled attacker, propagation and observation branch and achieve observed completed restoration and passed validation against every declared recovery outcome before the absolute deadline",
+        "timing_scope": "Durable containment under the conservative handoff criterion followed by a common asynchronous recovery workflow within a declared absolute deadline; conditional local model only",
+        "assumptions": [
+          "Initial snapshot is the exact state at tick zero",
+          "Declared initial attacker role sessions are complete; future modeled role acquisitions remain possible",
+          "Accepted defender writes can finish after issuer authority is revoked",
+          "Attacker operations are atomic and complete once per tick at most",
+          "No initial in-flight operation, physical key destruction or other unmodeled service timer is included",
+          "Recovery credential availability is assumed through the declared tick; expiry or renewal outside that interval is unsupported",
+          "Pending key operations fail without effect if their expected service state changed",
+          "Defender effects targeting the same pending resource cannot overlap",
+          "Observations report the selected fields at a known timestamp within the supplied lag",
+          "Timing intervals are supplied model assumptions, not AWS guarantees",
+          "Recovery starts only after containment of every possible world and drainage of pending effects",
+          "Joint handoff requires denied attacker roles or no supported attack across the conservative all-repairable-keys-Enabled state; temporary key-state quiescence is insufficient",
+          "Recovery requests are serialized; one restore job per branch, with no retries or new attacker operations after effective containment",
+          "WaitForRestoreCompletion represents an autonomous environment event, not an AWS API",
+          "Job observations require a common actor authorized for backup:DescribeRestoreJob; application outcomes follow the supplied validation contract"
+        ],
+        "unknown_reasons": [],
+        "limit_reached": null,
+        "duration_seconds": 0.0022
+      }
+    }
+  ],
+  "backend_test_run": {
+    "passed": 1099,
+    "seconds": 9.79,
+    "warning": "Existing Starlette TestClient httpx deprecation"
+  },
+  "frontend_build_passed": true,
+  "sources": {
+    "files": {
+      "backend/app/engine/__init__.py": "d3fdfa4c76df07ace48945a8961cfa1ce10125768dc6d9253f80267f44fa6e6d",
+      "backend/app/engine/analysis.py": "4a6785e8dbca4b37fe171aced683cd1233d68c708d079189b1c75a72dc44ae71",
+      "backend/app/engine/common_recovery.py": "67c2861c752ffb6787745b3f3c4e741520be4873c28889af016b3b236c13cfd3",
+      "backend/app/engine/containment.py": "36608b3236b8298aa71409f1f1a389b65ab118952a19278c741b47a990425812",
+      "backend/app/engine/hardening.py": "9ce041980d19140756520c6f0eced6d008a705aeddaea7b9c6af3c2284cc34f3",
+      "backend/app/engine/inventory.py": "cd1da37a613861811939881917d1697b6ebd5ff79b0dbaaeaf1b48165a140b50",
+      "backend/app/engine/policy.py": "31763dbc622dc4b935009081e1d54d87b7337005bbf8cef26efbca4144d85758",
+      "backend/app/engine/timed.py": "9b776948db2023da05343523e17f616b8041b7733646b32c483b3a4cbd58ee68",
+      "backend/app/schemas.py": "c7d75f0067168154f4b205c8c26e269f24bd9673733231d7c0444d316dd6306c",
+      "backend/app/worker.py": "07f694e9c9cbccd0d876ccfdf47cdd95cbf0bfb167fdf761f1622b7d44fd913c",
+      "backend/tests/test_application.py": "15cd5266b38fe2a7e6d582aca3f5e20d2f2d883b951a9eefa5065d97788a39da",
+      "backend/tests/test_joint_recovery_edges.py": "a56bde1419f3ba7d5c64ed770525170467777ce1d2c72487eac86bdae7070b42",
+      "backend/tests/test_joint_recovery_metamorphic.py": "7750e28299c329dc64fe77a0754302fb1aa221035755003ea357a65b9c2ab317",
+      "backend/tests/test_joint_recovery_validation.py": "86924f8f91df314ccc715ed10d12ca2e729d82b7e6919fca65eccf6776eabf9b",
+      "backend/validation/joint_recovery.py": "821dc2a1244b203f70a6ab35859e748be283f559cef6314ccf640eeb65d82e94",
+      "backend/validation/reference.py": "1465ce2d2b4b5134ee7b5d46d866d49227f1253000ee213b6a63140e486e19b7",
+      "backend/validation/reporting.py": "38840dd3e42845db32c89c25de8c97711cf048cd43a0ce23c7d43efc5034fb1e",
+      "docs/joint-composition.md": "747c895c849dd8f48d79b683567b60897174c9fd35c33c1d189fd116941f328d",
+      "frontend/dist/assets/index-BgdvH6yL.js": "41740bde5c9c84986c7a4579cfe5a4b16e2f8424a3556bb6d5de8d5a763ac463",
+      "frontend/dist/assets/index-CpZI-4Kq.css": "61bb911288109d8ae95e7c6568ff2eb4c446767e2c9b52afc2f3a394bc82caea",
+      "frontend/dist/index.html": "b2c1fce7d4d624b9be4f7b70e0b8323798642f619ff5b206c2aa815768a1458e",
+      "frontend/src/Assessments.tsx": "c15c038cb0fe52ea10b11dc257baa63fa11816c36ed5f6b26a5426702f2f3ab2",
+      "frontend/src/types.ts": "b13e967c7e8f51940a3f9344935cd526f6c75b27467b5c22ea7b3be73cbdbd34",
+      "scripts/validate_joint_recovery.py": "df5732b38f90ff32bc360eea49c237fa53a60bdb35cb441ccfbaa2b1751f53c1"
+    },
+    "combined_sha256": "8f525eeb7ace6d1482c63ee84c5becd40da1ac88e4acd8b2f24de7378ba390eb"
+  },
+  "temporary_service_stopped": true,
+  "temporary_tab_closed": true,
+  "screenshot_sha256": {
+    "joint-durability-ui-20261011.png": "147bb2bfc47976b6609935877b67c7bcb3d51e557bd56409c4165515a445f982",
+    "joint-durability-rejected-ui-20261011.png": "b3e919e6ffa3950766714f1067cd9df8242d6ff52c482fae2156c449bc7f1ece"
+  },
+  "normal_service": {
+    "pid": 12174,
+    "health": {
+      "status": "ok",
+      "version": "1.0.0",
+      "mode": "free_aws_metadata",
+      "cloud_access_enabled": true,
+      "cloud_cost_policy": {
+        "id": "documented_free_metadata_v1",
+        "checked_on": "2026-10-11",
+        "allowed_services": [
+          "iam",
+          "sts"
+        ],
+        "blocked_services": [
+          "ec2",
+          "backup",
+          "kms"
+        ],
+        "allowed_operations": {
+          "iam": [
+            "GetInstanceProfile",
+            "GetPolicy",
+            "GetPolicyVersion",
+            "GetRole",
+            "GetRolePolicy",
+            "ListAttachedRolePolicies",
+            "ListRolePolicies",
+            "ListRoles"
+          ],
+          "sts": [
+            "AssumeRole",
+            "GetCallerIdentity"
+          ]
+        },
+        "references": {
+          "iam": {
+            "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+            "checked_on": "2026-10-11"
+          },
+          "sts": {
+            "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+            "checked_on": "2026-10-11"
+          }
+        },
+        "supported_partitions": [
+          "aws"
+        ],
+        "credential_sources": [
+          "environment",
+          "shared static credentials",
+          "static profile credentials",
+          "explicit existing STS role"
+        ],
+        "endpoint_scope": "Configured endpoint overrides are ignored; only commercial AWS HTTPS endpoints are permitted.",
+        "direct_api_cost_scope": "Only these documented-free IAM and STS API requests are permitted. Existing AWS resources, separately configured logging and other account activity can still generate charges. EC2, Backup and KMS collection is blocked because zero-cost requests were not established; free-tier credits and request allowances are not used as a guarantee."
+      }
+    },
+    "setup_required": true,
+    "normal_workspace_counts": {
+      "users": 0,
+      "inventories": 0,
+      "recovery_contracts": 0,
+      "analyses": 0,
+      "jobs": 0
+    },
+    "built_dashboard_matches_http": true,
+    "engine_version": "1.3.1",
+    "actual_aws_scan_performed": false
+  },
+  "record_payload_sha256": "34e4f249550feed7e856f314d663d8ad1fffc63562d625c5f91b25515e5380f2"
+}

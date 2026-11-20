@@ -1,0 +1,251 @@
+{
+  "checked_at": "2026-10-11T12:17:27.027437+00:00",
+  "scope": "Strict documented-free AWS request guard, local API integration and isolated in-app dashboard verification",
+  "policy": {
+    "id": "documented_free_metadata_v1",
+    "checked_on": "2026-10-11",
+    "allowed_services": [
+      "iam",
+      "sts"
+    ],
+    "blocked_services": [
+      "ec2",
+      "backup",
+      "kms"
+    ],
+    "allowed_operations": {
+      "iam": [
+        "GetInstanceProfile",
+        "GetPolicy",
+        "GetPolicyVersion",
+        "GetRole",
+        "GetRolePolicy",
+        "ListAttachedRolePolicies",
+        "ListRolePolicies",
+        "ListRoles"
+      ],
+      "sts": [
+        "AssumeRole",
+        "GetCallerIdentity"
+      ]
+    },
+    "references": {
+      "iam": {
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+        "checked_on": "2026-10-11"
+      },
+      "sts": {
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+        "checked_on": "2026-10-11"
+      }
+    },
+    "supported_partitions": [
+      "aws"
+    ],
+    "credential_sources": [
+      "environment",
+      "shared static credentials",
+      "static profile credentials",
+      "explicit existing STS role"
+    ],
+    "endpoint_scope": "Configured endpoint overrides are ignored; only commercial AWS HTTPS endpoints are permitted.",
+    "direct_api_cost_scope": "Only these documented-free IAM and STS API requests are permitted. Existing AWS resources, separately configured logging and other account activity can still generate charges. EC2, Backup and KMS collection is blocked because zero-cost requests were not established; free-tier credits and request allowances are not used as a guarantee."
+  },
+  "backend_tests": {
+    "passed": 632,
+    "failed": 0,
+    "seconds": 7.45,
+    "command": ".venv/bin/python -m pytest backend/tests -q",
+    "warning": "Existing Starlette TestClient httpx deprecation"
+  },
+  "targeted_guard_and_collector_tests": {
+    "passed": 68,
+    "seconds": 1.36
+  },
+  "application_tests": {
+    "passed": 17,
+    "seconds": 5.01
+  },
+  "frontend_build": {
+    "passed": true,
+    "command": "npm run build"
+  },
+  "runtime": {
+    "url": "http://127.0.0.1:8020",
+    "verified_restart": {
+      "pid": 11487,
+      "health": {
+        "status": "ok",
+        "version": "1.0.0",
+        "mode": "free_aws_metadata",
+        "cloud_access_enabled": true,
+        "cloud_cost_policy": {
+          "id": "documented_free_metadata_v1",
+          "checked_on": "2026-10-11",
+          "allowed_services": [
+            "iam",
+            "sts"
+          ],
+          "blocked_services": [
+            "ec2",
+            "backup",
+            "kms"
+          ],
+          "allowed_operations": {
+            "iam": [
+              "GetInstanceProfile",
+              "GetPolicy",
+              "GetPolicyVersion",
+              "GetRole",
+              "GetRolePolicy",
+              "ListAttachedRolePolicies",
+              "ListRolePolicies",
+              "ListRoles"
+            ],
+            "sts": [
+              "AssumeRole",
+              "GetCallerIdentity"
+            ]
+          },
+          "references": {
+            "iam": {
+              "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+              "checked_on": "2026-10-11"
+            },
+            "sts": {
+              "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+              "checked_on": "2026-10-11"
+            }
+          },
+          "supported_partitions": [
+            "aws"
+          ],
+          "credential_sources": [
+            "environment",
+            "shared static credentials",
+            "static profile credentials",
+            "explicit existing STS role"
+          ],
+          "endpoint_scope": "Configured endpoint overrides are ignored; only commercial AWS HTTPS endpoints are permitted.",
+          "direct_api_cost_scope": "Only these documented-free IAM and STS API requests are permitted. Existing AWS resources, separately configured logging and other account activity can still generate charges. EC2, Backup and KMS collection is blocked because zero-cost requests were not established; free-tier credits and request allowances are not used as a guarantee."
+        }
+      },
+      "setup_required": true,
+      "openapi_verified": true,
+      "actual_aws_scan_performed": false
+    },
+    "normal_workspace_counts": {
+      "users": 0,
+      "inventories": 0,
+      "recovery_contracts": 0,
+      "analyses": 0,
+      "jobs": 0
+    },
+    "local_profile_metadata": {
+      "profiles": [],
+      "default_region": null
+    },
+    "final_health": {
+      "status": "ok",
+      "version": "1.0.0",
+      "mode": "free_aws_metadata",
+      "cloud_access_enabled": true,
+      "cloud_cost_policy": {
+        "id": "documented_free_metadata_v1",
+        "checked_on": "2026-10-11",
+        "allowed_services": [
+          "iam",
+          "sts"
+        ],
+        "blocked_services": [
+          "ec2",
+          "backup",
+          "kms"
+        ],
+        "allowed_operations": {
+          "iam": [
+            "GetInstanceProfile",
+            "GetPolicy",
+            "GetPolicyVersion",
+            "GetRole",
+            "GetRolePolicy",
+            "ListAttachedRolePolicies",
+            "ListRolePolicies",
+            "ListRoles"
+          ],
+          "sts": [
+            "AssumeRole",
+            "GetCallerIdentity"
+          ]
+        },
+        "references": {
+          "iam": {
+            "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+            "checked_on": "2026-10-11"
+          },
+          "sts": {
+            "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+            "checked_on": "2026-10-11"
+          }
+        },
+        "supported_partitions": [
+          "aws"
+        ],
+        "credential_sources": [
+          "environment",
+          "shared static credentials",
+          "static profile credentials",
+          "explicit existing STS role"
+        ],
+        "endpoint_scope": "Configured endpoint overrides are ignored; only commercial AWS HTTPS endpoints are permitted.",
+        "direct_api_cost_scope": "Only these documented-free IAM and STS API requests are permitted. Existing AWS resources, separately configured logging and other account activity can still generate charges. EC2, Backup and KMS collection is blocked because zero-cost requests were not established; free-tier credits and request allowances are not used as a guarantee."
+      }
+    }
+  },
+  "ui": {
+    "browser": "Codex in-app browser",
+    "isolated_url": "http://127.0.0.1:8021",
+    "separate_temporary_database": true,
+    "generated_test_account_only": true,
+    "checks": [
+      "Inventory banner shows free-only mode",
+      "Server-derived IAM/STS allowed and EC2/Backup/KMS blocked",
+      "No invented profiles or regions; region input blank",
+      "Inventory import control remains available",
+      "Collection dialog explains exclusions as evidence gaps",
+      "Settings health and connections show free mode",
+      "Existing resources and separately configured logging billing limit visible"
+    ],
+    "collection_submitted": false,
+    "screenshots": [
+      "free-aws-ui-20261011.png",
+      "free-aws-settings-20261011.png"
+    ],
+    "temporary_service_stopped": true,
+    "temporary_tab_closed": true,
+    "screenshot_sha256": {
+      "free-aws-ui-20261011.png": "4fccc1977358a1f7f58bfd3af32264dab1020a63743d0f7b554e47f44e6fadb4",
+      "free-aws-settings-20261011.png": "9f6063b062cb2f45375e52411a9bf154eab524c1236cc0a94d3d8f890a2012cc"
+    }
+  },
+  "actual_aws_requests_sent": 0,
+  "actual_cloud_connection_verified": false,
+  "account_created": false,
+  "purchase_or_paid_service_added": false,
+  "runtime_audit": "Every AWS client creation confined to guarded collector; pagination and explicit STS sessions guarded; automatic credential providers removed; scan request cannot override policy.",
+  "source_sha256": {
+    "backend/app/aws_cost_guard.py": "9e3cc01b1e7b99863b11c928c4241ebafe57b5078e77d91730fbd31e39fe370b",
+    "backend/app/aws_collector.py": "93fb4753b9b2ccf47af913bad3902698011d99690899270d1bf16893f20cbd16",
+    "backend/app/main.py": "794c8aefd2e39623848cbb829ec3b8f6e20388d0568a5c8190c0eb1c6c016528",
+    "backend/app/worker.py": "07f694e9c9cbccd0d876ccfdf47cdd95cbf0bfb167fdf761f1622b7d44fd913c",
+    "backend/app/config.py": "77e5e1fbfcb063042308edc163c7dba6c5c4d9f09f0c8a88965edfe150ba8656",
+    "backend/tests/test_aws_cost_guard.py": "8e64bc639b1e8fe2c9360886f0d36f2dd91a726d17a02e13a51fa22e35d8c4af",
+    "backend/tests/test_aws_collector.py": "7b4adcff9cfcb4132a620819b03e8ef5160d95d59411d890239e0e823756ac38",
+    "backend/tests/test_application.py": "fb48cdfb1ee47ea116b70df83cd38f41743c6642cb4a51efaf00c987f48b5c8d",
+    "frontend/src/App.tsx": "81a30de4ebb2ef99f2e9bb7d909058be6084c09ac7179bcbdc598b7ebd6af58c",
+    "frontend/src/Inventory.tsx": "81693b18224b55b598893a684d760813ef378d077a435786f369c4c61c07c37b",
+    "compose.yml": "b7246f8f15dd140cd7a18be978d76f7221aef2b3bf0d975e00847a65565fd5fc",
+    ".env.example": "c7da2c4d0da7924fa9746d3ce132aa8b206e3846f46e34c8b4202e604a865b01",
+    "frontend/dist/index.html": "367ebe762d932441e3314bbfc75ee68ffbacdb5444302049eac09f0002cb87c0"
+  }
+}

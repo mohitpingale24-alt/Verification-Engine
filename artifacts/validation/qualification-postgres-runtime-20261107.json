@@ -1,0 +1,4 @@
+{
+  "root": "/private/tmp/csx-qualification-pg-c9j159w6",
+  "url": "postgresql+psycopg://csx_qualification@/csx_qualification_test?host=/private/tmp/csx-qualification-pg-c9j159w6/socket&port=55437"
+}

@@ -1,0 +1,1300 @@
+{
+  "scope": "Finite local-proof comparison within the existing numeric reference transition semantics",
+  "frozen_case_manifest_sha256": "f891250c3c7ac60b30834671954e33c03a4560f2a5d7442c82dfa282e7fa5d6a",
+  "sources": {
+    "files": {
+      "backend/app/engine/__init__.py": "d3fdfa4c76df07ace48945a8961cfa1ce10125768dc6d9253f80267f44fa6e6d",
+      "backend/app/engine/analysis.py": "57863ed6b3d13d08b94fc482699d8a4582db771d0545d0bb0baac15b47204912",
+      "backend/app/engine/certificates.py": "ce9c0d1d0685d56543f8deec434afc2323e8a86e12c93cdabe24aa5733b11092",
+      "backend/app/engine/common_recovery.py": "4feb70bfe06aa5f5fd8b5a587d4c75b3798102fbb6ec4825850928a453426a26",
+      "backend/app/engine/containment.py": "a6aaf94f2a7257f59fb318519ab99f80fffcc51c57b5ab5761986fd14417b873",
+      "backend/app/engine/hardening.py": "9ce041980d19140756520c6f0eced6d008a705aeddaea7b9c6af3c2284cc34f3",
+      "backend/app/engine/inventory.py": "cd1da37a613861811939881917d1697b6ebd5ff79b0dbaaeaf1b48165a140b50",
+      "backend/app/engine/policy.py": "31763dbc622dc4b935009081e1d54d87b7337005bbf8cef26efbca4144d85758",
+      "backend/app/engine/timed.py": "1c91819d5aa0be46fa01b70cd78a0c8990db392fda840ee49da6d8dd780cfea7",
+      "backend/validation/__init__.py": "7a5e3fb7d1db5ebb1756edc5ac5aa34585b6eb5d8ce49a139f4e5dc9f798adbf",
+      "backend/validation/authority_mutations.py": "a07aecdbfb2c7082ae925e3b821beb261c634ae7e7c841a6db697f832d507023",
+      "backend/validation/authority_recovery.py": "f36bdca5116e5ee9e5e338d9ed9bca4d180e863d7fabf0d38730f40360cde171",
+      "backend/validation/branch_recheck_cases.py": "1624d36774e83ad9d529fb3908403a10361544ef3a5ebdd8687243dc4240187b",
+      "backend/validation/certificates.py": "5d5033e194ae100947c73406dea5b0936b926648e677c59ea56afdd37be9f8b2",
+      "backend/validation/external_recovery_model.py": "9c8d8e402ec5c479869c30a0ed1d81cad54e00fddaae3c921b4e8c9bf25d114a",
+      "backend/validation/hardening.py": "4826197122b118f1fbb8b592c6b797cd8fd62fe307d827cea85ddb397c80b760",
+      "backend/validation/joint_recovery.py": "821dc2a1244b203f70a6ab35859e748be283f559cef6314ccf640eeb65d82e94",
+      "backend/validation/performance.py": "756ad7e29c9e5ded92448aec1dfd72f7d71dcd1f28609c488353bb3adcc742e5",
+      "backend/validation/recovery.py": "80a31b5752c88664d097f5b18981552de682bac198f811e432bd5ffd64f0a42f",
+      "backend/validation/recovery_closure.py": "71d136659a88065519c4e3cdee9b633af352bb81c4103d8d7e058d1c386c11e5",
+      "backend/validation/reference.py": "1465ce2d2b4b5134ee7b5d46d866d49227f1253000ee213b6a63140e486e19b7",
+      "backend/validation/reporting.py": "38840dd3e42845db32c89c25de8c97711cf048cd43a0ce23c7d43efc5034fb1e",
+      "backend/validation/requalification.py": "ea60ba4476dae3fb94e75fb0aa90376d0b2edecf1fff1e9bddcb56a4bdc7ab58",
+      "backend/validation/requalification_cases.py": "d3e0781bdbe35ccea232af2ea999ebfe364c484689bc4ba069e6965cf4641577",
+      "backend/validation/requalification_extended.py": "1dc71f3a58adfecf2d494611bd351e6b1976a156c567c1a97d09701f87a04a4d",
+      "backend/validation/shared_key_recovery.py": "87ebb6e8df73714e0fce243fd058fec24cb63b933a076bd23d69f6b6d1a18aaf",
+      "backend/validation/timing.py": "3fc6de0ae8b429d058d844dc34fc828328cd630598096f11d891d69f6918c473",
+      "scripts/audit_branch_dependencies.py": "b6c208e4b9db52b22c6a7b8b03d735676be25b548ad43c84f58e97ef214a7a39"
+    },
+    "combined_sha256": "cf635080b90b1a821db755920401d7e71b921338b3f6209ce7890975768c11e8"
+  },
+  "limits_per_local_obligation": {
+    "timeout_seconds": 10.0,
+    "max_states": 200000
+  },
+  "bases": [
+    {
+      "id": "distinct_delay_0",
+      "certificate_sha256": "2269bd554fa6666908f8de776a0072bb2ac954aca0ee7d4c826c6eb9492ca171",
+      "baseline_status": "verified",
+      "retained_obligations": 5
+    },
+    {
+      "id": "distinct_delay_1",
+      "certificate_sha256": "6fd38914ea0f3e9727eac68d12cc5bb4a8d0594e786fdb96dd9c40b2f9cc7ff4",
+      "baseline_status": "verified",
+      "retained_obligations": 75
+    },
+    {
+      "id": "distinct_delay_2",
+      "certificate_sha256": "719bbfc18d8b9d034088545dcb48c06b6f86f4d0468dcfd6db62a9529c397c5a",
+      "baseline_status": "verified",
+      "retained_obligations": 171
+    },
+    {
+      "id": "distinct_delay_4",
+      "certificate_sha256": "9b72289b8a7800fdac383e163743112d33f62b1c0a787b0fdc275cc45549d5f9",
+      "baseline_status": "verified",
+      "retained_obligations": 461
+    },
+    {
+      "id": "shared_delay_0",
+      "certificate_sha256": "14dec7305d024fffdf0eea507cdfab567f14b916c0c3d188ee3e8298f54dee81",
+      "baseline_status": "verified",
+      "retained_obligations": 5
+    },
+    {
+      "id": "shared_delay_1",
+      "certificate_sha256": "7c0a084ea4df302ce6916cb9042c45764d5aeec9eacd76e43ca96955a6e0d0d6",
+      "baseline_status": "verified",
+      "retained_obligations": 67
+    },
+    {
+      "id": "shared_delay_2",
+      "certificate_sha256": "b2191ea32418456d2c658d5e0898020af189d3cac2cb66c3dea10f30e6289065",
+      "baseline_status": "verified",
+      "retained_obligations": 163
+    },
+    {
+      "id": "shared_delay_4",
+      "certificate_sha256": "a525b9e6081861f2d455eda71264cd5ce0a2efd7d50c656dc7dc65f60a6f3744",
+      "baseline_status": "verified",
+      "retained_obligations": 453
+    },
+    {
+      "id": "shared_held_roles_delay_0",
+      "certificate_sha256": "f88d7094fcf4e98a33add4c145f5b997b736016480857c219a8b50c60f6b6697",
+      "baseline_status": "verified",
+      "retained_obligations": 7
+    },
+    {
+      "id": "shared_held_roles_delay_1",
+      "certificate_sha256": "e027419cc33206624db8f79e450847027684934fa72f868d96d41cd4a3b5b8f5",
+      "baseline_status": "verified",
+      "retained_obligations": 24
+    },
+    {
+      "id": "shared_held_roles_delay_2",
+      "certificate_sha256": "9198c0e2c7e73999a8fca5a83d2384323f100b2228a1c0f5934b4d799d3eadfb",
+      "baseline_status": "verified",
+      "retained_obligations": 62
+    },
+    {
+      "id": "shared_held_roles_delay_4",
+      "certificate_sha256": "af3f1dd52c246adaca1a3c1f7940f99eaf3b11cf753ab407fd044fe1b9650110",
+      "baseline_status": "verified",
+      "retained_obligations": 186
+    }
+  ],
+  "rows": [
+    {
+      "id": "distinct_delay_0__unchanged",
+      "full_replay_status": "verified",
+      "checked": 5,
+      "failures": [],
+      "changed_compiled_attributes": [],
+      "updated_inputs_sha256": "c86439ebf70413ca9c3693c46ff5c2f7c0ea6d51c0f595526854686b8945ea75"
+    },
+    {
+      "id": "distinct_delay_0__renamed_contract",
+      "full_replay_status": "verified",
+      "checked": 5,
+      "failures": [],
+      "changed_compiled_attributes": [],
+      "updated_inputs_sha256": "aac13669e835f4b23a340f23a3f04ff2981941032440c072c97f7ef71bb6289c"
+    },
+    {
+      "id": "distinct_delay_0__unused_repair_delay",
+      "full_replay_status": "verified",
+      "checked": 3,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "recovery_delays"
+      ],
+      "updated_inputs_sha256": "2f0987e662cb92be9a02aec1d5aa3bfe7f154258f142df2da8fea0937d45042c"
+    },
+    {
+      "id": "distinct_delay_0__changed_validation_delay",
+      "full_replay_status": "verified",
+      "checked": 3,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "recovery_delays"
+      ],
+      "updated_inputs_sha256": "30e6ac855c85984720155d84034c81e15628488b4ded5e7d08d269f14ba8cade"
+    },
+    {
+      "id": "distinct_delay_0__revoked_restore",
+      "full_replay_status": "invalid",
+      "checked": 1,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "policies"
+      ],
+      "updated_inputs_sha256": "9df3c7c334e1805dc709e5f26ca2e56c48e696b4a8baead9fbf22028ccb18ceb"
+    },
+    {
+      "id": "distinct_delay_0__deleted_encryption_link",
+      "full_replay_status": "unsupported",
+      "checked": 0,
+      "failures": [],
+      "updated_inputs_sha256": "6e7236957f663674573b9324df14d5447ee9b95cb53d6f017bb9a4047502327d"
+    },
+    {
+      "id": "distinct_delay_0__malformed_recovery_policy",
+      "full_replay_status": "unsupported",
+      "checked": 0,
+      "failures": [],
+      "updated_inputs_sha256": "6b7c658a89d960ac7364af985f9c1982426df08c40d412fcee89b7ed3450a799"
+    },
+    {
+      "id": "distinct_delay_0__deleted_certificate_branch",
+      "baseline_status": "invalid",
+      "checked": 0,
+      "failures": [],
+      "updated_inputs_sha256": "c86439ebf70413ca9c3693c46ff5c2f7c0ea6d51c0f595526854686b8945ea75"
+    },
+    {
+      "id": "distinct_delay_0__added_validation_outcomes_failure",
+      "full_replay_status": "invalid",
+      "checked": 4,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "validation_outcomes"
+      ],
+      "updated_inputs_sha256": "24dd07a23644492eb91bf3b1394815484bef0e11eee21bab3f596e17884e01fe"
+    },
+    {
+      "id": "distinct_delay_0__added_restore_outcomes_failure",
+      "full_replay_status": "invalid",
+      "checked": 4,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "restore_outcomes"
+      ],
+      "updated_inputs_sha256": "8e601fe2316d055b746b82cd362eb3a485f8de73d75106ed83979f01803bbc09"
+    },
+    {
+      "id": "distinct_delay_0__deleted_completion_delay",
+      "full_replay_status": "unsupported",
+      "checked": 3,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "recovery_delays"
+      ],
+      "updated_inputs_sha256": "cade3fb3e04935f8cd9dc99cf43176ad9b8fb8f5747402b9cef20164ad911acd"
+    },
+    {
+      "id": "distinct_delay_1__unchanged",
+      "full_replay_status": "verified",
+      "checked": 75,
+      "failures": [],
+      "changed_compiled_attributes": [],
+      "updated_inputs_sha256": "a79db7b1d728a8eb0b7e2c8b61fff6629d7083514980f7dcd03beb8d266e306b"
+    },
+    {
+      "id": "distinct_delay_1__renamed_contract",
+      "full_replay_status": "verified",
+      "checked": 75,
+      "failures": [],
+      "changed_compiled_attributes": [],
+      "updated_inputs_sha256": "7e2fbd9028820ad4818336f18e8980a79f4968b6becd60b1e44c8a3de5534b59"
+    },
+    {
+      "id": "distinct_delay_1__unused_repair_delay",
+      "full_replay_status": "verified",
+      "checked": 23,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "recovery_delays"
+      ],
+      "updated_inputs_sha256": "3de43caa44485db129dcf1e0fc03ecc5e133d5c56868f4f49996d50c03e9c4c1"
+    },
+    {
+      "id": "distinct_delay_1__changed_validation_delay",
+      "full_replay_status": "verified",
+      "checked": 23,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "recovery_delays"
+      ],
+      "updated_inputs_sha256": "65c0f690dfa28e73b59c119af5a47ffd2debdf707f581b594fed0a95e1152b10"
+    },
+    {
+      "id": "distinct_delay_1__revoked_restore",
+      "full_replay_status": "invalid",
+      "checked": 19,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "policies"
+      ],
+      "updated_inputs_sha256": "4a5cd001e03e3e13a86a9238be82b8fd4a69100fc7daa1d69db2b23dab06fe38"
+    },
+    {
+      "id": "distinct_delay_1__deleted_encryption_link",
+      "full_replay_status": "unsupported",
+      "checked": 0,
+      "failures": [],
+      "updated_inputs_sha256": "811d0ba5ef71e79ca3181ddd487a502ba3e9f6a7c940d5c69e41ddca3a65583a"
+    },
+    {
+      "id": "distinct_delay_1__malformed_recovery_policy",
+      "full_replay_status": "unsupported",
+      "checked": 0,
+      "failures": [],
+      "updated_inputs_sha256": "1a5009b7ee41dea5117a83d4603e7fd2ee0813bdd325df34684c5cee59726c06"
+    },
+    {
+      "id": "distinct_delay_1__deleted_certificate_branch",
+      "baseline_status": "invalid",
+      "checked": 0,
+      "failures": [],
+      "updated_inputs_sha256": "a79db7b1d728a8eb0b7e2c8b61fff6629d7083514980f7dcd03beb8d266e306b"
+    },
+    {
+      "id": "distinct_delay_1__added_validation_outcomes_failure",
+      "full_replay_status": "invalid",
+      "checked": 55,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "validation_outcomes"
+      ],
+      "updated_inputs_sha256": "318f446337b512d6aa67d49626dfc00fd17875dab697a406c23486bca9d46ce3"
+    },
+    {
+      "id": "distinct_delay_1__added_restore_outcomes_failure",
+      "full_replay_status": "invalid",
+      "checked": 56,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "restore_outcomes"
+      ],
+      "updated_inputs_sha256": "9f74f0a5ea530b66db0adab7903dded75961d24884511a8102619cafb4dda324"
+    },
+    {
+      "id": "distinct_delay_1__deleted_completion_delay",
+      "full_replay_status": "unsupported",
+      "checked": 23,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "recovery_delays"
+      ],
+      "updated_inputs_sha256": "24e38d3f1c6a5fb2a05aea7e2bc11b50509c5af7b728badd72879c551bdf5cdc"
+    },
+    {
+      "id": "distinct_delay_2__unchanged",
+      "full_replay_status": "verified",
+      "checked": 171,
+      "failures": [],
+      "changed_compiled_attributes": [],
+      "updated_inputs_sha256": "2de62631b61465bac9f54960984c339bd51aec4a3d162273fc1d3065ccd795e0"
+    },
+    {
+      "id": "distinct_delay_2__renamed_contract",
+      "full_replay_status": "verified",
+      "checked": 171,
+      "failures": [],
+      "changed_compiled_attributes": [],
+      "updated_inputs_sha256": "0893e2d388ace1ef64f8e0f623029409758616652adbadff4d28ea8f637b5cb9"
+    },
+    {
+      "id": "distinct_delay_2__unused_repair_delay",
+      "full_replay_status": "verified",
+      "checked": 49,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "recovery_delays"
+      ],
+      "updated_inputs_sha256": "e3314844fbf9cada806a24a6c93f7b8f7047b718cb91f4ee50c725cd7fd27563"
+    },
+    {
+      "id": "distinct_delay_2__changed_validation_delay",
+      "full_replay_status": "verified",
+      "checked": 49,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "recovery_delays"
+      ],
+      "updated_inputs_sha256": "d55067bf87a01be11a67e6f2a4acac7a579ac271a493e78a2deb58dfb74347b6"
+    },
+    {
+      "id": "distinct_delay_2__revoked_restore",
+      "full_replay_status": "invalid",
+      "checked": 45,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "policies"
+      ],
+      "updated_inputs_sha256": "85c4f1ac811cde2e30a67801b7b63d99e9505cca80dddc4803e6160ac58ab062"
+    },
+    {
+      "id": "distinct_delay_2__deleted_encryption_link",
+      "full_replay_status": "unsupported",
+      "checked": 0,
+      "failures": [],
+      "updated_inputs_sha256": "75904ce23b3580d94bcf4dfc78092031ab16f99effbb8eb897edcb8892fb478d"
+    },
+    {
+      "id": "distinct_delay_2__malformed_recovery_policy",
+      "full_replay_status": "unsupported",
+      "checked": 0,
+      "failures": [],
+      "updated_inputs_sha256": "707907c916e640175425ae7d190a50c9f6bea210fa693ae0581fc17007e676c5"
+    },
+    {
+      "id": "distinct_delay_2__deleted_certificate_branch",
+      "baseline_status": "invalid",
+      "checked": 0,
+      "failures": [],
+      "updated_inputs_sha256": "2de62631b61465bac9f54960984c339bd51aec4a3d162273fc1d3065ccd795e0"
+    },
+    {
+      "id": "distinct_delay_2__added_validation_outcomes_failure",
+      "full_replay_status": "invalid",
+      "checked": 113,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "validation_outcomes"
+      ],
+      "updated_inputs_sha256": "4814d8ab8b048baab3b15172e391a51d09ddf30ba2ddd55a226bc6eb5d676389"
+    },
+    {
+      "id": "distinct_delay_2__added_restore_outcomes_failure",
+      "full_replay_status": "invalid",
+      "checked": 124,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "restore_outcomes"
+      ],
+      "updated_inputs_sha256": "77ec9056de35e7cb5d4a06a768bd85e28e0a6dbc5623f74babca27f78b494898"
+    },
+    {
+      "id": "distinct_delay_2__deleted_completion_delay",
+      "full_replay_status": "unsupported",
+      "checked": 49,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "recovery_delays"
+      ],
+      "updated_inputs_sha256": "a46118231c4118813a3e1d9e2da191df0998eba42169083b3d5aab71d3a6a1c2"
+    },
+    {
+      "id": "distinct_delay_4__unchanged",
+      "full_replay_status": "verified",
+      "checked": 461,
+      "failures": [],
+      "changed_compiled_attributes": [],
+      "updated_inputs_sha256": "3d3618017d8c32f1937aacbc2455997c86c4ac6587fd7f3c1477c401ceee2a12"
+    },
+    {
+      "id": "distinct_delay_4__renamed_contract",
+      "full_replay_status": "verified",
+      "checked": 461,
+      "failures": [],
+      "changed_compiled_attributes": [],
+      "updated_inputs_sha256": "7cf3ab69f5cbf317dcf881d60830f895fd20587e2b51e5ed4a216861cbb6c2c3"
+    },
+    {
+      "id": "distinct_delay_4__unused_repair_delay",
+      "full_replay_status": "verified",
+      "checked": 93,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "recovery_delays"
+      ],
+      "updated_inputs_sha256": "c3a687384ae73833594e548c35429bb483fccc1ea67367399a655bc204f2a5ea"
+    },
+    {
+      "id": "distinct_delay_4__changed_validation_delay",
+      "full_replay_status": "verified",
+      "checked": 93,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "recovery_delays"
+      ],
+      "updated_inputs_sha256": "f52c5316eb55f57983d357ef34a90033346a0bc5559f2f80c3d1f99a89d232c0"
+    },
+    {
+      "id": "distinct_delay_4__revoked_restore",
+      "full_replay_status": "invalid",
+      "checked": 89,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "policies"
+      ],
+      "updated_inputs_sha256": "e20d016f3af61435be050819beb599cd051c579f29f6ada36e00df8ac238c4cd"
+    },
+    {
+      "id": "distinct_delay_4__deleted_encryption_link",
+      "full_replay_status": "unsupported",
+      "checked": 0,
+      "failures": [],
+      "updated_inputs_sha256": "9b46fc53059e0e3dba93363e9bc5f15037b94f6f21ff1ac9643fc2921660d662"
+    },
+    {
+      "id": "distinct_delay_4__malformed_recovery_policy",
+      "full_replay_status": "unsupported",
+      "checked": 0,
+      "failures": [],
+      "updated_inputs_sha256": "bb77ee9f348e6c430628665d49dc146570970313864deb66755789d7c6289460"
+    },
+    {
+      "id": "distinct_delay_4__deleted_certificate_branch",
+      "baseline_status": "invalid",
+      "checked": 0,
+      "failures": [],
+      "updated_inputs_sha256": "3d3618017d8c32f1937aacbc2455997c86c4ac6587fd7f3c1477c401ceee2a12"
+    },
+    {
+      "id": "distinct_delay_4__added_validation_outcomes_failure",
+      "full_replay_status": "invalid",
+      "checked": 279,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "validation_outcomes"
+      ],
+      "updated_inputs_sha256": "be082cbc25b0c718f1aa9ec7b243822cd0000e93aa65601f219d4e58023abfaa"
+    },
+    {
+      "id": "distinct_delay_4__added_restore_outcomes_failure",
+      "full_replay_status": "invalid",
+      "checked": 300,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "restore_outcomes"
+      ],
+      "updated_inputs_sha256": "e9b8b2c12b50d4b9b80a4691f88385b8440f7e8100bae5ae07f31e117c3ea684"
+    },
+    {
+      "id": "distinct_delay_4__deleted_completion_delay",
+      "full_replay_status": "unsupported",
+      "checked": 93,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "recovery_delays"
+      ],
+      "updated_inputs_sha256": "1f1d0c6e4b6cd0281cbd1e275d55344f271d12a5c8152baf66b515ad6818cce4"
+    },
+    {
+      "id": "shared_delay_0__unchanged",
+      "full_replay_status": "verified",
+      "checked": 5,
+      "failures": [],
+      "changed_compiled_attributes": [],
+      "updated_inputs_sha256": "d8f14cc5b032e6edca4b64e4e8059f16a12c07139b3423083560e0d4cef98274"
+    },
+    {
+      "id": "shared_delay_0__renamed_contract",
+      "full_replay_status": "verified",
+      "checked": 5,
+      "failures": [],
+      "changed_compiled_attributes": [],
+      "updated_inputs_sha256": "a0862d97893521e70f4eee79cd352e015721e96790003f886f807b48b607fa1d"
+    },
+    {
+      "id": "shared_delay_0__unused_repair_delay",
+      "full_replay_status": "verified",
+      "checked": 3,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "recovery_delays"
+      ],
+      "updated_inputs_sha256": "30c9ae6e9d7b6fc7ee64561650a7298251ddc81662226ded97394333db61d871"
+    },
+    {
+      "id": "shared_delay_0__changed_validation_delay",
+      "full_replay_status": "verified",
+      "checked": 3,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "recovery_delays"
+      ],
+      "updated_inputs_sha256": "e69b59b972b0386850bd4408b1c21030d85cc1591bd8e9135d3becb79905ce81"
+    },
+    {
+      "id": "shared_delay_0__revoked_restore",
+      "full_replay_status": "invalid",
+      "checked": 1,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "policies"
+      ],
+      "updated_inputs_sha256": "1aeb3c18a5d1598ce59a4b975dbc39ec917b4e3044067088908ab5314ce20580"
+    },
+    {
+      "id": "shared_delay_0__deleted_encryption_link",
+      "full_replay_status": "unsupported",
+      "checked": 0,
+      "failures": [],
+      "updated_inputs_sha256": "db972835f15b51b937dd2845db95f5a2d9b9833a88395f1f5ce2d45da627b72e"
+    },
+    {
+      "id": "shared_delay_0__malformed_recovery_policy",
+      "full_replay_status": "unsupported",
+      "checked": 0,
+      "failures": [],
+      "updated_inputs_sha256": "e402c0b1fcae21a14fa943947f6a69a5d81c6388dc2a81d114ec41de045e5b5b"
+    },
+    {
+      "id": "shared_delay_0__deleted_certificate_branch",
+      "baseline_status": "invalid",
+      "checked": 0,
+      "failures": [],
+      "updated_inputs_sha256": "d8f14cc5b032e6edca4b64e4e8059f16a12c07139b3423083560e0d4cef98274"
+    },
+    {
+      "id": "shared_delay_0__added_validation_outcomes_failure",
+      "full_replay_status": "invalid",
+      "checked": 4,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "validation_outcomes"
+      ],
+      "updated_inputs_sha256": "aac2b9b35eff4893881f6ee4dbc19df8967bb249376c1924ee0b44b54a0f2f1c"
+    },
+    {
+      "id": "shared_delay_0__added_restore_outcomes_failure",
+      "full_replay_status": "invalid",
+      "checked": 4,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "restore_outcomes"
+      ],
+      "updated_inputs_sha256": "75a22597dda695ada86b775205fafd93b4faf324a111de14b5ed79b04096b1be"
+    },
+    {
+      "id": "shared_delay_0__deleted_completion_delay",
+      "full_replay_status": "unsupported",
+      "checked": 3,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "recovery_delays"
+      ],
+      "updated_inputs_sha256": "fcd2ad650ea47bb35003a22ca48135febaba04fd88a6f83a289cdc41d1d11ad3"
+    },
+    {
+      "id": "shared_delay_1__unchanged",
+      "full_replay_status": "verified",
+      "checked": 67,
+      "failures": [],
+      "changed_compiled_attributes": [],
+      "updated_inputs_sha256": "788c7fbe0393a0b044412c607f4cda68c543c6905edee5cada8c4115783c7d1b"
+    },
+    {
+      "id": "shared_delay_1__renamed_contract",
+      "full_replay_status": "verified",
+      "checked": 67,
+      "failures": [],
+      "changed_compiled_attributes": [],
+      "updated_inputs_sha256": "ac0a068d5b4edb574b2f37e6ff1bdd0afc4675c55d021b75b45832654f68fcd4"
+    },
+    {
+      "id": "shared_delay_1__unused_repair_delay",
+      "full_replay_status": "verified",
+      "checked": 22,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "recovery_delays"
+      ],
+      "updated_inputs_sha256": "b5313a974a484b3501ee8f722dccb0c586899cca9f8850a85d6a5ca852b84e4b"
+    },
+    {
+      "id": "shared_delay_1__changed_validation_delay",
+      "full_replay_status": "verified",
+      "checked": 22,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "recovery_delays"
+      ],
+      "updated_inputs_sha256": "8778237cfd04b1a3ce1b3e2aebc838c57ca492f0bffbd4c534d331eec49e8dfb"
+    },
+    {
+      "id": "shared_delay_1__revoked_restore",
+      "full_replay_status": "invalid",
+      "checked": 19,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "policies"
+      ],
+      "updated_inputs_sha256": "4005e33d384675eccfc379a2dbf4a092a9de84fb7e793478ac21987a94e05456"
+    },
+    {
+      "id": "shared_delay_1__deleted_encryption_link",
+      "full_replay_status": "unsupported",
+      "checked": 0,
+      "failures": [],
+      "updated_inputs_sha256": "0b6dc9982a34e17612721fc4c68422980220116adac27dce5365ad96af157988"
+    },
+    {
+      "id": "shared_delay_1__malformed_recovery_policy",
+      "full_replay_status": "unsupported",
+      "checked": 0,
+      "failures": [],
+      "updated_inputs_sha256": "24cf3e76c8bcf294d38f5da0ad7f8ed5038b26ad3ba59cb01cdac8ea78669c91"
+    },
+    {
+      "id": "shared_delay_1__deleted_certificate_branch",
+      "baseline_status": "invalid",
+      "checked": 0,
+      "failures": [],
+      "updated_inputs_sha256": "788c7fbe0393a0b044412c607f4cda68c543c6905edee5cada8c4115783c7d1b"
+    },
+    {
+      "id": "shared_delay_1__added_validation_outcomes_failure",
+      "full_replay_status": "invalid",
+      "checked": 47,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "validation_outcomes"
+      ],
+      "updated_inputs_sha256": "5b904d1939c1a4f303fa949b52cdf49aec312cf2d31e71bacbe6284b95ae63a3"
+    },
+    {
+      "id": "shared_delay_1__added_restore_outcomes_failure",
+      "full_replay_status": "invalid",
+      "checked": 52,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "restore_outcomes"
+      ],
+      "updated_inputs_sha256": "b13d19dbce32a69de0e4388f3af9957140b45c4b41257df00ba0d92c815c432a"
+    },
+    {
+      "id": "shared_delay_1__deleted_completion_delay",
+      "full_replay_status": "unsupported",
+      "checked": 22,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "recovery_delays"
+      ],
+      "updated_inputs_sha256": "b967f79fac11e95c71a81cf576e06457483d09627bbe22d2e2c19d7a60783f71"
+    },
+    {
+      "id": "shared_delay_2__unchanged",
+      "full_replay_status": "verified",
+      "checked": 163,
+      "failures": [],
+      "changed_compiled_attributes": [],
+      "updated_inputs_sha256": "64f1cbb21c03b651edc928e4806c72ff33373233d9bc32fcf350b9e1fe69e36c"
+    },
+    {
+      "id": "shared_delay_2__renamed_contract",
+      "full_replay_status": "verified",
+      "checked": 163,
+      "failures": [],
+      "changed_compiled_attributes": [],
+      "updated_inputs_sha256": "bb3c22ecdf2f299794d23437520ab99c12c04fe1c0d33d710b80215a59a40e02"
+    },
+    {
+      "id": "shared_delay_2__unused_repair_delay",
+      "full_replay_status": "verified",
+      "checked": 48,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "recovery_delays"
+      ],
+      "updated_inputs_sha256": "bb81afc4eec94e360f9f56f6811cf4bde50c181a267192850448e1246ccda27a"
+    },
+    {
+      "id": "shared_delay_2__changed_validation_delay",
+      "full_replay_status": "verified",
+      "checked": 48,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "recovery_delays"
+      ],
+      "updated_inputs_sha256": "b49fbc645aa7a7c52f9bdcf03253400cb0914e291da512058efde25c0160b5cc"
+    },
+    {
+      "id": "shared_delay_2__revoked_restore",
+      "full_replay_status": "invalid",
+      "checked": 45,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "policies"
+      ],
+      "updated_inputs_sha256": "890908d7a2c305ff153a193518cd223b6d7d3f6c8a03f9918b46cc12c94019fd"
+    },
+    {
+      "id": "shared_delay_2__deleted_encryption_link",
+      "full_replay_status": "unsupported",
+      "checked": 0,
+      "failures": [],
+      "updated_inputs_sha256": "5d0113e88312d872d4ac31c988f03478a6c6fe4313ad30a193eb667f734b599c"
+    },
+    {
+      "id": "shared_delay_2__malformed_recovery_policy",
+      "full_replay_status": "unsupported",
+      "checked": 0,
+      "failures": [],
+      "updated_inputs_sha256": "f8e8487dd26f01d19f069701c7189a24d9b396101f7783134cad997862a820a2"
+    },
+    {
+      "id": "shared_delay_2__deleted_certificate_branch",
+      "baseline_status": "invalid",
+      "checked": 0,
+      "failures": [],
+      "updated_inputs_sha256": "64f1cbb21c03b651edc928e4806c72ff33373233d9bc32fcf350b9e1fe69e36c"
+    },
+    {
+      "id": "shared_delay_2__added_validation_outcomes_failure",
+      "full_replay_status": "invalid",
+      "checked": 105,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "validation_outcomes"
+      ],
+      "updated_inputs_sha256": "bcbca595c0a5d779d39f205c382bf81f286b906f1c01e9d1cddcf872ab66254c"
+    },
+    {
+      "id": "shared_delay_2__added_restore_outcomes_failure",
+      "full_replay_status": "invalid",
+      "checked": 120,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "restore_outcomes"
+      ],
+      "updated_inputs_sha256": "84a9c3032798d4121b29a7d14a560d4106b33071ddf2c6f540617ad664dcf750"
+    },
+    {
+      "id": "shared_delay_2__deleted_completion_delay",
+      "full_replay_status": "unsupported",
+      "checked": 48,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "recovery_delays"
+      ],
+      "updated_inputs_sha256": "8bb3fd986851f71a537c7efa2a84427e3dcff30c76c7d24f6e3023e47e773cb3"
+    },
+    {
+      "id": "shared_delay_4__unchanged",
+      "full_replay_status": "verified",
+      "checked": 453,
+      "failures": [],
+      "changed_compiled_attributes": [],
+      "updated_inputs_sha256": "5737a8b89ac0f5e32759fb51712c9b8e44871c8b02a2e2e78fab9789e0cb72f9"
+    },
+    {
+      "id": "shared_delay_4__renamed_contract",
+      "full_replay_status": "verified",
+      "checked": 453,
+      "failures": [],
+      "changed_compiled_attributes": [],
+      "updated_inputs_sha256": "54c112530e207f70aedbd5a7a0204a4f84ab1d34719e5d29f801605727edce8f"
+    },
+    {
+      "id": "shared_delay_4__unused_repair_delay",
+      "full_replay_status": "verified",
+      "checked": 92,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "recovery_delays"
+      ],
+      "updated_inputs_sha256": "7359521ec1b58b7dcfb4d4dfcb31eadb04c877935063f5b8efd1abbb8dc33b88"
+    },
+    {
+      "id": "shared_delay_4__changed_validation_delay",
+      "full_replay_status": "verified",
+      "checked": 92,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "recovery_delays"
+      ],
+      "updated_inputs_sha256": "f9c19bec260bf5bc5176679133a2b5e45030a54a19c4348b211431ef492e39ce"
+    },
+    {
+      "id": "shared_delay_4__revoked_restore",
+      "full_replay_status": "invalid",
+      "checked": 89,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "policies"
+      ],
+      "updated_inputs_sha256": "1040aae55bec13eb205947045ee741bca0e6a0ff26ca89b3d4db3bd6aa6f5c5c"
+    },
+    {
+      "id": "shared_delay_4__deleted_encryption_link",
+      "full_replay_status": "unsupported",
+      "checked": 0,
+      "failures": [],
+      "updated_inputs_sha256": "f24603f7ecaf796d65f966295d340961a5ac354139235f86a7b58daf6c64e0b9"
+    },
+    {
+      "id": "shared_delay_4__malformed_recovery_policy",
+      "full_replay_status": "unsupported",
+      "checked": 0,
+      "failures": [],
+      "updated_inputs_sha256": "8867f64d30cd8f7d5ff1e0dd9b4c1a359e92b28f4eb478e78461e1591004f8ee"
+    },
+    {
+      "id": "shared_delay_4__deleted_certificate_branch",
+      "baseline_status": "invalid",
+      "checked": 0,
+      "failures": [],
+      "updated_inputs_sha256": "5737a8b89ac0f5e32759fb51712c9b8e44871c8b02a2e2e78fab9789e0cb72f9"
+    },
+    {
+      "id": "shared_delay_4__added_validation_outcomes_failure",
+      "full_replay_status": "invalid",
+      "checked": 271,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "validation_outcomes"
+      ],
+      "updated_inputs_sha256": "51f35c51642afce5e1018f3aa969c868ecbbf9fc5f82a2312fa10fdb2133bfa4"
+    },
+    {
+      "id": "shared_delay_4__added_restore_outcomes_failure",
+      "full_replay_status": "invalid",
+      "checked": 296,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "restore_outcomes"
+      ],
+      "updated_inputs_sha256": "7d8d6fd9e0ba4383ed9a20b0f493fdfe980e3abca6862542c2bc9cbfdf25b232"
+    },
+    {
+      "id": "shared_delay_4__deleted_completion_delay",
+      "full_replay_status": "unsupported",
+      "checked": 92,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "recovery_delays"
+      ],
+      "updated_inputs_sha256": "d6ebc16681da4a57af283560cfda0614f449a8f85e2810d57ab8f984bfcc0684"
+    },
+    {
+      "id": "shared_held_roles_delay_0__unchanged",
+      "full_replay_status": "verified",
+      "checked": 7,
+      "failures": [],
+      "changed_compiled_attributes": [],
+      "updated_inputs_sha256": "56d9fb2a04ad3ce3ec7f777259901c60e90dd7a52890916a4d5c4e27c577fc94"
+    },
+    {
+      "id": "shared_held_roles_delay_0__renamed_contract",
+      "full_replay_status": "verified",
+      "checked": 7,
+      "failures": [],
+      "changed_compiled_attributes": [],
+      "updated_inputs_sha256": "2e3e03317e9ba84903a45947eb1367397d5e08d19ae642688bd04e45940589f6"
+    },
+    {
+      "id": "shared_held_roles_delay_0__unused_repair_delay",
+      "full_replay_status": "verified",
+      "checked": 4,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "recovery_delays"
+      ],
+      "updated_inputs_sha256": "ccd6c3b4855f5ea1b67b7f39d6a265cf5a038f2ed5c192592f35f433a63fb2f9"
+    },
+    {
+      "id": "shared_held_roles_delay_0__changed_validation_delay",
+      "full_replay_status": "verified",
+      "checked": 4,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "recovery_delays"
+      ],
+      "updated_inputs_sha256": "2341ec01e67b33b980cf25aadb4234b63385dfce0509a536a0e8093e49d90874"
+    },
+    {
+      "id": "shared_held_roles_delay_0__revoked_restore",
+      "full_replay_status": "invalid",
+      "checked": 1,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "policies"
+      ],
+      "updated_inputs_sha256": "d9033cda06dd767b34be43f09a3921fdd5a110d9775ff201b50a06400ec7d016"
+    },
+    {
+      "id": "shared_held_roles_delay_0__deleted_encryption_link",
+      "full_replay_status": "unsupported",
+      "checked": 0,
+      "failures": [],
+      "updated_inputs_sha256": "54194aff8197c5b8c9a6b84abf0becd443385235bf6e7a945b7369e13295f033"
+    },
+    {
+      "id": "shared_held_roles_delay_0__malformed_recovery_policy",
+      "full_replay_status": "unsupported",
+      "checked": 0,
+      "failures": [],
+      "updated_inputs_sha256": "f61530d0683bf6345b4e56f5c3d55aa2498c14dce4787a8baf3376d4ef3555ee"
+    },
+    {
+      "id": "shared_held_roles_delay_0__deleted_certificate_branch",
+      "baseline_status": "invalid",
+      "checked": 0,
+      "failures": [],
+      "updated_inputs_sha256": "56d9fb2a04ad3ce3ec7f777259901c60e90dd7a52890916a4d5c4e27c577fc94"
+    },
+    {
+      "id": "shared_held_roles_delay_0__added_validation_outcomes_failure",
+      "full_replay_status": "invalid",
+      "checked": 6,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "validation_outcomes"
+      ],
+      "updated_inputs_sha256": "b229ea6f5b55a6c8309ebcefc325f93fba2e72feebb88f069fe93b486f47f35e"
+    },
+    {
+      "id": "shared_held_roles_delay_0__added_restore_outcomes_failure",
+      "full_replay_status": "invalid",
+      "checked": 6,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "restore_outcomes"
+      ],
+      "updated_inputs_sha256": "12fdbf5b14f749a60c3373667f8cc164a85afc68e0677b7ee2878ab2fae9aee7"
+    },
+    {
+      "id": "shared_held_roles_delay_0__deleted_completion_delay",
+      "full_replay_status": "unsupported",
+      "checked": 4,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "recovery_delays"
+      ],
+      "updated_inputs_sha256": "dbd46fcec923375de13add4ab30d4df93c24839e0dc604ae10a0ff1cbbcd08e0"
+    },
+    {
+      "id": "shared_held_roles_delay_1__unchanged",
+      "full_replay_status": "verified",
+      "checked": 24,
+      "failures": [],
+      "changed_compiled_attributes": [],
+      "updated_inputs_sha256": "cf171d654c0c3c4b538b22092dbf063bd14359525aa6fecfc56b4f8c533ee733"
+    },
+    {
+      "id": "shared_held_roles_delay_1__renamed_contract",
+      "full_replay_status": "verified",
+      "checked": 24,
+      "failures": [],
+      "changed_compiled_attributes": [],
+      "updated_inputs_sha256": "c37702e06a0765d30707268f508bd5252a8b40fb1adc907eb8acad68fbda061b"
+    },
+    {
+      "id": "shared_held_roles_delay_1__unused_repair_delay",
+      "full_replay_status": "verified",
+      "checked": 11,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "recovery_delays"
+      ],
+      "updated_inputs_sha256": "c90ff21de0ed35cf521cfb271227c6e686789200d17c0e5a17b7a8afbc52d76d"
+    },
+    {
+      "id": "shared_held_roles_delay_1__changed_validation_delay",
+      "full_replay_status": "verified",
+      "checked": 11,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "recovery_delays"
+      ],
+      "updated_inputs_sha256": "dda942f2a8db7f75759c918b1da11c69834fa321763e147e7c475bf7ea1b0e45"
+    },
+    {
+      "id": "shared_held_roles_delay_1__revoked_restore",
+      "full_replay_status": "invalid",
+      "checked": 6,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "policies"
+      ],
+      "updated_inputs_sha256": "080b725c6f0c601864fdc809ba9cba22ec799075290e3fe9d7dc795b798aa596"
+    },
+    {
+      "id": "shared_held_roles_delay_1__deleted_encryption_link",
+      "full_replay_status": "unsupported",
+      "checked": 0,
+      "failures": [],
+      "updated_inputs_sha256": "a82d7126f2ad8f6f8d84d4a1090479f5a3c4a47e9f78cd7eec7ed665587c21c3"
+    },
+    {
+      "id": "shared_held_roles_delay_1__malformed_recovery_policy",
+      "full_replay_status": "unsupported",
+      "checked": 0,
+      "failures": [],
+      "updated_inputs_sha256": "3d37858d693fc4f8aa56480deabc58800f366c7ddc1e163003078bad3a9cd7c1"
+    },
+    {
+      "id": "shared_held_roles_delay_1__deleted_certificate_branch",
+      "baseline_status": "invalid",
+      "checked": 0,
+      "failures": [],
+      "updated_inputs_sha256": "cf171d654c0c3c4b538b22092dbf063bd14359525aa6fecfc56b4f8c533ee733"
+    },
+    {
+      "id": "shared_held_roles_delay_1__added_validation_outcomes_failure",
+      "full_replay_status": "invalid",
+      "checked": 19,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "validation_outcomes"
+      ],
+      "updated_inputs_sha256": "cf66945d2d382f323575c3b14e7c63280b10ca7221c0b9c34ff16e552f8c8ba6"
+    },
+    {
+      "id": "shared_held_roles_delay_1__added_restore_outcomes_failure",
+      "full_replay_status": "invalid",
+      "checked": 20,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "restore_outcomes"
+      ],
+      "updated_inputs_sha256": "f23722b6ab0689a3500b15750e6d332d9bc5de946721d15e26e53cce8a58d67b"
+    },
+    {
+      "id": "shared_held_roles_delay_1__deleted_completion_delay",
+      "full_replay_status": "unsupported",
+      "checked": 11,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "recovery_delays"
+      ],
+      "updated_inputs_sha256": "268041cc5d70125a86736f7965a565d72b9fe5fdfe72ef1b7a33942d550c7bbf"
+    },
+    {
+      "id": "shared_held_roles_delay_2__unchanged",
+      "full_replay_status": "verified",
+      "checked": 62,
+      "failures": [],
+      "changed_compiled_attributes": [],
+      "updated_inputs_sha256": "a80ea88b0d288d5c48a475ae393a99aab5734771e2021a49d0ab3cc2d0cf07e2"
+    },
+    {
+      "id": "shared_held_roles_delay_2__renamed_contract",
+      "full_replay_status": "verified",
+      "checked": 62,
+      "failures": [],
+      "changed_compiled_attributes": [],
+      "updated_inputs_sha256": "64bfda3d8604068ab76ddc8cd1e1214f22a21a0a3c2792d4f21e41b13c9115b2"
+    },
+    {
+      "id": "shared_held_roles_delay_2__unused_repair_delay",
+      "full_replay_status": "verified",
+      "checked": 23,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "recovery_delays"
+      ],
+      "updated_inputs_sha256": "a2d23ceb7406bc3eed919007ca9291b360814b0a604205af0b1f26998c961f78"
+    },
+    {
+      "id": "shared_held_roles_delay_2__changed_validation_delay",
+      "full_replay_status": "verified",
+      "checked": 23,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "recovery_delays"
+      ],
+      "updated_inputs_sha256": "99e1142113a7da282b843f404870ac360ddc7105e3e39e1389d3918d16d4680d"
+    },
+    {
+      "id": "shared_held_roles_delay_2__revoked_restore",
+      "full_replay_status": "invalid",
+      "checked": 18,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "policies"
+      ],
+      "updated_inputs_sha256": "b4b3180ecbb5f46403d78bdb75d074c88be00550f59404573dca5e9f175346cd"
+    },
+    {
+      "id": "shared_held_roles_delay_2__deleted_encryption_link",
+      "full_replay_status": "unsupported",
+      "checked": 0,
+      "failures": [],
+      "updated_inputs_sha256": "4df6d66fa9938bad951fa3f2073f6c29590ef6d47d3d00795c919d11d89e5c80"
+    },
+    {
+      "id": "shared_held_roles_delay_2__malformed_recovery_policy",
+      "full_replay_status": "unsupported",
+      "checked": 0,
+      "failures": [],
+      "updated_inputs_sha256": "ac5ffe5f8403bf0aeae6fb2adb330d6e3260e5ba57220d7005d62fd83975e9ca"
+    },
+    {
+      "id": "shared_held_roles_delay_2__deleted_certificate_branch",
+      "baseline_status": "invalid",
+      "checked": 0,
+      "failures": [],
+      "updated_inputs_sha256": "a80ea88b0d288d5c48a475ae393a99aab5734771e2021a49d0ab3cc2d0cf07e2"
+    },
+    {
+      "id": "shared_held_roles_delay_2__added_validation_outcomes_failure",
+      "full_replay_status": "invalid",
+      "checked": 41,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "validation_outcomes"
+      ],
+      "updated_inputs_sha256": "6c40e4d36556d2b7c15829fb265732ca345ad71addddaf6bce6f9d8f68dcb556"
+    },
+    {
+      "id": "shared_held_roles_delay_2__added_restore_outcomes_failure",
+      "full_replay_status": "invalid",
+      "checked": 50,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "restore_outcomes"
+      ],
+      "updated_inputs_sha256": "2bcd54d56bcf5dc39f7d16f8e170f73a936ed5d817441b7d9257aa01cb5a1755"
+    },
+    {
+      "id": "shared_held_roles_delay_2__deleted_completion_delay",
+      "full_replay_status": "unsupported",
+      "checked": 23,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "recovery_delays"
+      ],
+      "updated_inputs_sha256": "b2245a401227f4f5a58f24cdab2f2e2212dc92a86d6c1b771a12415c54c8a4e0"
+    },
+    {
+      "id": "shared_held_roles_delay_4__unchanged",
+      "full_replay_status": "verified",
+      "checked": 186,
+      "failures": [],
+      "changed_compiled_attributes": [],
+      "updated_inputs_sha256": "9fca0c6147d13f24c8a0e1323617318862469e04c48f607170fefc95dc620838"
+    },
+    {
+      "id": "shared_held_roles_delay_4__renamed_contract",
+      "full_replay_status": "verified",
+      "checked": 186,
+      "failures": [],
+      "changed_compiled_attributes": [],
+      "updated_inputs_sha256": "c8342ffaf1cce39224906c2de0ad8a2fa704b367e2b7f17cc876df2d5d7a5ad6"
+    },
+    {
+      "id": "shared_held_roles_delay_4__unused_repair_delay",
+      "full_replay_status": "verified",
+      "checked": 45,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "recovery_delays"
+      ],
+      "updated_inputs_sha256": "e15b662813f96a0b31822ca49f1f6cf652b99b766ec7da6e32cb3bb9cf9dc473"
+    },
+    {
+      "id": "shared_held_roles_delay_4__changed_validation_delay",
+      "full_replay_status": "verified",
+      "checked": 45,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "recovery_delays"
+      ],
+      "updated_inputs_sha256": "d2d022e0bcb5b43f0735997691a9819e7ac8caf7d63cf47d566b9a9737a45d7a"
+    },
+    {
+      "id": "shared_held_roles_delay_4__revoked_restore",
+      "full_replay_status": "invalid",
+      "checked": 40,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "policies"
+      ],
+      "updated_inputs_sha256": "5b2d4beb572e8330dedf0dc10da9feb1a172ec500f4ba7b8a6c10eeb5abaa88a"
+    },
+    {
+      "id": "shared_held_roles_delay_4__deleted_encryption_link",
+      "full_replay_status": "unsupported",
+      "checked": 0,
+      "failures": [],
+      "updated_inputs_sha256": "bcd114e3d8698ec44b1da0480e754a97d8b8d011f4c20bbdada6e6570f4cd56d"
+    },
+    {
+      "id": "shared_held_roles_delay_4__malformed_recovery_policy",
+      "full_replay_status": "unsupported",
+      "checked": 0,
+      "failures": [],
+      "updated_inputs_sha256": "c1e8715765eca52fd39cbc4cd406e142d5963b3a06eb61baea9bf9379c1b1e21"
+    },
+    {
+      "id": "shared_held_roles_delay_4__deleted_certificate_branch",
+      "baseline_status": "invalid",
+      "checked": 0,
+      "failures": [],
+      "updated_inputs_sha256": "9fca0c6147d13f24c8a0e1323617318862469e04c48f607170fefc95dc620838"
+    },
+    {
+      "id": "shared_held_roles_delay_4__added_validation_outcomes_failure",
+      "full_replay_status": "invalid",
+      "checked": 107,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "validation_outcomes"
+      ],
+      "updated_inputs_sha256": "b2e6986802a7eccf4c4406ddde90b6711313fb533789dd0d62f2d9c6042efcd7"
+    },
+    {
+      "id": "shared_held_roles_delay_4__added_restore_outcomes_failure",
+      "full_replay_status": "invalid",
+      "checked": 134,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "restore_outcomes"
+      ],
+      "updated_inputs_sha256": "ddff0013dc0a3050a27ba7690084e7674cbc89dcdfadd3d11ff832cc762bbed8"
+    },
+    {
+      "id": "shared_held_roles_delay_4__deleted_completion_delay",
+      "full_replay_status": "unsupported",
+      "checked": 45,
+      "failures": [],
+      "changed_compiled_attributes": [
+        "recovery_delays"
+      ],
+      "updated_inputs_sha256": "3f27a875544b551ed1d0a8eb7c38b5cb3600919a6f471692dd525113a4edc387"
+    }
+  ],
+  "negative_controls": {
+    "visible_only_match": {
+      "case": "distinct_delay_1__unchanged",
+      "node": "recovery-5afefcd9960daf49a521",
+      "other_node": "recovery-33f43c88c59c800ec0b0",
+      "detected": true,
+      "reason": "InvalidCertificate: Selected operation is not uniformly executable in the recomputed belief"
+    },
+    "missing_dependency": {
+      "case": "distinct_delay_2__added_validation_outcomes_failure",
+      "node": "recovery-07e3cf9031eab099d6b9",
+      "discarded_dependency": "validation_outcomes",
+      "detected": true,
+      "reason": "InvalidCertificate: An opposing effect, attack or outcome defeats the selected action"
+    }
+  },
+  "errors": [],
+  "checked_obligations": 7196,
+  "status": "passed"
+}

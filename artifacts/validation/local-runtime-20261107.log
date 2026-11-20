@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/Users/mohit/College/ERI/scripts/qualify_local_runtime.py", line 154, in <module>
+    run(args.output_dir.resolve(), args.image, args.seconds, args.keep)
+  File "/Users/mohit/College/ERI/scripts/qualify_local_runtime.py", line 86, in run
+    check(queued.status_code in (200, 202), "queued_while_worker_stopped")
+  File "/Users/mohit/College/ERI/scripts/qualify_local_runtime.py", line 58, in check
+    if not value: raise RuntimeError(name)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: queued_while_worker_stopped

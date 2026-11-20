@@ -1,0 +1,275 @@
+{
+  "generated_at": "2026-10-11T13:05:00.058411+00:00",
+  "evidence_kind": "matched_retained_sequential_measurements",
+  "aws_calls": 0,
+  "application_database_writes": 0,
+  "source_reports": {
+    "before": {
+      "path": "artifacts/validation/archive/engine-1.3.1/joint-scaling-20261011.json",
+      "file_sha256": "e9c6f015814bf013527d75cfedb442a22891acc3c7e2c2496abfc7f50a6c2987",
+      "report_payload_sha256": "5adcad31ee2ed33d80d17697301f23a91294d6bd29e6c95370546c1a04a5b783",
+      "sources": {
+        "files": {
+          "backend/app/engine/__init__.py": "d3fdfa4c76df07ace48945a8961cfa1ce10125768dc6d9253f80267f44fa6e6d",
+          "backend/app/engine/analysis.py": "4a6785e8dbca4b37fe171aced683cd1233d68c708d079189b1c75a72dc44ae71",
+          "backend/app/engine/common_recovery.py": "67c2861c752ffb6787745b3f3c4e741520be4873c28889af016b3b236c13cfd3",
+          "backend/app/engine/containment.py": "36608b3236b8298aa71409f1f1a389b65ab118952a19278c741b47a990425812",
+          "backend/app/engine/hardening.py": "9ce041980d19140756520c6f0eced6d008a705aeddaea7b9c6af3c2284cc34f3",
+          "backend/app/engine/inventory.py": "cd1da37a613861811939881917d1697b6ebd5ff79b0dbaaeaf1b48165a140b50",
+          "backend/app/engine/policy.py": "31763dbc622dc4b935009081e1d54d87b7337005bbf8cef26efbca4144d85758",
+          "backend/app/engine/timed.py": "9b776948db2023da05343523e17f616b8041b7733646b32c483b3a4cbd58ee68",
+          "backend/app/schemas.py": "c7d75f0067168154f4b205c8c26e269f24bd9673733231d7c0444d316dd6306c",
+          "backend/validation/reporting.py": "38840dd3e42845db32c89c25de8c97711cf048cd43a0ce23c7d43efc5034fb1e",
+          "scripts/benchmark_engine.py": "22d61f4149226da9110cc3bd51e4d9d340aa355c374db2f07e8bd7ba9dca757c",
+          "scripts/benchmark_joint_recovery.py": "0cdafa27d5ae42f747dd4d797ac43f576ff931b9a86db9da74fb851823252305"
+        },
+        "combined_sha256": "f8f86c752a08284856be3376132b83c8acdef81474eb6f1d79beb0fec3a0f952"
+      }
+    },
+    "after": {
+      "path": "artifacts/validation/joint-scaling-20261011.json",
+      "file_sha256": "a393e4b43c4c4b8341b5f333f2549eb6afd9fcb4efcbf07abd7991a3018c56db",
+      "report_payload_sha256": "39cfadfa7c0fb80893b8b3c17a0f2785ccf97b92fb90f82d113587af125ddb15",
+      "sources": {
+        "files": {
+          "backend/app/engine/__init__.py": "d3fdfa4c76df07ace48945a8961cfa1ce10125768dc6d9253f80267f44fa6e6d",
+          "backend/app/engine/analysis.py": "97d43306ffb9643f0bf8eb634fc157c85bae24bfdc1d6ab730cce29387f7863a",
+          "backend/app/engine/common_recovery.py": "67c2861c752ffb6787745b3f3c4e741520be4873c28889af016b3b236c13cfd3",
+          "backend/app/engine/containment.py": "36608b3236b8298aa71409f1f1a389b65ab118952a19278c741b47a990425812",
+          "backend/app/engine/hardening.py": "9ce041980d19140756520c6f0eced6d008a705aeddaea7b9c6af3c2284cc34f3",
+          "backend/app/engine/inventory.py": "cd1da37a613861811939881917d1697b6ebd5ff79b0dbaaeaf1b48165a140b50",
+          "backend/app/engine/policy.py": "31763dbc622dc4b935009081e1d54d87b7337005bbf8cef26efbca4144d85758",
+          "backend/app/engine/timed.py": "9b776948db2023da05343523e17f616b8041b7733646b32c483b3a4cbd58ee68",
+          "backend/app/schemas.py": "c7d75f0067168154f4b205c8c26e269f24bd9673733231d7c0444d316dd6306c",
+          "backend/validation/reporting.py": "38840dd3e42845db32c89c25de8c97711cf048cd43a0ce23c7d43efc5034fb1e",
+          "scripts/benchmark_engine.py": "22d61f4149226da9110cc3bd51e4d9d340aa355c374db2f07e8bd7ba9dca757c",
+          "scripts/benchmark_joint_recovery.py": "0cdafa27d5ae42f747dd4d797ac43f576ff931b9a86db9da74fb851823252305"
+        },
+        "combined_sha256": "d57b6f32541a189f8e27b6bc1f9ce8fcb3fad3c9b5e3897c236f31f64c970b9c"
+      }
+    }
+  },
+  "pairs": 24,
+  "all_inputs_and_bounds_identical": true,
+  "groups": [
+    {
+      "topology": "distinct",
+      "backup_count": 1,
+      "repetitions": 3,
+      "engine_versions": {
+        "before": [
+          "1.3.1"
+        ],
+        "after": [
+          "1.3.2"
+        ]
+      },
+      "before": {
+        "median_engine_seconds": 0.04125670799840009,
+        "median_process_peak_rss_bytes": 41140224,
+        "joint_wins": 3,
+        "unknown": 0,
+        "all_initial_plans_retained": true
+      },
+      "after": {
+        "median_engine_seconds": 0.04223591699701501,
+        "median_process_peak_rss_bytes": 40501248,
+        "joint_wins": 3,
+        "unknown": 0,
+        "all_initial_plans_retained": true
+      }
+    },
+    {
+      "topology": "shared",
+      "backup_count": 1,
+      "repetitions": 3,
+      "engine_versions": {
+        "before": [
+          "1.3.1"
+        ],
+        "after": [
+          "1.3.2"
+        ]
+      },
+      "before": {
+        "median_engine_seconds": 0.04386454100313131,
+        "median_process_peak_rss_bytes": 41172992,
+        "joint_wins": 3,
+        "unknown": 0,
+        "all_initial_plans_retained": true
+      },
+      "after": {
+        "median_engine_seconds": 0.04312174999722629,
+        "median_process_peak_rss_bytes": 40452096,
+        "joint_wins": 3,
+        "unknown": 0,
+        "all_initial_plans_retained": true
+      }
+    },
+    {
+      "topology": "distinct",
+      "backup_count": 10,
+      "repetitions": 3,
+      "engine_versions": {
+        "before": [
+          "1.3.1"
+        ],
+        "after": [
+          "1.3.2"
+        ]
+      },
+      "before": {
+        "median_engine_seconds": 0.04471587499938323,
+        "median_process_peak_rss_bytes": 41648128,
+        "joint_wins": 3,
+        "unknown": 0,
+        "all_initial_plans_retained": true
+      },
+      "after": {
+        "median_engine_seconds": 0.04619216700302786,
+        "median_process_peak_rss_bytes": 41566208,
+        "joint_wins": 3,
+        "unknown": 0,
+        "all_initial_plans_retained": true
+      }
+    },
+    {
+      "topology": "shared",
+      "backup_count": 10,
+      "repetitions": 3,
+      "engine_versions": {
+        "before": [
+          "1.3.1"
+        ],
+        "after": [
+          "1.3.2"
+        ]
+      },
+      "before": {
+        "median_engine_seconds": 0.04405662499993923,
+        "median_process_peak_rss_bytes": 41435136,
+        "joint_wins": 3,
+        "unknown": 0,
+        "all_initial_plans_retained": true
+      },
+      "after": {
+        "median_engine_seconds": 0.043575874999078223,
+        "median_process_peak_rss_bytes": 41598976,
+        "joint_wins": 3,
+        "unknown": 0,
+        "all_initial_plans_retained": true
+      }
+    },
+    {
+      "topology": "distinct",
+      "backup_count": 100,
+      "repetitions": 3,
+      "engine_versions": {
+        "before": [
+          "1.3.1"
+        ],
+        "after": [
+          "1.3.2"
+        ]
+      },
+      "before": {
+        "median_engine_seconds": 0.10872704199937289,
+        "median_process_peak_rss_bytes": 46170112,
+        "joint_wins": 3,
+        "unknown": 0,
+        "all_initial_plans_retained": true
+      },
+      "after": {
+        "median_engine_seconds": 0.09194454200041946,
+        "median_process_peak_rss_bytes": 45826048,
+        "joint_wins": 3,
+        "unknown": 0,
+        "all_initial_plans_retained": true
+      }
+    },
+    {
+      "topology": "shared",
+      "backup_count": 100,
+      "repetitions": 3,
+      "engine_versions": {
+        "before": [
+          "1.3.1"
+        ],
+        "after": [
+          "1.3.2"
+        ]
+      },
+      "before": {
+        "median_engine_seconds": 0.04683145799936028,
+        "median_process_peak_rss_bytes": 41828352,
+        "joint_wins": 3,
+        "unknown": 0,
+        "all_initial_plans_retained": true
+      },
+      "after": {
+        "median_engine_seconds": 0.04775587499898393,
+        "median_process_peak_rss_bytes": 41533440,
+        "joint_wins": 3,
+        "unknown": 0,
+        "all_initial_plans_retained": true
+      }
+    },
+    {
+      "topology": "distinct",
+      "backup_count": 1000,
+      "repetitions": 3,
+      "engine_versions": {
+        "before": [
+          "1.3.1"
+        ],
+        "after": [
+          "1.3.2"
+        ]
+      },
+      "before": {
+        "median_engine_seconds": 3.5203756250011793,
+        "median_process_peak_rss_bytes": 217628672,
+        "joint_wins": 0,
+        "unknown": 3,
+        "all_initial_plans_retained": true
+      },
+      "after": {
+        "median_engine_seconds": 2.3122469580011966,
+        "median_process_peak_rss_bytes": 225345536,
+        "joint_wins": 3,
+        "unknown": 0,
+        "all_initial_plans_retained": true
+      }
+    },
+    {
+      "topology": "shared",
+      "backup_count": 1000,
+      "repetitions": 3,
+      "engine_versions": {
+        "before": [
+          "1.3.1"
+        ],
+        "after": [
+          "1.3.2"
+        ]
+      },
+      "before": {
+        "median_engine_seconds": 0.10436987499997485,
+        "median_process_peak_rss_bytes": 51560448,
+        "joint_wins": 3,
+        "unknown": 0,
+        "all_initial_plans_retained": true
+      },
+      "after": {
+        "median_engine_seconds": 0.10433866599851171,
+        "median_process_peak_rss_bytes": 52199424,
+        "joint_wins": 3,
+        "unknown": 0,
+        "all_initial_plans_retained": true
+      }
+    }
+  ],
+  "claim_scope": "Fresh-process local generated finite-model inputs with unchanged three-second/search bounds in this retained run. Before/after batches were sequential, not randomized or interleaved; no causal speedup ratio, AWS timing, worst-case complexity or production capacity claim. An unknown baseline and completed current result represent different completed work.",
+  "comparison_script_sha256": "bd9ed9d937b9f30b275e70eeb9e687164c8eecacae90e213ec48fe006420be2c",
+  "report_payload_sha256": "2f8327f07b9d6e6026865520bb39c7b1345c28483bb84577a4fd4ca228fc558f"
+}
