@@ -1,0 +1,302 @@
+{
+  "name": "Demo import - payments environment, shared recovery role trap",
+  "payload": {
+    "account_id": "123456789012",
+    "collected_at": "2026-11-20T10:00:00Z",
+    "gaps": [],
+    "principals": [
+      {
+        "account_id": "123456789012",
+        "arn": "arn:aws:iam::123456789012:role/DevOpsRole",
+        "coverage": {},
+        "identity_policies": [
+          {
+            "Statement": [
+              {
+                "Action": [
+                  "backup:DeleteRecoveryPoint"
+                ],
+                "Effect": "Allow",
+                "Resource": [
+                  "arn:aws:backup:ap-south-1:123456789012:recovery-point:rp-a"
+                ],
+                "Sid": "DeleteOneBackup"
+              },
+              {
+                "Action": [
+                  "kms:DisableKey",
+                  "kms:ScheduleKeyDeletion"
+                ],
+                "Effect": "Allow",
+                "Resource": [
+                  "arn:aws:kms:ap-south-1:123456789012:key/11111111-1111-1111-1111-111111111111"
+                ],
+                "Sid": "DisableSharedKey"
+              },
+              {
+                "Action": [
+                  "sts:AssumeRole"
+                ],
+                "Effect": "Allow",
+                "Resource": [
+                  "arn:aws:iam::123456789012:role/RecoveryRole"
+                ],
+                "Sid": "AssumeRecoveryRole"
+              }
+            ],
+            "Version": "2012-10-17"
+          }
+        ],
+        "name": "DevOpsRole",
+        "permissions_boundary": null,
+        "session_policies": [],
+        "trust_policy": {
+          "Statement": [
+            {
+              "Action": "sts:AssumeRole",
+              "Effect": "Allow",
+              "Principal": {
+                "AWS": "arn:aws:iam::123456789012:root"
+              }
+            }
+          ],
+          "Version": "2012-10-17"
+        }
+      },
+      {
+        "account_id": "123456789012",
+        "arn": "arn:aws:iam::123456789012:role/RecoveryRole",
+        "coverage": {},
+        "identity_policies": [
+          {
+            "Statement": [
+              {
+                "Action": [
+                  "backup:StartRestoreJob",
+                  "backup:DescribeRecoveryPoint"
+                ],
+                "Effect": "Allow",
+                "Resource": [
+                  "arn:aws:backup:ap-south-1:123456789012:recovery-point:rp-a",
+                  "arn:aws:backup:ap-south-1:123456789012:recovery-point:rp-b",
+                  "arn:aws:backup:ap-south-1:123456789012:recovery-point:rp-c"
+                ],
+                "Sid": "RestoreBackups"
+              },
+              {
+                "Action": [
+                  "kms:CreateGrant",
+                  "kms:Decrypt",
+                  "kms:DescribeKey"
+                ],
+                "Effect": "Allow",
+                "Resource": [
+                  "arn:aws:kms:ap-south-1:123456789012:key/11111111-1111-1111-1111-111111111111",
+                  "arn:aws:kms:ap-south-1:123456789012:key/22222222-2222-2222-2222-222222222222"
+                ],
+                "Sid": "UseKeysForRestore"
+              },
+              {
+                "Action": [
+                  "backup:DeleteRecoveryPoint"
+                ],
+                "Effect": "Allow",
+                "Resource": [
+                  "arn:aws:backup:ap-south-1:123456789012:recovery-point:rp-a",
+                  "arn:aws:backup:ap-south-1:123456789012:recovery-point:rp-b",
+                  "arn:aws:backup:ap-south-1:123456789012:recovery-point:rp-c"
+                ],
+                "Sid": "DeleteAnyBackup"
+              },
+              {
+                "Action": [
+                  "kms:DisableKey",
+                  "kms:ScheduleKeyDeletion"
+                ],
+                "Effect": "Allow",
+                "Resource": [
+                  "arn:aws:kms:ap-south-1:123456789012:key/11111111-1111-1111-1111-111111111111",
+                  "arn:aws:kms:ap-south-1:123456789012:key/22222222-2222-2222-2222-222222222222"
+                ],
+                "Sid": "DisableAnyKey"
+              }
+            ],
+            "Version": "2012-10-17"
+          }
+        ],
+        "name": "RecoveryRole",
+        "permissions_boundary": null,
+        "session_policies": [],
+        "trust_policy": {
+          "Statement": [
+            {
+              "Action": "sts:AssumeRole",
+              "Effect": "Allow",
+              "Principal": {
+                "AWS": [
+                  "arn:aws:iam::123456789012:root",
+                  "arn:aws:iam::123456789012:role/DevOpsRole"
+                ]
+              }
+            }
+          ],
+          "Version": "2012-10-17"
+        }
+      }
+    ],
+    "regions": [
+      "ap-south-1"
+    ],
+    "relationships": [
+      {
+        "kind": "stored_in",
+        "source": "rp-a",
+        "target": "vault-main"
+      },
+      {
+        "kind": "stored_in",
+        "source": "rp-b",
+        "target": "vault-main"
+      },
+      {
+        "kind": "stored_in",
+        "source": "rp-c",
+        "target": "vault-main"
+      },
+      {
+        "kind": "encrypted_by",
+        "source": "rp-a",
+        "target": "key-x"
+      },
+      {
+        "kind": "encrypted_by",
+        "source": "rp-b",
+        "target": "key-x"
+      },
+      {
+        "kind": "encrypted_by",
+        "source": "rp-c",
+        "target": "key-c"
+      },
+      {
+        "kind": "attached_to",
+        "source": "vol-payments",
+        "target": "i-payments"
+      }
+    ],
+    "resources": [
+      {
+        "account_id": "123456789012",
+        "evidence": {},
+        "id": "i-payments",
+        "name": "PaymentsServer",
+        "properties": {
+          "arn": "arn:aws:ec2:ap-south-1:123456789012:instance/i-0payments01",
+          "state": "running"
+        },
+        "region": "ap-south-1",
+        "tags": {
+          "workload": "payments"
+        },
+        "type": "ec2_instance"
+      },
+      {
+        "account_id": "123456789012",
+        "evidence": {},
+        "id": "vol-payments",
+        "name": "PaymentsDataVolume",
+        "properties": {
+          "arn": "arn:aws:ec2:ap-south-1:123456789012:volume/vol-0payments01",
+          "encrypted": true,
+          "state": "in-use"
+        },
+        "region": "ap-south-1",
+        "tags": {
+          "workload": "payments"
+        },
+        "type": "ebs_volume"
+      },
+      {
+        "account_id": "123456789012",
+        "evidence": {},
+        "id": "vault-main",
+        "name": "MainVault",
+        "properties": {
+          "arn": "arn:aws:backup:ap-south-1:123456789012:backup-vault:main-vault",
+          "locked": false
+        },
+        "region": "ap-south-1",
+        "tags": {},
+        "type": "backup_vault"
+      },
+      {
+        "account_id": "123456789012",
+        "evidence": {},
+        "id": "rp-a",
+        "name": "BackupA",
+        "properties": {
+          "recovery_point_arn": "arn:aws:backup:ap-south-1:123456789012:recovery-point:rp-a",
+          "status": "COMPLETED"
+        },
+        "region": "ap-south-1",
+        "tags": {},
+        "type": "recovery_point"
+      },
+      {
+        "account_id": "123456789012",
+        "evidence": {},
+        "id": "rp-b",
+        "name": "BackupB",
+        "properties": {
+          "recovery_point_arn": "arn:aws:backup:ap-south-1:123456789012:recovery-point:rp-b",
+          "status": "COMPLETED"
+        },
+        "region": "ap-south-1",
+        "tags": {},
+        "type": "recovery_point"
+      },
+      {
+        "account_id": "123456789012",
+        "evidence": {},
+        "id": "rp-c",
+        "name": "BackupC",
+        "properties": {
+          "recovery_point_arn": "arn:aws:backup:ap-south-1:123456789012:recovery-point:rp-c",
+          "status": "COMPLETED"
+        },
+        "region": "ap-south-1",
+        "tags": {},
+        "type": "recovery_point"
+      },
+      {
+        "account_id": "123456789012",
+        "evidence": {},
+        "id": "key-x",
+        "name": "KeyX",
+        "properties": {
+          "arn": "arn:aws:kms:ap-south-1:123456789012:key/11111111-1111-1111-1111-111111111111",
+          "key_id": "11111111-1111-1111-1111-111111111111",
+          "key_state": "Enabled"
+        },
+        "region": "ap-south-1",
+        "tags": {},
+        "type": "kms_key"
+      },
+      {
+        "account_id": "123456789012",
+        "evidence": {},
+        "id": "key-c",
+        "name": "KeyC",
+        "properties": {
+          "arn": "arn:aws:kms:ap-south-1:123456789012:key/22222222-2222-2222-2222-222222222222",
+          "key_id": "22222222-2222-2222-2222-222222222222",
+          "key_state": "Enabled"
+        },
+        "region": "ap-south-1",
+        "tags": {},
+        "type": "kms_key"
+      }
+    ],
+    "source": "import"
+  }
+}

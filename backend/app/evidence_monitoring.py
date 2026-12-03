@@ -18,6 +18,7 @@ from .database import (Analysis, EvidenceMonitor, EvidenceMonitorRun, EvidenceRe
                        EvidenceSource, EvidenceSubmission, Inventory, Job,
                        RecoveryContract, audit, uid)
 from .evidence_reviews import qualify_evidence
+from .gaps_notify import notify
 from .job_admission import reserve_job_admission
 from backend.validation.certificates import canonical_sha256
 
@@ -295,6 +296,20 @@ def queue_due_monitors(session_factory, *, now=None, limit=100):
                 monitor.last_error = str(exc)[:500]
                 audit(db, monitor.created_by, "evidence.monitor.blocked", monitor.id,
                       {"revision": revision, "reason": monitor.last_error})
+                # Final-gaps (worker C): a blocked monitor is the
+                # evidence-monitoring staleness signal — the evidence
+                # is stale or missing, so the collector cannot be
+                # relied on. Notify alongside the audit row, once per
+                # monitor per day.
+                notify(db, kind="collector_stale",
+                       title="Evidence monitor blocked — evidence is stale",
+                       body=(f"Monitoring for assessment {monitor.analysis_id} "
+                             f"is blocked: {monitor.last_error}"),
+                       link=f"#/assessments/{monitor.analysis_id}",
+                       record_id=monitor.id,
+                       dedupe_key=(f"collector_stale:{monitor.id}:"
+                                   f"{datetime.now(timezone.utc).date().isoformat()}"),
+                       user_id=monitor.created_by)
                 db.commit()
                 continue
             job_id = uid()

@@ -1,0 +1,44 @@
+{
+  "1.0": {
+    "sha256": "99b88cd76e640e2f1960a0faa6a14147a4bf3f2ee4e90a2cd3f5cb18b706a554",
+    "schemas": [
+      1
+    ],
+    "migrations": [
+      "payments-1"
+    ],
+    "components": [
+      "cpython",
+      "sqlite"
+    ],
+    "validation_contract": "payments-http-v1"
+  },
+  "2.0": {
+    "sha256": "0a466f1ce6788ddeb55d77afb54736c02a56356848aecdb8ce4e00b58a748e6c",
+    "schemas": [
+      2
+    ],
+    "migrations": [
+      "payments-2"
+    ],
+    "components": [
+      "cpython",
+      "sqlite"
+    ],
+    "validation_contract": "payments-http-write-v2"
+  },
+  "3.0": {
+    "sha256": "5af9912c1c03068a8fe93e564dfc3b97fd2854594c6eb8b27be813f246ee7e80",
+    "schemas": [
+      2
+    ],
+    "migrations": [
+      "payments-2"
+    ],
+    "components": [
+      "cpython",
+      "sqlite"
+    ],
+    "validation_contract": "payments-http-v1"
+  }
+}

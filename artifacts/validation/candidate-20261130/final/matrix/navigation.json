@@ -1,0 +1,58 @@
+[
+  {
+    "href": "#/overview",
+    "title": "Overview"
+  },
+  {
+    "href": "#/inventories",
+    "title": "Cloud inventories"
+  },
+  {
+    "href": "#/twin",
+    "title": "Digital Twin"
+  },
+  {
+    "href": "#/assessments",
+    "title": "Assessments"
+  },
+  {
+    "href": "#/lab",
+    "title": "Resilience Lab"
+  },
+  {
+    "href": "#/data-sources",
+    "title": "Data Sources"
+  },
+  {
+    "href": "#/contracts",
+    "title": "Recovery contracts"
+  },
+  {
+    "href": "#/recovery",
+    "title": "Recovery"
+  },
+  {
+    "href": "#/containment",
+    "title": "Containment"
+  },
+  {
+    "href": "#/hardening",
+    "title": "Hardening"
+  },
+  {
+    "href": "#/monitoring",
+    "title": "Monitoring"
+  },
+  {
+    "href": "#/evidence",
+    "title": "Evidence"
+  },
+  {
+    "href": "#/activity",
+    "title": "Audit Logs"
+  },
+  {
+    "href": "#/settings",
+    "title": "Settings"
+  }
+]

@@ -1,0 +1,102 @@
+[
+  {
+    "test": "backend/tests/test_data_collection.py::test_connection_failure_records_error_without_resources",
+    "original_failure": "The original missing path was outside the approved root. The test now exercises a missing directory inside the disposable approved root.",
+    "targeted_rerun": "passed"
+  },
+  {
+    "test": "backend/tests/test_data_collection.py::test_postgres_failure_and_dsn_redaction",
+    "original_failure": "Source creation compared the user role to a nonexistent owner role. It now uses the workspace owner identity check.",
+    "targeted_rerun": "passed"
+  },
+  {
+    "test": "backend/tests/test_payments_release_runtime.py::test_packaged_service_http_contract",
+    "original_failure": "The localhost HTTP service could not start in the restricted run. It passed with local loopback available.",
+    "targeted_rerun": "passed"
+  },
+  {
+    "test": "backend/tests/test_payments_release_runtime.py::test_offline_selection_uses_only_configured_assessment_store",
+    "original_failure": "The infrastructure prerequisite failed while localhost binds were restricted. It passed with loopback available.",
+    "targeted_rerun": "passed"
+  },
+  {
+    "test": "backend/tests/test_postgres_lab.py::test_protected_lifecycle_local",
+    "original_failure": "The temporary PostgreSQL server failed at the localhost port bind before its scenario ran. It passed with the isolated local test server.",
+    "targeted_rerun": "passed"
+  },
+  {
+    "test": "backend/tests/test_postgres_lab.py::test_unprotected_lifecycle_local",
+    "original_failure": "The temporary PostgreSQL server failed at the localhost port bind before its scenario ran. It passed with the isolated local test server.",
+    "targeted_rerun": "passed"
+  },
+  {
+    "test": "backend/tests/test_postgres_lab.py::test_containment_before_restore_local",
+    "original_failure": "The temporary PostgreSQL server failed at the localhost port bind before its scenario ran. It passed with the isolated local test server.",
+    "targeted_rerun": "passed"
+  },
+  {
+    "test": "backend/tests/test_postgres_lab.py::test_validate_postgres_payments_unit",
+    "original_failure": "The temporary PostgreSQL server failed at the localhost port bind before its scenario ran. It passed with the isolated local test server.",
+    "targeted_rerun": "passed"
+  },
+  {
+    "test": "backend/tests/test_postgres_lab.py::test_app_login_and_orders_after_restore_local",
+    "original_failure": "The temporary PostgreSQL server failed at the localhost port bind before its scenario ran. It passed with the isolated local test server.",
+    "targeted_rerun": "passed"
+  },
+  {
+    "test": "backend/tests/test_postgres_lab.py::test_workflow_postgres_recovered_local",
+    "original_failure": "The temporary PostgreSQL server failed at the localhost port bind before its scenario ran. It passed with the isolated local test server.",
+    "targeted_rerun": "passed"
+  },
+  {
+    "test": "backend/tests/test_postgres_lab.py::test_scenario_app_unavailable_local",
+    "original_failure": "The temporary PostgreSQL server failed at the localhost port bind before its scenario ran. It passed with the isolated local test server.",
+    "targeted_rerun": "passed"
+  },
+  {
+    "test": "backend/tests/test_postgres_lab.py::test_scenario_backup_unavailable_local",
+    "original_failure": "The temporary PostgreSQL server failed at the localhost port bind before its scenario ran. It passed with the isolated local test server.",
+    "targeted_rerun": "passed"
+  },
+  {
+    "test": "backend/tests/test_postgres_lab.py::test_scenario_compromised_app_identity_local",
+    "original_failure": "The temporary PostgreSQL server failed at the localhost port bind before its scenario ran. It passed with the isolated local test server.",
+    "targeted_rerun": "passed"
+  },
+  {
+    "test": "backend/tests/test_postgres_lab.py::test_scenario_recovery_identity_unavailable_local",
+    "original_failure": "The temporary PostgreSQL server failed at the localhost port bind before its scenario ran. It passed with the isolated local test server.",
+    "targeted_rerun": "passed"
+  },
+  {
+    "test": "backend/tests/test_postgres_lab.py::test_scenario_backup_integrity_failure_local",
+    "original_failure": "The temporary PostgreSQL server failed at the localhost port bind before its scenario ran. It passed with the isolated local test server.",
+    "targeted_rerun": "passed"
+  },
+  {
+    "test": "backend/tests/test_postgres_lab.py::test_scenario_shared_dependency_failure_local",
+    "original_failure": "The temporary PostgreSQL server failed at the localhost port bind before its scenario ran. It passed with the isolated local test server.",
+    "targeted_rerun": "passed"
+  },
+  {
+    "test": "backend/tests/test_postgres_lab.py::test_scenario_wrong_business_data_local",
+    "original_failure": "The temporary PostgreSQL server failed at the localhost port bind before its scenario ran. It passed with the isolated local test server.",
+    "targeted_rerun": "passed"
+  },
+  {
+    "test": "backend/tests/test_postgres_lab.py::test_scenario_deadline_exceeded_local",
+    "original_failure": "The temporary PostgreSQL server failed at the localhost port bind before its scenario ran. It passed with the isolated local test server.",
+    "targeted_rerun": "passed"
+  },
+  {
+    "test": "backend/tests/test_postgres_lab.py::test_scenario_interrupted_recovery_local",
+    "original_failure": "The temporary PostgreSQL server failed at the localhost port bind before its scenario ran. It passed with the isolated local test server.",
+    "targeted_rerun": "passed"
+  },
+  {
+    "test": "backend/tests/test_postgres_lab.py::test_correspondence_checker_rejects_tampered_entry",
+    "original_failure": "The temporary PostgreSQL server failed at the localhost port bind before its scenario ran. It passed with the isolated local test server.",
+    "targeted_rerun": "passed"
+  }
+]

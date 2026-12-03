@@ -1,0 +1,112 @@
+/* CloudSentinel-X design tokens. Single source of truth for colour, type,
+   spacing and shape. Light is the default; dark follows [data-theme="dark"].
+   No gradients, no glass, no neon, no decorative colour. */
+
+:root,
+[data-theme="light"] {
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --surface-muted: #f8fafb;
+  --surface-hover: #f1f5f7;
+  --border: #dfe5ea;
+  /* U09D fix: --border-strong was #c9d2da (1.53:1 on --surface), below the
+     3:1 non-text bar for default input/button borders. #6b7d8c is 4.25:1
+     on --surface and 4.06:1 on --surface-muted. */
+  --border-strong: #6b7d8c;
+  --ink: #1c2b3a;
+  --ink-strong: #101e2c;
+  --muted: #5a6b7c;
+  --faint: #5f7284;
+  --accent: #1668b4;
+  --accent-strong: #0f4f8c;
+  /* Fill tokens (B9): button fills carry white text, so they are separate
+     from the text tokens above. In the dark theme the text --accent must
+     stay light to read on dark surfaces, which makes it unusable as a fill
+     under white text — no single value can do both jobs at >= 4.5:1. */
+  --accent-fill: #1668b4;
+  --accent-fill-hover: #0f4f8c;
+  --accent-soft: #e8f1f9;
+  --accent-border: #bcd6ec;
+  --good: #22784f;
+  --good-soft: #e7f4ec;
+  --good-border: #bfe0cd;
+  --warn: #8a6100;
+  --warn-soft: #fdf3df;
+  --warn-border: #ecd9a8;
+  --bad: #a83226;
+  --bad-fill: #a83226;
+  --bad-soft: #fdecea;
+  --bad-border: #f0c6c0;
+  --info: #4a6b84;
+  --info-soft: #edf2f6;
+  --nav-bg: #16283a;
+  --nav-bg-soft: #1e3449;
+  --nav-ink: #b8c7d4;
+  --nav-ink-dim: #7e93a6;
+  --nav-active-bg: #23405a;
+  --nav-active-ink: #ffffff;
+  /* B9 extra find: #5b9bd5 on the light nav backgrounds was 3.63:1 /
+     4.32:1 for the brand-symbol and active-nav icons. Brightened so the
+     icon pair clears 4.5:1 on every light nav background (4.77:1 worst). */
+  --nav-active-bar: #7fb2dd;
+  --focus: #1668b4;
+  /* U09C fix: the global --focus (#1668b4) is 2.63:1 on the dark sidebar
+     --nav-bg (#16283a) in light theme, below the 3:1 focus-indicator bar.
+     --focus-on-nav (#7fb2dd, the nav-active-bar value) is 6.66:1 on
+     --nav-bg and 5.67:1 on --nav-bg-soft. */
+  --focus-on-nav: #7fb2dd;
+  --shadow: 0 1px 2px rgb(16 30 44 / 0.06);
+  --radius: 6px;
+  --radius-lg: 8px;
+  --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+[data-theme="dark"] {
+  --bg: #0f171f;
+  --surface: #16222e;
+  --surface-muted: #1a2836;
+  --surface-hover: #1e2e3e;
+  --border: #26374a;
+  /* U09D fix: --border-strong was #35495f (1.74:1 on --surface). #7d94a8
+     is 5.12:1 on --surface and 4.76:1 on --surface-muted. */
+  --border-strong: #7d94a8;
+  --ink: #dbe4ec;
+  --ink-strong: #f2f6f9;
+  --muted: #93a5b5;
+  --faint: #8498a9;
+  --accent: #6ea8d8;
+  --accent-strong: #8fbde6;
+  /* Fill tokens (B9): darker counterparts of the text tokens above, so
+     white button text passes >= 4.5:1. --accent itself stays light: as
+     text on --surface it is 6.34:1, and darkening it to a passing fill
+     would drop its text uses below 4.5:1. Hover deepens, as in light. */
+  --accent-fill: #2769a9;
+  --accent-fill-hover: #1d5a92;
+  --accent-soft: #1b3247;
+  --accent-border: #2e4d68;
+  --good: #5cb98a;
+  --good-soft: #173626;
+  --good-border: #2a5240;
+  --warn: #e0aa3e;
+  --warn-soft: #3a2f14;
+  --warn-border: #5c4a1e;
+  --bad: #e07a6a;
+  --bad-fill: #b53428;
+  --bad-soft: #3d211d;
+  --bad-border: #5c2f29;
+  --info: #9db4c6;
+  --info-soft: #22303e;
+  --nav-bg: #0d141c;
+  --nav-bg-soft: #131e29;
+  --nav-ink: #aebfce;
+  --nav-ink-dim: #6d8093;
+  --nav-active-bg: #1d3247;
+  --nav-active-ink: #ffffff;
+  --nav-active-bar: #6ea8d8;
+  --focus: #8fbde6;
+  /* U09C fix: dark --focus already passes on the sidebar (9.34:1), so the
+     nav token equals it here and dark behaviour is unchanged. */
+  --focus-on-nav: #8fbde6;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4);
+}

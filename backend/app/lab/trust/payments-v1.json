@@ -1,0 +1,50 @@
+{
+  "1.0": {
+    "sha256": "99b88cd76e640e2f1960a0faa6a14147a4bf3f2ee4e90a2cd3f5cb18b706a554",
+    "schemas": [
+      1
+    ],
+    "migrations": [
+      "payments-1"
+    ],
+    "components": [
+      "cpython",
+      "sqlite"
+    ],
+    "validation_contract": "payments-http-v1"
+  },
+  "2.0": {
+    "sha256": "7dd527013d66124d16502ad5c3dec61e2d0c06481ac5390df11df5bea00e91a2",
+    "schemas": [
+      2
+    ],
+    "migrations": [
+      "payments-2"
+    ],
+    "components": [
+      "cpython",
+      "sqlite"
+    ],
+    "validation_contract": "payments-http-write-v2",
+    "image": {
+      "image_id": "sha256:c0c013f25e0219a86aa39cbe88d08b99766e07e27491c166541c6daae2c1bea5",
+      "docker_id": "sha256:e734313619d2dd0defb575f3d69f2035d27201e62d9faeadde4219bbcf9b6b21",
+      "sbom_sha256": "382aa2bedf00e74389a47407380d764030eaa4b39b45d577b75e24b29484321e",
+      "grype_sha256": "5467c9c589ba446d55d20c118430a7ec579d4fd1a5a67601027f2fd759feedf4"
+    }
+  },
+  "3.0": {
+    "sha256": "5af9912c1c03068a8fe93e564dfc3b97fd2854594c6eb8b27be813f246ee7e80",
+    "schemas": [
+      2
+    ],
+    "migrations": [
+      "payments-2"
+    ],
+    "components": [
+      "cpython",
+      "sqlite"
+    ],
+    "validation_contract": "payments-http-v1"
+  }
+}

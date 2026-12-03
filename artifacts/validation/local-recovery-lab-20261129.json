@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "adapter": "local_sqlite",
+  "started_at": "2026-11-29T07:25:23.175218+00:00",
+  "status": "passed",
+  "prediction": {
+    "source": "fixed lab contract, not AWS verifier",
+    "restore_expected": true
+  },
+  "observation_agrees": true,
+  "backup_sha256": "346417479ba6e26b08b38ef6baa8688fca8e0ab8147e661a2e3962b2548d117e",
+  "events": [
+    {
+      "operation": "create_workload",
+      "elapsed_seconds": 0.0020452909520827234,
+      "validation": {
+        "passed": true,
+        "checks": {
+          "database_integrity": true,
+          "expected_orders": true,
+          "settled_payments": true,
+          "revenue_cents": true,
+          "no_orphan_payments": true
+        }
+      }
+    },
+    {
+      "operation": "sqlite_online_backup",
+      "elapsed_seconds": 0.0025679160025902092,
+      "sha256": "346417479ba6e26b08b38ef6baa8688fca8e0ab8147e661a2e3962b2548d117e"
+    },
+    {
+      "operation": "delete_owned_workload_records",
+      "elapsed_seconds": 0.0031063329661265016,
+      "validation": {
+        "passed": false,
+        "checks": {
+          "database_integrity": true,
+          "expected_orders": false,
+          "settled_payments": false,
+          "revenue_cents": false,
+          "no_orphan_payments": true
+        }
+      }
+    },
+    {
+      "operation": "restore_to_separate_database",
+      "elapsed_seconds": 0.0035874159657396376
+    },
+    {
+      "operation": "independent_business_validation",
+      "elapsed_seconds": 0.00379145797342062,
+      "validation": {
+        "passed": true,
+        "checks": {
+          "database_integrity": true,
+          "expected_orders": true,
+          "settled_payments": true,
+          "revenue_cents": true,
+          "no_orphan_payments": true
+        }
+      }
+    }
+  ],
+  "measured_recovery_seconds": 0.0012224160018377006,
+  "rpo": {
+    "lost_committed_orders": 0,
+    "scope": "quiescent fixture; no writes after backup; not a production RPO measurement"
+  },
+  "live_cloud_verified": false,
+  "scope": "Actual SQLite backup/restore and fixed payments validation in owned disposable files",
+  "disposable_resources_removed": true
+}

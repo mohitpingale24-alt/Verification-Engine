@@ -27,7 +27,7 @@ export default function TeamAccess() {
     finally { setBusy(false); }
   }
   return <Panel title="Team access"><div className="panel-padding"><ErrorBanner message={error} />
-    <p>Collaborators can view and change shared inventories, recovery contracts, assessments and monitoring. Reviewers can inspect and download saved evidence, but cannot change shared data. Only the workspace owner can manage accounts.</p>
+    <p className="muted small">Collaborators change shared data; reviewers inspect and download only. Only the owner manages accounts.</p>
     {allowed ? <><form onSubmit={e => {e.preventDefault(); void act(async () => {
       await send('/team', 'POST', {name, email, password, role}); setName(''); setEmail(''); setPassword('');
     });}}>

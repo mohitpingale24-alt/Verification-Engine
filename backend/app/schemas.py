@@ -69,7 +69,10 @@ class Scan(Strict):
 
 class Resource(Strict):
     id: str = Field(min_length=1, max_length=2048)
-    type: Literal["ec2_instance", "ebs_volume", "recovery_point", "backup_vault", "kms_key", "iam_role", "ebs_snapshot"]
+    type: Literal["ec2_instance", "ebs_volume", "recovery_point", "backup_vault", "kms_key", "iam_role", "ebs_snapshot",
+                  "local_directory", "local_file", "git_repository", "sqlite_database", "sqlite_table",
+                  "postgres_database", "postgres_table", "container", "container_image", "log_file",
+                  "release_artifact", "backup_file", "sbom_component", "service"]
     account_id: str
     region: str
     name: str
@@ -335,6 +338,12 @@ class Analyze(Strict):
     bounds: Bounds = Field(default_factory=Bounds)
 
 
+class RecoverabilityJob(Strict):
+    contract_id: str
+    bounds: Bounds = Field(default_factory=Bounds)
+    harden: bool = Field(default=False, strict=True)
+
+
 class Harden(Strict):
     analysis_id: str
     controls: list[str] | None = Field(default=None, max_length=100)
@@ -353,3 +362,152 @@ class PolicyRecheck(Strict):
     contract: dict[str, Any]
     bounds: dict[str, Any]
     dependency_mode: Literal['complete', 'physical_predicates'] = 'complete'
+
+
+class LocalLabJob(Strict):
+    authorize_disposable_failure: Literal[True]
+    harden: bool = Field(default=False, strict=True)
+    # M7 (Mac merge): lab adapter + failure scenario. "postgres" runs the
+    # Postgres recovery lab and is gated by Settings.local_postgres_lab
+    # (CSX_LOCAL_POSTGRES_LAB=1); anything else is a 422 here and the
+    # worker refuses it as an unsupported adapter.
+    adapter: Literal["sqlite", "postgres"] = "sqlite"
+    scenario: Literal["data_deletion", "backup_integrity_failure",
+                      "wrong_business_data", "backup_unavailable"] = "data_deletion"
+
+
+    @field_validator("authorize_disposable_failure", mode="before")
+    @classmethod
+    def explicit_lab_authorization(cls, value):
+        if value is not True:
+            raise ValueError("Explicit disposable exercise authorization is required")
+        return value
+
+
+DataSourceKind = Literal["local_directory", "git_repo", "sqlite_db", "postgres_db", "container_env",
+                         "app_logs", "release_artifacts", "backup_repo", "sbom_import",
+                         "cloud_import", "vuln_intel"]
+
+
+class DataSourceCreate(Strict):
+    kind: DataSourceKind
+    name: str = Field(min_length=1, max_length=160)
+    path: str | None = Field(default=None, max_length=4096)
+    dsn: str | None = Field(default=None, max_length=4096)
+    schedule_seconds: int = Field(default=0, ge=0, le=31536000)
+    enabled: bool = Field(default=True, strict=True)
+
+    @model_validator(mode="after")
+    def connection_shape(self):
+        needs_path = {"local_directory", "git_repo", "sqlite_db", "app_logs", "release_artifacts",
+                      "backup_repo", "sbom_import", "cloud_import"}
+        if self.kind in needs_path and not self.path:
+            raise ValueError("A path is required for this data source kind")
+        if self.kind == "postgres_db" and not self.dsn:
+            raise ValueError("A connection string is required for a PostgreSQL data source")
+        if self.kind in ("container_env", "vuln_intel") and (self.path or self.dsn):
+            raise ValueError("This data source kind takes no path or connection string")
+        if self.schedule_seconds != 0 and self.schedule_seconds < 60:
+            raise ValueError("Scheduled synchronization needs at least 60 seconds between runs")
+        return self
+
+
+class DataSourceUpdate(Strict):
+    name: str | None = Field(default=None, min_length=1, max_length=160)
+    schedule_seconds: int | None = Field(default=None, ge=0, le=31536000)
+    enabled: bool | None = Field(default=None, strict=True)
+
+    @field_validator("schedule_seconds")
+    @classmethod
+    def schedule_floor(cls, value):
+        if value is not None and value != 0 and value < 60:
+            raise ValueError("Scheduled synchronization needs at least 60 seconds between runs")
+        return value
+
+
+class PgDestinationCreate(Strict):
+    """Approve one PostgreSQL destination (migration 0014).
+
+    ``host`` is a hostname or IP literal as the operator wrote it; the
+    server resolves it at approval time, derives its kind
+    (localhost/private/public) from the resolved addresses, and
+    snapshots those addresses for connect-time rebinding checks.
+    """
+    host: str = Field(min_length=1, max_length=253)
+    port: int = Field(default=5432, ge=1, le=65535)
+    label: str | None = Field(default=None, max_length=160)
+    notes: str | None = Field(default=None, max_length=1000)
+
+
+class SbomScanCreate(Strict):
+    source_id: str | None = Field(default=None, min_length=1, max_length=36)
+    target: str = Field(min_length=1, max_length=4096)
+    offline: bool = Field(default=False, strict=True)
+
+
+class IncidentCreate(Strict):
+    kind: str = Field(min_length=1, max_length=32)
+    severity: str = Field(default="medium", pattern="^(low|medium|high|critical)$")
+    title: str = Field(min_length=1, max_length=500)
+    message: str = Field(default="", max_length=2000)
+    source_id: str | None = Field(default=None, min_length=1, max_length=36)
+    resource_id: str | None = Field(default=None, min_length=1, max_length=64)
+    details: dict[str, Any] = Field(default_factory=dict)
+
+
+class ContainmentPolicyCreate(Strict):
+    contract_id: str = Field(min_length=1, max_length=36)
+    name: str = Field(min_length=1, max_length=160)
+    operations: list[str] = Field(default_factory=list, max_length=200)
+
+
+class CollectionRootCreate(Strict):
+    path: str = Field(min_length=1, max_length=4096)
+
+
+class IncidentStatusUpdate(Strict):
+    status: str = Field(pattern="^(open|investigating|contained|resolved)$")
+
+
+class IncidentEvidenceAttach(Strict):
+    kind: str = Field(pattern="^(telemetry|sbom_scan|analysis|inventory|data_source|note)$")
+    reference: str = Field(default="", max_length=1024)
+    note: str = Field(default="", max_length=2000)
+
+
+class IncidentRecoveryDecision(Strict):
+    alternative_id: str = Field(min_length=1, max_length=500)
+    rationale: str = Field(min_length=1, max_length=2000)
+    source: str = Field(default="analysis", pattern="^(analysis|lab)$")
+
+
+class VulnerabilityReview(Strict):
+    note: str = Field(default="", max_length=2000)
+
+
+class VulnerabilityIncidentCreate(Strict):
+    title: str = Field(default="", max_length=500)
+    severity: str = Field(default="medium", pattern="^(low|medium|high|critical)$")
+    message: str = Field(default="", max_length=2000)
+
+
+class RecoverySelectionCreate(Strict):
+    source: str = Field(pattern="^(analysis|lab)$")
+    analysis_id: str | None = Field(default=None, min_length=1, max_length=36)
+    lab_run_id: str | None = Field(default=None, min_length=1, max_length=36)
+    contract_id: str | None = Field(default=None, min_length=1, max_length=36)
+    alternative_id: str = Field(min_length=1, max_length=500)
+    rationale: str = Field(default="", max_length=2000)
+
+
+class RecoverySelectionApprove(Strict):
+    """Task A2B: approve a selection, optionally covering ONE archive
+    fallback with the approval. ``fallback_alternative_id`` is a
+    ``release@point`` lab pair the restore may fall back to when the
+    approved alternative fails; any other fallback stays blocked
+    unless a separate approved selection names it."""
+    fallback_alternative_id: str | None = Field(default=None, min_length=1, max_length=500)
+
+
+class ReleaseReject(Strict):
+    reason: str = Field(default="", max_length=2000)

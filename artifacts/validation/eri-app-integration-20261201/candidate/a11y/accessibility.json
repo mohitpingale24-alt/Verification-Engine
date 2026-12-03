@@ -1,0 +1,2677 @@
+[
+  {
+    "screen": "desktop-light-overview",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-light-inventories",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            "th:nth-child(1)"
+          ],
+          [
+            "th:nth-child(2)"
+          ],
+          [
+            "th:nth-child(3)"
+          ],
+          [
+            "th:nth-child(4)"
+          ],
+          [
+            "th:nth-child(5)"
+          ],
+          [
+            "span[role=\"status\"]"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-light-twin",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      },
+      {
+        "id": "nested-interactive",
+        "impact": "serious",
+        "description": "Interactive controls must not be nested",
+        "targets": [
+          [
+            "svg[width=\"760\"]"
+          ],
+          [
+            "svg[width=\"1000\"]"
+          ]
+        ]
+      }
+    ],
+    "manual_review": [
+      "color-contrast"
+    ]
+  },
+  {
+    "screen": "desktop-light-assessments",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            "th:nth-child(1)"
+          ],
+          [
+            "th:nth-child(2)"
+          ],
+          [
+            "th:nth-child(3)"
+          ],
+          [
+            "th:nth-child(4)"
+          ],
+          [
+            ".muted"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-light-lab",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            "#workspace-content > section:nth-child(2) > .table-scroll > table > thead > tr > th:nth-child(1)"
+          ],
+          [
+            "#workspace-content > section:nth-child(2) > .table-scroll > table > thead > tr > th:nth-child(2)"
+          ],
+          [
+            "#workspace-content > section:nth-child(2) > .table-scroll > table > thead > tr > th:nth-child(3)"
+          ],
+          [
+            "section:nth-child(2) > .table-scroll > table > thead > tr > th:nth-child(4)"
+          ],
+          [
+            ".panel-padding > .table-scroll > table > thead > tr > th:nth-child(1)"
+          ],
+          [
+            ".panel-padding > .table-scroll > table > thead > tr > th:nth-child(2)"
+          ],
+          [
+            ".panel-padding > .table-scroll > table > thead > tr > th:nth-child(3)"
+          ],
+          [
+            ".panel-padding > .table-scroll > table > thead > tr > th:nth-child(4)"
+          ],
+          [
+            "th:nth-child(5)"
+          ],
+          [
+            "th:nth-child(6)"
+          ],
+          [
+            ".ds-th-sort"
+          ],
+          [
+            ".detail-grid > section:nth-child(2) > .table-scroll > table > thead > tr > th:nth-child(2)"
+          ],
+          [
+            ".detail-grid > section:nth-child(2) > .table-scroll > table > thead > tr > th:nth-child(3)"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-light-data-sources",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            "th:nth-child(1) > .ds-th-sort"
+          ],
+          [
+            "th:nth-child(2) > .ds-th-sort"
+          ],
+          [
+            "th:nth-child(3)"
+          ],
+          [
+            "th:nth-child(4) > .ds-th-sort"
+          ],
+          [
+            "th:nth-child(5) > .ds-th-sort"
+          ],
+          [
+            "th:nth-child(6)"
+          ],
+          [
+            "th:nth-child(7)"
+          ],
+          [
+            "span[role=\"status\"]"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-light-releases",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            "th:nth-child(1)"
+          ],
+          [
+            "th:nth-child(2)"
+          ],
+          [
+            "th:nth-child(3)"
+          ],
+          [
+            "th:nth-child(4)"
+          ],
+          [
+            "th:nth-child(5)"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-light-dependencies",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-light-vulnerabilities",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            ".stack > .table-scroll > table > thead > tr > th:nth-child(1)"
+          ],
+          [
+            ".stack > .table-scroll > table > thead > tr > th:nth-child(2)"
+          ],
+          [
+            ".stack > .table-scroll > table > thead > tr > th:nth-child(3)"
+          ],
+          [
+            ".stack > .table-scroll > table > thead > tr > th:nth-child(4)"
+          ],
+          [
+            ".stack > .table-scroll > table > thead > tr > th:nth-child(5)"
+          ],
+          [
+            "section:nth-child(3) > .panel-padding > .table-scroll > table > thead > tr > th:nth-child(1)"
+          ],
+          [
+            "section:nth-child(3) > .panel-padding > .table-scroll > table > thead > tr > th:nth-child(2)"
+          ],
+          [
+            "section:nth-child(3) > .panel-padding > .table-scroll > table > thead > tr > th:nth-child(3)"
+          ],
+          [
+            "section:nth-child(3) > .panel-padding > .table-scroll > table > thead > tr > th:nth-child(4)"
+          ],
+          [
+            "section:nth-child(3) > .panel-padding > .table-scroll > table > thead > tr > th:nth-child(5)"
+          ],
+          [
+            "th:nth-child(6)"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-light-recovery-selection",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-light-contracts",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            "th:nth-child(1)"
+          ],
+          [
+            "th:nth-child(2)"
+          ],
+          [
+            "th:nth-child(3)"
+          ],
+          [
+            "th:nth-child(4)"
+          ],
+          [
+            "th:nth-child(5)"
+          ],
+          [
+            ".muted"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-light-recovery",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            "th:nth-child(1) > .ds-th-sort"
+          ],
+          [
+            "th:nth-child(2)"
+          ],
+          [
+            "th:nth-child(3)"
+          ],
+          [
+            "th:nth-child(4)"
+          ],
+          [
+            "th:nth-child(5) > .ds-th-sort"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-light-containment",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            "th:nth-child(1) > .ds-th-sort"
+          ],
+          [
+            "th:nth-child(2)"
+          ],
+          [
+            "th:nth-child(3)"
+          ],
+          [
+            "th:nth-child(4)"
+          ],
+          [
+            "th:nth-child(5) > .ds-th-sort"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-light-hardening",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            "th:nth-child(1) > .ds-th-sort"
+          ],
+          [
+            "th:nth-child(2)"
+          ],
+          [
+            "th:nth-child(3)"
+          ],
+          [
+            "th:nth-child(4)"
+          ],
+          [
+            "th:nth-child(5) > .ds-th-sort"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-light-monitoring",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            "th:nth-child(1)"
+          ],
+          [
+            "th:nth-child(2)"
+          ],
+          [
+            "th:nth-child(3)"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-light-evidence",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            "th:nth-child(1)"
+          ],
+          [
+            "th:nth-child(2)"
+          ],
+          [
+            "th:nth-child(3)"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-light-activity",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            "section:nth-child(2) > .table-scroll > table > thead > tr > th:nth-child(1)"
+          ],
+          [
+            "section:nth-child(2) > .table-scroll > table > thead > tr > th:nth-child(2)"
+          ],
+          [
+            "section:nth-child(2) > .table-scroll > table > thead > tr > th:nth-child(3)"
+          ],
+          [
+            "section:nth-child(2) > .table-scroll > table > thead > tr > th:nth-child(4)"
+          ],
+          [
+            "tr:nth-child(1) > td:nth-child(4) > details > summary"
+          ],
+          [
+            "tr:nth-child(3) > td:nth-child(4) > details > summary"
+          ],
+          [
+            "tr:nth-child(6) > td:nth-child(4) > details > summary"
+          ],
+          [
+            "tr:nth-child(7) > td:nth-child(4) > details > summary"
+          ],
+          [
+            "tr:nth-child(8) > td:nth-child(4) > details > summary"
+          ],
+          [
+            "tr:nth-child(9) > td:nth-child(4) > details > summary"
+          ],
+          [
+            "tr:nth-child(10) > td:nth-child(4) > details > summary"
+          ],
+          [
+            "tr:nth-child(12) > td:nth-child(4) > details > summary"
+          ],
+          [
+            "tr:nth-child(13) > td:nth-child(4) > details > summary"
+          ],
+          [
+            "tr:nth-child(14) > td:nth-child(4) > details > summary"
+          ],
+          [
+            "tr:nth-child(16) > td:nth-child(4) > details > summary"
+          ],
+          [
+            "tr:nth-child(17) > td:nth-child(4) > details > summary"
+          ],
+          [
+            "tr:nth-child(18) > td:nth-child(4) > details > summary"
+          ],
+          [
+            "tr:nth-child(19) > td:nth-child(4) > details > summary"
+          ],
+          [
+            "tr:nth-child(21) > td:nth-child(4) > details > summary"
+          ],
+          [
+            "section:nth-child(3) > .table-scroll > table > thead > tr > th:nth-child(1)"
+          ],
+          [
+            "section:nth-child(3) > .table-scroll > table > thead > tr > th:nth-child(2)"
+          ],
+          [
+            "section:nth-child(3) > .table-scroll > table > thead > tr > th:nth-child(3)"
+          ],
+          [
+            "section:nth-child(3) > .table-scroll > table > thead > tr > th:nth-child(4)"
+          ],
+          [
+            "section:nth-child(4) > .table-scroll > table > thead > tr > th:nth-child(1)"
+          ],
+          [
+            "section:nth-child(4) > .table-scroll > table > thead > tr > th:nth-child(2)"
+          ],
+          [
+            "section:nth-child(4) > .table-scroll > table > thead > tr > th:nth-child(3)"
+          ],
+          [
+            "section:nth-child(4) > .table-scroll > table > thead > tr > th:nth-child(4)"
+          ],
+          [
+            "th:nth-child(5)"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-light-settings",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-dark-overview",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-dark-inventories",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            ".primary"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-dark-twin",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      },
+      {
+        "id": "nested-interactive",
+        "impact": "serious",
+        "description": "Interactive controls must not be nested",
+        "targets": [
+          [
+            "svg[width=\"760\"]"
+          ],
+          [
+            "svg[width=\"1000\"]"
+          ]
+        ]
+      }
+    ],
+    "manual_review": [
+      "color-contrast"
+    ]
+  },
+  {
+    "screen": "desktop-dark-assessments",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            ".primary"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-dark-lab",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-dark-data-sources",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            ".heading-actions > .primary.button"
+          ],
+          [
+            ".panel-heading > .primary.button"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-dark-releases",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-dark-dependencies",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-dark-vulnerabilities",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-dark-recovery-selection",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-dark-contracts",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            ".primary"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-dark-recovery",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-dark-containment",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-dark-hardening",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-dark-monitoring",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-dark-evidence",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            ".primary"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-dark-activity",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-dark-settings",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-light-overview",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-light-inventories",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            "th:nth-child(1)"
+          ],
+          [
+            "th:nth-child(2)"
+          ],
+          [
+            "th:nth-child(3)"
+          ],
+          [
+            "th:nth-child(4)"
+          ],
+          [
+            "th:nth-child(5)"
+          ],
+          [
+            "span[role=\"status\"]"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-light-twin",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      },
+      {
+        "id": "nested-interactive",
+        "impact": "serious",
+        "description": "Interactive controls must not be nested",
+        "targets": [
+          [
+            "svg[height=\"78.39999999999999\"]"
+          ],
+          [
+            "svg[height=\"161.728\"]"
+          ]
+        ]
+      }
+    ],
+    "manual_review": [
+      "color-contrast"
+    ]
+  },
+  {
+    "screen": "tablet-light-assessments",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            "th:nth-child(1)"
+          ],
+          [
+            "th:nth-child(2)"
+          ],
+          [
+            "th:nth-child(3)"
+          ],
+          [
+            "th:nth-child(4)"
+          ],
+          [
+            ".muted"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-light-lab",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            "#workspace-content > section:nth-child(2) > .table-scroll > table > thead > tr > th:nth-child(1)"
+          ],
+          [
+            "#workspace-content > section:nth-child(2) > .table-scroll > table > thead > tr > th:nth-child(2)"
+          ],
+          [
+            "#workspace-content > section:nth-child(2) > .table-scroll > table > thead > tr > th:nth-child(3)"
+          ],
+          [
+            "section:nth-child(2) > .table-scroll > table > thead > tr > th:nth-child(4)"
+          ],
+          [
+            ".panel-padding > .table-scroll > table > thead > tr > th:nth-child(1)"
+          ],
+          [
+            ".panel-padding > .table-scroll > table > thead > tr > th:nth-child(2)"
+          ],
+          [
+            ".panel-padding > .table-scroll > table > thead > tr > th:nth-child(3)"
+          ],
+          [
+            ".panel-padding > .table-scroll > table > thead > tr > th:nth-child(4)"
+          ],
+          [
+            "th:nth-child(5)"
+          ],
+          [
+            "th:nth-child(6)"
+          ],
+          [
+            ".ds-th-sort"
+          ],
+          [
+            ".detail-grid > section:nth-child(2) > .table-scroll > table > thead > tr > th:nth-child(2)"
+          ],
+          [
+            ".detail-grid > section:nth-child(2) > .table-scroll > table > thead > tr > th:nth-child(3)"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-light-data-sources",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            "th:nth-child(1) > .ds-th-sort"
+          ],
+          [
+            "th:nth-child(2) > .ds-th-sort"
+          ],
+          [
+            "th:nth-child(3)"
+          ],
+          [
+            "th:nth-child(4) > .ds-th-sort"
+          ],
+          [
+            "th:nth-child(5) > .ds-th-sort"
+          ],
+          [
+            "th:nth-child(6)"
+          ],
+          [
+            "th:nth-child(7)"
+          ],
+          [
+            "span[role=\"status\"]"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-light-releases",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            "th:nth-child(1)"
+          ],
+          [
+            "th:nth-child(2)"
+          ],
+          [
+            "th:nth-child(3)"
+          ],
+          [
+            "th:nth-child(4)"
+          ],
+          [
+            "th:nth-child(5)"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-light-dependencies",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-light-vulnerabilities",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            ".stack > .table-scroll > table > thead > tr > th:nth-child(1)"
+          ],
+          [
+            ".stack > .table-scroll > table > thead > tr > th:nth-child(2)"
+          ],
+          [
+            ".stack > .table-scroll > table > thead > tr > th:nth-child(3)"
+          ],
+          [
+            ".stack > .table-scroll > table > thead > tr > th:nth-child(4)"
+          ],
+          [
+            ".stack > .table-scroll > table > thead > tr > th:nth-child(5)"
+          ],
+          [
+            "section:nth-child(3) > .panel-padding > .table-scroll > table > thead > tr > th:nth-child(1)"
+          ],
+          [
+            "section:nth-child(3) > .panel-padding > .table-scroll > table > thead > tr > th:nth-child(2)"
+          ],
+          [
+            "section:nth-child(3) > .panel-padding > .table-scroll > table > thead > tr > th:nth-child(3)"
+          ],
+          [
+            "section:nth-child(3) > .panel-padding > .table-scroll > table > thead > tr > th:nth-child(4)"
+          ],
+          [
+            "section:nth-child(3) > .panel-padding > .table-scroll > table > thead > tr > th:nth-child(5)"
+          ],
+          [
+            "th:nth-child(6)"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-light-recovery-selection",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-light-contracts",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            "th:nth-child(1)"
+          ],
+          [
+            "th:nth-child(2)"
+          ],
+          [
+            "th:nth-child(3)"
+          ],
+          [
+            "th:nth-child(4)"
+          ],
+          [
+            "th:nth-child(5)"
+          ],
+          [
+            ".muted"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-light-recovery",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            "th:nth-child(1) > .ds-th-sort"
+          ],
+          [
+            "th:nth-child(2)"
+          ],
+          [
+            "th:nth-child(3)"
+          ],
+          [
+            "th:nth-child(4)"
+          ],
+          [
+            "th:nth-child(5) > .ds-th-sort"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-light-containment",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            "th:nth-child(1) > .ds-th-sort"
+          ],
+          [
+            "th:nth-child(2)"
+          ],
+          [
+            "th:nth-child(3)"
+          ],
+          [
+            "th:nth-child(4)"
+          ],
+          [
+            "th:nth-child(5) > .ds-th-sort"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-light-hardening",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            "th:nth-child(1) > .ds-th-sort"
+          ],
+          [
+            "th:nth-child(2)"
+          ],
+          [
+            "th:nth-child(3)"
+          ],
+          [
+            "th:nth-child(4)"
+          ],
+          [
+            "th:nth-child(5) > .ds-th-sort"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-light-monitoring",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            "th:nth-child(1)"
+          ],
+          [
+            "th:nth-child(2)"
+          ],
+          [
+            "th:nth-child(3)"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-light-evidence",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            "th:nth-child(1)"
+          ],
+          [
+            "th:nth-child(2)"
+          ],
+          [
+            "th:nth-child(3)"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-light-activity",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            "section:nth-child(2) > .table-scroll > table > thead > tr > th:nth-child(1)"
+          ],
+          [
+            "section:nth-child(2) > .table-scroll > table > thead > tr > th:nth-child(2)"
+          ],
+          [
+            "section:nth-child(2) > .table-scroll > table > thead > tr > th:nth-child(3)"
+          ],
+          [
+            "section:nth-child(2) > .table-scroll > table > thead > tr > th:nth-child(4)"
+          ],
+          [
+            "tr:nth-child(1) > td:nth-child(4) > details > summary"
+          ],
+          [
+            "tr:nth-child(3) > td:nth-child(4) > details > summary"
+          ],
+          [
+            "tr:nth-child(6) > td:nth-child(4) > details > summary"
+          ],
+          [
+            "tr:nth-child(7) > td:nth-child(4) > details > summary"
+          ],
+          [
+            "tr:nth-child(8) > td:nth-child(4) > details > summary"
+          ],
+          [
+            "tr:nth-child(9) > td:nth-child(4) > details > summary"
+          ],
+          [
+            "tr:nth-child(10) > td:nth-child(4) > details > summary"
+          ],
+          [
+            "tr:nth-child(12) > td:nth-child(4) > details > summary"
+          ],
+          [
+            "tr:nth-child(13) > td:nth-child(4) > details > summary"
+          ],
+          [
+            "tr:nth-child(14) > td:nth-child(4) > details > summary"
+          ],
+          [
+            "tr:nth-child(16) > td:nth-child(4) > details > summary"
+          ],
+          [
+            "tr:nth-child(17) > td:nth-child(4) > details > summary"
+          ],
+          [
+            "tr:nth-child(18) > td:nth-child(4) > details > summary"
+          ],
+          [
+            "tr:nth-child(19) > td:nth-child(4) > details > summary"
+          ],
+          [
+            "tr:nth-child(21) > td:nth-child(4) > details > summary"
+          ],
+          [
+            "section:nth-child(3) > .table-scroll > table > thead > tr > th:nth-child(1)"
+          ],
+          [
+            "section:nth-child(3) > .table-scroll > table > thead > tr > th:nth-child(2)"
+          ],
+          [
+            "section:nth-child(4) > .table-scroll > table > thead > tr > th:nth-child(1)"
+          ],
+          [
+            "section:nth-child(4) > .table-scroll > table > thead > tr > th:nth-child(2)"
+          ],
+          [
+            "section:nth-child(4) > .table-scroll > table > thead > tr > th:nth-child(3)"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-light-settings",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-dark-overview",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-dark-inventories",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            ".primary"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-dark-twin",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      },
+      {
+        "id": "nested-interactive",
+        "impact": "serious",
+        "description": "Interactive controls must not be nested",
+        "targets": [
+          [
+            "svg[height=\"78.39999999999999\"]"
+          ],
+          [
+            "svg[height=\"161.728\"]"
+          ]
+        ]
+      }
+    ],
+    "manual_review": [
+      "color-contrast"
+    ]
+  },
+  {
+    "screen": "tablet-dark-assessments",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            ".primary"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-dark-lab",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-dark-data-sources",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            ".heading-actions > .primary.button"
+          ],
+          [
+            ".panel-heading > .primary.button"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-dark-releases",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-dark-dependencies",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-dark-vulnerabilities",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-dark-recovery-selection",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-dark-contracts",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            ".primary"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-dark-recovery",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-dark-containment",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-dark-hardening",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-dark-monitoring",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-dark-evidence",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            ".primary"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-dark-activity",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-dark-settings",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-light-overview",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-light-inventories",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            "th:nth-child(1)"
+          ],
+          [
+            "th:nth-child(2)"
+          ],
+          [
+            "th:nth-child(3)"
+          ],
+          [
+            "th:nth-child(4)"
+          ],
+          [
+            "span[role=\"status\"]"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-light-twin",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      },
+      {
+        "id": "nested-interactive",
+        "impact": "serious",
+        "description": "Interactive controls must not be nested",
+        "targets": [
+          [
+            "svg[height=\"48.631578947368425\"]"
+          ],
+          [
+            "svg[height=\"100.32000000000001\"]"
+          ]
+        ]
+      }
+    ],
+    "manual_review": [
+      "color-contrast"
+    ]
+  },
+  {
+    "screen": "mobile-light-assessments",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            "th:nth-child(1)"
+          ],
+          [
+            "th:nth-child(2)"
+          ],
+          [
+            "th:nth-child(3)"
+          ],
+          [
+            ".muted"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-light-lab",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            "#workspace-content > section:nth-child(2) > .table-scroll > table > thead > tr > th:nth-child(1)"
+          ],
+          [
+            "#workspace-content > section:nth-child(2) > .table-scroll > table > thead > tr > th:nth-child(2)"
+          ],
+          [
+            "#workspace-content > section:nth-child(2) > .table-scroll > table > thead > tr > th:nth-child(3)"
+          ],
+          [
+            ".panel-padding > .table-scroll > table > thead > tr > th:nth-child(1)"
+          ],
+          [
+            ".panel-padding > .table-scroll > table > thead > tr > th:nth-child(2)"
+          ],
+          [
+            ".panel-padding > .table-scroll > table > thead > tr > th:nth-child(3)"
+          ],
+          [
+            ".panel-padding > .table-scroll > table > thead > tr > th:nth-child(4)"
+          ],
+          [
+            ".ds-th-sort"
+          ],
+          [
+            ".detail-grid > section:nth-child(2) > .table-scroll > table > thead > tr > th:nth-child(2)"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-light-data-sources",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            "th:nth-child(1) > .ds-th-sort"
+          ],
+          [
+            "th:nth-child(2) > .ds-th-sort"
+          ],
+          [
+            "th:nth-child(3)"
+          ],
+          [
+            "th:nth-child(4) > .ds-th-sort"
+          ],
+          [
+            "th:nth-child(5) > .ds-th-sort"
+          ],
+          [
+            "span[role=\"status\"]"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-light-releases",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            "th:nth-child(1)"
+          ],
+          [
+            "th:nth-child(2)"
+          ],
+          [
+            "th:nth-child(3)"
+          ],
+          [
+            "th:nth-child(4)"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-light-dependencies",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-light-vulnerabilities",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            ".stack > .table-scroll > table > thead > tr > th:nth-child(1)"
+          ],
+          [
+            ".stack > .table-scroll > table > thead > tr > th:nth-child(2)"
+          ],
+          [
+            ".stack > .table-scroll > table > thead > tr > th:nth-child(3)"
+          ],
+          [
+            "section:nth-child(3) > .panel-padding > .table-scroll > table > thead > tr > th:nth-child(1)"
+          ],
+          [
+            "section:nth-child(3) > .panel-padding > .table-scroll > table > thead > tr > th:nth-child(2)"
+          ],
+          [
+            "section:nth-child(3) > .panel-padding > .table-scroll > table > thead > tr > th:nth-child(3)"
+          ],
+          [
+            "section:nth-child(3) > .panel-padding > .table-scroll > table > thead > tr > th:nth-child(4)"
+          ]
+        ]
+      },
+      {
+        "id": "scrollable-region-focusable",
+        "impact": "serious",
+        "description": "Scrollable region must have keyboard access",
+        "targets": [
+          [
+            ".stack > .table-scroll"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-light-recovery-selection",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-light-contracts",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            "th:nth-child(1)"
+          ],
+          [
+            "th:nth-child(2)"
+          ],
+          [
+            "th:nth-child(3)"
+          ],
+          [
+            ".muted"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-light-recovery",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            "th:nth-child(1) > .ds-th-sort"
+          ],
+          [
+            "th:nth-child(2)"
+          ],
+          [
+            "th:nth-child(3)"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-light-containment",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            "th:nth-child(1) > .ds-th-sort"
+          ],
+          [
+            "th:nth-child(2)"
+          ],
+          [
+            "th:nth-child(3)"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-light-hardening",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            "th:nth-child(1) > .ds-th-sort"
+          ],
+          [
+            "th:nth-child(2)"
+          ],
+          [
+            "th:nth-child(3)"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-light-monitoring",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            "th:nth-child(1)"
+          ],
+          [
+            "th:nth-child(2)"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-light-evidence",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            "th:nth-child(1)"
+          ],
+          [
+            "th:nth-child(2)"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-light-activity",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            "section:nth-child(2) > .table-scroll > table > thead > tr > th:nth-child(1)"
+          ],
+          [
+            "section:nth-child(2) > .table-scroll > table > thead > tr > th:nth-child(2)"
+          ],
+          [
+            "section:nth-child(3) > .table-scroll > table > thead > tr > th:nth-child(1)"
+          ],
+          [
+            "section:nth-child(3) > .table-scroll > table > thead > tr > th:nth-child(2)"
+          ],
+          [
+            "section:nth-child(4) > .table-scroll > table > thead > tr > th:nth-child(1)"
+          ],
+          [
+            "section:nth-child(4) > .table-scroll > table > thead > tr > th:nth-child(2)"
+          ],
+          [
+            "section:nth-child(4) > .table-scroll > table > thead > tr > th:nth-child(3)"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-light-settings",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-dark-overview",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-dark-inventories",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            ".primary"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-dark-twin",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      },
+      {
+        "id": "nested-interactive",
+        "impact": "serious",
+        "description": "Interactive controls must not be nested",
+        "targets": [
+          [
+            "svg[height=\"48.631578947368425\"]"
+          ],
+          [
+            "svg[height=\"100.32000000000001\"]"
+          ]
+        ]
+      }
+    ],
+    "manual_review": [
+      "color-contrast"
+    ]
+  },
+  {
+    "screen": "mobile-dark-assessments",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            ".primary"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-dark-lab",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-dark-data-sources",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            ".heading-actions > .primary.button"
+          ],
+          [
+            ".panel-heading > .primary.button"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-dark-releases",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-dark-dependencies",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-dark-vulnerabilities",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      },
+      {
+        "id": "scrollable-region-focusable",
+        "impact": "serious",
+        "description": "Scrollable region must have keyboard access",
+        "targets": [
+          [
+            ".stack > .table-scroll"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-dark-recovery-selection",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-dark-contracts",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            ".primary"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-dark-recovery",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-dark-containment",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-dark-hardening",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-dark-monitoring",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-dark-evidence",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ],
+          [
+            ".primary"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-dark-activity",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-dark-settings",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          [
+            ".ds-crumb-link"
+          ]
+        ]
+      }
+    ],
+    "manual_review": []
+  }
+]

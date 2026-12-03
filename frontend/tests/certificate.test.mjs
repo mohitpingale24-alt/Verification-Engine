@@ -74,7 +74,7 @@ test('certificate collection is an explicit unchecked choice with model scope', 
 test('certificate evidence shows returned verification, completeness, counts, and hash', () => {
   const html = renderEvidence(evidence('verified'));
   assert.match(html, /Independent strategy check/);
-  assert.match(html, /badge neutral.*?Verified<\/span>/);
+  assert.match(html, /ds-badge ds-badge-neutral.*?Verified<\/span>/);
   assert.match(html, /Certificate Status<\/dt><dd><span>available<\/span>/);
   assert.match(html, /Selected Policy Nodes<\/dt><dd><span>1<\/span>/);
   assert.match(html, /recorded-certificate-hash/);
@@ -93,9 +93,9 @@ test('unsupported and invalid independent checks keep their recorded conclusions
         reason: `Recorded ${status} check reason`,
       },
     }));
-    assert.match(html, new RegExp(`badge [a-z]+.*?${status[0].toUpperCase() + status.slice(1)}<\\/span>`));
+    assert.match(html, new RegExp(`ds-badge ds-badge-[a-z]+.*?${status[0].toUpperCase() + status.slice(1)}<\\/span>`));
     assert.match(html, new RegExp(`Recorded ${status} check reason`));
-    assert.doesNotMatch(html, /badge [a-z]+.*?Verified<\/span>/);
+    assert.doesNotMatch(html, /ds-badge ds-badge-[a-z]+.*?Verified<\/span>/);
   }
 });
 
@@ -108,7 +108,7 @@ test('incomplete certificates explain the missing check and offer no certificate
   assert.match(html, /No independent check was recorded/);
   assert.doesNotMatch(html, /Download strategy certificate/);
   assert.doesNotMatch(html, /Download verification bundle/);
-  assert.doesNotMatch(html, /badge [a-z]+.*?Verified<\/span>/);
+  assert.doesNotMatch(html, /ds-badge ds-badge-[a-z]+.*?Verified<\/span>/);
 });
 
 test('older evidence without a requested certificate does not invent a check', () => {

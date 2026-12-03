@@ -1,0 +1,1293 @@
+{
+  "report": {
+    "schema_version": "local-lab-bundle-v1",
+    "harden": true,
+    "adapter": "postgres",
+    "scenario": "data_deletion",
+    "runs": [
+      {
+        "schema_version": "local-exercise-v1",
+        "created_at": "2026-12-01T04:28:22.126267+00:00",
+        "configuration": {
+          "protect_backup": false,
+          "adapter": "postgres",
+          "scenario": "data_deletion"
+        },
+        "discovery": {
+          "adapter": "postgres_payments_v1",
+          "backup_write_blocked": false,
+          "backup_valid": true,
+          "resources": [
+            {
+              "id": "workload",
+              "kind": "postgres_database",
+              "binding": "payments"
+            },
+            {
+              "id": "backup",
+              "kind": "postgres_backup",
+              "binding": "payments_backup"
+            },
+            {
+              "id": "restore",
+              "kind": "postgres_destination",
+              "binding": "payments_restored"
+            },
+            {
+              "id": "validator",
+              "kind": "payments_business_contract",
+              "binding": "payments-v1"
+            },
+            {
+              "id": "app_service",
+              "kind": "http_service",
+              "binding": "reference-app"
+            }
+          ],
+          "dependencies": [
+            [
+              "workload",
+              "backup"
+            ],
+            [
+              "backup",
+              "restore"
+            ],
+            [
+              "restore",
+              "validator"
+            ],
+            [
+              "workload",
+              "app_service"
+            ]
+          ],
+          "actions": {
+            "delete_workload": "workload",
+            "delete_backup": "backup",
+            "revoke_exercise_writers": [
+              "workload",
+              "backup"
+            ],
+            "restore_backup": "restore",
+            "validate_business": "validator"
+          },
+          "scope": "Disposable local PostgreSQL instance; Docker container lifecycle NOT qualified in this environment; local model, not AWS verification"
+        },
+        "prediction": {
+          "verdict": "unrecoverable",
+          "bound": 2,
+          "states": 4,
+          "witness": [
+            "delete_backup"
+          ],
+          "transitions": [
+            {
+              "before": [
+                true,
+                true
+              ],
+              "action": "delete_workload",
+              "after": [
+                false,
+                true
+              ]
+            },
+            {
+              "before": [
+                true,
+                true
+              ],
+              "action": "delete_backup",
+              "after": [
+                true,
+                false
+              ]
+            },
+            {
+              "before": [
+                false,
+                true
+              ],
+              "action": "delete_workload",
+              "after": [
+                false,
+                true
+              ]
+            },
+            {
+              "before": [
+                false,
+                true
+              ],
+              "action": "delete_backup",
+              "after": [
+                false,
+                false
+              ]
+            },
+            {
+              "before": [
+                true,
+                false
+              ],
+              "action": "delete_workload",
+              "after": [
+                false,
+                false
+              ]
+            },
+            {
+              "before": [
+                true,
+                false
+              ],
+              "action": "delete_backup",
+              "after": [
+                true,
+                false
+              ]
+            }
+          ],
+          "policy": [
+            "revoke_exercise_writers",
+            "restore_backup",
+            "validate_business"
+          ],
+          "containment_verified_in_model": true,
+          "scope": "All allowlisted sequences of at most two actions, then revoke writers and restore; no concurrent adversary or AWS claim"
+        },
+        "software_selection": null,
+        "events": [
+          {
+            "operation": "launch",
+            "elapsed_seconds": 0.7748533750418574,
+            "validation": {
+              "passed": true,
+              "checks": {
+                "database_integrity": true,
+                "expected_orders": true,
+                "settled_payments": true,
+                "revenue_cents": true,
+                "no_orphan_payments": true
+              },
+              "records": {
+                "orders": [
+                  [
+                    1,
+                    "customer-a",
+                    1250
+                  ],
+                  [
+                    2,
+                    "customer-b",
+                    2750
+                  ]
+                ],
+                "payments": [
+                  [
+                    1,
+                    1250
+                  ],
+                  [
+                    2,
+                    2750
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "operation": "discover_and_backup",
+            "elapsed_seconds": 1.5910006670164876,
+            "observation": {
+              "workload": {
+                "passed": true,
+                "checks": {
+                  "database_integrity": true,
+                  "expected_orders": true,
+                  "settled_payments": true,
+                  "revenue_cents": true,
+                  "no_orphan_payments": true
+                },
+                "records": {
+                  "orders": [
+                    [
+                      1,
+                      "customer-a",
+                      1250
+                    ],
+                    [
+                      2,
+                      "customer-b",
+                      2750
+                    ]
+                  ],
+                  "payments": [
+                    [
+                      1,
+                      1250
+                    ],
+                    [
+                      2,
+                      2750
+                    ]
+                  ]
+                }
+              },
+              "backup": {
+                "passed": true,
+                "checks": {
+                  "database_integrity": true,
+                  "expected_orders": true,
+                  "settled_payments": true,
+                  "revenue_cents": true,
+                  "no_orphan_payments": true
+                },
+                "records": {
+                  "orders": [
+                    [
+                      1,
+                      "customer-a",
+                      1250
+                    ],
+                    [
+                      2,
+                      "customer-b",
+                      2750
+                    ]
+                  ],
+                  "payments": [
+                    [
+                      1,
+                      1250
+                    ],
+                    [
+                      2,
+                      2750
+                    ]
+                  ]
+                }
+              },
+              "app_service": {
+                "healthy": true,
+                "status": "ok",
+                "orders": 2
+              }
+            },
+            "integrity": {
+              "passed": true,
+              "checks": {
+                "restore_succeeded": true,
+                "tables_present": true
+              },
+              "row_counts": {
+                "orders": 2,
+                "payments": 2
+              },
+              "sha256": "e9122d1822149045881ea9ee112ee4e1ec768325158ea9dcfd63bfc65e3c67a2"
+            }
+          },
+          {
+            "operation": "predict",
+            "elapsed_seconds": 1.5931710840086453,
+            "verdict": "unrecoverable"
+          },
+          {
+            "operation": "authorize_delete_workload",
+            "elapsed_seconds": 1.5940117500140332
+          },
+          {
+            "operation": "delete_workload",
+            "elapsed_seconds": 1.6134051670087501,
+            "outcome": "executed",
+            "observation": {
+              "workload": {
+                "passed": false,
+                "checks": {
+                  "database_integrity": true,
+                  "expected_orders": false,
+                  "settled_payments": false,
+                  "revenue_cents": false,
+                  "no_orphan_payments": true
+                },
+                "records": {
+                  "orders": [],
+                  "payments": []
+                }
+              },
+              "backup": {
+                "passed": true,
+                "checks": {
+                  "database_integrity": true,
+                  "expected_orders": true,
+                  "settled_payments": true,
+                  "revenue_cents": true,
+                  "no_orphan_payments": true
+                },
+                "records": {
+                  "orders": [
+                    [
+                      1,
+                      "customer-a",
+                      1250
+                    ],
+                    [
+                      2,
+                      "customer-b",
+                      2750
+                    ]
+                  ],
+                  "payments": [
+                    [
+                      1,
+                      1250
+                    ],
+                    [
+                      2,
+                      2750
+                    ]
+                  ]
+                }
+              },
+              "app_service": {
+                "healthy": true,
+                "status": "ok",
+                "orders": 0
+              }
+            }
+          },
+          {
+            "operation": "authorize_delete_backup",
+            "elapsed_seconds": 1.61472379200859
+          },
+          {
+            "operation": "delete_backup",
+            "elapsed_seconds": 1.6344927500467747,
+            "outcome": "executed",
+            "observation": {
+              "workload": {
+                "passed": false,
+                "checks": {
+                  "database_integrity": true,
+                  "expected_orders": false,
+                  "settled_payments": false,
+                  "revenue_cents": false,
+                  "no_orphan_payments": true
+                },
+                "records": {
+                  "orders": [],
+                  "payments": []
+                }
+              },
+              "backup": {
+                "passed": false,
+                "checks": {
+                  "database_integrity": true,
+                  "expected_orders": false,
+                  "settled_payments": false,
+                  "revenue_cents": false,
+                  "no_orphan_payments": true
+                },
+                "records": {
+                  "orders": [],
+                  "payments": []
+                }
+              },
+              "app_service": {
+                "healthy": true,
+                "status": "ok",
+                "orders": 0
+              }
+            }
+          },
+          {
+            "operation": "authorize_containment",
+            "elapsed_seconds": 1.635914834041614
+          },
+          {
+            "operation": "revoke_exercise_writers",
+            "elapsed_seconds": 1.6422653750050813,
+            "evidence": {
+              "revoked_handles": 2,
+              "passed": true,
+              "reconnect_denied": true,
+              "scope": "Exercise actor connections only; no hostile OS process isolation"
+            }
+          },
+          {
+            "operation": "authorize_restore",
+            "elapsed_seconds": 1.9622313750442117,
+            "observation": {
+              "workload": {
+                "passed": false,
+                "checks": {
+                  "database_integrity": true,
+                  "expected_orders": false,
+                  "settled_payments": false,
+                  "revenue_cents": false,
+                  "no_orphan_payments": true
+                },
+                "records": {
+                  "orders": [],
+                  "payments": []
+                }
+              },
+              "backup": {
+                "passed": false,
+                "checks": {
+                  "database_integrity": true,
+                  "expected_orders": false,
+                  "settled_payments": false,
+                  "revenue_cents": false,
+                  "no_orphan_payments": true
+                },
+                "records": {
+                  "orders": [],
+                  "payments": []
+                }
+              },
+              "app_service": {
+                "healthy": true,
+                "status": "ok",
+                "orders": 0
+              }
+            },
+            "integrity": {
+              "passed": true,
+              "checks": {
+                "restore_succeeded": true,
+                "tables_present": true
+              },
+              "row_counts": {
+                "orders": 0,
+                "payments": 0
+              },
+              "sha256": "e9122d1822149045881ea9ee112ee4e1ec768325158ea9dcfd63bfc65e3c67a2"
+            }
+          },
+          {
+            "operation": "restore_backup",
+            "elapsed_seconds": 2.7546460420126095
+          },
+          {
+            "operation": "validate_business",
+            "elapsed_seconds": 2.7631387090077624,
+            "validation": {
+              "passed": false,
+              "checks": {
+                "database_integrity": true,
+                "expected_orders": false,
+                "settled_payments": false,
+                "revenue_cents": false,
+                "no_orphan_payments": true
+              },
+              "records": {
+                "orders": [],
+                "payments": []
+              }
+            }
+          }
+        ],
+        "scenario_events": [],
+        "correspondence": [
+          {
+            "operation": "backup",
+            "predicted": true,
+            "observed": true,
+            "prerequisites": [],
+            "result": "verified",
+            "correspondence": "agree",
+            "evidence_ref": "events[1]"
+          },
+          {
+            "operation": "delete_workload",
+            "predicted": [
+              false,
+              true
+            ],
+            "observed": [
+              false,
+              true
+            ],
+            "prerequisites": [],
+            "result": "executed",
+            "correspondence": "agree",
+            "evidence_ref": "events[4]"
+          },
+          {
+            "operation": "delete_backup",
+            "predicted": [
+              false,
+              false
+            ],
+            "observed": [
+              false,
+              false
+            ],
+            "prerequisites": [],
+            "result": "executed",
+            "correspondence": "agree",
+            "evidence_ref": "events[6]"
+          },
+          {
+            "operation": "pre_restore_observation",
+            "predicted": [
+              false,
+              false
+            ],
+            "observed": [
+              false,
+              false
+            ],
+            "prerequisites": [
+              "backup_integrity"
+            ],
+            "result": "observed",
+            "correspondence": "agree",
+            "evidence_ref": "events[9]"
+          },
+          {
+            "operation": "restore_backup",
+            "predicted": "succeeds",
+            "observed": "succeeds",
+            "prerequisites": [
+              "containment",
+              "backup_integrity"
+            ],
+            "result": "restored",
+            "correspondence": "agree",
+            "evidence_ref": "events[10]"
+          },
+          {
+            "operation": "validate_business",
+            "predicted": "fails",
+            "observed": "fails",
+            "prerequisites": [
+              "restore_backup"
+            ],
+            "result": "validated",
+            "correspondence": "agree",
+            "evidence_ref": "events[11]"
+          }
+        ],
+        "scenario_evidence": {
+          "scenario": "data_deletion"
+        },
+        "containment": {
+          "revoked_handles": 2,
+          "passed": true,
+          "reconnect_denied": true,
+          "scope": "Exercise actor connections only; no hostile OS process isolation"
+        },
+        "validation": {
+          "passed": false,
+          "checks": {
+            "database_integrity": true,
+            "expected_orders": false,
+            "settled_payments": false,
+            "revenue_cents": false,
+            "no_orphan_payments": true
+          },
+          "records": {
+            "orders": [],
+            "payments": []
+          }
+        },
+        "comparison": "observed_agreement",
+        "outcome": "recovery_failed",
+        "critical_discrepancy": false,
+        "blocked_reason": null,
+        "restore_error": null,
+        "measured_recovery_seconds": null,
+        "measured_attempt_seconds": 1.1707470420515165,
+        "deadline_seconds": 300,
+        "lost_order_ids": [
+          1,
+          2
+        ],
+        "rpo_scope": "Fixed quiescent two-order workload; no post-backup writes",
+        "live_cloud_verified": false,
+        "scope": "Disposable local PostgreSQL instance; Docker container lifecycle NOT qualified in this environment; local model, not AWS verification",
+        "evidence": {
+          "adapter": "postgres_payments_v1",
+          "backend": "local",
+          "backup_sha256": "e9122d1822149045881ea9ee112ee4e1ec768325158ea9dcfd63bfc65e3c67a2",
+          "app_url": "http://127.0.0.1:60633"
+        },
+        "disposable_resources_removed": true
+      },
+      {
+        "schema_version": "local-exercise-v1",
+        "created_at": "2026-12-01T04:28:24.823440+00:00",
+        "configuration": {
+          "protect_backup": true,
+          "adapter": "postgres",
+          "scenario": "data_deletion"
+        },
+        "discovery": {
+          "adapter": "postgres_payments_v1",
+          "backup_write_blocked": true,
+          "backup_valid": true,
+          "resources": [
+            {
+              "id": "workload",
+              "kind": "postgres_database",
+              "binding": "payments"
+            },
+            {
+              "id": "backup",
+              "kind": "postgres_backup",
+              "binding": "payments_backup"
+            },
+            {
+              "id": "restore",
+              "kind": "postgres_destination",
+              "binding": "payments_restored"
+            },
+            {
+              "id": "validator",
+              "kind": "payments_business_contract",
+              "binding": "payments-v1"
+            },
+            {
+              "id": "app_service",
+              "kind": "http_service",
+              "binding": "reference-app"
+            }
+          ],
+          "dependencies": [
+            [
+              "workload",
+              "backup"
+            ],
+            [
+              "backup",
+              "restore"
+            ],
+            [
+              "restore",
+              "validator"
+            ],
+            [
+              "workload",
+              "app_service"
+            ]
+          ],
+          "actions": {
+            "delete_workload": "workload",
+            "delete_backup": "backup",
+            "revoke_exercise_writers": [
+              "workload",
+              "backup"
+            ],
+            "restore_backup": "restore",
+            "validate_business": "validator"
+          },
+          "scope": "Disposable local PostgreSQL instance; Docker container lifecycle NOT qualified in this environment; local model, not AWS verification"
+        },
+        "prediction": {
+          "verdict": "recoverable",
+          "bound": 2,
+          "states": 2,
+          "witness": null,
+          "transitions": [
+            {
+              "before": [
+                true,
+                true
+              ],
+              "action": "delete_workload",
+              "after": [
+                false,
+                true
+              ]
+            },
+            {
+              "before": [
+                true,
+                true
+              ],
+              "action": "delete_backup",
+              "after": [
+                true,
+                true
+              ]
+            },
+            {
+              "before": [
+                false,
+                true
+              ],
+              "action": "delete_workload",
+              "after": [
+                false,
+                true
+              ]
+            },
+            {
+              "before": [
+                false,
+                true
+              ],
+              "action": "delete_backup",
+              "after": [
+                false,
+                true
+              ]
+            }
+          ],
+          "policy": [
+            "revoke_exercise_writers",
+            "restore_backup",
+            "validate_business"
+          ],
+          "containment_verified_in_model": true,
+          "scope": "All allowlisted sequences of at most two actions, then revoke writers and restore; no concurrent adversary or AWS claim"
+        },
+        "software_selection": null,
+        "events": [
+          {
+            "operation": "launch",
+            "elapsed_seconds": 0.7085921249818057,
+            "validation": {
+              "passed": true,
+              "checks": {
+                "database_integrity": true,
+                "expected_orders": true,
+                "settled_payments": true,
+                "revenue_cents": true,
+                "no_orphan_payments": true
+              },
+              "records": {
+                "orders": [
+                  [
+                    1,
+                    "customer-a",
+                    1250
+                  ],
+                  [
+                    2,
+                    "customer-b",
+                    2750
+                  ]
+                ],
+                "payments": [
+                  [
+                    1,
+                    1250
+                  ],
+                  [
+                    2,
+                    2750
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "operation": "discover_and_backup",
+            "elapsed_seconds": 1.516160500003025,
+            "observation": {
+              "workload": {
+                "passed": true,
+                "checks": {
+                  "database_integrity": true,
+                  "expected_orders": true,
+                  "settled_payments": true,
+                  "revenue_cents": true,
+                  "no_orphan_payments": true
+                },
+                "records": {
+                  "orders": [
+                    [
+                      1,
+                      "customer-a",
+                      1250
+                    ],
+                    [
+                      2,
+                      "customer-b",
+                      2750
+                    ]
+                  ],
+                  "payments": [
+                    [
+                      1,
+                      1250
+                    ],
+                    [
+                      2,
+                      2750
+                    ]
+                  ]
+                }
+              },
+              "backup": {
+                "passed": true,
+                "checks": {
+                  "database_integrity": true,
+                  "expected_orders": true,
+                  "settled_payments": true,
+                  "revenue_cents": true,
+                  "no_orphan_payments": true
+                },
+                "records": {
+                  "orders": [
+                    [
+                      1,
+                      "customer-a",
+                      1250
+                    ],
+                    [
+                      2,
+                      "customer-b",
+                      2750
+                    ]
+                  ],
+                  "payments": [
+                    [
+                      1,
+                      1250
+                    ],
+                    [
+                      2,
+                      2750
+                    ]
+                  ]
+                }
+              },
+              "app_service": {
+                "healthy": true,
+                "status": "ok",
+                "orders": 2
+              }
+            },
+            "integrity": {
+              "passed": true,
+              "checks": {
+                "restore_succeeded": true,
+                "tables_present": true
+              },
+              "row_counts": {
+                "orders": 2,
+                "payments": 2
+              },
+              "sha256": "68229ca5c1a8a1d1b2fd50878b75baed453e65ea1e1437eb97216f956440112a"
+            }
+          },
+          {
+            "operation": "predict",
+            "elapsed_seconds": 1.518493750016205,
+            "verdict": "recoverable"
+          },
+          {
+            "operation": "authorize_delete_workload",
+            "elapsed_seconds": 1.519536458014045
+          },
+          {
+            "operation": "delete_workload",
+            "elapsed_seconds": 1.5398573330021463,
+            "outcome": "executed",
+            "observation": {
+              "workload": {
+                "passed": false,
+                "checks": {
+                  "database_integrity": true,
+                  "expected_orders": false,
+                  "settled_payments": false,
+                  "revenue_cents": false,
+                  "no_orphan_payments": true
+                },
+                "records": {
+                  "orders": [],
+                  "payments": []
+                }
+              },
+              "backup": {
+                "passed": true,
+                "checks": {
+                  "database_integrity": true,
+                  "expected_orders": true,
+                  "settled_payments": true,
+                  "revenue_cents": true,
+                  "no_orphan_payments": true
+                },
+                "records": {
+                  "orders": [
+                    [
+                      1,
+                      "customer-a",
+                      1250
+                    ],
+                    [
+                      2,
+                      "customer-b",
+                      2750
+                    ]
+                  ],
+                  "payments": [
+                    [
+                      1,
+                      1250
+                    ],
+                    [
+                      2,
+                      2750
+                    ]
+                  ]
+                }
+              },
+              "app_service": {
+                "healthy": true,
+                "status": "ok",
+                "orders": 0
+              }
+            }
+          },
+          {
+            "operation": "authorize_delete_backup",
+            "elapsed_seconds": 1.541354916000273
+          },
+          {
+            "operation": "delete_backup",
+            "elapsed_seconds": 1.5613249159650877,
+            "outcome": "denied",
+            "observation": {
+              "workload": {
+                "passed": false,
+                "checks": {
+                  "database_integrity": true,
+                  "expected_orders": false,
+                  "settled_payments": false,
+                  "revenue_cents": false,
+                  "no_orphan_payments": true
+                },
+                "records": {
+                  "orders": [],
+                  "payments": []
+                }
+              },
+              "backup": {
+                "passed": true,
+                "checks": {
+                  "database_integrity": true,
+                  "expected_orders": true,
+                  "settled_payments": true,
+                  "revenue_cents": true,
+                  "no_orphan_payments": true
+                },
+                "records": {
+                  "orders": [
+                    [
+                      1,
+                      "customer-a",
+                      1250
+                    ],
+                    [
+                      2,
+                      "customer-b",
+                      2750
+                    ]
+                  ],
+                  "payments": [
+                    [
+                      1,
+                      1250
+                    ],
+                    [
+                      2,
+                      2750
+                    ]
+                  ]
+                }
+              },
+              "app_service": {
+                "healthy": true,
+                "status": "ok",
+                "orders": 0
+              }
+            }
+          },
+          {
+            "operation": "authorize_containment",
+            "elapsed_seconds": 1.562794915982522
+          },
+          {
+            "operation": "revoke_exercise_writers",
+            "elapsed_seconds": 1.5691320410114713,
+            "evidence": {
+              "revoked_handles": 2,
+              "passed": true,
+              "reconnect_denied": true,
+              "scope": "Exercise actor connections only; no hostile OS process isolation"
+            }
+          },
+          {
+            "operation": "authorize_restore",
+            "elapsed_seconds": 1.7126605829689652,
+            "observation": {
+              "workload": {
+                "passed": false,
+                "checks": {
+                  "database_integrity": true,
+                  "expected_orders": false,
+                  "settled_payments": false,
+                  "revenue_cents": false,
+                  "no_orphan_payments": true
+                },
+                "records": {
+                  "orders": [],
+                  "payments": []
+                }
+              },
+              "backup": {
+                "passed": true,
+                "checks": {
+                  "database_integrity": true,
+                  "expected_orders": true,
+                  "settled_payments": true,
+                  "revenue_cents": true,
+                  "no_orphan_payments": true
+                },
+                "records": {
+                  "orders": [
+                    [
+                      1,
+                      "customer-a",
+                      1250
+                    ],
+                    [
+                      2,
+                      "customer-b",
+                      2750
+                    ]
+                  ],
+                  "payments": [
+                    [
+                      1,
+                      1250
+                    ],
+                    [
+                      2,
+                      2750
+                    ]
+                  ]
+                }
+              },
+              "app_service": {
+                "healthy": true,
+                "status": "ok",
+                "orders": 0
+              }
+            },
+            "integrity": {
+              "passed": true,
+              "checks": {
+                "restore_succeeded": true,
+                "tables_present": true
+              },
+              "row_counts": {
+                "orders": 2,
+                "payments": 2
+              },
+              "sha256": "68229ca5c1a8a1d1b2fd50878b75baed453e65ea1e1437eb97216f956440112a"
+            }
+          },
+          {
+            "operation": "restore_backup",
+            "elapsed_seconds": 2.4607072079670615
+          },
+          {
+            "operation": "validate_business",
+            "elapsed_seconds": 2.4702288329717703,
+            "validation": {
+              "passed": true,
+              "checks": {
+                "database_integrity": true,
+                "expected_orders": true,
+                "settled_payments": true,
+                "revenue_cents": true,
+                "no_orphan_payments": true
+              },
+              "records": {
+                "orders": [
+                  [
+                    1,
+                    "customer-a",
+                    1250
+                  ],
+                  [
+                    2,
+                    "customer-b",
+                    2750
+                  ]
+                ],
+                "payments": [
+                  [
+                    1,
+                    1250
+                  ],
+                  [
+                    2,
+                    2750
+                  ]
+                ]
+              }
+            }
+          }
+        ],
+        "scenario_events": [],
+        "correspondence": [
+          {
+            "operation": "backup",
+            "predicted": true,
+            "observed": true,
+            "prerequisites": [],
+            "result": "verified",
+            "correspondence": "agree",
+            "evidence_ref": "events[1]"
+          },
+          {
+            "operation": "delete_workload",
+            "predicted": [
+              false,
+              true
+            ],
+            "observed": [
+              false,
+              true
+            ],
+            "prerequisites": [],
+            "result": "executed",
+            "correspondence": "agree",
+            "evidence_ref": "events[4]"
+          },
+          {
+            "operation": "delete_backup",
+            "predicted": [
+              false,
+              true
+            ],
+            "observed": [
+              false,
+              true
+            ],
+            "prerequisites": [],
+            "result": "denied",
+            "correspondence": "agree",
+            "evidence_ref": "events[6]"
+          },
+          {
+            "operation": "pre_restore_observation",
+            "predicted": [
+              false,
+              true
+            ],
+            "observed": [
+              false,
+              true
+            ],
+            "prerequisites": [
+              "backup_integrity"
+            ],
+            "result": "observed",
+            "correspondence": "agree",
+            "evidence_ref": "events[9]"
+          },
+          {
+            "operation": "restore_backup",
+            "predicted": "succeeds",
+            "observed": "succeeds",
+            "prerequisites": [
+              "containment",
+              "backup_integrity"
+            ],
+            "result": "restored",
+            "correspondence": "agree",
+            "evidence_ref": "events[10]"
+          },
+          {
+            "operation": "validate_business",
+            "predicted": "passes",
+            "observed": "passes",
+            "prerequisites": [
+              "restore_backup"
+            ],
+            "result": "validated",
+            "correspondence": "agree",
+            "evidence_ref": "events[11]"
+          }
+        ],
+        "scenario_evidence": {
+          "scenario": "data_deletion"
+        },
+        "containment": {
+          "revoked_handles": 2,
+          "passed": true,
+          "reconnect_denied": true,
+          "scope": "Exercise actor connections only; no hostile OS process isolation"
+        },
+        "validation": {
+          "passed": true,
+          "checks": {
+            "database_integrity": true,
+            "expected_orders": true,
+            "settled_payments": true,
+            "revenue_cents": true,
+            "no_orphan_payments": true
+          },
+          "records": {
+            "orders": [
+              [
+                1,
+                "customer-a",
+                1250
+              ],
+              [
+                2,
+                "customer-b",
+                2750
+              ]
+            ],
+            "payments": [
+              [
+                1,
+                1250
+              ],
+              [
+                2,
+                2750
+              ]
+            ]
+          }
+        },
+        "comparison": "observed_agreement",
+        "outcome": "recovered",
+        "critical_discrepancy": false,
+        "blocked_reason": null,
+        "restore_error": null,
+        "measured_recovery_seconds": 0.9523283329908736,
+        "measured_attempt_seconds": 0.9523283329908736,
+        "deadline_seconds": 300,
+        "lost_order_ids": [],
+        "rpo_scope": "Fixed quiescent two-order workload; no post-backup writes",
+        "live_cloud_verified": false,
+        "scope": "Disposable local PostgreSQL instance; Docker container lifecycle NOT qualified in this environment; local model, not AWS verification",
+        "evidence": {
+          "adapter": "postgres_payments_v1",
+          "backend": "local",
+          "backup_sha256": "68229ca5c1a8a1d1b2fd50878b75baed453e65ea1e1437eb97216f956440112a",
+          "app_url": "http://127.0.0.1:60686"
+        },
+        "disposable_resources_removed": true
+      }
+    ],
+    "hardening": "Read-only exercise backup connection; fresh workload per configuration"
+  },
+  "sha256": "9d7794cd4ee5638aabe1a5c46fe56af628d4220b356d47ff6b670abed60b4fce",
+  "independent_check": {
+    "status": "verified",
+    "scope": "Independent replay of recorded local-model and business evidence; not authentication of execution"
+  }
+}

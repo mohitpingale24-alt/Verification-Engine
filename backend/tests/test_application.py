@@ -93,7 +93,8 @@ def test_inventory_contract_queue_versions_cancellation_and_audit(workspace):
     assert response.status_code == 202, response.text
     job_id = response.json()["id"]
     body["rpo_minutes"] = 10
-    updated = client.put(f"/api/contracts/{contract['id']}", json=body)
+    updated = client.put(f"/api/contracts/{contract['id']}", json=body,
+                         headers={"If-Match": str(contract["version"])})
     assert updated.json()["version"] == 2
     stale = client.put(f"/api/contracts/{contract['id']}", json={**body, "rpo_minutes": 1000}, headers={"If-Match": "1"})
     assert stale.status_code == 409
@@ -373,7 +374,7 @@ def test_running_scan_cancellation_preserves_no_partial_inventory(workspace, mon
 def test_limits_schema_and_empty_workspace(workspace):
     client, _, _ = workspace
     sign_in(client)
-    assert client.get("/api/overview").json()["counts"] == {"inventories": 0, "resources": 0, "contracts": 0, "analyses": 0, "active_jobs": 0, "findings": 0}
+    assert client.get("/api/overview").json()["counts"] == {"inventories": 0, "resources": 0, "contracts": 0, "analyses": 0, "active_jobs": 0, "findings": 0, "data_sources": 0, "telemetry_events": 0, "sbom_findings": 0, "live_transactions": 0}
     assert client.post("/api/jobs/scan", json={"regions": ["us-east-1"], "access_key": "not-accepted"}).status_code == 422
     oversized = client.post("/api/inventories/import", content=iter([b"x" * (1024 * 1024)] * 26))
     assert oversized.status_code == 413
@@ -415,3 +416,20 @@ def test_free_mode_blocks_cloud_api_and_existing_queued_scans(workspace, monkeyp
         Worker(app.state.session_factory, free_settings).run_once()
         result = free_client.get(f"/api/jobs/{queued_analysis['id']}").json()
         assert result["status"] == "succeeded"
+
+
+def test_recoverability_job_persists_and_exports_actual_result(workspace):
+    client, app, settings = workspace
+    sign_in(client)
+    _, contract, _ = import_and_contract(client)
+    queued = client.post('/api/jobs/recoverability', json={'contract_id': contract['id']})
+    assert queued.status_code == 202, queued.text
+    assert Worker(app.state.session_factory, settings).run_once()
+    job = client.get('/api/jobs/' + queued.json()['id']).json()
+    assert job['status'] == 'succeeded', job
+    with app.state.session_factory() as db:
+        analysis = db.scalar(select(Analysis))
+        assert analysis.result['exploration']['attack_states'] > 0
+        exported = client.get(f'/api/analyses/{analysis.id}/export')
+        assert exported.status_code == 200
+        assert 'attack_states' in exported.text

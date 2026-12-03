@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { api } from './api';
 import { ErrorBanner, Spinner } from './components';
 
@@ -24,16 +24,27 @@ export function useCollectionPage<T>(path: string, query = '') {
   const cursor = cursors[cursors.length - 1];
   const request = pagePath(path, query, cursor);
   const [result, setResult] = useState<{request: string; page: Page<T>}>();
-  const [error, setError] = useState(''), [loading, setLoading] = useState(true), [revision, setRevision] = useState(0);
+  const [error, setError] = useState(''), [loading, setLoading] = useState(true), [refreshing, setRefreshing] = useState(false), [revision, setRevision] = useState(0);
+  // Latest committed result, read inside the fetch effect without adding
+  // `result` to its deps (that would re-run the fetch on every result).
+  const resultRef = useRef(result);
+  resultRef.current = result;
   const refresh = useCallback(() => setRevision(x => x + 1), []);
   useEffect(() => {
     const controller = new AbortController();
-    setLoading(true); setError('');
+    // Loading only when there is no usable data yet for this request (initial
+    // load or scope/cursor change) — those are the cases where the spinner
+    // swap is correct. Background refreshes (5s poll tick, manual refresh)
+    // keep `loading` false and set `refreshing` instead, so the table stays
+    // mounted and keyboard focus on a row control survives the tick.
+    const hasUsableData = !!resultRef.current && resultRef.current.request === request;
+    if (hasUsableData) setRefreshing(true); else setLoading(true);
+    setError('');
     const timer = window.setTimeout(() => {
       void api<Page<T>>(request, {signal: controller.signal}).then(checkedPage).then(page => {
         if (!controller.signal.aborted) { setResult({request, page}); setError(''); }
       }).catch(e => {if (!controller.signal.aborted) setError(e.message);})
-        .finally(() => {if (!controller.signal.aborted) setLoading(false);});
+        .finally(() => {if (!controller.signal.aborted) { setLoading(false); setRefreshing(false); }});
     }, query ? 200 : 0);
     return () => {window.clearTimeout(timer); controller.abort();};
   }, [request, revision, query]);
@@ -42,16 +53,16 @@ export function useCollectionPage<T>(path: string, query = '') {
     return () => window.clearInterval(timer);
   }, [refresh]);
   const page = result?.request === request ? result.page : undefined;
-  return {items: page?.items ?? [], loading, error, refresh, pageNumber: cursors.length,
+  return {items: page?.items ?? [], loading, refreshing, error, refresh, pageNumber: cursors.length,
     previous: () => setNavigation({scope, cursors: cursors.slice(0, -1)}),
     next: () => {if (page?.next_cursor && !cursors.includes(page.next_cursor)) setNavigation({scope, cursors: [...cursors, page.next_cursor]});},
     hasPrevious: cursors.length > 1, hasNext: !!page?.has_more};
 }
 export function PageControls({page}: {page: ReturnType<typeof useCollectionPage>}) {
   return <div className="panel-padding"><ErrorBanner message={page.error} onRetry={page.refresh} />
-    <div className="table-toolbar"><span className="muted small" role="status">Page {page.pageNumber} · {page.items.length} records shown · {page.error ? 'Refresh required' : page.loading ? 'Loading' : page.hasNext ? 'More records available' : 'End of results'}</span>
+    <div className="table-toolbar"><span className="muted small" role="status">Page {page.pageNumber} · {page.items.length} records shown · {page.error ? 'Refresh required' : page.loading ? 'Loading' : page.refreshing ? 'Refreshing…' : page.hasNext ? 'More records available' : 'End of results'}</span>
       <button className="button" onClick={page.previous} disabled={!page.hasPrevious || page.loading}>Previous</button>
       <button className="button" onClick={page.next} disabled={!page.hasNext || page.loading || !!page.error}>Next</button>
-      <button className="button" onClick={page.refresh} disabled={page.loading}>{page.loading ? <Spinner text="Loading" /> : 'Refresh list'}</button>
+      <button className="button" onClick={page.refresh} disabled={page.loading || page.refreshing}>{page.loading || page.refreshing ? <Spinner text={page.refreshing && !page.loading ? 'Refreshing' : 'Loading'} /> : 'Refresh list'}</button>
     </div></div>;
 }

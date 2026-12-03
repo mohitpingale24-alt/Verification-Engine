@@ -18,6 +18,10 @@ class Settings:
     session_seconds: int = 28800
     auto_create_schema: bool = True
     cloud_access_enabled: bool = False
+    # M7 (Mac merge): gates the Postgres recovery lab (local + Docker
+    # backends). Opt-in while Docker is absent in some environments;
+    # POST /api/jobs/local-lab with adapter="postgres" 409s without it.
+    local_postgres_lab: bool = False
 
     @classmethod
     def from_environment(cls) -> "Settings":
@@ -50,4 +54,5 @@ class Settings:
             frontend_dist=Path(os.getenv("CSX_FRONTEND_DIST", str(root / "frontend" / "dist"))),
             auto_create_schema=os.getenv("CSX_AUTO_CREATE_SCHEMA", "false" if production else "true").lower() == "true",
             cloud_access_enabled=os.getenv("CSX_CLOUD_ACCESS_ENABLED", "false").lower() == "true",
+            local_postgres_lab=os.getenv("CSX_LOCAL_POSTGRES_LAB", "false").lower() == "true",
         )

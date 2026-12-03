@@ -4,6 +4,19 @@ from sqlalchemy import create_engine, pool
 from backend.app.config import Settings
 from backend.app.database import Base
 
+# Final-gaps models live in their own modules (gaps_recovery,
+# gaps_notify, gaps_retry, gaps_search, gaps_exports) rather than in
+# database.py, so bare-CLI alembic (check/autogenerate) must import
+# them for the metadata to match the migrated DB. main.py imports
+# them at app startup; this covers the CLI path.
+from backend.app import (  # noqa: E402,F401
+    gaps_exports,
+    gaps_notify,
+    gaps_recovery,
+    gaps_retry,
+    gaps_search,
+)
+
 config = context.config
 if config.config_file_name:
     fileConfig(config.config_file_name, disable_existing_loggers=False)

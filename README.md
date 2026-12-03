@@ -188,3 +188,21 @@ See [the local delivery guide](docs/local-delivery-guide.md) for the complete
 import-to-assessment workflow, independent rechecking commands, reproducible
 experiments and explicit acceptance limits. Selective predicate reuse is an
 opt-in research feature; measured workloads do not establish a speed advantage.
+
+## Disposable local recovery exercise
+
+Run `.venv/bin/python scripts/run_local_recovery_lab.py` for an opt-in SQLite
+payments exercise with actual backup, deletion of its own lab records, separate
+restore and read-only business validation. It creates and removes only fresh
+private temporary databases; it does not seed the normal workspace or use AWS
+or Docker. [Implementation, observed evidence and limits](docs/local-recovery-implementation-20261129.md).
+
+The **Resilience Lab** sidebar now provides the integrated SQLite workflow:
+explicit authorization, durable jobs and cancellation, baseline/protected-backup
+experiments, bounded local predictions, observed containment and recovery,
+persisted evidence export, and independent evidence replay. See the
+[integrated lab report](docs/integrated-local-lab-20261129.md) for the exact scope,
+acceptance results and remaining isolation/application work. Migration `0006`
+adds lab evidence storage without modifying existing assessments.
+
+Local payments image and PostgreSQL setup, scanner inputs and browser qualification are documented in [Local recovery and collection](docs/local-candidate-qualification.md).

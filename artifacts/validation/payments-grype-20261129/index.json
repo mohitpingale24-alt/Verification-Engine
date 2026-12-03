@@ -1,0 +1,50 @@
+{
+  "99b88cd76e640e2f1960a0faa6a14147a4bf3f2ee4e90a2cd3f5cb18b706a554": {
+    "report_sha256": "774553da8bb37b3f4c05dab814db44817e335539ad1b6ba15370afa53af3c7ce",
+    "db_version": "v6.1.10",
+    "db_built_at": "2026-11-29T06:20:13Z",
+    "covered_components": [
+      "cpython",
+      "sqlite"
+    ],
+    "runtime_versions": {
+      "cpython": "3.12.10",
+      "sqlite": "3.49.1"
+    },
+    "sbom_sha256": "76b7e1f83aab3e865581544ec32ca6436cb7d0311d47ed95e08f512b5c5fce73",
+    "scanner_version": "0.122.1",
+    "scanned_at": "2026-11-29T12:07:11.736169+00:00"
+  },
+  "0a466f1ce6788ddeb55d77afb54736c02a56356848aecdb8ce4e00b58a748e6c": {
+    "report_sha256": "daaa905ee708e8bf2351144914e6be4df7861391c3728f4080784f73d95482fe",
+    "db_version": "v6.1.10",
+    "db_built_at": "2026-11-29T06:20:13Z",
+    "covered_components": [
+      "cpython",
+      "sqlite"
+    ],
+    "runtime_versions": {
+      "cpython": "3.12.10",
+      "sqlite": "3.49.1"
+    },
+    "sbom_sha256": "809e3687a17274c92740e7137a4806b6f987b6c829016cbd3fe2567fd5622120",
+    "scanner_version": "0.122.1",
+    "scanned_at": "2026-11-29T12:07:13.005407+00:00"
+  },
+  "8cbeb3c47503f1f7311f54add1aea1555f26b57745db3dc49e2a978254cecdfb": {
+    "report_sha256": "e4bd23c13f83f19a98893ef5982fe52770e3ac9ea37d33f13baabcda48e3058f",
+    "db_version": "v6.1.10",
+    "db_built_at": "2026-11-29T06:20:13Z",
+    "covered_components": [
+      "cpython",
+      "sqlite"
+    ],
+    "runtime_versions": {
+      "cpython": "3.12.10",
+      "sqlite": "3.49.1"
+    },
+    "sbom_sha256": "2836b980e2ed8292d860b004010ba147f3778e420b53eb132fec84afa7ebe608",
+    "scanner_version": "0.122.1",
+    "scanned_at": "2026-11-29T12:07:14.294662+00:00"
+  }
+}

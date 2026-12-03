@@ -1,0 +1,604 @@
+{
+  "observations": [
+    {
+      "source": "/data-sources/9be4eba5-7754-4e4f-b748-8ee066581783",
+      "inventory": "#/inventories/edb53ae5-9088-41f1-90ee-9c3c2256e661"
+    },
+    {
+      "observed_advisory": "CVE-2025-6965"
+    },
+    {
+      "classification": "imported model control",
+      "assessment_id": "43212245-2e53-4509-a2b0-5fe8ea996d8e"
+    },
+    {
+      "device": "desktop",
+      "theme": "light",
+      "href": "#/overview",
+      "heading": "Overview",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "light",
+      "href": "#/inventories",
+      "heading": "Cloud inventories",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "light",
+      "href": "#/twin",
+      "heading": "Digital Twin",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "light",
+      "href": "#/assessments",
+      "heading": "Assessments",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "light",
+      "href": "#/lab",
+      "heading": "Resilience Lab",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "light",
+      "href": "#/data-sources",
+      "heading": "Data Sources",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "light",
+      "href": "#/contracts",
+      "heading": "Recovery contracts",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "light",
+      "href": "#/recovery",
+      "heading": "Recovery",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "light",
+      "href": "#/containment",
+      "heading": "Containment",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "light",
+      "href": "#/hardening",
+      "heading": "Hardening",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "light",
+      "href": "#/monitoring",
+      "heading": "Monitoring",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "light",
+      "href": "#/evidence",
+      "heading": "Evidence",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "light",
+      "href": "#/activity",
+      "heading": "Audit Logs",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "light",
+      "href": "#/settings",
+      "heading": "Settings",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "dark",
+      "href": "#/overview",
+      "heading": "Overview",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "dark",
+      "href": "#/inventories",
+      "heading": "Cloud inventories",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "dark",
+      "href": "#/twin",
+      "heading": "Digital Twin",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "dark",
+      "href": "#/assessments",
+      "heading": "Assessments",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "dark",
+      "href": "#/lab",
+      "heading": "Resilience Lab",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "dark",
+      "href": "#/data-sources",
+      "heading": "Data Sources",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "dark",
+      "href": "#/contracts",
+      "heading": "Recovery contracts",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "dark",
+      "href": "#/recovery",
+      "heading": "Recovery",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "dark",
+      "href": "#/containment",
+      "heading": "Containment",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "dark",
+      "href": "#/hardening",
+      "heading": "Hardening",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "dark",
+      "href": "#/monitoring",
+      "heading": "Monitoring",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "dark",
+      "href": "#/evidence",
+      "heading": "Evidence",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "dark",
+      "href": "#/activity",
+      "heading": "Audit Logs",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "dark",
+      "href": "#/settings",
+      "heading": "Settings",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "light",
+      "href": "#/overview",
+      "heading": "Overview",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "light",
+      "href": "#/inventories",
+      "heading": "Cloud inventories",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "light",
+      "href": "#/twin",
+      "heading": "Digital Twin",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "light",
+      "href": "#/assessments",
+      "heading": "Assessments",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "light",
+      "href": "#/lab",
+      "heading": "Resilience Lab",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "light",
+      "href": "#/data-sources",
+      "heading": "Data Sources",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "light",
+      "href": "#/contracts",
+      "heading": "Recovery contracts",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "light",
+      "href": "#/recovery",
+      "heading": "Recovery",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "light",
+      "href": "#/containment",
+      "heading": "Containment",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "light",
+      "href": "#/hardening",
+      "heading": "Hardening",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "light",
+      "href": "#/monitoring",
+      "heading": "Monitoring",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "light",
+      "href": "#/evidence",
+      "heading": "Evidence",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "light",
+      "href": "#/activity",
+      "heading": "Audit Logs",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "light",
+      "href": "#/settings",
+      "heading": "Settings",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "dark",
+      "href": "#/overview",
+      "heading": "Overview",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "dark",
+      "href": "#/inventories",
+      "heading": "Cloud inventories",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "dark",
+      "href": "#/twin",
+      "heading": "Digital Twin",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "dark",
+      "href": "#/assessments",
+      "heading": "Assessments",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "dark",
+      "href": "#/lab",
+      "heading": "Resilience Lab",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "dark",
+      "href": "#/data-sources",
+      "heading": "Data Sources",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "dark",
+      "href": "#/contracts",
+      "heading": "Recovery contracts",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "dark",
+      "href": "#/recovery",
+      "heading": "Recovery",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "dark",
+      "href": "#/containment",
+      "heading": "Containment",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "dark",
+      "href": "#/hardening",
+      "heading": "Hardening",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "dark",
+      "href": "#/monitoring",
+      "heading": "Monitoring",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "dark",
+      "href": "#/evidence",
+      "heading": "Evidence",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "dark",
+      "href": "#/activity",
+      "heading": "Audit Logs",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "dark",
+      "href": "#/settings",
+      "heading": "Settings",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "light",
+      "href": "#/overview",
+      "heading": "Overview",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "light",
+      "href": "#/inventories",
+      "heading": "Cloud inventories",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "light",
+      "href": "#/twin",
+      "heading": "Digital Twin",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "light",
+      "href": "#/assessments",
+      "heading": "Assessments",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "light",
+      "href": "#/lab",
+      "heading": "Resilience Lab",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "light",
+      "href": "#/data-sources",
+      "heading": "Data Sources",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "light",
+      "href": "#/contracts",
+      "heading": "Recovery contracts",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "light",
+      "href": "#/recovery",
+      "heading": "Recovery",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "light",
+      "href": "#/containment",
+      "heading": "Containment",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "light",
+      "href": "#/hardening",
+      "heading": "Hardening",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "light",
+      "href": "#/monitoring",
+      "heading": "Monitoring",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "light",
+      "href": "#/evidence",
+      "heading": "Evidence",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "light",
+      "href": "#/activity",
+      "heading": "Audit Logs",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "light",
+      "href": "#/settings",
+      "heading": "Settings",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "dark",
+      "href": "#/overview",
+      "heading": "Overview",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "dark",
+      "href": "#/inventories",
+      "heading": "Cloud inventories",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "dark",
+      "href": "#/twin",
+      "heading": "Digital Twin",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "dark",
+      "href": "#/assessments",
+      "heading": "Assessments",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "dark",
+      "href": "#/lab",
+      "heading": "Resilience Lab",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "dark",
+      "href": "#/data-sources",
+      "heading": "Data Sources",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "dark",
+      "href": "#/contracts",
+      "heading": "Recovery contracts",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "dark",
+      "href": "#/recovery",
+      "heading": "Recovery",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "dark",
+      "href": "#/containment",
+      "heading": "Containment",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "dark",
+      "href": "#/hardening",
+      "heading": "Hardening",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "dark",
+      "href": "#/monitoring",
+      "heading": "Monitoring",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "dark",
+      "href": "#/evidence",
+      "heading": "Evidence",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "dark",
+      "href": "#/activity",
+      "heading": "Audit Logs",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "dark",
+      "href": "#/settings",
+      "heading": "Settings",
+      "overflow": 0
+    }
+  ],
+  "errors": []
+}

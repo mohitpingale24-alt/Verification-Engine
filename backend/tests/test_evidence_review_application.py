@@ -231,7 +231,18 @@ def test_contract_edits_do_not_rewrite_prior_review_history_or_exports(workspace
     second_export = _export(client, saved, second).json()
     assert second_export["expected_inputs"]["current_contract"] == changed_contract
     assert second_export["expected_inputs"]["frozen_contract"] == saved["contract_snapshot"]
-    assert client.get(f"/api/analyses/{saved['id']}").json() == saved
+    # Step 2a (P1): a contract update flags prior analyses stale by adding
+    # exactly three summary keys (reassessment_needed / stale_as_of_run_id /
+    # stale_reason) while leaving the analysis row — status, result,
+    # contract snapshot — untouched, so the prior review history is
+    # preserved apart from that deliberate staleness annotation.
+    fetched = client.get(f"/api/analyses/{saved['id']}").json()
+    assert fetched["summary"].pop("reassessment_needed") is True
+    assert fetched["summary"].pop("stale_as_of_run_id") == f"contract-update:{saved['contract_id']}"
+    assert fetched["summary"].pop("stale_reason") == (
+        "The recovery contract was updated to a new version after "
+        "this assessment; reassess before relying on this result.")
+    assert fetched == saved
 
 
 def test_contract_subject_is_frozen_before_replay_even_when_contract_changes_during_review(workspace, monkeypatch):

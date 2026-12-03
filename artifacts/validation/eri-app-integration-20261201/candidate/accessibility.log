@@ -1,0 +1,14 @@
+[]
+locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: '2.0 recoverability' })[22m
+
+    at qualify (/Users/mohit/College/ERI/scripts/qualify_operational_ui.cjs:72:62)
+    at async suite.qualify (/Users/mohit/College/ERI/artifacts/validation/eri-app-integration-20261201/candidate/accessibility-check.cjs:23:3)
+    at async run (/Users/mohit/College/ERI/scripts/qualify_payments_browser.cjs:52:9)
+    at async /Users/mohit/College/ERI/scripts/qualify_payments_browser.cjs:112:153 {
+  log: [
+    "  - waiting for getByRole('button', { name: '2.0 recoverability' })"
+  ],
+  name: 'TimeoutError'
+}

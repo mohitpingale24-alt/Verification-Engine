@@ -1,0 +1,554 @@
+[
+  {
+    "screen": "desktop-light-overview",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-light-inventories",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-light-twin",
+    "violations": [],
+    "manual_review": [
+      "color-contrast"
+    ]
+  },
+  {
+    "screen": "desktop-light-assessments",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-light-lab",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-light-data-sources",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-light-releases",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-light-dependencies",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-light-vulnerabilities",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-light-recovery-selection",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-light-contracts",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-light-recovery",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-light-containment",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-light-hardening",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-light-monitoring",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-light-evidence",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-light-activity",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-light-settings",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-dark-overview",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-dark-inventories",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-dark-twin",
+    "violations": [],
+    "manual_review": [
+      "color-contrast"
+    ]
+  },
+  {
+    "screen": "desktop-dark-assessments",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-dark-lab",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-dark-data-sources",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-dark-releases",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-dark-dependencies",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-dark-vulnerabilities",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-dark-recovery-selection",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-dark-contracts",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-dark-recovery",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-dark-containment",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-dark-hardening",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-dark-monitoring",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-dark-evidence",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-dark-activity",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "desktop-dark-settings",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-light-overview",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-light-inventories",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-light-twin",
+    "violations": [],
+    "manual_review": [
+      "color-contrast"
+    ]
+  },
+  {
+    "screen": "tablet-light-assessments",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-light-lab",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-light-data-sources",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-light-releases",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-light-dependencies",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-light-vulnerabilities",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-light-recovery-selection",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-light-contracts",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-light-recovery",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-light-containment",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-light-hardening",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-light-monitoring",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-light-evidence",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-light-activity",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-light-settings",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-dark-overview",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-dark-inventories",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-dark-twin",
+    "violations": [],
+    "manual_review": [
+      "color-contrast"
+    ]
+  },
+  {
+    "screen": "tablet-dark-assessments",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-dark-lab",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-dark-data-sources",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-dark-releases",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-dark-dependencies",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-dark-vulnerabilities",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-dark-recovery-selection",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-dark-contracts",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-dark-recovery",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-dark-containment",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-dark-hardening",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-dark-monitoring",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-dark-evidence",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-dark-activity",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "tablet-dark-settings",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-light-overview",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-light-inventories",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-light-twin",
+    "violations": [],
+    "manual_review": [
+      "color-contrast"
+    ]
+  },
+  {
+    "screen": "mobile-light-assessments",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-light-lab",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-light-data-sources",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-light-releases",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-light-dependencies",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-light-vulnerabilities",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-light-recovery-selection",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-light-contracts",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-light-recovery",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-light-containment",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-light-hardening",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-light-monitoring",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-light-evidence",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-light-activity",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-light-settings",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-dark-overview",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-dark-inventories",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-dark-twin",
+    "violations": [],
+    "manual_review": [
+      "color-contrast"
+    ]
+  },
+  {
+    "screen": "mobile-dark-assessments",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-dark-lab",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-dark-data-sources",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-dark-releases",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-dark-dependencies",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-dark-vulnerabilities",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-dark-recovery-selection",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-dark-contracts",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-dark-recovery",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-dark-containment",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-dark-hardening",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-dark-monitoring",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-dark-evidence",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-dark-activity",
+    "violations": [],
+    "manual_review": []
+  },
+  {
+    "screen": "mobile-dark-settings",
+    "violations": [],
+    "manual_review": []
+  }
+]

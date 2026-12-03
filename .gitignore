@@ -11,3 +11,4 @@ runtime/
 .env.local
 coverage/
 .DS_Store
+*.zip

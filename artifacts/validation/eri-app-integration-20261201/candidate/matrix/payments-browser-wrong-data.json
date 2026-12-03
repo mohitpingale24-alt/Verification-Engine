@@ -1,0 +1,1659 @@
+{
+  "report": {
+    "schema_version": "local-lab-bundle-v1",
+    "harden": true,
+    "adapter": "sqlite",
+    "scenario": "wrong_business_data",
+    "runs": [
+      {
+        "schema_version": "local-exercise-v1",
+        "created_at": "2026-12-01T04:33:08.388108+00:00",
+        "configuration": {
+          "protect_backup": false,
+          "adapter": "sqlite",
+          "scenario": "wrong_business_data"
+        },
+        "discovery": {
+          "adapter": "sqlite_payments_v1",
+          "backup_write_blocked": false,
+          "backup_valid": true,
+          "resources": [
+            {
+              "id": "workload",
+              "kind": "sqlite_database",
+              "binding": "workload.db"
+            },
+            {
+              "id": "backup",
+              "kind": "sqlite_backup",
+              "binding": "backup.db"
+            },
+            {
+              "id": "restore",
+              "kind": "sqlite_destination",
+              "binding": "restored.db"
+            },
+            {
+              "id": "validator",
+              "kind": "payments_business_contract",
+              "binding": "payments-v1"
+            }
+          ],
+          "dependencies": [
+            [
+              "workload",
+              "backup"
+            ],
+            [
+              "backup",
+              "restore"
+            ],
+            [
+              "restore",
+              "validator"
+            ]
+          ],
+          "actions": {
+            "delete_workload": "workload",
+            "delete_backup": "backup",
+            "revoke_exercise_writers": [
+              "workload",
+              "backup"
+            ],
+            "restore_backup": "restore",
+            "validate_business": "validator"
+          },
+          "scope": "Owned SQLite files and cooperative exercise handles; local model, not AWS verification"
+        },
+        "prediction": {
+          "verdict": "unrecoverable",
+          "bound": 2,
+          "states": 4,
+          "witness": [
+            "delete_backup"
+          ],
+          "transitions": [
+            {
+              "before": [
+                true,
+                true
+              ],
+              "action": "delete_workload",
+              "after": [
+                false,
+                true
+              ]
+            },
+            {
+              "before": [
+                true,
+                true
+              ],
+              "action": "delete_backup",
+              "after": [
+                true,
+                false
+              ]
+            },
+            {
+              "before": [
+                false,
+                true
+              ],
+              "action": "delete_workload",
+              "after": [
+                false,
+                true
+              ]
+            },
+            {
+              "before": [
+                false,
+                true
+              ],
+              "action": "delete_backup",
+              "after": [
+                false,
+                false
+              ]
+            },
+            {
+              "before": [
+                true,
+                false
+              ],
+              "action": "delete_workload",
+              "after": [
+                false,
+                false
+              ]
+            },
+            {
+              "before": [
+                true,
+                false
+              ],
+              "action": "delete_backup",
+              "after": [
+                true,
+                false
+              ]
+            }
+          ],
+          "policy": [
+            "revoke_exercise_writers",
+            "restore_backup",
+            "validate_business"
+          ],
+          "containment_verified_in_model": true,
+          "scope": "All allowlisted sequences of at most two actions, then revoke writers and restore; no concurrent adversary or AWS claim"
+        },
+        "software_selection": {
+          "pairs": [
+            {
+              "release": "1.0",
+              "point": "archive",
+              "requirements": {
+                "manifest_approval": "verified",
+                "artifact": "verified",
+                "schema": "failed",
+                "migration": "failed",
+                "backup_integrity": "verified",
+                "restore_authority": "verified",
+                "infrastructure": "verified",
+                "deadline_estimate": "verified",
+                "vulnerability_policy": "unknown"
+              },
+              "decision": "rejected",
+              "observed_sha256": "99b88cd76e640e2f1960a0faa6a14147a4bf3f2ee4e90a2cd3f5cb18b706a554",
+              "expected_sha256": "99b88cd76e640e2f1960a0faa6a14147a4bf3f2ee4e90a2cd3f5cb18b706a554",
+              "observed_at": "2026-12-01T04:33:08.325607+00:00",
+              "restore_seconds": 0.0005872919573448598,
+              "backup_timestamp": 1796099588.312893
+            },
+            {
+              "release": "1.0",
+              "point": "backup",
+              "requirements": {
+                "manifest_approval": "verified",
+                "artifact": "verified",
+                "schema": "failed",
+                "migration": "failed",
+                "backup_integrity": "verified",
+                "restore_authority": "verified",
+                "infrastructure": "verified",
+                "deadline_estimate": "verified",
+                "vulnerability_policy": "unknown"
+              },
+              "decision": "rejected",
+              "observed_sha256": "99b88cd76e640e2f1960a0faa6a14147a4bf3f2ee4e90a2cd3f5cb18b706a554",
+              "expected_sha256": "99b88cd76e640e2f1960a0faa6a14147a4bf3f2ee4e90a2cd3f5cb18b706a554",
+              "observed_at": "2026-12-01T04:33:08.325607+00:00",
+              "restore_seconds": 0.0005235410062596202,
+              "backup_timestamp": 1796099588.313416
+            },
+            {
+              "release": "2.0",
+              "point": "archive",
+              "requirements": {
+                "manifest_approval": "verified",
+                "artifact": "verified",
+                "schema": "verified",
+                "migration": "verified",
+                "backup_integrity": "verified",
+                "restore_authority": "verified",
+                "infrastructure": "verified",
+                "deadline_estimate": "verified",
+                "vulnerability_policy": "verified"
+              },
+              "decision": "eligible",
+              "observed_sha256": "0a466f1ce6788ddeb55d77afb54736c02a56356848aecdb8ce4e00b58a748e6c",
+              "expected_sha256": "0a466f1ce6788ddeb55d77afb54736c02a56356848aecdb8ce4e00b58a748e6c",
+              "observed_at": "2026-12-01T04:33:08.325607+00:00",
+              "restore_seconds": 0.0005872919573448598,
+              "backup_timestamp": 1796099588.312893
+            },
+            {
+              "release": "2.0",
+              "point": "backup",
+              "requirements": {
+                "manifest_approval": "verified",
+                "artifact": "verified",
+                "schema": "verified",
+                "migration": "verified",
+                "backup_integrity": "verified",
+                "restore_authority": "verified",
+                "infrastructure": "verified",
+                "deadline_estimate": "verified",
+                "vulnerability_policy": "verified"
+              },
+              "decision": "eligible",
+              "observed_sha256": "0a466f1ce6788ddeb55d77afb54736c02a56356848aecdb8ce4e00b58a748e6c",
+              "expected_sha256": "0a466f1ce6788ddeb55d77afb54736c02a56356848aecdb8ce4e00b58a748e6c",
+              "observed_at": "2026-12-01T04:33:08.325607+00:00",
+              "restore_seconds": 0.0005235410062596202,
+              "backup_timestamp": 1796099588.313416
+            },
+            {
+              "release": "3.0",
+              "point": "archive",
+              "requirements": {
+                "manifest_approval": "verified",
+                "artifact": "failed",
+                "schema": "verified",
+                "migration": "verified",
+                "backup_integrity": "verified",
+                "restore_authority": "verified",
+                "infrastructure": "verified",
+                "deadline_estimate": "verified",
+                "vulnerability_policy": "unknown"
+              },
+              "decision": "rejected",
+              "observed_sha256": "8cbeb3c47503f1f7311f54add1aea1555f26b57745db3dc49e2a978254cecdfb",
+              "expected_sha256": "5af9912c1c03068a8fe93e564dfc3b97fd2854594c6eb8b27be813f246ee7e80",
+              "observed_at": "2026-12-01T04:33:08.325607+00:00",
+              "restore_seconds": 0.0005872919573448598,
+              "backup_timestamp": 1796099588.312893
+            },
+            {
+              "release": "3.0",
+              "point": "backup",
+              "requirements": {
+                "manifest_approval": "verified",
+                "artifact": "failed",
+                "schema": "verified",
+                "migration": "verified",
+                "backup_integrity": "verified",
+                "restore_authority": "verified",
+                "infrastructure": "verified",
+                "deadline_estimate": "verified",
+                "vulnerability_policy": "unknown"
+              },
+              "decision": "rejected",
+              "observed_sha256": "8cbeb3c47503f1f7311f54add1aea1555f26b57745db3dc49e2a978254cecdfb",
+              "expected_sha256": "5af9912c1c03068a8fe93e564dfc3b97fd2854594c6eb8b27be813f246ee7e80",
+              "observed_at": "2026-12-01T04:33:08.325607+00:00",
+              "restore_seconds": 0.0005235410062596202,
+              "backup_timestamp": 1796099588.313416
+            }
+          ],
+          "selected": {
+            "release": "2.0",
+            "point": "backup",
+            "requirements": {
+              "manifest_approval": "verified",
+              "artifact": "verified",
+              "schema": "verified",
+              "migration": "verified",
+              "backup_integrity": "verified",
+              "restore_authority": "verified",
+              "infrastructure": "verified",
+              "deadline_estimate": "verified",
+              "vulnerability_policy": "verified"
+            },
+            "decision": "eligible",
+            "observed_sha256": "0a466f1ce6788ddeb55d77afb54736c02a56356848aecdb8ce4e00b58a748e6c",
+            "expected_sha256": "0a466f1ce6788ddeb55d77afb54736c02a56356848aecdb8ce4e00b58a748e6c",
+            "observed_at": "2026-12-01T04:33:08.325607+00:00",
+            "restore_seconds": 0.0005235410062596202,
+            "backup_timestamp": 1796099588.313416
+          },
+          "objective": "freshest_backup",
+          "status": "selected",
+          "workspace_approved_manifest": "cb3d21b0d941552b8845791c6eb7a99a1a8ab9a431bbe61c419fb46cf1790188",
+          "manifest_sha256": "cb3d21b0d941552b8845791c6eb7a99a1a8ab9a431bbe61c419fb46cf1790188",
+          "trust_source": "packaged payments-v1.json",
+          "backup_sha256": "9da04bceb87aef480aea42f14ac3f4549c1146d698ce877bb2017b9317207626",
+          "python": "3.12.10",
+          "sqlite": "3.49.1",
+          "advisory_status": "available_for_some_releases",
+          "detected_at": "2026-12-01T04:33:08.325607+00:00",
+          "scanner_paths": {
+            "syft": "/opt/homebrew/bin/syft",
+            "grype": "/opt/homebrew/bin/grype",
+            "osv-scanner": null
+          },
+          "point_observations": [
+            {
+              "id": "archive",
+              "schema": 2,
+              "migration": "payments-2",
+              "authorized": true,
+              "integrity": true,
+              "infrastructure_ready": true,
+              "restore_seconds": 0.0005872919573448598,
+              "created_at": "2026-12-01T04:33:08.312893+00:00"
+            },
+            {
+              "id": "backup",
+              "schema": 2,
+              "migration": "payments-2",
+              "authorized": true,
+              "integrity": true,
+              "infrastructure_ready": true,
+              "restore_seconds": 0.0005235410062596202,
+              "created_at": "2026-12-01T04:33:08.313416+00:00"
+            }
+          ],
+          "advisory_observations": {
+            "0a466f1ce6788ddeb55d77afb54736c02a56356848aecdb8ce4e00b58a748e6c": {
+              "findings": [],
+              "report_sha256": "e1e8b48962cd7259950d9b694b049535d7696d6d224b90539cbfe1aba495498c",
+              "qualification_control": true,
+              "source": "grype",
+              "version": "qualification-fixture",
+              "collected_at": "2026-12-01T04:33:05.725000+00:00",
+              "covered_components": [
+                "cpython",
+                "sqlite"
+              ],
+              "blocking": false
+            }
+          },
+          "service_validation": {
+            "passed": false,
+            "transaction": null,
+            "unauthenticated_denied": true,
+            "observed": {
+              "version": "2.0",
+              "count": 0,
+              "cents": null
+            },
+            "elapsed_seconds": 0.054311832995153964,
+            "executed_sha256": "0a466f1ce6788ddeb55d77afb54736c02a56356848aecdb8ce4e00b58a748e6c"
+          }
+        },
+        "events": [
+          {
+            "operation": "launch",
+            "elapsed_seconds": 0.002276709012221545,
+            "validation": {
+              "passed": true,
+              "checks": {
+                "database_integrity": true,
+                "expected_orders": true,
+                "settled_payments": true,
+                "revenue_cents": true,
+                "no_orphan_payments": true
+              },
+              "records": {
+                "orders": [
+                  [
+                    1,
+                    "customer-a",
+                    1250
+                  ],
+                  [
+                    2,
+                    "customer-b",
+                    2750
+                  ]
+                ],
+                "payments": [
+                  [
+                    1,
+                    1250
+                  ],
+                  [
+                    2,
+                    2750
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "operation": "discover_and_backup",
+            "elapsed_seconds": 0.00570387503830716,
+            "observation": {
+              "workload": {
+                "passed": true,
+                "checks": {
+                  "database_integrity": true,
+                  "expected_orders": true,
+                  "settled_payments": true,
+                  "revenue_cents": true,
+                  "no_orphan_payments": true
+                },
+                "records": {
+                  "orders": [
+                    [
+                      1,
+                      "customer-a",
+                      1250
+                    ],
+                    [
+                      2,
+                      "customer-b",
+                      2750
+                    ]
+                  ],
+                  "payments": [
+                    [
+                      1,
+                      1250
+                    ],
+                    [
+                      2,
+                      2750
+                    ]
+                  ]
+                }
+              },
+              "backup": {
+                "passed": true,
+                "checks": {
+                  "database_integrity": true,
+                  "expected_orders": true,
+                  "settled_payments": true,
+                  "revenue_cents": true,
+                  "no_orphan_payments": true
+                },
+                "records": {
+                  "orders": [
+                    [
+                      1,
+                      "customer-a",
+                      1250
+                    ],
+                    [
+                      2,
+                      "customer-b",
+                      2750
+                    ]
+                  ],
+                  "payments": [
+                    [
+                      1,
+                      1250
+                    ],
+                    [
+                      2,
+                      2750
+                    ]
+                  ]
+                }
+              }
+            },
+            "integrity": {
+              "passed": true,
+              "checks": {
+                "restore_succeeded": true,
+                "tables_present": true
+              },
+              "sha256": "31e8b62dfa2713b9cba93e7e49407d61b5e6eac95aab5a179ffcd3ad040089dd"
+            }
+          },
+          {
+            "operation": "predict",
+            "elapsed_seconds": 0.007630500011146069,
+            "verdict": "unrecoverable"
+          },
+          {
+            "operation": "authorize_delete_workload",
+            "elapsed_seconds": 0.008611458993982524
+          },
+          {
+            "operation": "delete_workload",
+            "elapsed_seconds": 0.010295209009200335,
+            "outcome": "executed",
+            "observation": {
+              "workload": {
+                "passed": false,
+                "checks": {
+                  "database_integrity": true,
+                  "expected_orders": false,
+                  "settled_payments": false,
+                  "revenue_cents": false,
+                  "no_orphan_payments": true
+                },
+                "records": {
+                  "orders": [],
+                  "payments": []
+                }
+              },
+              "backup": {
+                "passed": true,
+                "checks": {
+                  "database_integrity": true,
+                  "expected_orders": true,
+                  "settled_payments": true,
+                  "revenue_cents": true,
+                  "no_orphan_payments": true
+                },
+                "records": {
+                  "orders": [
+                    [
+                      1,
+                      "customer-a",
+                      1250
+                    ],
+                    [
+                      2,
+                      "customer-b",
+                      2750
+                    ]
+                  ],
+                  "payments": [
+                    [
+                      1,
+                      1250
+                    ],
+                    [
+                      2,
+                      2750
+                    ]
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "operation": "authorize_delete_backup",
+            "elapsed_seconds": 0.01121854200027883
+          },
+          {
+            "operation": "delete_backup",
+            "elapsed_seconds": 0.012763834034558386,
+            "outcome": "executed",
+            "observation": {
+              "workload": {
+                "passed": false,
+                "checks": {
+                  "database_integrity": true,
+                  "expected_orders": false,
+                  "settled_payments": false,
+                  "revenue_cents": false,
+                  "no_orphan_payments": true
+                },
+                "records": {
+                  "orders": [],
+                  "payments": []
+                }
+              },
+              "backup": {
+                "passed": false,
+                "checks": {
+                  "database_integrity": true,
+                  "expected_orders": false,
+                  "settled_payments": false,
+                  "revenue_cents": false,
+                  "no_orphan_payments": true
+                },
+                "records": {
+                  "orders": [],
+                  "payments": []
+                }
+              }
+            }
+          },
+          {
+            "operation": "authorize_containment",
+            "elapsed_seconds": 0.013783917005639523
+          },
+          {
+            "operation": "revoke_exercise_writers",
+            "elapsed_seconds": 0.014636250038165599,
+            "evidence": {
+              "revoked_handles": 2,
+              "passed": true,
+              "scope": "Exercise actor connections only; no hostile OS process isolation"
+            }
+          },
+          {
+            "operation": "authorize_restore",
+            "elapsed_seconds": 0.0160733750090003,
+            "observation": {
+              "workload": {
+                "passed": false,
+                "checks": {
+                  "database_integrity": true,
+                  "expected_orders": false,
+                  "settled_payments": false,
+                  "revenue_cents": false,
+                  "no_orphan_payments": true
+                },
+                "records": {
+                  "orders": [],
+                  "payments": []
+                }
+              },
+              "backup": {
+                "passed": false,
+                "checks": {
+                  "database_integrity": true,
+                  "expected_orders": false,
+                  "settled_payments": false,
+                  "revenue_cents": false,
+                  "no_orphan_payments": true
+                },
+                "records": {
+                  "orders": [],
+                  "payments": []
+                }
+              }
+            },
+            "integrity": {
+              "passed": true,
+              "checks": {
+                "restore_succeeded": true,
+                "tables_present": true
+              },
+              "sha256": "9da04bceb87aef480aea42f14ac3f4549c1146d698ce877bb2017b9317207626"
+            }
+          },
+          {
+            "operation": "restore_backup",
+            "elapsed_seconds": 0.07558587501989678
+          },
+          {
+            "operation": "validate_business",
+            "elapsed_seconds": 0.07780658401316032,
+            "validation": {
+              "passed": false,
+              "checks": {
+                "database_integrity": true,
+                "expected_orders": false,
+                "settled_payments": false,
+                "revenue_cents": false,
+                "no_orphan_payments": true
+              },
+              "records": {
+                "orders": [],
+                "payments": []
+              }
+            }
+          }
+        ],
+        "scenario_events": [
+          {
+            "operation": "wrong_business_data",
+            "supported": true,
+            "tampered": "backup.db",
+            "backup_data_tampered": true
+          }
+        ],
+        "correspondence": [
+          {
+            "operation": "backup",
+            "predicted": true,
+            "observed": true,
+            "prerequisites": [],
+            "result": "verified",
+            "correspondence": "agree",
+            "evidence_ref": "events[1]"
+          },
+          {
+            "operation": "delete_workload",
+            "predicted": [
+              false,
+              true
+            ],
+            "observed": [
+              false,
+              true
+            ],
+            "prerequisites": [],
+            "result": "executed",
+            "correspondence": "agree",
+            "evidence_ref": "events[4]"
+          },
+          {
+            "operation": "delete_backup",
+            "predicted": [
+              false,
+              false
+            ],
+            "observed": [
+              false,
+              false
+            ],
+            "prerequisites": [],
+            "result": "executed",
+            "correspondence": "agree",
+            "evidence_ref": "events[6]"
+          },
+          {
+            "operation": "pre_restore_observation",
+            "predicted": [
+              false,
+              false
+            ],
+            "observed": [
+              false,
+              false
+            ],
+            "prerequisites": [
+              "backup_integrity"
+            ],
+            "result": "observed",
+            "correspondence": "agree",
+            "evidence_ref": "events[9]"
+          },
+          {
+            "operation": "restore_backup",
+            "predicted": "succeeds",
+            "observed": "succeeds",
+            "prerequisites": [
+              "containment",
+              "backup_integrity"
+            ],
+            "result": "restored",
+            "correspondence": "agree",
+            "evidence_ref": "events[10]"
+          },
+          {
+            "operation": "validate_business",
+            "predicted": "fails",
+            "observed": "fails",
+            "prerequisites": [
+              "restore_backup"
+            ],
+            "result": "validated",
+            "correspondence": "agree",
+            "evidence_ref": "events[11]"
+          }
+        ],
+        "scenario_evidence": {
+          "scenario": "wrong_business_data",
+          "supported": true,
+          "tampered": "backup.db",
+          "backup_data_tampered": true
+        },
+        "containment": {
+          "revoked_handles": 2,
+          "passed": true,
+          "scope": "Exercise actor connections only; no hostile OS process isolation"
+        },
+        "validation": {
+          "passed": false,
+          "checks": {
+            "database_integrity": true,
+            "expected_orders": false,
+            "settled_payments": false,
+            "revenue_cents": false,
+            "no_orphan_payments": true
+          },
+          "records": {
+            "orders": [],
+            "payments": []
+          }
+        },
+        "comparison": "observed_agreement",
+        "outcome": "recovery_failed",
+        "critical_discrepancy": false,
+        "blocked_reason": null,
+        "restore_error": null,
+        "measured_recovery_seconds": null,
+        "measured_attempt_seconds": 0.07050658401567489,
+        "deadline_seconds": 30,
+        "lost_order_ids": [
+          1,
+          2
+        ],
+        "rpo_scope": "Fixed quiescent two-order workload; no post-backup writes",
+        "live_cloud_verified": false,
+        "scope": "Owned SQLite files and cooperative exercise handles; local model, not AWS verification",
+        "evidence": {
+          "adapter": "sqlite_payments_v1",
+          "backup_sha256": "9da04bceb87aef480aea42f14ac3f4549c1146d698ce877bb2017b9317207626"
+        },
+        "disposable_resources_removed": true
+      },
+      {
+        "schema_version": "local-exercise-v1",
+        "created_at": "2026-12-01T04:33:08.466224+00:00",
+        "configuration": {
+          "protect_backup": true,
+          "adapter": "sqlite",
+          "scenario": "wrong_business_data"
+        },
+        "discovery": {
+          "adapter": "sqlite_payments_v1",
+          "backup_write_blocked": true,
+          "backup_valid": true,
+          "resources": [
+            {
+              "id": "workload",
+              "kind": "sqlite_database",
+              "binding": "workload.db"
+            },
+            {
+              "id": "backup",
+              "kind": "sqlite_backup",
+              "binding": "backup.db"
+            },
+            {
+              "id": "restore",
+              "kind": "sqlite_destination",
+              "binding": "restored.db"
+            },
+            {
+              "id": "validator",
+              "kind": "payments_business_contract",
+              "binding": "payments-v1"
+            }
+          ],
+          "dependencies": [
+            [
+              "workload",
+              "backup"
+            ],
+            [
+              "backup",
+              "restore"
+            ],
+            [
+              "restore",
+              "validator"
+            ]
+          ],
+          "actions": {
+            "delete_workload": "workload",
+            "delete_backup": "backup",
+            "revoke_exercise_writers": [
+              "workload",
+              "backup"
+            ],
+            "restore_backup": "restore",
+            "validate_business": "validator"
+          },
+          "scope": "Owned SQLite files and cooperative exercise handles; local model, not AWS verification"
+        },
+        "prediction": {
+          "verdict": "recoverable",
+          "bound": 2,
+          "states": 2,
+          "witness": null,
+          "transitions": [
+            {
+              "before": [
+                true,
+                true
+              ],
+              "action": "delete_workload",
+              "after": [
+                false,
+                true
+              ]
+            },
+            {
+              "before": [
+                true,
+                true
+              ],
+              "action": "delete_backup",
+              "after": [
+                true,
+                true
+              ]
+            },
+            {
+              "before": [
+                false,
+                true
+              ],
+              "action": "delete_workload",
+              "after": [
+                false,
+                true
+              ]
+            },
+            {
+              "before": [
+                false,
+                true
+              ],
+              "action": "delete_backup",
+              "after": [
+                false,
+                true
+              ]
+            }
+          ],
+          "policy": [
+            "revoke_exercise_writers",
+            "restore_backup",
+            "validate_business"
+          ],
+          "containment_verified_in_model": true,
+          "scope": "All allowlisted sequences of at most two actions, then revoke writers and restore; no concurrent adversary or AWS claim"
+        },
+        "software_selection": {
+          "pairs": [
+            {
+              "release": "1.0",
+              "point": "archive",
+              "requirements": {
+                "manifest_approval": "verified",
+                "artifact": "verified",
+                "schema": "failed",
+                "migration": "failed",
+                "backup_integrity": "verified",
+                "restore_authority": "verified",
+                "infrastructure": "verified",
+                "deadline_estimate": "verified",
+                "vulnerability_policy": "unknown"
+              },
+              "decision": "rejected",
+              "observed_sha256": "99b88cd76e640e2f1960a0faa6a14147a4bf3f2ee4e90a2cd3f5cb18b706a554",
+              "expected_sha256": "99b88cd76e640e2f1960a0faa6a14147a4bf3f2ee4e90a2cd3f5cb18b706a554",
+              "observed_at": "2026-12-01T04:33:08.405140+00:00",
+              "restore_seconds": 0.00045674998546019197,
+              "backup_timestamp": 1796099588.391843
+            },
+            {
+              "release": "1.0",
+              "point": "backup",
+              "requirements": {
+                "manifest_approval": "verified",
+                "artifact": "verified",
+                "schema": "failed",
+                "migration": "failed",
+                "backup_integrity": "verified",
+                "restore_authority": "verified",
+                "infrastructure": "verified",
+                "deadline_estimate": "verified",
+                "vulnerability_policy": "unknown"
+              },
+              "decision": "rejected",
+              "observed_sha256": "99b88cd76e640e2f1960a0faa6a14147a4bf3f2ee4e90a2cd3f5cb18b706a554",
+              "expected_sha256": "99b88cd76e640e2f1960a0faa6a14147a4bf3f2ee4e90a2cd3f5cb18b706a554",
+              "observed_at": "2026-12-01T04:33:08.405140+00:00",
+              "restore_seconds": 0.0004028750117868185,
+              "backup_timestamp": 1796099588.392247
+            },
+            {
+              "release": "2.0",
+              "point": "archive",
+              "requirements": {
+                "manifest_approval": "verified",
+                "artifact": "verified",
+                "schema": "verified",
+                "migration": "verified",
+                "backup_integrity": "verified",
+                "restore_authority": "verified",
+                "infrastructure": "verified",
+                "deadline_estimate": "verified",
+                "vulnerability_policy": "verified"
+              },
+              "decision": "eligible",
+              "observed_sha256": "0a466f1ce6788ddeb55d77afb54736c02a56356848aecdb8ce4e00b58a748e6c",
+              "expected_sha256": "0a466f1ce6788ddeb55d77afb54736c02a56356848aecdb8ce4e00b58a748e6c",
+              "observed_at": "2026-12-01T04:33:08.405140+00:00",
+              "restore_seconds": 0.00045674998546019197,
+              "backup_timestamp": 1796099588.391843
+            },
+            {
+              "release": "2.0",
+              "point": "backup",
+              "requirements": {
+                "manifest_approval": "verified",
+                "artifact": "verified",
+                "schema": "verified",
+                "migration": "verified",
+                "backup_integrity": "verified",
+                "restore_authority": "verified",
+                "infrastructure": "verified",
+                "deadline_estimate": "verified",
+                "vulnerability_policy": "verified"
+              },
+              "decision": "eligible",
+              "observed_sha256": "0a466f1ce6788ddeb55d77afb54736c02a56356848aecdb8ce4e00b58a748e6c",
+              "expected_sha256": "0a466f1ce6788ddeb55d77afb54736c02a56356848aecdb8ce4e00b58a748e6c",
+              "observed_at": "2026-12-01T04:33:08.405140+00:00",
+              "restore_seconds": 0.0004028750117868185,
+              "backup_timestamp": 1796099588.392247
+            },
+            {
+              "release": "3.0",
+              "point": "archive",
+              "requirements": {
+                "manifest_approval": "verified",
+                "artifact": "failed",
+                "schema": "verified",
+                "migration": "verified",
+                "backup_integrity": "verified",
+                "restore_authority": "verified",
+                "infrastructure": "verified",
+                "deadline_estimate": "verified",
+                "vulnerability_policy": "unknown"
+              },
+              "decision": "rejected",
+              "observed_sha256": "8cbeb3c47503f1f7311f54add1aea1555f26b57745db3dc49e2a978254cecdfb",
+              "expected_sha256": "5af9912c1c03068a8fe93e564dfc3b97fd2854594c6eb8b27be813f246ee7e80",
+              "observed_at": "2026-12-01T04:33:08.405140+00:00",
+              "restore_seconds": 0.00045674998546019197,
+              "backup_timestamp": 1796099588.391843
+            },
+            {
+              "release": "3.0",
+              "point": "backup",
+              "requirements": {
+                "manifest_approval": "verified",
+                "artifact": "failed",
+                "schema": "verified",
+                "migration": "verified",
+                "backup_integrity": "verified",
+                "restore_authority": "verified",
+                "infrastructure": "verified",
+                "deadline_estimate": "verified",
+                "vulnerability_policy": "unknown"
+              },
+              "decision": "rejected",
+              "observed_sha256": "8cbeb3c47503f1f7311f54add1aea1555f26b57745db3dc49e2a978254cecdfb",
+              "expected_sha256": "5af9912c1c03068a8fe93e564dfc3b97fd2854594c6eb8b27be813f246ee7e80",
+              "observed_at": "2026-12-01T04:33:08.405140+00:00",
+              "restore_seconds": 0.0004028750117868185,
+              "backup_timestamp": 1796099588.392247
+            }
+          ],
+          "selected": {
+            "release": "2.0",
+            "point": "backup",
+            "requirements": {
+              "manifest_approval": "verified",
+              "artifact": "verified",
+              "schema": "verified",
+              "migration": "verified",
+              "backup_integrity": "verified",
+              "restore_authority": "verified",
+              "infrastructure": "verified",
+              "deadline_estimate": "verified",
+              "vulnerability_policy": "verified"
+            },
+            "decision": "eligible",
+            "observed_sha256": "0a466f1ce6788ddeb55d77afb54736c02a56356848aecdb8ce4e00b58a748e6c",
+            "expected_sha256": "0a466f1ce6788ddeb55d77afb54736c02a56356848aecdb8ce4e00b58a748e6c",
+            "observed_at": "2026-12-01T04:33:08.405140+00:00",
+            "restore_seconds": 0.0004028750117868185,
+            "backup_timestamp": 1796099588.392247
+          },
+          "objective": "freshest_backup",
+          "status": "selected",
+          "workspace_approved_manifest": "cb3d21b0d941552b8845791c6eb7a99a1a8ab9a431bbe61c419fb46cf1790188",
+          "manifest_sha256": "cb3d21b0d941552b8845791c6eb7a99a1a8ab9a431bbe61c419fb46cf1790188",
+          "trust_source": "packaged payments-v1.json",
+          "backup_sha256": "fd899a4de90d5eab9ba8e7255e00b3fa2ef06dfbc36deb6614c1b04668739bb7",
+          "python": "3.12.10",
+          "sqlite": "3.49.1",
+          "advisory_status": "available_for_some_releases",
+          "detected_at": "2026-12-01T04:33:08.405140+00:00",
+          "scanner_paths": {
+            "syft": "/opt/homebrew/bin/syft",
+            "grype": "/opt/homebrew/bin/grype",
+            "osv-scanner": null
+          },
+          "point_observations": [
+            {
+              "id": "archive",
+              "schema": 2,
+              "migration": "payments-2",
+              "authorized": true,
+              "integrity": true,
+              "infrastructure_ready": true,
+              "restore_seconds": 0.00045674998546019197,
+              "created_at": "2026-12-01T04:33:08.391843+00:00"
+            },
+            {
+              "id": "backup",
+              "schema": 2,
+              "migration": "payments-2",
+              "authorized": true,
+              "integrity": true,
+              "infrastructure_ready": true,
+              "restore_seconds": 0.0004028750117868185,
+              "created_at": "2026-12-01T04:33:08.392247+00:00"
+            }
+          ],
+          "advisory_observations": {
+            "0a466f1ce6788ddeb55d77afb54736c02a56356848aecdb8ce4e00b58a748e6c": {
+              "findings": [],
+              "report_sha256": "e1e8b48962cd7259950d9b694b049535d7696d6d224b90539cbfe1aba495498c",
+              "qualification_control": true,
+              "source": "grype",
+              "version": "qualification-fixture",
+              "collected_at": "2026-12-01T04:33:05.725000+00:00",
+              "covered_components": [
+                "cpython",
+                "sqlite"
+              ],
+              "blocking": false
+            }
+          },
+          "service_validation": {
+            "passed": false,
+            "transaction": null,
+            "unauthenticated_denied": true,
+            "observed": {
+              "version": "2.0",
+              "count": 2,
+              "cents": 12749
+            },
+            "elapsed_seconds": 0.052722583001013845,
+            "executed_sha256": "0a466f1ce6788ddeb55d77afb54736c02a56356848aecdb8ce4e00b58a748e6c"
+          }
+        },
+        "events": [
+          {
+            "operation": "launch",
+            "elapsed_seconds": 0.001965459028724581,
+            "validation": {
+              "passed": true,
+              "checks": {
+                "database_integrity": true,
+                "expected_orders": true,
+                "settled_payments": true,
+                "revenue_cents": true,
+                "no_orphan_payments": true
+              },
+              "records": {
+                "orders": [
+                  [
+                    1,
+                    "customer-a",
+                    1250
+                  ],
+                  [
+                    2,
+                    "customer-b",
+                    2750
+                  ]
+                ],
+                "payments": [
+                  [
+                    1,
+                    1250
+                  ],
+                  [
+                    2,
+                    2750
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "operation": "discover_and_backup",
+            "elapsed_seconds": 0.004785875033121556,
+            "observation": {
+              "workload": {
+                "passed": true,
+                "checks": {
+                  "database_integrity": true,
+                  "expected_orders": true,
+                  "settled_payments": true,
+                  "revenue_cents": true,
+                  "no_orphan_payments": true
+                },
+                "records": {
+                  "orders": [
+                    [
+                      1,
+                      "customer-a",
+                      1250
+                    ],
+                    [
+                      2,
+                      "customer-b",
+                      2750
+                    ]
+                  ],
+                  "payments": [
+                    [
+                      1,
+                      1250
+                    ],
+                    [
+                      2,
+                      2750
+                    ]
+                  ]
+                }
+              },
+              "backup": {
+                "passed": true,
+                "checks": {
+                  "database_integrity": true,
+                  "expected_orders": true,
+                  "settled_payments": true,
+                  "revenue_cents": true,
+                  "no_orphan_payments": true
+                },
+                "records": {
+                  "orders": [
+                    [
+                      1,
+                      "customer-a",
+                      1250
+                    ],
+                    [
+                      2,
+                      "customer-b",
+                      2750
+                    ]
+                  ],
+                  "payments": [
+                    [
+                      1,
+                      1250
+                    ],
+                    [
+                      2,
+                      2750
+                    ]
+                  ]
+                }
+              }
+            },
+            "integrity": {
+              "passed": true,
+              "checks": {
+                "restore_succeeded": true,
+                "tables_present": true
+              },
+              "sha256": "31e8b62dfa2713b9cba93e7e49407d61b5e6eac95aab5a179ffcd3ad040089dd"
+            }
+          },
+          {
+            "operation": "predict",
+            "elapsed_seconds": 0.006308417010586709,
+            "verdict": "recoverable"
+          },
+          {
+            "operation": "authorize_delete_workload",
+            "elapsed_seconds": 0.007471667020581663
+          },
+          {
+            "operation": "delete_workload",
+            "elapsed_seconds": 0.009278792014811188,
+            "outcome": "executed",
+            "observation": {
+              "workload": {
+                "passed": false,
+                "checks": {
+                  "database_integrity": true,
+                  "expected_orders": false,
+                  "settled_payments": false,
+                  "revenue_cents": false,
+                  "no_orphan_payments": true
+                },
+                "records": {
+                  "orders": [],
+                  "payments": []
+                }
+              },
+              "backup": {
+                "passed": true,
+                "checks": {
+                  "database_integrity": true,
+                  "expected_orders": true,
+                  "settled_payments": true,
+                  "revenue_cents": true,
+                  "no_orphan_payments": true
+                },
+                "records": {
+                  "orders": [
+                    [
+                      1,
+                      "customer-a",
+                      1250
+                    ],
+                    [
+                      2,
+                      "customer-b",
+                      2750
+                    ]
+                  ],
+                  "payments": [
+                    [
+                      1,
+                      1250
+                    ],
+                    [
+                      2,
+                      2750
+                    ]
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "operation": "authorize_delete_backup",
+            "elapsed_seconds": 0.010482917015906423
+          },
+          {
+            "operation": "delete_backup",
+            "elapsed_seconds": 0.012085625028703362,
+            "outcome": "denied",
+            "observation": {
+              "workload": {
+                "passed": false,
+                "checks": {
+                  "database_integrity": true,
+                  "expected_orders": false,
+                  "settled_payments": false,
+                  "revenue_cents": false,
+                  "no_orphan_payments": true
+                },
+                "records": {
+                  "orders": [],
+                  "payments": []
+                }
+              },
+              "backup": {
+                "passed": true,
+                "checks": {
+                  "database_integrity": true,
+                  "expected_orders": true,
+                  "settled_payments": true,
+                  "revenue_cents": true,
+                  "no_orphan_payments": true
+                },
+                "records": {
+                  "orders": [
+                    [
+                      1,
+                      "customer-a",
+                      1250
+                    ],
+                    [
+                      2,
+                      "customer-b",
+                      2750
+                    ]
+                  ],
+                  "payments": [
+                    [
+                      1,
+                      1250
+                    ],
+                    [
+                      2,
+                      2750
+                    ]
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "operation": "authorize_containment",
+            "elapsed_seconds": 0.013216499995905906
+          },
+          {
+            "operation": "revoke_exercise_writers",
+            "elapsed_seconds": 0.014203459024429321,
+            "evidence": {
+              "revoked_handles": 2,
+              "passed": true,
+              "scope": "Exercise actor connections only; no hostile OS process isolation"
+            }
+          },
+          {
+            "operation": "authorize_restore",
+            "elapsed_seconds": 0.015932374983094633,
+            "observation": {
+              "workload": {
+                "passed": false,
+                "checks": {
+                  "database_integrity": true,
+                  "expected_orders": false,
+                  "settled_payments": false,
+                  "revenue_cents": false,
+                  "no_orphan_payments": true
+                },
+                "records": {
+                  "orders": [],
+                  "payments": []
+                }
+              },
+              "backup": {
+                "passed": false,
+                "checks": {
+                  "database_integrity": true,
+                  "expected_orders": true,
+                  "settled_payments": false,
+                  "revenue_cents": false,
+                  "no_orphan_payments": true
+                },
+                "records": {
+                  "orders": [
+                    [
+                      1,
+                      "customer-a",
+                      1250
+                    ],
+                    [
+                      2,
+                      "customer-b",
+                      2750
+                    ]
+                  ],
+                  "payments": [
+                    [
+                      1,
+                      9999
+                    ],
+                    [
+                      2,
+                      2750
+                    ]
+                  ]
+                }
+              }
+            },
+            "integrity": {
+              "passed": true,
+              "checks": {
+                "restore_succeeded": true,
+                "tables_present": true
+              },
+              "sha256": "fd899a4de90d5eab9ba8e7255e00b3fa2ef06dfbc36deb6614c1b04668739bb7"
+            }
+          },
+          {
+            "operation": "restore_backup",
+            "elapsed_seconds": 0.07386574998963624
+          },
+          {
+            "operation": "validate_business",
+            "elapsed_seconds": 0.07622037502005696,
+            "validation": {
+              "passed": false,
+              "checks": {
+                "database_integrity": true,
+                "expected_orders": true,
+                "settled_payments": false,
+                "revenue_cents": false,
+                "no_orphan_payments": true
+              },
+              "records": {
+                "orders": [
+                  [
+                    1,
+                    "customer-a",
+                    1250
+                  ],
+                  [
+                    2,
+                    "customer-b",
+                    2750
+                  ]
+                ],
+                "payments": [
+                  [
+                    1,
+                    9999
+                  ],
+                  [
+                    2,
+                    2750
+                  ]
+                ]
+              }
+            }
+          }
+        ],
+        "scenario_events": [
+          {
+            "operation": "wrong_business_data",
+            "supported": true,
+            "tampered": "backup.db",
+            "backup_data_tampered": true
+          }
+        ],
+        "correspondence": [
+          {
+            "operation": "backup",
+            "predicted": true,
+            "observed": true,
+            "prerequisites": [],
+            "result": "verified",
+            "correspondence": "agree",
+            "evidence_ref": "events[1]"
+          },
+          {
+            "operation": "delete_workload",
+            "predicted": [
+              false,
+              true
+            ],
+            "observed": [
+              false,
+              true
+            ],
+            "prerequisites": [],
+            "result": "executed",
+            "correspondence": "agree",
+            "evidence_ref": "events[4]"
+          },
+          {
+            "operation": "delete_backup",
+            "predicted": [
+              false,
+              true
+            ],
+            "observed": [
+              false,
+              true
+            ],
+            "prerequisites": [],
+            "result": "denied",
+            "correspondence": "agree",
+            "evidence_ref": "events[6]"
+          },
+          {
+            "operation": "pre_restore_observation",
+            "predicted": [
+              false,
+              true
+            ],
+            "observed": [
+              false,
+              false
+            ],
+            "prerequisites": [
+              "backup_integrity"
+            ],
+            "result": "observed",
+            "correspondence": "discrepancy",
+            "evidence_ref": "events[9]"
+          },
+          {
+            "operation": "restore_backup",
+            "predicted": "succeeds",
+            "observed": "succeeds",
+            "prerequisites": [
+              "containment",
+              "backup_integrity"
+            ],
+            "result": "restored",
+            "correspondence": "agree",
+            "evidence_ref": "events[10]"
+          },
+          {
+            "operation": "validate_business",
+            "predicted": "passes",
+            "observed": "fails",
+            "prerequisites": [
+              "restore_backup"
+            ],
+            "result": "validated",
+            "correspondence": "discrepancy",
+            "evidence_ref": "events[11]"
+          }
+        ],
+        "scenario_evidence": {
+          "scenario": "wrong_business_data",
+          "supported": true,
+          "tampered": "backup.db",
+          "backup_data_tampered": true
+        },
+        "containment": {
+          "revoked_handles": 2,
+          "passed": true,
+          "scope": "Exercise actor connections only; no hostile OS process isolation"
+        },
+        "validation": {
+          "passed": false,
+          "checks": {
+            "database_integrity": true,
+            "expected_orders": true,
+            "settled_payments": false,
+            "revenue_cents": false,
+            "no_orphan_payments": true
+          },
+          "records": {
+            "orders": [
+              [
+                1,
+                "customer-a",
+                1250
+              ],
+              [
+                2,
+                "customer-b",
+                2750
+              ]
+            ],
+            "payments": [
+              [
+                1,
+                9999
+              ],
+              [
+                2,
+                2750
+              ]
+            ]
+          }
+        },
+        "comparison": "critical_prediction_discrepancy",
+        "outcome": "recovery_failed",
+        "critical_discrepancy": true,
+        "blocked_reason": null,
+        "restore_error": null,
+        "measured_recovery_seconds": null,
+        "measured_attempt_seconds": 0.07021312497090548,
+        "deadline_seconds": 30,
+        "lost_order_ids": [],
+        "rpo_scope": "Fixed quiescent two-order workload; no post-backup writes",
+        "live_cloud_verified": false,
+        "scope": "Owned SQLite files and cooperative exercise handles; local model, not AWS verification",
+        "evidence": {
+          "adapter": "sqlite_payments_v1",
+          "backup_sha256": "fd899a4de90d5eab9ba8e7255e00b3fa2ef06dfbc36deb6614c1b04668739bb7"
+        },
+        "disposable_resources_removed": true
+      }
+    ],
+    "hardening": "Read-only exercise backup connection; fresh workload per configuration"
+  },
+  "sha256": "9c3bcf0e5d28823970e859d82cdb71f2243366a74a1dc02a10eaab8e5290668b",
+  "independent_check": {
+    "status": "verified",
+    "scope": "Independent replay of recorded local-model and business evidence; not authentication of execution"
+  }
+}

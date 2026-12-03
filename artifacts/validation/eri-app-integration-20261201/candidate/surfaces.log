@@ -1,0 +1,10 @@
+[]
+page.addScriptTag: Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-GNigpKKze8bIq+H7d4BV8ToNmhQXckwANz7XPotAr+E='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.
+    at async args.page.screenshot (/Users/mohit/College/ERI/artifacts/validation/eri-app-integration-20261201/candidate/accessibility-check.cjs:13:65)
+    at async qualify (/Users/mohit/College/ERI/scripts/qualify_operational_ui.cjs:123:9)
+    at async suite.qualify (/Users/mohit/College/ERI/artifacts/validation/eri-app-integration-20261201/candidate/accessibility-check.cjs:23:3)
+    at async run (/Users/mohit/College/ERI/scripts/qualify_payments_browser.cjs:52:9)
+    at async /Users/mohit/College/ERI/scripts/qualify_payments_browser.cjs:112:153 {
+  log: [],
+  name: 'Error'
+}
