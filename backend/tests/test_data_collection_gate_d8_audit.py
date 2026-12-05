@@ -5,6 +5,9 @@ Assertions are count-only: planted values must occur 0 times in API responses
 and in a direct count-scan of the temp DB.
 """
 import json
+import shutil
+import tempfile
+from pathlib import Path
 
 import pytest
 from sqlalchemy import select
@@ -19,6 +22,26 @@ from backend.tests.gate_helpers import (
     sign_in,
     workspace,
 )
+
+
+def _outside_root(name: str) -> Path:
+    """Fresh scratch directory usable as a collection root on any host.
+
+    On macOS every temp dir resolves under /private, and a collection root
+    under a denied prefix can never be approved (validate_collection_root
+    runs the full denied check) — so a root built on tempfile.mkdtemp()
+    registers 422 there. Fall back to the user home when the default temp
+    dir is denied; the app's own denied_reason() decides, so this tracks
+    the enforcement instead of hardcoding the prefix list.
+    """
+    from backend.app.data_collection.boundaries import denied_reason
+    candidate = Path(tempfile.mkdtemp(prefix=f"{name}-"))
+    if denied_reason(candidate.resolve()) is None:
+        return candidate
+    shutil.rmtree(candidate, ignore_errors=True)
+    base = Path.home() / ".cache" / "csx-gate-tests"
+    base.mkdir(parents=True, exist_ok=True)
+    return Path(tempfile.mkdtemp(prefix=f"{name}-", dir=str(base)))
 
 
 def test_d8_sbom_scan_create_audit_redacts_target(workspace):
@@ -46,21 +69,25 @@ def test_d8_sbom_scan_create_audit_redacts_target(workspace):
 def test_d8_collection_root_audit_redacts_path(workspace):
     client, app, settings, tmp_path = workspace
     sign_in(client)
-    outside = tmp_path / FAKE_GHP
+    parent = _outside_root("d8")
+    outside = parent / FAKE_GHP
     outside.mkdir()
-    (outside / "notes.txt").write_text("hello\n")
-    created = client.post("/api/collection-roots", json={"path": str(outside)})
-    assert created.status_code == 201, created.text
-    root_id = created.json()["id"]
-    assert client.delete(f"/api/collection-roots/{root_id}").status_code == 204
-    values = {"ghp": FAKE_GHP}
-    assert db_secret_counts(app.state.session_factory, values) == {"ghp": 0}
-    assert api_secret_counts(client, values) == {"ghp": 0}
-    with app.state.session_factory() as db:
-        rows = db.scalars(select(Audit).where(
-            Audit.action.in_(["collection_root.created", "collection_root.deleted"]))).all()
-        assert len(rows) == 2
-        assert all("[redacted]" in json.dumps(row.details or {}) for row in rows)
+    try:
+        (outside / "notes.txt").write_text("hello\n")
+        created = client.post("/api/collection-roots", json={"path": str(outside)})
+        assert created.status_code == 201, created.text
+        root_id = created.json()["id"]
+        assert client.delete(f"/api/collection-roots/{root_id}").status_code == 204
+        values = {"ghp": FAKE_GHP}
+        assert db_secret_counts(app.state.session_factory, values) == {"ghp": 0}
+        assert api_secret_counts(client, values) == {"ghp": 0}
+        with app.state.session_factory() as db:
+            rows = db.scalars(select(Audit).where(
+                Audit.action.in_(["collection_root.created", "collection_root.deleted"]))).all()
+            assert len(rows) == 2
+            assert all("[redacted]" in json.dumps(row.details or {}) for row in rows)
+    finally:
+        shutil.rmtree(parent, ignore_errors=True)
 
 
 def test_d8_audit_nested_details_redacted(workspace):

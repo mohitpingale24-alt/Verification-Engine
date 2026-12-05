@@ -224,6 +224,9 @@ class _DockerBackend:
                 "-e", "PGDATABASE=" + dbname, "-e", "PGUSER=" + APP_ROLE,
                 "-e", "PGPASSWORD=" + env["app_password"],
                 "-e", "DEMO_TOKEN=" + env["demo_token"],
+                "-e", "DEMO_USER=" + env["demo_user"],
+                "-e", "DEMO_PASSWORD=" + env["demo_password"],
+                "-e", "BIND_HOST=0.0.0.0",
                 APP_IMAGE, timeout=60)
         url = "http://127.0.0.1:%d" % app_port
         if _wait_http(url + "/health") is None:
@@ -387,7 +390,9 @@ class _LocalBackend:
         app_env.update({
             "PGHOST": db_host, "PGPORT": str(db_port), "PGDATABASE": dbname,
             "PGUSER": APP_ROLE, "PGPASSWORD": env["app_password"],
-            "DEMO_TOKEN": env["demo_token"], "APP_PORT": str(app_port),
+            "DEMO_TOKEN": env["demo_token"],
+            "DEMO_USER": env["demo_user"], "DEMO_PASSWORD": env["demo_password"],
+            "APP_PORT": str(app_port),
         })
         log = open(env["log_path"], "ab")
         self.app_proc = subprocess.Popen(
@@ -458,6 +463,8 @@ class PostgresPayments:
         self._passwords = {role: secrets.token_hex(16) for role in (ACTOR, APP_ROLE, RECOVERY)}
         self._super_password = secrets.token_hex(16)
         self.demo_token = "demo-token-" + secrets.token_hex(12)
+        self.demo_user = "demo-user-" + secrets.token_hex(8)
+        self.demo_password = "demo-pass-" + secrets.token_hex(12)
         self._super = {}
         self._servers = {}
         self._backend = None
@@ -552,6 +559,8 @@ class PostgresPayments:
     def _app_env(self):
         return {"app_password": self._passwords[APP_ROLE],
                 "demo_token": self.demo_token,
+                "demo_user": self.demo_user,
+                "demo_password": self.demo_password,
                 "log_path": str(self.root / "app.log")}
 
     def _start_app(self, server_key, dbname):

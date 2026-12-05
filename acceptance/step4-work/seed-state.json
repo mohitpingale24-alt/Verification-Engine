@@ -1,0 +1,8 @@
+{
+  "contract_id": "5068b136-035b-4fbc-9ad1-cbb7fa377654",
+  "analysis_id": "338b5fb2-5cd2-4593-9540-aef2c4c0c4df",
+  "inventories": {
+    "demo-inventory.json": "0c42f5cb-1cb2-4d9c-a12c-d0f8209ebd09",
+    "demo-inventory-safe.json": "a2e2b74e-2e57-4407-8f78-14280c18b094"
+  }
+}

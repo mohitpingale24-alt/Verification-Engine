@@ -126,6 +126,7 @@ export default function DataSources({ id, notify, readOnly = false }: { id?: str
   const [env, setEnv] = useState<LiveEnvironment | null>(null);
   const [isOwner, setIsOwner] = useState(false);
   useEffect(() => { void api<{ can_manage_team: boolean }>('/team/access').then(a => setIsOwner(a.can_manage_team)).catch(() => undefined); }, []);
+  const ownerOnly = readOnly || !isOwner;
   const [detailVersion, setDetailVersion] = useState(0);
   const [envBusy, setEnvBusy] = useState(false), [envError, setEnvError] = useState('');
   const loadEnv = useCallback(async () => { try { setEnv(await api<LiveEnvironment>('/live-environment')); } catch (e) { setEnvError((e as Error).message); } }, []);
@@ -176,26 +177,26 @@ export default function DataSources({ id, notify, readOnly = false }: { id?: str
     const revoked = destinationRevoked(source);
     const blockedTitle = revokedTestSyncTitle(source);
     return <span className="row-actions" onClick={e => e.stopPropagation()}>
-      <button className="button small-button" disabled={readOnly || revoked || testing === source.id} title={blockedTitle || undefined} onClick={() => void testSource(source)}>{testing === source.id ? <Spinner text="Testing" /> : <><Play size={13} />Test</>}</button>
-      <button className="button small-button" disabled={readOnly || revoked || syncing === source.id} title={blockedTitle || undefined} onClick={() => void syncSource(source)}>{syncing === source.id ? <Spinner text="Queuing" /> : <><RefreshCw size={13} />Sync</>}</button>
-      <button className="button small-button" disabled={readOnly} onClick={() => setConfigure(source)}><Settings2 size={13} />Configure</button>
-      {!readOnly && <button className="button small-button danger-quiet" onClick={() => setRemoveTarget(source)}><Trash2 size={13} />Remove</button>}
+      <button className="button small-button" disabled={ownerOnly || revoked || testing === source.id} title={blockedTitle || undefined} onClick={() => void testSource(source)}>{testing === source.id ? <Spinner text="Testing" /> : <><Play size={13} />Test</>}</button>
+      <button className="button small-button" disabled={ownerOnly || revoked || syncing === source.id} title={blockedTitle || undefined} onClick={() => void syncSource(source)}>{syncing === source.id ? <Spinner text="Queuing" /> : <><RefreshCw size={13} />Sync</>}</button>
+      <button className="button small-button" disabled={ownerOnly} onClick={() => setConfigure(source)}><Settings2 size={13} />Configure</button>
+      {!ownerOnly && <button className="button small-button danger-quiet" onClick={() => setRemoveTarget(source)}><Trash2 size={13} />Remove</button>}
     </span>;
   }
 
   return <>
-    <PageHeading title="Data Sources" action={<button className="button primary" onClick={() => setAddOpen(true)} disabled={readOnly}><Plus size={16} />Add data source</button>} />
+    <PageHeading title="Data Sources" action={<button className="button primary" onClick={() => setAddOpen(true)} disabled={ownerOnly}><Plus size={16} />Add data source</button>} />
     <ErrorBanner message={envError} />
     {!isOwner && <p className="muted small" role="note">Only the workspace owner can add, test, sync, or change data sources. Collaborators can inspect sources and their collected evidence.</p>}
-    <LiveEnvironmentCard env={env} busy={envBusy} readOnly={readOnly} onStart={() => void setLive('start')} onStop={() => void setLive('stop')} />
+    <LiveEnvironmentCard env={env} busy={envBusy} readOnly={ownerOnly} onStart={() => void setLive('start')} onStop={() => void setLive('stop')} />
     {id
-      ? <DataSourceDetail key={`${id}-${detailVersion}`} id={id} notify={notify} readOnly={readOnly} testResult={lastTest?.sourceId === id ? lastTest.result : undefined} syncJob={syncJob} onTest={testSource} onSync={syncSource} onConfigure={setConfigure} onRemove={setRemoveTarget} onCancelJob={cancelSyncJob} />
+      ? <DataSourceDetail key={`${id}-${detailVersion}`} id={id} notify={notify} readOnly={readOnly} isOwner={isOwner} testResult={lastTest?.sourceId === id ? lastTest.result : undefined} syncJob={syncJob} onTest={testSource} onSync={syncSource} onConfigure={setConfigure} onRemove={setRemoveTarget} onCancelJob={cancelSyncJob} />
       : <>
         <Panel>
           {page.loading ? <div className="panel-padding"><Spinner text="Loading data sources" /></div> : page.error && !page.items.length
             ? <ErrorState message={page.error} onRetry={page.refresh} />
             : !page.items.length
-            ? <EmptyState title="No data sources yet" description="Add a data source to start collecting inventory, telemetry, and SBOM evidence." action={<button className="button primary" onClick={() => setAddOpen(true)} disabled={readOnly}><Plus size={16} />Add a data source</button>} icon={<Database size={26} />} />
+            ? <EmptyState title="No data sources yet" description="Add a data source to start collecting inventory, telemetry, and SBOM evidence." action={<button className="button primary" onClick={() => setAddOpen(true)} disabled={ownerOnly}><Plus size={16} />Add a data source</button>} icon={<Database size={26} />} />
             : <DataTable<DataSource> columns={[
               { key: 'name', header: 'Name', render: s => <><button className="table-link" onClick={() => { window.location.hash = `#/data-sources/${s.id}`; }}>{safeText(s.name, 'Unnamed source')}</button><small className="mono" title={safeText(s.id, '')}>{safeShort(s.id, 18)}</small></>, sortValue: s => safeText(s.name, '') },
               { key: 'kind', header: 'Kind', render: s => kindLabel(s.kind), sortValue: s => safeText(s.kind, '') },
@@ -300,6 +301,7 @@ function CollectionRootsPanel({ readOnly, isOwner }: { readOnly?: boolean; isOwn
   const [defaults, setDefaults] = useState<{ path: string; label: string }[]>([]);
   const [loading, setLoading] = useState(true), [error, setError] = useState('');
   const [path, setPath] = useState(''), [busy, setBusy] = useState(false), [removing, setRemoving] = useState('');
+  const [removeRootTarget, setRemoveRootTarget] = useState<CollectionRoot | null>(null);
   const canManage = !readOnly && isOwner;
   const load = useCallback(async (signal?: AbortSignal) => {
     setLoading(true); setError('');
@@ -319,7 +321,7 @@ function CollectionRootsPanel({ readOnly, isOwner }: { readOnly?: boolean; isOwn
   }
   async function removeRoot(root: CollectionRoot) {
     setRemoving(root.id); setError('');
-    try { await send(`/collection-roots/${root.id}`, 'DELETE'); await load(); }
+    try { await send(`/collection-roots/${root.id}`, 'DELETE'); setRemoveRootTarget(null); await load(); }
     catch (err) { setError((err as Error).message); } finally { setRemoving(''); }
   }
   return <Panel title="Approved collection roots" subtitle="Filesystem sources must live under an approved root.">
@@ -331,22 +333,24 @@ function CollectionRootsPanel({ readOnly, isOwner }: { readOnly?: boolean; isOwn
             : <p className="muted small">No approved collection roots yet.</p>
           : <>
             {defaults.map(d => <div key={d.path} className="settings-feature"><div><h3 className="mono break-word">{d.path}</h3><p>{d.label} · Default</p></div></div>)}
-            {roots.map(r => <div key={r.id} className="settings-feature"><div><h3 className="mono break-word">{r.path}</h3><p>{r.created_by ? `Added by ${r.created_by}` : 'Added by the workspace owner'}{r.created_at ? ` · ${date(r.created_at)}` : ''}</p></div>{canManage && <button className="button small-button danger-quiet" onClick={() => void removeRoot(r)} disabled={removing === r.id}>{removing === r.id ? <Spinner text="Removing" /> : 'Remove'}</button>}</div>)}
+            {roots.map(r => <div key={r.id} className="settings-feature"><div><h3 className="mono break-word">{r.path}</h3><p>{r.created_by ? `Added by ${r.created_by}` : 'Added by the workspace owner'}{r.created_at ? ` · ${date(r.created_at)}` : ''}</p></div>{canManage && <button className="button small-button danger-quiet" onClick={() => setRemoveRootTarget(r)} disabled={removing === r.id}>{removing === r.id ? <Spinner text="Removing" /> : 'Remove'}</button>}</div>)}
           </>}
         {canManage
           ? <form onSubmit={addRoot}><div className="table-toolbar"><Field label="Path"><input value={path} required maxLength={1000} placeholder="/path/to/approved/root" onChange={e => setPath(e.target.value)} disabled={busy} /></Field><button className="button primary" disabled={busy}>{busy ? <Spinner text="Adding root" /> : 'Add root'}</button></div></form>
           : <p className="muted small">Only the workspace owner can add or remove approved collection roots.</p>}
+        {removeRootTarget && <Modal title="Remove this approved root?" subtitle={removeRootTarget.path} onClose={() => setRemoveRootTarget(null)}><div className="modal-body"><p>Removing this root means filesystem sources can no longer be created or collected under it. Existing data sources are not deleted.</p><div className="modal-actions"><button className="button" onClick={() => setRemoveRootTarget(null)}>Keep root</button><button className="button danger" onClick={() => void removeRoot(removeRootTarget)} disabled={removing === removeRootTarget.id}>{removing === removeRootTarget.id ? <Spinner text="Removing" /> : 'Remove root'}</button></div></div></Modal>}
       </>}
     </div>
   </Panel>;
 }
 
-function DataSourceDetail({ id, notify, readOnly, testResult, syncJob, onTest, onSync, onConfigure, onRemove, onCancelJob }: {
-  id: string; notify: (message: string) => void; readOnly?: boolean; testResult?: TestResult; syncJob: Job | null;
+function DataSourceDetail({ id, notify, readOnly, isOwner, testResult, syncJob, onTest, onSync, onConfigure, onRemove, onCancelJob }: {
+  id: string; notify: (message: string) => void; readOnly?: boolean; isOwner?: boolean; testResult?: TestResult; syncJob: Job | null;
   onTest: (source: DataSource) => Promise<void>; onSync: (source: DataSource) => Promise<void>;
   onConfigure: (source: DataSource) => void; onRemove: (source: DataSource) => void;
   onCancelJob: (jobId: string) => Promise<void>;
 }) {
+  const ownerOnly = readOnly || !isOwner;
   const [source, setSource] = useState<DataSource | null>(null);
   const [error, setError] = useState(''), [loading, setLoading] = useState(true);
   const [tab, setTab] = useState('runs');
@@ -440,10 +444,10 @@ function DataSourceDetail({ id, notify, readOnly, testResult, syncJob, onTest, o
   return <>
     <button className="back-button" onClick={() => { window.location.hash = '#/data-sources'; }}><ArrowLeft size={16} />Data sources</button>
     <PageHeading title={source.name} description={`${kindLabel(source.kind)} · ${safeLabel(source.status)} · created ${date(source.created_at)}`} action={<>
-      <button className="button" disabled={readOnly || destinationRevoked(source)} title={revokedTestSyncTitle(source) || undefined} onClick={() => void onTest(source)}><Play size={16} />Test</button>
-      <button className="button" disabled={readOnly || destinationRevoked(source)} title={revokedTestSyncTitle(source) || undefined} onClick={() => void onSync(source)}><RefreshCw size={16} />Sync</button>
-      <button className="button" disabled={readOnly} onClick={() => onConfigure(source)}><Settings2 size={16} />Configure</button>
-      {!readOnly && <button className="button danger-quiet" onClick={() => onRemove(source)}><Trash2 size={16} />Remove</button>}
+      <button className="button" disabled={ownerOnly || destinationRevoked(source)} title={revokedTestSyncTitle(source) || undefined} onClick={() => void onTest(source)}><Play size={16} />Test</button>
+      <button className="button" disabled={ownerOnly || destinationRevoked(source)} title={revokedTestSyncTitle(source) || undefined} onClick={() => void onSync(source)}><RefreshCw size={16} />Sync</button>
+      <button className="button" disabled={ownerOnly} onClick={() => onConfigure(source)}><Settings2 size={16} />Configure</button>
+      {!ownerOnly && <button className="button danger-quiet" onClick={() => onRemove(source)}><Trash2 size={16} />Remove</button>}
     </>} />
     <ErrorBanner message={error} />
     {destinationRevoked(source) && <div className="error-banner" role="alert">This source's PostgreSQL destination was revoked or was never approved. Test and sync are disabled until the destination is approved again in Settings.</div>}
@@ -467,7 +471,7 @@ function DataSourceDetail({ id, notify, readOnly, testResult, syncJob, onTest, o
         {runsPage.loading ? <div className="panel-padding"><Spinner text="Loading runs" /></div> : runsPage.error && !runsPage.items.length
           ? <ErrorState message={runsPage.error} onRetry={runsPage.refresh} />
           : !runsPage.items.length
-          ? <EmptyState title="No collection runs yet" description="Sync this source to record its first collection run." action={<button className="button primary" onClick={syncNow} disabled={readOnly || destinationRevoked(source)} title={revokedTestSyncTitle(source) || undefined}><RefreshCw size={16} />Sync now</button>} />
+          ? <EmptyState title="No collection runs yet" description="Sync this source to record its first collection run." action={<button className="button primary" onClick={syncNow} disabled={ownerOnly || destinationRevoked(source)} title={revokedTestSyncTitle(source) || undefined}><RefreshCw size={16} />Sync now</button>} />
           : <DataTable<CollectionRun> columns={[
             { key: 'started', header: 'Started', render: r => date(r.started_at), sortValue: r => r.started_at },
             { key: 'status', header: 'Status', render: r => <StatusBadge value={safeText(r.status, 'unknown')} /> },
@@ -489,7 +493,7 @@ function DataSourceDetail({ id, notify, readOnly, testResult, syncJob, onTest, o
         {resourcesPage.loading ? <div className="panel-padding"><Spinner text="Loading resources" /></div> : resourcesPage.error && !resourcesPage.items.length
           ? <ErrorState message={resourcesPage.error} onRetry={resourcesPage.refresh} />
           : !resources.length
-          ? <EmptyState title="No resources collected" description="Sync this source to collect resources, or try different kind and change filters." action={<button className="button primary" onClick={syncNow} disabled={readOnly || destinationRevoked(source)} title={revokedTestSyncTitle(source) || undefined}><RefreshCw size={16} />Sync now</button>} />
+          ? <EmptyState title="No resources collected" description="Sync this source to collect resources, or try different kind and change filters." action={<button className="button primary" onClick={syncNow} disabled={ownerOnly || destinationRevoked(source)} title={revokedTestSyncTitle(source) || undefined}><RefreshCw size={16} />Sync now</button>} />
           : <DataTable<CollectedResource> columns={[
             { key: 'name', header: 'Name', render: r => <>{safeText(r.name, 'Unnamed resource')}<small className="mono" title={safeText(r.external_id, '')}>{safeShort(r.external_id, 42)}</small></>, sortValue: r => safeText(r.name, '') },
             { key: 'kind', header: 'Kind', render: r => safeLabel(r.kind), sortValue: r => safeText(r.kind, '') },
@@ -505,7 +509,7 @@ function DataSourceDetail({ id, notify, readOnly, testResult, syncJob, onTest, o
         {telemetryError && !telemetry.length
           ? <ErrorState message={telemetryError} onRetry={() => setTelemetryVersion(v => v + 1)} />
           : !telemetry.length
-          ? <EmptyState title="No telemetry for this source" description="Telemetry is collected by syncing this source. Events from other sources are not shown here." action={<button className="button primary" onClick={syncNow} disabled={readOnly || destinationRevoked(source)} title={revokedTestSyncTitle(source) || undefined}><RefreshCw size={16} />Sync now</button>} />
+          ? <EmptyState title="No telemetry for this source" description="Telemetry is collected by syncing this source. Events from other sources are not shown here." action={<button className="button primary" onClick={syncNow} disabled={ownerOnly || destinationRevoked(source)} title={revokedTestSyncTitle(source) || undefined}><RefreshCw size={16} />Sync now</button>} />
           : <DataTable<TelemetryEvent> columns={[
             { key: 'created', header: 'Recorded', render: t => date(t.created_at), sortValue: t => t.created_at },
             { key: 'kind', header: 'Kind', render: t => <StatusBadge value={safeText(t.kind, 'unknown')} /> },

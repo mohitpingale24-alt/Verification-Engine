@@ -1,0 +1,11 @@
+{
+  "root": "edc233a4-f1d4-4c59-b5ed-ef3f0595f56c",
+  "source": "66000808-3d55-4969-b601-0c6bf83bd6f5",
+  "inventory": "9c5c2538-8b02-4a5b-99f8-54fa1dc69dc6",
+  "scan": {
+    "id": "cb0b3219-40b5-4402-a484-88377cb53f3c",
+    "status": "unknown",
+    "tool": "grype",
+    "count": 4
+  }
+}

@@ -1,0 +1,182 @@
+[
+  {
+    "file": "fail-account-menu-escape.png"
+  },
+  {
+    "file": "fail-dialog-setup-recovery.png"
+  },
+  {
+    "file": "fail-palette-enter.png"
+  },
+  {
+    "file": "names-activity-tablet-dark.png"
+  },
+  {
+    "file": "names-activity-tablet-light.png"
+  },
+  {
+    "file": "names-assessment-detail-tablet-dark.png"
+  },
+  {
+    "file": "names-assessment-detail-tablet-light.png"
+  },
+  {
+    "file": "names-assessments-tablet-dark.png"
+  },
+  {
+    "file": "names-assessments-tablet-light.png"
+  },
+  {
+    "file": "names-containment-tablet-dark.png"
+  },
+  {
+    "file": "names-containment-tablet-light.png"
+  },
+  {
+    "file": "names-contract-detail-tablet-dark.png"
+  },
+  {
+    "file": "names-contract-detail-tablet-light.png"
+  },
+  {
+    "file": "names-contracts-tablet-dark.png"
+  },
+  {
+    "file": "names-contracts-tablet-light.png"
+  },
+  {
+    "file": "names-data-sources-tablet-dark.png"
+  },
+  {
+    "file": "names-data-sources-tablet-light.png"
+  },
+  {
+    "file": "names-dependencies-tablet-dark.png"
+  },
+  {
+    "file": "names-dependencies-tablet-light.png"
+  },
+  {
+    "file": "names-evidence-tablet-dark.png"
+  },
+  {
+    "file": "names-evidence-tablet-light.png"
+  },
+  {
+    "file": "names-hardening-tablet-dark.png"
+  },
+  {
+    "file": "names-hardening-tablet-light.png"
+  },
+  {
+    "file": "names-incidents-tablet-dark.png"
+  },
+  {
+    "file": "names-incidents-tablet-light.png"
+  },
+  {
+    "file": "names-inventories-tablet-dark.png"
+  },
+  {
+    "file": "names-inventories-tablet-light.png"
+  },
+  {
+    "file": "names-inventory-detail-tablet-dark.png"
+  },
+  {
+    "file": "names-inventory-detail-tablet-light.png"
+  },
+  {
+    "file": "names-lab-tablet-dark.png"
+  },
+  {
+    "file": "names-lab-tablet-light.png"
+  },
+  {
+    "file": "names-monitoring-tablet-dark.png"
+  },
+  {
+    "file": "names-monitoring-tablet-light.png"
+  },
+  {
+    "file": "names-overview-tablet-dark.png"
+  },
+  {
+    "file": "names-overview-tablet-light.png"
+  },
+  {
+    "file": "names-recovery-tablet-dark.png"
+  },
+  {
+    "file": "names-recovery-tablet-light.png"
+  },
+  {
+    "file": "names-releases-tablet-dark.png"
+  },
+  {
+    "file": "names-releases-tablet-light.png"
+  },
+  {
+    "file": "names-settings-tablet-dark.png"
+  },
+  {
+    "file": "names-settings-tablet-light.png"
+  },
+  {
+    "file": "names-twin-desktop-dark.png"
+  },
+  {
+    "file": "names-twin-desktop-light.png"
+  },
+  {
+    "file": "names-twin-mobile-dark.png"
+  },
+  {
+    "file": "names-twin-mobile-light.png"
+  },
+  {
+    "file": "names-twin-tablet-dark.png"
+  },
+  {
+    "file": "names-twin-tablet-light.png"
+  },
+  {
+    "file": "names-vulnerabilities-tablet-dark.png"
+  },
+  {
+    "file": "names-vulnerabilities-tablet-light.png"
+  },
+  {
+    "file": "overflow-twin-tablet-dark.png"
+  },
+  {
+    "file": "overflow-twin-tablet-light.png"
+  },
+  {
+    "file": "pass-api-error-ui.png"
+  },
+  {
+    "file": "pass-graph-select.png"
+  },
+  {
+    "file": "pass-import-validation.png"
+  },
+  {
+    "file": "pass-incident-submit.png"
+  },
+  {
+    "file": "pass-overview-desktop-light.png"
+  },
+  {
+    "file": "pass-twin-desktop-light.png"
+  },
+  {
+    "file": "pass-twin-tablet-dark-after-fix.png"
+  },
+  {
+    "file": "pass-twin-tablet-light-after-fix.png"
+  },
+  {
+    "file": "pass-vulnerabilities-desktop-light.png"
+  }
+]

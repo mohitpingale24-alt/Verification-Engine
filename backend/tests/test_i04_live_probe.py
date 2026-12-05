@@ -33,6 +33,7 @@ from sqlalchemy.schema import CreateSchema, DropSchema
 
 from backend.app import auth
 from backend.app.config import Settings
+from backend.app.data_collection import sbom as sbom_module
 from backend.app.data_collection.service import requalify_osv_scans
 from backend.app.database import (
     Audit,
@@ -60,6 +61,14 @@ from backend.tests.test_worker_b_nf1_nf3_nf4_restoration import (
     _scan_with_finding,
     _user_id,
 )
+
+
+@pytest.fixture(autouse=True)
+def _pin_osv_branch(monkeypatch):
+    """F2: pin the OSV branch — a present grype/trivy/pip-audit must not
+    hijack stubbed OSV scans (detect_scanner prefers a real scanner)."""
+    monkeypatch.setattr(sbom_module, "detect_scanner", lambda: (None, None))
+
 
 _PG_DATA_BASE = Path("/var/tmp/i04pgdata")
 _PG_DATA_BASE.mkdir(parents=True, exist_ok=True)

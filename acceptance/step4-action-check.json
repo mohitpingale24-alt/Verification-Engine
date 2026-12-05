@@ -1,0 +1,82 @@
+[
+  {
+    "check": "dependencies rows load",
+    "ok": true,
+    "detail": "['Page 1 \u00b7 4 records shown \u00b7 End of results']"
+  },
+  {
+    "check": "dependencies no 404 banner",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "dependencies flag-stale buttons present",
+    "ok": true,
+    "detail": "count=4"
+  },
+  {
+    "check": "dependencies flag-stale works",
+    "ok": true,
+    "detail": "Dependencies"
+  },
+  {
+    "check": "vulnerabilities rows load",
+    "ok": true,
+    "detail": "['Page 1 \u00b7 50 records shown \u00b7 More records available']"
+  },
+  {
+    "check": "vulnerabilities review buttons present",
+    "ok": true,
+    "detail": "count=50"
+  },
+  {
+    "check": "vulnerabilities mark-reviewed works",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "incidents row loads",
+    "ok": true,
+    "detail": "['Page 1 \u00b7 1 records shown \u00b7 End of results']"
+  },
+  {
+    "check": "incidents status select present",
+    "ok": true,
+    "detail": "count=1"
+  },
+  {
+    "check": "incidents status change works",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "releases load",
+    "ok": true,
+    "detail": "['Rebuilds \u00b7 1.0']"
+  },
+  {
+    "check": "releases rebuild buttons present",
+    "ok": true,
+    "detail": "count=3"
+  },
+  {
+    "check": "releases rebuild queues",
+    "ok": true,
+    "detail": "Software Releases"
+  },
+  {
+    "check": "recovery selection loads",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "recovery selection no 404 banner",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "assessments jobs tab loads",
+    "ok": true,
+    "detail": ""
+  }
+]

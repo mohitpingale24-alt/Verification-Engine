@@ -139,6 +139,44 @@ def job_view(record: Job):
             "retry_depth": getattr(record, "retry_depth", 0)}
 
 
+def _attach_analysis_list_results(db, items):
+    """Slim list projection for the Hardening / Containment columns (B3).
+
+    The list view must not touch the deferred ``Analysis.result`` column:
+    ``test_summary_projection`` pins the list path to a single statement and
+    no deferred loads, and the stored result blobs are kilobytes each. So the
+    scalars the list columns read are extracted with one ``json_extract``
+    query over the page's ids and nested under ``result`` exactly as the
+    frontend reads them (``hardeningStatus`` reads ``result.hardening.status``;
+    ``certStatus`` reads ``result.strategy.timed_model.strategy_certificate``
+    ``verification.status``, falling back to ``status``). Rows with no stored
+    hardening status and no certificate keep no ``result`` key, as before.
+    """
+    ids = [item["id"] for item in items]
+    if not ids:
+        return
+    rows = db.execute(
+        select(Analysis.id,
+               Analysis.result["hardening"]["status"].label("hardening_status"),
+               Analysis.result["strategy"]["timed_model"]["strategy_certificate"]["status"].label("certificate_status"),
+               Analysis.result["strategy"]["timed_model"]["strategy_certificate"]["verification"]["status"].label("certificate_verification_status"))
+        .where(Analysis.id.in_(ids))).all()
+    by_id = {item["id"]: item for item in items}
+    for row in rows:
+        projection = {}
+        if isinstance(row.hardening_status, str):
+            projection["hardening"] = {"status": row.hardening_status}
+        slim_cert = {}
+        if isinstance(row.certificate_status, str):
+            slim_cert["status"] = row.certificate_status
+        if isinstance(row.certificate_verification_status, str):
+            slim_cert["verification"] = {"status": row.certificate_verification_status}
+        if slim_cert:
+            projection["strategy"] = {"timed_model": {"strategy_certificate": slim_cert}}
+        if projection:
+            by_id[row.id]["result"] = projection
+
+
 def analysis_view(record: Analysis, detail=False):
     result = {"id": record.id, "contract_id": record.contract_id, "snapshot_id": record.snapshot_id,
               "contract_version": record.contract_version, "status": record.status,
@@ -1826,9 +1864,35 @@ def create_app(settings: Settings | None = None, *, worker_enabled: bool | None 
                 values.update(status="cancelled", finished_at=time.time(), message="Cancelled")
             else:
                 values["message"] = "Cancellation requested"
-            changed = db.execute(update(Job).where(Job.id == record_id, Job.status == record.status).values(**values))
+            # Final-acceptance Item 3 (cancel race): a repeat cancel of a
+            # RUNNING job must not write a second audit row (R02 precedent:
+            # repeat execution-cancel is idempotent with no second audit
+            # row). The conditional UPDATE requires cancel_requested to
+            # still be False, so exactly one concurrent cancel flips the
+            # flag; a repeat (flag already True) is idempotent success
+            # with no second row. A queued job's status flips to
+            # "cancelled" on the first cancel, so its second cancel
+            # already 409s on the status guard below.
+            if was_queued:
+                changed = db.execute(update(Job).where(Job.id == record_id, Job.status == record.status).values(**values))
+            else:
+                changed = db.execute(update(Job).where(Job.id == record_id, Job.status == record.status,
+                                                       Job.cancel_requested.is_(False)).values(**values))
             if changed.rowcount != 1:
+                # Distinguish a repeat cancel (still running, flag already
+                # True — idempotent success, no second audit row) from a
+                # genuine status change (terminal — 409). Roll back FIRST:
+                # the bulk UPDATE above synchronizes its values onto the
+                # loaded object even when it matched 0 rows in the DB, so
+                # re-reading before the rollback would see the stale
+                # in-memory state (running + flag set) and wrongly report
+                # a repeat for a job that already finished. After the
+                # rollback the object is expired and re-reads from the DB.
                 db.rollback()
+                fresh = db.get(Job, record_id)
+                if (not was_queued and fresh is not None and fresh.status == "running"
+                        and fresh.cancel_requested):
+                    return job_view(fresh)
                 raise HTTPException(409, "Job status changed; refresh before cancelling")
             if was_queued:
                 # A queued job has no worker run to terminate its rows, so
@@ -1868,8 +1932,10 @@ def create_app(settings: Settings | None = None, *, worker_enabled: bool | None 
             # reassessment (summary.reassessment_needed).
             if stale:
                 conditions.append(Analysis.summary["reassessment_needed"].as_boolean().is_(True))
-            return collection_page(db, Analysis, analysis_view, limit, cursor, conditions=conditions,
+            page = collection_page(db, Analysis, analysis_view, limit, cursor, conditions=conditions,
                                    cursor_scope=search_scope(Analysis, q, status) + (":stale" if stale else ""))
+            _attach_analysis_list_results(db, page["items"])
+            return page
 
     @app.get("/api/analyses/{record_id}")
     def analysis(record_id: str, user=Depends(auth.require_user)):

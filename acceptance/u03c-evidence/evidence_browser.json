@@ -1,0 +1,96 @@
+{
+  "checks": [
+    {
+      "name": "B1 unfiltered shows the incident row",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "B1 footer says 1 records shown",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "B2 Resolved filter shows 'No matching incidents'",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "B2 'No incidents recorded' is absent under the filter",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "B3 clearing the filter restores the row",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "B4a search issues a q= request",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": "requests=['http://127.0.0.1:8034/api/incidents?limit=50', 'http://127.0.0.1:8034/api/incidents?status=resolved&limit=50', 'http://127.0.0.1:8034/api/incidents?limit=50', 'http://127.0.0.1:8034/api/incidents?limit=50&q=zzz-no-such-incident']"
+    },
+    {
+      "name": "B4b row stays visible after the search (D2: q is ignored)",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "B5 empty DB shows 'No incidents recorded'",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "B5 'No matching incidents' absent on empty DB",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "B5 'Report your first incident' action present",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    }
+  ],
+  "hygiene": {
+    "console_errors": [],
+    "page_errors": [],
+    "http_500s": [],
+    "failed_requests": []
+  },
+  "incident_requests": [
+    "http://127.0.0.1:8034/api/incidents?limit=50",
+    "http://127.0.0.1:8034/api/incidents?status=resolved&limit=50",
+    "http://127.0.0.1:8034/api/incidents?limit=50",
+    "http://127.0.0.1:8034/api/incidents?limit=50&q=zzz-no-such-incident",
+    "http://127.0.0.1:8035/api/incidents?limit=50"
+  ],
+  "summary": {
+    "total": 10,
+    "passed": 10,
+    "failed": 0
+  },
+  "browser": {
+    "version": "Chromium 139.0.7258.5 (Playwright)",
+    "viewport": "1440x900"
+  }
+}

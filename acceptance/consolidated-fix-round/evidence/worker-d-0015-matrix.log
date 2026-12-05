@@ -1,0 +1,51 @@
+(i) fresh install -> head: 0015 PASS
+No new upgrade operations detected.
+(i) alembic check on head DB: CLEAN PASS
+(i) fresh head 0015: autogenerate diff EMPTY PASS
+(i) fresh head 0015: merged schema verified (14 cols, event_id+created_by nullable, 4-value status check, severity check, 6 indexes, 4 FKs) PASS
+(ii-a) upgrade -> 0007 PASS
+(ii-a) step upgrade -> 0008 PASS
+(ii-a) step upgrade -> 0009 PASS
+(ii-a) step upgrade -> 0010 PASS
+(ii-a) step upgrade -> 0011 PASS
+(ii-a) step upgrade -> 0012 PASS
+(ii-a) step upgrade -> 0013 PASS
+(ii-a) step upgrade -> 0014 PASS
+(ii-a) step upgrade -> 0015 PASS
+(ii-a) head 0015 after step-upgrade: merged schema verified (14 cols, event_id+created_by nullable, 4-value status check, severity check, 6 indexes, 4 FKs) PASS
+(ii) downgrade 0015 -> 0014 PASS (event_id dropped, rows kept, 0014 tables stay)
+(ii) downgrade 0014 -> 0013 PASS (pg_destinations + pg_destination_audit gone)
+(ii) downgrade 0013 -> 0012 PASS (finding_id gone, incident kept)
+(ii) downgrade 0012 -> 0011 PASS (L10: both archives hold rows)
+(ii) re-upgrade to head 0015: merged schema verified (14 cols, event_id+created_by nullable, 4-value status check, severity check, 6 indexes, 4 FKs) PASS
+(ii) re-upgrade 0011 -> head 0015 PASS (both rows restored)
+(iii) 0015 create-path table: merged schema verified (14 cols, event_id+created_by nullable, 4-value status check, severity check, 6 indexes, 4 FKs) PASS
+(iii) seeded open + contained rows on the 0015-created table PASS
+(iii) downgrade 0015 -> 0014 PASS (rows kept, event_id column dropped)
+(iii) downgrades to 0012 PASS (0013's downgrade acted on the merged-created table: finding_id gone, contained->investigating)
+(iii) re-upgrade 0012 -> 0013 PASS (0013's alter applied cleanly to the merged-created table)
+(iii) re-upgrade to head 0015: merged schema verified (14 cols, event_id+created_by nullable, 4-value status check, severity check, 6 indexes, 4 FKs) PASS
+No new upgrade operations detected.
+(iii) re-upgraded head 0015: autogenerate diff EMPTY PASS
+(iii) 0013-against-merged-table case: ALL PASS
+(iii-empty) re-upgrade to head 0015: merged schema verified (14 cols, event_id+created_by nullable, 4-value status check, severity check, 6 indexes, 4 FKs) PASS
+(iii-empty) re-upgraded head 0015: autogenerate diff EMPTY PASS
+(iii-empty) create-path empty-table round-trip: ALL PASS
+(iv-b) fixture: Mac narrow table applied at version 0008, 2 rows PASS
+(iv-b) step upgrade -> 0009 PASS
+(iv-b) step upgrade -> 0010 PASS
+(iv-b) step upgrade -> 0011 PASS
+(iv-b) step upgrade -> 0012 PASS
+(iv-b) step upgrade -> 0013 PASS
+(iv-b) step upgrade -> 0014 PASS
+(iv-b) step upgrade -> 0015 PASS
+(iv-b) head 0015 after narrow upgrade: merged schema verified (14 cols, event_id+created_by nullable, 4-value status check, severity check, 6 indexes, 4 FKs) PASS
+(iv-b) narrow rows preserved with event associations + status history (open/resolved intact) PASS
+(iv-b) marker view present after narrow transform PASS
+(iv-b) downgrade 0015 -> 0014 PASS (narrow shape restored: 5 cols, event_id NOT NULL UNIQUE, created_by NOT NULL, open/resolved check, rows preserved, view dropped)
+(iv-b) re-upgrade to head 0015: merged schema verified (14 cols, event_id+created_by nullable, 4-value status check, severity check, 6 indexes, 4 FKs) PASS
+No new upgrade operations detected.
+(iv-b) re-upgraded head 0015: autogenerate diff EMPTY PASS
+(iv-b) narrow-reverse downgrade + re-upgrade: ALL PASS
+(v) create_all model incidents == merged schema (14 cols, checks, 6 indexes) PASS
+ALL 0015 MATRIX CHECKS PASSED

@@ -63,11 +63,11 @@ export function EvidenceReviewResult({ review }: { review: EvidenceReview }) {
 
 // A new assessment gets a new instance immediately, so neither loaded history nor
 // an in-flight save from the previous assessment can appear under its identifier.
-export function EvidenceReviews({ analysisId }: { analysisId: string }) {
-  return <EvidenceReviewWorkspace key={analysisId} analysisId={analysisId} />;
+export function EvidenceReviews({ analysisId, readOnly = false }: { analysisId: string; readOnly?: boolean }) {
+  return <EvidenceReviewWorkspace key={analysisId} analysisId={analysisId} readOnly={readOnly} />;
 }
 
-function EvidenceReviewWorkspace({ analysisId }: { analysisId: string }) {
+function EvidenceReviewWorkspace({ analysisId, readOnly = false }: { analysisId: string; readOnly?: boolean }) {
   const [inventories, setInventories] = useState<Snapshot[]>([]);
   const [reviews, setReviews] = useState<EvidenceReview[]>([]);
   const [selected, setSelected] = useState('');
@@ -139,7 +139,7 @@ function EvidenceReviewWorkspace({ analysisId }: { analysisId: string }) {
           <Field label="Comparison inventory" hint="Choose the saved inventory to compare. No inventory is selected automatically."><select required value={selected} disabled={loading || busy || !!loadError} onChange={event => setSelected(event.target.value)}><option value="">Select a comparison inventory</option>{inventories.map(snapshot => <option key={snapshot.id} value={snapshot.id}>{snapshot.name} · {date(snapshot.created_at)} · {snapshot.account_id}</option>)}</select></Field>
           <Field label="Maximum inventory age (seconds)" hint="Declare the maximum age accepted for this review. No age policy is assumed."><input type="number" required min="1" max="31536000" step="1" value={age} disabled={busy} onChange={event => setAge(event.target.value)} /></Field>
         </div>
-        <button className="button primary" disabled={loading || busy || !!loadError || !inventories.length}>{busy ? <Spinner text="Saving evidence review" /> : <><FileCheck2 size={16} />Save evidence review</>}</button>
+        <button className="button primary" disabled={loading || busy || !!loadError || !inventories.length || readOnly}>{busy ? <Spinner text="Saving evidence review" /> : <><FileCheck2 size={16} />Save evidence review</>}</button>
       </form>
       <div className="evidence-heading"><h3>Review history</h3><button type="button" className="button small-button" disabled={loading || busy} onClick={() => void load()}><RefreshCw size={15} />Refresh saved reviews</button></div>
       <ErrorBanner message={loadError} onRetry={() => void load()} />

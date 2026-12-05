@@ -345,7 +345,7 @@ def test_d3_final_persistence_failure_marks_scan_failed_not_queued(workspace):
         session.commit = commit_once
         return session
 
-    _run_sbom_scan(failing_factory, scan_id, "test-user", offline=True, settings=settings)
+    _run_sbom_scan(failing_factory, scan_id, "test-user", offline=True, settings=settings, secret=settings.secret)
     with real_factory() as db:
         scan = db.get(SbomScan, scan_id)
         assert scan.status == "failed", \
@@ -402,7 +402,7 @@ def test_d3_advisory_cache_commit_failure_marks_scan_failed_not_queued(workspace
                                                              "ranges": [{"type": "ECOSYSTEM", "events": [
                                                                  {"introduced": "0"}, {"fixed": "2.32.4"}]}]}]},
                    }[vuln_id],
-                   settings=settings)
+                   settings=settings, secret=settings.secret)
     with real_factory() as db:
         scan = db.get(SbomScan, scan_id)
         assert scan.status == "failed", \

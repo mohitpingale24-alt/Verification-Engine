@@ -1,0 +1,11 @@
+[]
+locator.selectOption: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByLabel('Database engine')[22m
+
+    at ops.qualify (/Users/mohit/College/ERI/artifacts/validation/dec05/browser-acceptance.cjs:87:48)
+    at async run (/Users/mohit/College/ERI/scripts/qualify_payments_browser.cjs:52:9)
+    at async /Users/mohit/College/ERI/scripts/qualify_payments_browser.cjs:112:153 {
+  log: [ "  - waiting for getByLabel('Database engine')" ],
+  name: 'TimeoutError'
+}

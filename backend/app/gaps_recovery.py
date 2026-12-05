@@ -548,6 +548,29 @@ def _evaluate_only(adapter_name: str, progress, required_pair=None) -> dict:
                 "predicted_rows_lost": 0, "rpo_scope": _RPO_SCOPE}
 
 
+def _pair_ineligibility(result: dict, required_pair) -> str | None:
+    """Item 10: the live assessment's verdict on the required pair, as a
+    refusal reason — or None when the pair is eligible (or no pair is
+    required). _evaluate_only already computes this verdict as
+    binding.note; until now evaluate ignored it and recorded an
+    execution with a null prediction, which the owner could approve —
+    the refusal only surfaced at restore, after the lab bundle ran.
+    The decision is appended from the pair row when the live assessment
+    still lists it, so the refusal names the evidence."""
+    if required_pair is None:
+        return None
+    note = (result.get("binding") or {}).get("note")
+    if not note:
+        return None
+    pairs = ((result.get("software_selection") or {}).get("pairs") or [])
+    row = next((r for r in pairs
+                if r.get("release") == required_pair.get("release")
+                and r.get("point") == required_pair.get("point")), None)
+    if row is not None and row.get("decision"):
+        note = "%s (decision: %s)" % (note, row.get("decision"))
+    return note
+
+
 def _postgres_unavailable_reason() -> str:
     return ("Docker is unavailable in this environment; the Postgres "
             "adapter refuses to substitute anything. Use the lab's local "
@@ -653,6 +676,39 @@ def evaluate_execution(selection_id: str, request: Request,
     # before anything is recorded; a selection that no longer names an
     # executable alternative is refused here, not at restore time.
     binding = _resolve_binding(factory, selection)
+    # Item 10: refuse an ineligible pair BEFORE any execution is
+    # recorded. The live assessment's verdict on the required pair is
+    # computed by _evaluate_only (binding.note); until now evaluate
+    # ignored it, recorded an execution with a null prediction, and let
+    # the owner approve it — the refusal only surfaced at restore, after
+    # the lab bundle ran. Run the probe first (no execution row exists
+    # yet, so progress is local-only); on ineligibility refuse with 409
+    # + an audit row and create nothing. A probe failure is not a
+    # refusal: it keeps the existing failed-execution path below.
+    required_pair = binding["required_pair"] if adapter_name == "sqlite" else None
+    precheck = None
+    precheck_error = None
+    if required_pair is not None:
+        from .lab.software import approved_manifest
+        token = approved_manifest.set(_approved_manifest_digest(factory))
+        try:
+            precheck = _evaluate_only(adapter_name,
+                                      lambda percent, operation: None,
+                                      required_pair=required_pair)
+        except Exception as exc:
+            precheck_error = exc
+        finally:
+            approved_manifest.reset(token)
+        if precheck is not None:
+            reason = _pair_ineligibility(precheck, required_pair)
+            if reason:
+                with factory() as db:
+                    audit(db, user.id, "recovery_execution.refused", selection_id,
+                          {"adapter": adapter_name,
+                           "required_pair": required_pair,
+                           "reason": reason})
+                    db.commit()
+                raise HTTPException(409, reason + "; no execution was created")
     started = time.time()
     with factory() as db:
         record = RecoveryExecution(selection_id=selection_id, adapter=adapter_name,
@@ -674,10 +730,19 @@ def evaluate_execution(selection_id: str, request: Request,
     from .lab.software import approved_manifest
     token = approved_manifest.set(_approved_manifest_digest(factory))
     try:
-        result = _evaluate_only(adapter_name,
-                                _progress_writer(factory, execution_id),
-                                required_pair=(binding["required_pair"]
-                                              if adapter_name == "sqlite" else None))
+        if precheck is not None:
+            # The probe already ran before the row was created; reuse its
+            # result instead of running the lab work a second time.
+            result = precheck
+        elif precheck_error is not None:
+            # The probe already ran and failed; record the failure
+            # without running it again.
+            raise precheck_error
+        else:
+            result = _evaluate_only(adapter_name,
+                                    _progress_writer(factory, execution_id),
+                                    required_pair=(binding["required_pair"]
+                                                  if adapter_name == "sqlite" else None))
     except PostgresUnsupported as exc:
         return _finish(factory, execution_id, if_status="evaluating",
                        status="unsupported",
@@ -794,6 +859,46 @@ def restore_execution(selection_id: str, execution_id: str, request: Request,
                 db.commit()
             raise HTTPException(409, "This selection is stale; fresh approval is required: "
                                      + "; ".join(stale_reasons))
+        # Item 10: re-check the required pair against the live assessment
+        # before anything runs. Eligibility can change between evaluate
+        # and restore — the advisory store and pins are re-read live, and
+        # the staleness check above does not cover them for lab
+        # selections — and the old code only found out inside the lab
+        # bundle, after the baseline control had run. A pair that is no
+        # longer eligible is refused here with 409 + an audit row, the
+        # selection is flipped back to "selected" (only a fresh approval
+        # can restore it, as with staleness), the execution stays
+        # "approved", and no lab resource is touched. A probe failure is
+        # not a refusal: the restore proceeds and the failure surfaces
+        # through the existing path.
+        required_pair = (binding["required_pair"]
+                         if record.adapter == "sqlite" else None)
+        if required_pair is not None:
+            from .lab.software import approved_manifest
+            token = approved_manifest.set(_approved_manifest_digest(factory))
+            try:
+                recheck = _evaluate_only(record.adapter,
+                                         lambda percent, operation: None,
+                                         required_pair=required_pair)
+            except Exception:
+                recheck = None
+            finally:
+                approved_manifest.reset(token)
+            if recheck is not None:
+                reason = _pair_ineligibility(recheck, required_pair)
+                if reason:
+                    stale_row = db.get(RecoverySelection, selection.id)
+                    stale_row.status = "selected"
+                    stale_row.approved_by = None
+                    stale_row.approved_at = None
+                    audit(db, user.id, "recovery_execution.refused", execution_id,
+                          {"selection_id": selection_id,
+                           "adapter": record.adapter,
+                           "required_pair": required_pair,
+                           "reason": reason,
+                           "selection_flipped_to": "selected"})
+                    db.commit()
+                    raise HTTPException(409, reason + "; fresh approval is required")
         adapter_name = record.adapter
         record.status = "running"
         record.progress = 0

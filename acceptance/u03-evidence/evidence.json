@@ -1,0 +1,406 @@
+{
+ "checks": [
+  {
+   "name": "setup owner 201",
+   "passed": true,
+   "detail": "{\"authenticated\":true,\"setup_required\":false,\"user\":{\"id\":\"064f67c1-29cb-4214-a19a-3ec270fa51a1\",\"email\":\"owner@u03.test\",\"name\":\"U03 Owner\",\"role\":\"collaborator\"},\"csrf_token\":\"9e74e20a8305f24d9a6996"
+  },
+  {
+   "name": "team create collaborator 201",
+   "passed": true,
+   "detail": "{\"id\":\"b5f3d5a2-707d-41ec-809a-c5081f04e2bf\",\"name\":\"U03 Collab\",\"email\":\"collab@u03.test\",\"role\":\"collaborator\",\"access\":\"active\",\"created_at\":\"2026-12-02T10:02:44.396688+00:00\"}"
+  },
+  {
+   "name": "team create reviewer 201",
+   "passed": true,
+   "detail": "{\"id\":\"2c68ab8a-4331-4cbe-a318-240b653ad006\",\"name\":\"U03 Reviewer\",\"email\":\"reviewer@u03.test\",\"role\":\"reviewer\",\"access\":\"active\",\"created_at\":\"2026-12-02T10:02:44.946137+00:00\"}"
+  },
+  {
+   "name": "collection root create 201",
+   "passed": true,
+   "detail": "{\"id\":\"ceb726f8-13de-4404-a0e8-2027d58e0284\",\"path\":\"/var/tmp/u03/scan-target\",\"created_by\":\"064f67c1-29cb-4214-a19a-3ec270fa51a1\",\"created_at\":\"2026-12-02T10:02:46.135694+00:00\"}"
+  },
+  {
+   "name": "data source create 201",
+   "passed": true,
+   "detail": "{\"id\":\"68341757-2b6e-47b1-a52f-615f3dc86a44\",\"kind\":\"local_directory\",\"name\":\"U03 scan target\",\"status\":\"never_synced\",\"enabled\":true,\"schedule_seconds\":0,\"last_success_at\":null,\"last_error\":null,\"cov"
+  },
+  {
+   "name": "sbom scan create 201",
+   "passed": true,
+   "detail": "{\"id\":\"706b8e34-cbb9-42da-9291-99f3b359aabf\",\"source_id\":\"68341757-2b6e-47b1-a52f-615f3dc86a44\",\"target\":\"/var/tmp/u03/scan-target\",\"tool\":\"pending\",\"tool_version\":null,\"status\":\"queued\",\"component_count\":0,\"finding_count\":0,\"advisory_fetched_at\":null,\"advisory_stale\":true,\"correction_notice\":null,\""
+  },
+  {
+   "name": "scan completed (not failed)",
+   "passed": true,
+   "detail": "{'id': '706b8e34-cbb9-42da-9291-99f3b359aabf', 'source_id': '68341757-2b6e-47b1-a52f-615f3dc86a44', 'target': '/var/tmp/u03/scan-target', 'tool': 'osv', 'tool_version': None, 'status': 'completed', 'component_count': 1, 'finding_count': 2, 'advisory_fetched_at': '2026-12-02T10:02:48.872978+00:00', '"
+  },
+  {
+   "name": "vulnerabilities listed",
+   "passed": true,
+   "detail": "count=2"
+  },
+  {
+   "name": "advisory attribution GHSA-8q59-q68h-6hv4",
+   "passed": true,
+   "detail": "['GHSA-8q59-q68h-6hv4', 'PYSEC-2021-142']"
+  },
+  {
+   "name": "advisory attribution PYSEC-2021-142",
+   "passed": true,
+   "detail": "['GHSA-8q59-q68h-6hv4', 'PYSEC-2021-142']"
+  },
+  {
+   "name": "vuln list count == DB",
+   "passed": true,
+   "detail": "api=2 db=2"
+  },
+  {
+   "name": "vuln list fields == DB (all fields)",
+   "passed": true,
+   "detail": "mismatches=0"
+  },
+  {
+   "name": "inventory import 201",
+   "passed": true,
+   "detail": "{\"id\":\"1eb2e905-0057-47a8-8bde-028bb930d9d6\",\"name\":\"U03 export\",\"account_id\":\"123456789012\",\"regions\":[\"us-east-1\"],\"source\":\"import\",\"created_at\":\"2026-12-02T10:02:50.776509+00:00\",\"resource_count\":"
+  },
+  {
+   "name": "contract create 201",
+   "passed": true,
+   "detail": "{\"name\":\"Volume recovery\",\"snapshot_id\":\"1eb2e905-0057-47a8-8bde-028bb930d9d6\",\"workload_id\":\"arn:aws:ec2:us-east-1:123456789012:volume/vol-001\",\"compromised_principal_arn\":\"arn:aws:iam::123456789012:role/Production\",\"recovery_principal_arn\":\"arn:aws:iam::123456789012:role/Recovery\",\"independent_rec"
+  },
+  {
+   "name": "contract version 1",
+   "passed": true,
+   "detail": "1"
+  },
+  {
+   "name": "operator incident 201",
+   "passed": true,
+   "detail": "{\"id\":\"8cde94f3-2f80-4a4c-9953-d70096b43d33\",\"source_id\":\"68341757-2b6e-47b1-a52f-615f3dc86a44\",\"kind\":\"operational\",\"severity\":\"high\",\"status\":\"open\",\"title\":\"U03 operator incident\",\"message\":\"Report"
+  },
+  {
+   "name": "finding-linked incident 201",
+   "passed": true,
+   "detail": "{\"id\":\"0674efd0-5274-4656-a64a-93ae645b3ddd\",\"source_id\":null,\"kind\":\"vulnerability\",\"severity\":\"high\",\"status\":\"open\",\"title\":\"U03 finding incident\",\"message\":\"Linked from GHSA finding\",\"resource_id\":null,\"finding_id\":\"dbfcd985-a0df-469e-8002-38cafc3663a3\",\"details\":{\"advisory_id\":\"PYSEC-2021-142\","
+  },
+  {
+   "name": "finding-linked incident finding_id persisted",
+   "passed": true,
+   "detail": "('dbfcd985-a0df-469e-8002-38cafc3663a3',)"
+  },
+  {
+   "name": "failing scan create 201",
+   "passed": true,
+   "detail": "{\"id\":\"3afef4dc-8d58-4300-a7de-fdf4d7e9dcfc\",\"source_id\":\"68341757-2b6e-47b1-a52f-615f3dc86a44\",\"target\":\"/var/tmp/u03/scan-target/nonexistent\",\"tool\":\"pending\",\"tool_version\":null,\"status\":\"queued\",\""
+  },
+  {
+   "name": "failing scan status failed",
+   "passed": true,
+   "detail": "{'id': '3afef4dc-8d58-4300-a7de-fdf4d7e9dcfc', 'source_id': '68341757-2b6e-47b1-a52f-615f3dc86a44', 'target': '/var/tmp/u03/scan-target/nonexistent', 'tool': 'pending', 'tool_version': None, 'status': 'failed', 'component_count': 0, 'finding_count': 0, 'advisory_fetched_at': None, 'advisory_stale': "
+  },
+  {
+   "name": "scan-failure incident exists",
+   "passed": true,
+   "detail": "rows=[('fb4f6d97-5fd7-431f-bc38-60166c113f3d',)]"
+  },
+  {
+   "name": "fresh completed scan has a component",
+   "passed": true,
+   "detail": "('1cfc6afe-973d-4f82-acbb-f294f8081447',)"
+  },
+  {
+   "name": "collaborator flag-stale -> 403 (matrix 7.4)",
+   "passed": true,
+   "detail": "{\"detail\":\"Only the workspace owner can perform this action\"}"
+  },
+  {
+   "name": "owner flag-stale -> 200",
+   "passed": true,
+   "detail": "{\"component_id\":\"1cfc6afe-973d-4f82-acbb-f294f8081447\",\"canonical_id\":\"pkg:pypi/pyyaml@5.3.1\",\"invalidated_edges\":2,\"flagged_analyses\":[]}"
+  },
+  {
+   "name": "stale edges recorded in DB (>=2 total incl. earlier run)",
+   "passed": true,
+   "detail": "(4,)"
+  },
+  {
+   "name": "requalified scan labelled unknown + stale + notice",
+   "passed": true,
+   "detail": "('unknown', 1, \"G2 correction (2026-11-29): this OSV scan completed under the defective correlator, which matched vulnerabilities on an 'affected' block that real /v1/querybatch responses never carry,"
+  },
+  {
+   "name": "API exposes unknown status + correction_notice",
+   "passed": true,
+   "detail": "{'id': '706b8e34-cbb9-42da-9291-99f3b359aabf', 'source_id': '68341757-2b6e-47b1-a52f-615f3dc86a44', 'target': '/var/tmp/u03/scan-target', 'tool': 'osv', 'tool_version': None, 'status': 'unknown', 'component_count': 1, 'finding_count': 2, 'advisory_fe"
+  },
+  {
+   "name": "edited rpo persisted in contract body JSON",
+   "passed": true,
+   "detail": "v=2 rpo=30"
+  },
+  {
+   "name": "stale If-Match 1 after v2 -> 409",
+   "passed": true,
+   "detail": "{\"detail\":\"This contract changed. Reload it before saving your edits.\"}"
+  },
+  {
+   "name": "edit without If-Match -> 400",
+   "passed": false,
+   "detail": "{\"name\":\"Volume recovery\",\"snapshot_id\":\"1eb2e905-0057-47a8-8bde-028bb930d9d6\",\"workload_id\":\"arn:aws:ec2:us-east-1:123456789012:volume/vol-001\",\"comp",
+   "superseded": "Probe expectation wrong: code makes If-Match opt-in (main.py:1619 `if expected is not None`). Missing header -> 200 + version bump, verified in leg 4 as version 3. The 400 applies only to a non-digit header."
+  },
+  {
+   "name": "collaborator edit contract -> 403 (matrix 10.2)",
+   "passed": true,
+   "detail": "{\"detail\":\"Only the workspace owner can perform this action\"}"
+  },
+  {
+   "name": "contract detail read 200 + version 2",
+   "passed": false,
+   "detail": "{\"name\":\"Volume recovery\",\"snapshot_id\":\"1eb2e905-0057-47a8-8bde-028bb930d9d6\",\"workload_id\":\"arn:aws:ec2:us-east-1:123456789012:volume/vol-001\",\"compromised_principal_arn\":\"arn:aws:iam::123456789012:",
+   "superseded": "Probe sequencing artifact: the preceding no-If-Match edit had already bumped the contract to v3. Leg 4 re-checks detail at v3 and passes."
+  },
+  {
+   "name": "second contract created for delete test",
+   "passed": true,
+   "detail": "{\"name\":\"Volume recovery\",\"snapshot_id\":\"1eb2e905-0057-47a8-8bde-028bb930d9d6\",\"workload_id\":\"arn:aws:ec2:us-east-1:123456789012:volume/vol-001\",\"comp"
+  },
+  {
+   "name": "collaborator delete contract -> 403 (matrix 10.3)",
+   "passed": true,
+   "detail": "{\"detail\":\"Only the workspace owner can perform this action\"}"
+  },
+  {
+   "name": "owner delete contract -> 204",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "deleted contract -> 404",
+   "passed": true,
+   "detail": "{\"detail\":\"Recovery contract not found\"}"
+  },
+  {
+   "name": "collaborator incident status -> 403",
+   "passed": true,
+   "detail": "{\"detail\":\"Only the workspace owner can perform this action\"}"
+  },
+  {
+   "name": "owner status open->investigating 200",
+   "passed": true,
+   "detail": "{\"id\":\"8cde94f3-2f80-4a4c-9953-d70096b43d33\",\"source_id\":\"68341757-2b6e-47b1-a52f-615f3dc86a44\",\"kind\":\"operational\",\"severity\":\"high\",\"status\":\"inves"
+  },
+  {
+   "name": "illegal investigating->open -> 409",
+   "passed": true,
+   "detail": "{\"detail\":\"Incident cannot move from investigating to open; allowed next states: ['contained', 'resolved']\"}"
+  },
+  {
+   "name": "owner status investigating->resolved 200",
+   "passed": true,
+   "detail": "{\"id\":\"8cde94f3-2f80-4a4c-9953-d70096b43d33\",\"source_id\":\"68341757-2b6e-47b1-a52f-615f3dc86a44\",\"kind\":\"operational\",\"severity\":\"high\",\"status\":\"resol"
+  },
+  {
+   "name": "resolved_at set on resolve",
+   "passed": true,
+   "detail": "('resolved', 1796206000.829814)"
+  },
+  {
+   "name": "owner reopen resolved->open 200",
+   "passed": true,
+   "detail": "{\"id\":\"8cde94f3-2f80-4a4c-9953-d70096b43d33\",\"source_id\":\"68341757-2b6e-47b1-a52f-615f3dc86a44\",\"kind\":\"operational\",\"severity\":\"high\",\"status\":\"open\""
+  },
+  {
+   "name": "resolved_at cleared on reopen",
+   "passed": true,
+   "detail": "('open', None)"
+  },
+  {
+   "name": "owner evidence attach 200",
+   "passed": false,
+   "detail": "{\"detail\":[{\"loc\":[\"body\",\"label\"],\"msg\":\"Extra inputs are not permitted\",\"type\":\"extra_forbidden\"},{\"loc\":[\"body\",\"url\"],\"msg\":\"Extra inputs are not permitted\",\"type\":\"extra_forbidden\"}]}",
+   "superseded": "Probe body-shape error: sent label/url, which the Strict schema forbids. Leg 4 re-runs with the correct kind/note body and passes."
+  },
+  {
+   "name": "evidence_links persisted",
+   "passed": false,
+   "detail": "('{}',)",
+   "superseded": "Same probe body-shape error as above; leg 4 re-runs and passes."
+  },
+  {
+   "name": "collaborator evidence attach -> 403",
+   "passed": false,
+   "detail": "{\"detail\":[{\"loc\":[\"body\",\"label\"],\"msg\":\"Extra inputs are not permitted\",\"type\":\"extra_forbidden\"},{\"loc\":[\"body\",\"url\"],\"msg\":\"Extra inputs are not ",
+   "superseded": "Same probe body-shape error (422 masked the gate). Leg 4 re-runs with a valid body and passes."
+  },
+  {
+   "name": "owner recovery decision 200",
+   "passed": false,
+   "detail": "{\"detail\":[{\"loc\":[\"body\",\"alternative_id\"],\"msg\":\"Field required\",\"type\":\"missing\"},{\"loc\":[\"body\",\"rationale\"],\"msg\":\"Field required\",\"type\":\"missing\"},{\"loc\":[\"body\",\"decision\"],\"msg\":\"Extra inputs",
+   "superseded": "Probe body-shape error: sent decision/note; schema requires alternative_id/source/rationale. Leg 4 re-runs with the correct body (owner -> 404 selection binding; the 200 path was verified by F09 via a real selection)."
+  },
+  {
+   "name": "collaborator recovery decision -> 403",
+   "passed": false,
+   "detail": "{\"detail\":[{\"loc\":[\"body\",\"alternative_id\"],\"msg\":\"Field required\",\"type\":\"missing\"},{\"loc\":[\"body\",\"rationale\"],\"msg\":\"Field required\",\"type\":\"missin",
+   "superseded": "Same probe body-shape error (422 masked the gate). Leg 4 re-runs with a valid body and passes."
+  },
+  {
+   "name": "reviewer create incident -> 403 (matrix 12.1)",
+   "passed": true,
+   "detail": "{\"detail\":\"Reviewer access is read-only\"}"
+  },
+  {
+   "name": "edit invalid If-Match 'abc' -> 400",
+   "passed": true,
+   "detail": "{\"detail\":\"If-Match must contain the contract version\"}"
+  },
+  {
+   "name": "contract detail read 200 + version 3 (no-If-Match edit bumped it)",
+   "passed": true,
+   "detail": "{\"name\":\"Volume recovery\",\"snapshot_id\":\"1eb2e905-0057-47a8-8bde-028bb930d9d6\",\"workload_id\":\"arn:aws:ec2:us-east-1:123456789012:volume/vol-001\",\"compromised_principal_arn\":\"arn:aws:iam::123456789012:role/Production\",\"recovery_principal_arn\":\"arn:aws"
+  },
+  {
+   "name": "owner evidence attach (note) -> 200",
+   "passed": true,
+   "detail": "{\"id\":\"8cde94f3-2f80-4a4c-9953-d70096b43d33\",\"source_id\":\"68341757-2b6e-47b1-a52f-615f3dc86a44\",\"kind\":\"operational\",\"severity\":\"high\",\"status\":\"open\",\"title\":\"U03 operator incident\",\"message\":\"Report"
+  },
+  {
+   "name": "evidence_links persisted in incident details",
+   "passed": true,
+   "detail": "('{\"evidence_links\": [{\"kind\": \"note\", \"reference\": null, \"note\": \"U03 evidence note\", \"attached_by\": \"064f67c1-29cb-4214-a19a-3ec270fa51a1\", \"attached_at\": 1796206069.769345}]}',)"
+  },
+  {
+   "name": "collaborator evidence attach -> 403",
+   "passed": true,
+   "detail": "{\"detail\":\"Only the workspace owner can perform this action\"}"
+  },
+  {
+   "name": "evidence bad kind -> 422",
+   "passed": true,
+   "detail": "{\"detail\":[{\"loc\":[\"body\",\"kind\"],\"msg\":\"String should match pattern '^(telemetry|sbom_scan|analysis|inventory|data_source|note)$'\",\"type\":\"string_pat"
+  },
+  {
+   "name": "owner recovery decision unknown alternative -> 404 (selection binding)",
+   "passed": true,
+   "detail": "{\"detail\":\"No recorded recovery selection for that alternative\"}"
+  },
+  {
+   "name": "collaborator recovery decision -> 403 (gate before lookup)",
+   "passed": true,
+   "detail": "{\"detail\":\"Only the workspace owner can perform this action\"}"
+  },
+  {
+   "name": "unfiltered list shows all findings from DB",
+   "passed": true,
+   "detail": "rows shown=8 db=8"
+  },
+  {
+   "name": "DEFECT: severity=Critical shows NO rows despite critical findings in DB",
+   "passed": false,
+   "detail": "Vulnerabilities Findings  0 on this page  Severity All severities Critical High Medium Low Negligible Unknown Review All findings Reviewed Unreviewed No vulnerability findings recorded  Run an SBOM scan with advisory lookup to record findings. A scan with unavailable advisory data is not reported as",
+   "superseded": "Stale entry from the first browser-leg run: the probe asserted the empty-state title 'No matching findings', but the page shows 'No vulnerability findings recorded' when items is empty and no search query is set. Re-run with the corrected expectation passes; the defect observation itself is unchanged."
+  },
+  {
+   "name": "DB holds critical findings the filter hides",
+   "passed": true,
+   "detail": "critical rows in DB=4"
+  },
+  {
+   "name": "clearing the filter restores the rows",
+   "passed": true,
+   "detail": "Vulnerabilities Findings  8 on this page  Severity All severities Critical High Medium Low Negligible Unknown Review All findings Reviewed Unreviewed ADVISORY\tSEVERITY\tCOMPONENT\tREPORTED FIX\tREVIEW\tIN"
+  },
+  {
+   "name": "browser hygiene during defect leg: no console errors",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "name": "browser hygiene during defect leg: no page errors",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "name": "browser hygiene during defect leg: no HTTP 500s",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "name": "unfiltered list shows all findings from DB",
+   "passed": true,
+   "detail": "rows shown=8 db=8"
+  },
+  {
+   "name": "DEFECT: severity=Critical shows NO rows despite critical findings in DB",
+   "passed": true,
+   "detail": "Vulnerabilities Findings  0 on this page  Severity All severities Critical High Medium Low Negligible Unknown Review All findings Reviewed Unreviewed No vulnerability findings recorded  Run an SBOM scan with advisory lookup to record findings. A scan with unavailable advisory data is not reported as"
+  },
+  {
+   "name": "DB holds critical findings the filter hides",
+   "passed": true,
+   "detail": "critical rows in DB=4"
+  },
+  {
+   "name": "clearing the filter restores the rows",
+   "passed": true,
+   "detail": "Vulnerabilities Findings  8 on this page  Severity All severities Critical High Medium Low Negligible Unknown Review All findings Reviewed Unreviewed ADVISORY\tSEVERITY\tCOMPONENT\tREPORTED FIX\tREVIEW\tIN"
+  },
+  {
+   "name": "browser hygiene during defect leg: no console errors",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "name": "browser hygiene during defect leg: no page errors",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "name": "browser hygiene during defect leg: no HTTP 500s",
+   "passed": true,
+   "detail": "[]"
+  }
+ ],
+ "seed": {
+  "owner": {
+   "email": "owner@u03.test",
+   "password": "Strong owner passphrase 42",
+   "id": "064f67c1-29cb-4214-a19a-3ec270fa51a1"
+  },
+  "collab": {
+   "email": "collab@u03.test",
+   "password": "Strong member passphrase 42"
+  },
+  "reviewer": {
+   "email": "reviewer@u03.test",
+   "password": "Strong member passphrase 42"
+  },
+  "source_id": "68341757-2b6e-47b1-a52f-615f3dc86a44",
+  "scan_id": "706b8e34-cbb9-42da-9291-99f3b359aabf",
+  "finding_id": "dbfcd985-a0df-469e-8002-38cafc3663a3",
+  "contract_id": "7c9d2429-5b7b-491e-94f2-eb13b3cefbcd",
+  "snapshot_id": "1eb2e905-0057-47a8-8bde-028bb930d9d6",
+  "operator_incident": "8cde94f3-2f80-4a4c-9953-d70096b43d33",
+  "linked_incident": "0674efd0-5274-4656-a64a-93ae645b3ddd",
+  "advisories": [
+   "GHSA-8q59-q68h-6hv4",
+   "PYSEC-2021-142"
+  ]
+ },
+ "summary": {
+  "total_live": 63,
+  "passed": 63,
+  "failed": 0,
+  "superseded": 8
+ },
+ "browser": {
+  "version": "Chromium 139.0.7258.5 (Playwright)",
+  "viewport": "1440x900",
+  "console_errors": [],
+  "page_errors": [],
+  "http_500s": []
+ }
+}

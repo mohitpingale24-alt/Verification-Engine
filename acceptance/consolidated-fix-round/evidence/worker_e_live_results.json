@@ -1,0 +1,173 @@
+[
+  {
+    "step": "approve-127.0.0.1",
+    "pass": true,
+    "detail": {
+      "id": "a479af46-4003-401f-8116-1ea8b99e21b1",
+      "host": "127.0.0.1",
+      "port": 5432,
+      "kind": "localhost",
+      "resolved_addresses": [
+        "127.0.0.1"
+      ]
+    }
+  },
+  {
+    "step": "duplicate-approval-409",
+    "pass": true,
+    "detail": {
+      "status": 409,
+      "destinations": 1,
+      "body": "{\"detail\":\"PostgreSQL destination 127.0.0.1:5432 is already approved\"}"
+    }
+  },
+  {
+    "step": "create-source",
+    "pass": true,
+    "detail": {
+      "id": "859daae5-dd8f-4c01-9f12-136ee0f75678",
+      "kind": "postgres_db",
+      "status": "never_synced",
+      "destination_revoked": false
+    }
+  },
+  {
+    "step": "test-200-ok",
+    "pass": true,
+    "detail": {
+      "status": 200,
+      "body": {
+        "status": "ok",
+        "latency_ms": 690,
+        "detail": "PostgreSQL database postgres with 0 tables",
+        "discovered": 1
+      }
+    }
+  },
+  {
+    "step": "sync-run-succeeded-1-resource",
+    "pass": true,
+    "detail": {
+      "run_status": "succeeded",
+      "run_id": "8932ecf1-6808-41e6-9bf5-54199222ce5d",
+      "resources": [
+        {
+          "kind": "postgres_database",
+          "external_id": "127.0.0.1/postgres"
+        }
+      ]
+    }
+  },
+  {
+    "step": "use-audit-rows",
+    "pass": true,
+    "detail": {
+      "use_rows_for_dest": 2,
+      "audit_counts": {
+        "approve": 1,
+        "use": 2
+      },
+      "total_audit": 3
+    }
+  },
+  {
+    "step": "non-owner-403s",
+    "pass": true,
+    "detail": {
+      "collab_approve": 403,
+      "collab_revoke": 403,
+      "reviewer_list": 200,
+      "reviewer_approve": 403,
+      "reviewer_revoke": 403,
+      "reviewer_audit": 403
+    }
+  },
+  {
+    "step": "owner-revoke-flags-source",
+    "pass": true,
+    "detail": {
+      "revoke_status": 200,
+      "destination_revoked": true
+    }
+  },
+  {
+    "step": "revoked-create-test-sync-refused",
+    "pass": true,
+    "detail": {
+      "create": 422,
+      "test": 200,
+      "test_body": {
+        "status": "failed",
+        "latency_ms": 0,
+        "detail": "PostgreSQL destination 127.0.0.1:5432 is not in the approved destination allowlist; non-public destinations require an explicit allowlist entry",
+        "discovered": null
+      },
+      "sync": 422,
+      "rows_stored": 0,
+      "deny_rows_added": 3,
+      "create_body": "{\"detail\":\"PostgreSQL destination 127.0.0.1:5432 is not in the approved destination allowlist; non-public destinations require an explicit allowlist entry\"}"
+    }
+  },
+  {
+    "step": "reapprove-reauthorizes",
+    "pass": true,
+    "detail": {
+      "revoked_at": null,
+      "destination_revoked": false,
+      "test_status": 200
+    }
+  },
+  {
+    "step": "negative-unlisted-public",
+    "pass": true,
+    "detail": {
+      "status": 422,
+      "rows_stored": 0,
+      "deny_rows_added": 1,
+      "body": "{\"detail\":\"PostgreSQL destination 8.8.8.8:5432 is not in the approved destination allowlist\"}"
+    }
+  },
+  {
+    "step": "negative-duplicate-host",
+    "pass": true,
+    "detail": {
+      "status": 422,
+      "rows_stored": 0,
+      "deny_rows_added": 1,
+      "body": "{\"detail\":\"PostgreSQL connection string has duplicate 'host' keywords; libpq lets the last one win, so the effective destination is ambiguous and is treated as non-public\"}"
+    }
+  },
+  {
+    "step": "negative-hostaddr-override",
+    "pass": true,
+    "detail": {
+      "status": 422,
+      "rows_stored": 0,
+      "deny_rows_added": 1,
+      "body": "{\"detail\":\"PostgreSQL destination 10.0.0.5:5432 is not in the approved destination allowlist; non-public destinations require an explicit allowlist entry\"}"
+    }
+  },
+  {
+    "step": "negative-url-host-override",
+    "pass": true,
+    "detail": {
+      "status": 422,
+      "rows_stored": 0,
+      "deny_rows_added": 0,
+      "body": "{\"detail\":\"PostgreSQL connection string must not use the 'host' option\"}"
+    }
+  },
+  {
+    "step": "final-audit-summary",
+    "pass": true,
+    "detail": {
+      "audit_counts": {
+        "approve": 2,
+        "use": 3,
+        "revoke": 1,
+        "deny": 6
+      },
+      "total_audit": 12
+    }
+  }
+]

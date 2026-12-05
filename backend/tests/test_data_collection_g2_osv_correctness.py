@@ -235,7 +235,7 @@ def test_end_to_end_scan_with_minimal_stub_records_findings(workspace, monkeypat
                        ["GHSA-68rp-wp8r-4726"],
                        ["GHSA-9hjg-9r4m-mvj7", "GHSA-9wx4-h78v-vm56"]),
                    detail_fetcher=detail_fetcher_factory(),
-                   settings=settings)
+                   settings=settings, secret=settings.secret)
     scan = client.get(f"/api/sbom-scans/{scan_id}").json()
     assert scan["status"] == "completed", scan
     assert scan["advisory_stale"] is False
@@ -262,7 +262,7 @@ def test_failed_osv_scan_is_unknown_not_completed_clean(workspace, monkeypatch):
     scan_id = created.json()["id"]
     _run_sbom_scan(app.state.session_factory, scan_id, "test-user",
                    fetcher=failing_fetcher, detail_fetcher=detail_fetcher_factory(),
-                   settings=settings)
+                   settings=settings, secret=settings.secret)
     scan = client.get(f"/api/sbom-scans/{scan_id}").json()
     assert scan["status"] == "unknown", scan
     assert scan["advisory_stale"] is True
@@ -302,7 +302,7 @@ def test_stale_advisory_evidence_from_offline_scan_stays_unknown(workspace):
     assert created.status_code == 201, created.text
     scan_id = created.json()["id"]
     _run_sbom_scan(app.state.session_factory, scan_id, "test-user", offline=True,
-                   settings=settings)
+                   settings=settings, secret=settings.secret)
     scan = client.get(f"/api/sbom-scans/{scan_id}").json()
     assert scan["status"] == "unknown", scan
     assert scan["advisory_stale"] is True
@@ -532,7 +532,7 @@ def test_r2_malformed_package_scan_ends_unknown_not_queued(workspace, monkeypatc
                        {"id": "GHSA-R2-1",
                         "affected": [{"package": "requests"}]}]}]},
                    detail_fetcher=detail_fetcher_factory(),
-                   settings=settings)
+                   settings=settings, secret=settings.secret)
     scan = client.get(f"/api/sbom-scans/{scan_id}").json()
     assert scan["status"] == "unknown", scan
     assert scan["finished_at"] is not None
@@ -559,7 +559,7 @@ def test_s1_repeat_osv_scan_re_finding_cached_advisory_completes(workspace, monk
         scan_ids.append(scan_id)
         _run_sbom_scan(app.state.session_factory, scan_id, "test-user",
                        fetcher=fetcher, detail_fetcher=detail_fetcher_factory(),
-                       settings=settings)
+                       settings=settings, secret=settings.secret)
     for scan_id in scan_ids:
         scan = client.get(f"/api/sbom-scans/{scan_id}").json()
         assert scan["status"] == "completed", scan
@@ -613,7 +613,7 @@ def test_s2_non_string_summary_scan_ends_unknown_not_failed(workspace, monkeypat
     _run_sbom_scan(app.state.session_factory, scan_id, "test-user",
                    fetcher=lambda payload: minimal_batch(["GHSA-9hjg-9r4m-mvj7"]),
                    detail_fetcher=detail_fetcher_factory(bad_details),
-                   settings=settings)
+                   settings=settings, secret=settings.secret)
     scan = client.get(f"/api/sbom-scans/{scan_id}").json()
     assert scan["status"] == "unknown", scan
     assert scan["finished_at"] is not None
@@ -650,7 +650,7 @@ def test_s2_non_string_details_scan_ends_unknown_not_failed(workspace, monkeypat
                        "affected": [{"package": {"name": "requests", "ecosystem": "PyPI"}}],
                        "details": ["not", "a", "string"]}]}]},
                    detail_fetcher=detail_fetcher_factory(),
-                   settings=settings)
+                   settings=settings, secret=settings.secret)
     scan = client.get(f"/api/sbom-scans/{scan_id}").json()
     assert scan["status"] == "unknown", scan
     assert scan["finished_at"] is not None

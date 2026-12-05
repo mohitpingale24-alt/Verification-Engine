@@ -44,7 +44,7 @@ export default function Dependencies({ readOnly = false }: { readOnly?: boolean 
         { key: 'ecosystem', header: 'Ecosystem', render: c => label(c.ecosystem) },
         { key: 'findings', header: 'Findings', render: c => String(c.finding_count), sortValue: c => c.finding_count },
         { key: 'stale', header: 'State', render: c => c.stale ? <Badge value="stale" /> : <Badge value="current" /> },
-        { key: 'scan', header: 'Scan', render: c => <><span className="mono" title={c.scan_target ?? ''}>{short(c.scan_target ?? '', 36)}</span><small>{c.scan_status ?? '—'}</small></> },
+        { key: 'scan', header: 'Scan', render: c => <><span className="mono" title={c.scan_id}>{short(c.scan_id, 12)}</span><small className="mono" title={c.scan_target ?? ''}>{short(c.scan_target ?? '', 36)}</small><small>{c.scan_status ?? '—'}</small></> },
         { key: 'actions', header: 'Actions', render: c => <span className="row-actions" onClick={e => e.stopPropagation()}>
           <button className="button small-button" disabled={readOnly || busy === `rederive:${c.scan_id}`} onClick={() => void rederive(c)}>{busy === `rederive:${c.scan_id}` ? <Spinner text="Re-deriving" /> : <><RefreshCw size={13} />Re-derive scan</>}</button>
           <button className="button small-button danger-quiet" disabled={readOnly || c.stale || busy === `stale:${c.id}`} onClick={() => void flagStale(c)}>{busy === `stale:${c.id}` ? <Spinner text="Flagging" /> : c.stale ? 'Flagged stale' : 'Flag stale'}</button>

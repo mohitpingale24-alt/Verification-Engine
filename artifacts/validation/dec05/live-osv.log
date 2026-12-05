@@ -1,0 +1,317 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________ test_live_osv_querybatch_finds_ghsa_for_requests_2_28 _____________
+
+self = <urllib.request.HTTPSHandler object at 0x109c2e480>
+http_class = <class 'http.client.HTTPSConnection'>
+req = <urllib.request.Request object at 0x109aec0e0>
+http_conn_args = {'context': <ssl.SSLContext object at 0x109c86cd0>}
+
+    def do_open(self, http_class, req, **http_conn_args):
+        """Return an HTTPResponse object for the request, using http_class.
+    
+        http_class must implement the HTTPConnection API from http.client.
+        """
+        host = req.host
+        if not host:
+            raise URLError('no host given')
+    
+        # will parse host:port
+        h = http_class(host, timeout=req.timeout, **http_conn_args)
+        h.set_debuglevel(self._debuglevel)
+    
+        headers = dict(req.unredirected_hdrs)
+        headers.update({k: v for k, v in req.headers.items()
+                        if k not in headers})
+    
+        # TODO(jhylton): Should this be redesigned to handle
+        # persistent connections?
+    
+        # We want to make an HTTP/1.1 request, but the addinfourl
+        # class isn't prepared to deal with a persistent connection.
+        # It will try to read all remaining data from the socket,
+        # which will block while the server waits for the next request.
+        # So make sure the connection gets closed after the (only)
+        # request.
+        headers["Connection"] = "close"
+        headers = {name.title(): val for name, val in headers.items()}
+    
+        if req._tunnel_host:
+            tunnel_headers = {}
+            proxy_auth_hdr = "Proxy-Authorization"
+            if proxy_auth_hdr in headers:
+                tunnel_headers[proxy_auth_hdr] = headers[proxy_auth_hdr]
+                # Proxy-Authorization should not be sent to origin
+                # server.
+                del headers[proxy_auth_hdr]
+            h.set_tunnel(req._tunnel_host, headers=tunnel_headers)
+    
+        try:
+            try:
+>               h.request(req.get_method(), req.selector, req.data, headers,
+                          encode_chunked=req.has_header('Transfer-encoding'))
+
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/urllib/request.py:1344: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/http/client.py:1338: in request
+    self._send_request(method, url, body, headers, encode_chunked)
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/http/client.py:1384: in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/http/client.py:1333: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/http/client.py:1093: in _send_output
+    self.send(msg)
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/http/client.py:1037: in send
+    self.connect()
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/http/client.py:1479: in connect
+    self.sock = self._context.wrap_socket(self.sock,
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/ssl.py:455: in wrap_socket
+    return self.sslsocket_class._create(
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/ssl.py:1041: in _create
+    self.do_handshake()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <ssl.SSLSocket [closed] fd=-1, family=30, type=1, proto=0>, block = False
+
+    @_sslcopydoc
+    def do_handshake(self, block=False):
+        self._check_connected()
+        timeout = self.gettimeout()
+        try:
+            if timeout == 0.0 and block:
+                self.settimeout(None)
+>           self._sslobj.do_handshake()
+E           ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1010)
+
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/ssl.py:1319: SSLCertVerificationError
+
+During handling of the above exception, another exception occurred:
+
+components = [{'name': 'requests', 'version': '2.28.0', 'ecosystem': 'PyPI', 'purl': 'pkg:pypi/requests@2.28.0', ...}, {'name': 'flask', 'version': '3.0.0', 'ecosystem': 'PyPI', 'purl': 'pkg:pypi/flask@3.0.0', ...}]
+fetcher = None, detail_fetcher = None
+
+    def osv_query(components, fetcher=None, detail_fetcher=None):
+        """Query OSV for the given components; return (findings, fetched_at, stale).
+    
+        Queries are sent as one querybatch payload per at most
+        OSV_MAX_QUERIES_PER_BATCH versioned components, in component order,
+        so query-order attribution in osv_findings stays valid across batches.
+        Raises ConnectionError when advisory data cannot be obtained or
+        verified; callers must report that as unknown/unqualified, never as
+        zero findings. `detail_fetcher` is the osv_findings test seam for
+        GET /v1/vulns/{id}; None means live HTTP.
+        """
+        versioned = [c for c in components if c.get("version")]
+        if not versioned:
+            return [], time.time(), False
+        findings: list[dict] = []
+        detail_cache: dict[str, dict] = {}
+        # N3: one cache and one fetch budget for the whole osv_query call,
+        # shared across the per-100-component batches below. The cache makes
+        # the budget count distinct advisory ids (i.e. real detail fetches),
+        # not one count per batch the same advisory appears in.
+        detail_budget = [0]
+    
+        def cached_detail(vuln_id: str):
+            if vuln_id not in detail_cache:
+                detail_cache[vuln_id] = _osv_vuln_detail(vuln_id, detail_fetcher=detail_fetcher)
+            return detail_cache[vuln_id]
+    
+        # osv_findings keeps its own detail cache per call; wrap the shared
+        # cache so the same advisory id is fetched once per osv_query call
+        # even when it affects several components or batches. The cache and
+        # the fetch budget below are passed into osv_findings as well, so
+        # both hold across batches instead of resetting per batch (N3).
+        def shared_detail(vuln_id: str):
+            return cached_detail(vuln_id)
+    
+        for start in range(0, len(versioned), OSV_MAX_QUERIES_PER_BATCH):
+            batch = versioned[start:start + OSV_MAX_QUERIES_PER_BATCH]
+            queries = [{"package": {"name": c["name"], "ecosystem": c["ecosystem"]}, "version": c["version"]}
+                       for c in batch]
+            payload = {"queries": queries}
+            if fetcher is not None:
+                try:
+                    response = fetcher(payload)
+                except http.client.RemoteDisconnected as exc:
+                    # V1 (Step 1): subclass-first — see _osv_vuln_detail. A
+                    # fetcher that surfaces a dropped connection must convert
+                    # to the documented ConnectionError, not escape raw.
+                    raise ConnectionError(f"OSV advisory service unreachable: {exc}") from exc
+                except ConnectionError:
+                    raise
+                except Exception as exc:
+                    raise ConnectionError(f"OSV advisory service unreachable: {exc}") from exc
+            else:
+                request = urllib.request.Request(OSV_URL, data=json.dumps(payload).encode(),
+                                                 headers={"Content-Type": "application/json"})
+                try:
+>                   with urllib.request.urlopen(request, timeout=15) as handle:
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+backend/app/data_collection/sbom.py:721: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/urllib/request.py:215: in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/urllib/request.py:515: in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/urllib/request.py:532: in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/urllib/request.py:492: in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/urllib/request.py:1392: in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <urllib.request.HTTPSHandler object at 0x109c2e480>
+http_class = <class 'http.client.HTTPSConnection'>
+req = <urllib.request.Request object at 0x109aec0e0>
+http_conn_args = {'context': <ssl.SSLContext object at 0x109c86cd0>}
+
+    def do_open(self, http_class, req, **http_conn_args):
+        """Return an HTTPResponse object for the request, using http_class.
+    
+        http_class must implement the HTTPConnection API from http.client.
+        """
+        host = req.host
+        if not host:
+            raise URLError('no host given')
+    
+        # will parse host:port
+        h = http_class(host, timeout=req.timeout, **http_conn_args)
+        h.set_debuglevel(self._debuglevel)
+    
+        headers = dict(req.unredirected_hdrs)
+        headers.update({k: v for k, v in req.headers.items()
+                        if k not in headers})
+    
+        # TODO(jhylton): Should this be redesigned to handle
+        # persistent connections?
+    
+        # We want to make an HTTP/1.1 request, but the addinfourl
+        # class isn't prepared to deal with a persistent connection.
+        # It will try to read all remaining data from the socket,
+        # which will block while the server waits for the next request.
+        # So make sure the connection gets closed after the (only)
+        # request.
+        headers["Connection"] = "close"
+        headers = {name.title(): val for name, val in headers.items()}
+    
+        if req._tunnel_host:
+            tunnel_headers = {}
+            proxy_auth_hdr = "Proxy-Authorization"
+            if proxy_auth_hdr in headers:
+                tunnel_headers[proxy_auth_hdr] = headers[proxy_auth_hdr]
+                # Proxy-Authorization should not be sent to origin
+                # server.
+                del headers[proxy_auth_hdr]
+            h.set_tunnel(req._tunnel_host, headers=tunnel_headers)
+    
+        try:
+            try:
+                h.request(req.get_method(), req.selector, req.data, headers,
+                          encode_chunked=req.has_header('Transfer-encoding'))
+            except OSError as err: # timeout error
+>               raise URLError(err)
+E               urllib.error.URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1010)>
+
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/urllib/request.py:1347: URLError
+
+The above exception was the direct cause of the following exception:
+
+    @pytest.mark.skipif(os.environ.get("CSX_LIVE_OSV") != "1",
+                        reason="live OSV check; run with CSX_LIVE_OSV=1")
+    def test_live_osv_querybatch_finds_ghsa_for_requests_2_28():
+        """Live verification against api.osv.dev (not run in the offline suite).
+    
+        Recorded 2026-11-29: querybatch returns minimal {id, modified} vulns;
+        requests 2.28.0 includes GHSA-9hjg-9r4m-mvj7, flask 3.0.0 includes
+        GHSA-68rp-wp8r-4726. Only membership is asserted — the full advisory
+        set grows over time.
+        """
+>       findings, _fetched_at, stale = sbom_module.osv_query([REQUESTS, FLASK])
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+backend/tests/test_data_collection_g2_osv_correctness.py:404: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+components = [{'name': 'requests', 'version': '2.28.0', 'ecosystem': 'PyPI', 'purl': 'pkg:pypi/requests@2.28.0', ...}, {'name': 'flask', 'version': '3.0.0', 'ecosystem': 'PyPI', 'purl': 'pkg:pypi/flask@3.0.0', ...}]
+fetcher = None, detail_fetcher = None
+
+    def osv_query(components, fetcher=None, detail_fetcher=None):
+        """Query OSV for the given components; return (findings, fetched_at, stale).
+    
+        Queries are sent as one querybatch payload per at most
+        OSV_MAX_QUERIES_PER_BATCH versioned components, in component order,
+        so query-order attribution in osv_findings stays valid across batches.
+        Raises ConnectionError when advisory data cannot be obtained or
+        verified; callers must report that as unknown/unqualified, never as
+        zero findings. `detail_fetcher` is the osv_findings test seam for
+        GET /v1/vulns/{id}; None means live HTTP.
+        """
+        versioned = [c for c in components if c.get("version")]
+        if not versioned:
+            return [], time.time(), False
+        findings: list[dict] = []
+        detail_cache: dict[str, dict] = {}
+        # N3: one cache and one fetch budget for the whole osv_query call,
+        # shared across the per-100-component batches below. The cache makes
+        # the budget count distinct advisory ids (i.e. real detail fetches),
+        # not one count per batch the same advisory appears in.
+        detail_budget = [0]
+    
+        def cached_detail(vuln_id: str):
+            if vuln_id not in detail_cache:
+                detail_cache[vuln_id] = _osv_vuln_detail(vuln_id, detail_fetcher=detail_fetcher)
+            return detail_cache[vuln_id]
+    
+        # osv_findings keeps its own detail cache per call; wrap the shared
+        # cache so the same advisory id is fetched once per osv_query call
+        # even when it affects several components or batches. The cache and
+        # the fetch budget below are passed into osv_findings as well, so
+        # both hold across batches instead of resetting per batch (N3).
+        def shared_detail(vuln_id: str):
+            return cached_detail(vuln_id)
+    
+        for start in range(0, len(versioned), OSV_MAX_QUERIES_PER_BATCH):
+            batch = versioned[start:start + OSV_MAX_QUERIES_PER_BATCH]
+            queries = [{"package": {"name": c["name"], "ecosystem": c["ecosystem"]}, "version": c["version"]}
+                       for c in batch]
+            payload = {"queries": queries}
+            if fetcher is not None:
+                try:
+                    response = fetcher(payload)
+                except http.client.RemoteDisconnected as exc:
+                    # V1 (Step 1): subclass-first — see _osv_vuln_detail. A
+                    # fetcher that surfaces a dropped connection must convert
+                    # to the documented ConnectionError, not escape raw.
+                    raise ConnectionError(f"OSV advisory service unreachable: {exc}") from exc
+                except ConnectionError:
+                    raise
+                except Exception as exc:
+                    raise ConnectionError(f"OSV advisory service unreachable: {exc}") from exc
+            else:
+                request = urllib.request.Request(OSV_URL, data=json.dumps(payload).encode(),
+                                                 headers={"Content-Type": "application/json"})
+                try:
+                    with urllib.request.urlopen(request, timeout=15) as handle:
+                        raw = handle.read(MAX_SCAN_OUTPUT_BYTES + 1)
+                # V1 (Step 1): see _osv_vuln_detail — RemoteDisconnected from
+                # handle.read() must convert to the documented ConnectionError.
+                except (urllib.error.URLError, TimeoutError, http.client.RemoteDisconnected) as exc:
+>                   raise ConnectionError(f"OSV advisory service unreachable: {exc}") from exc
+E                   ConnectionError: OSV advisory service unreachable: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1010)>
+
+backend/app/data_collection/sbom.py:726: ConnectionError
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/mohit/College/ERI/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED backend/tests/test_data_collection_g2_osv_correctness.py::test_live_osv_querybatch_finds_ghsa_for_requests_2_28
+1 failed, 1 warning in 0.62s

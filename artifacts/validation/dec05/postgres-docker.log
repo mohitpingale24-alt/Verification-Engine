@@ -1,0 +1,14 @@
+[PASS] lifecycle (protected backup) -- protected lifecycle + app healthy after restore
+[PASS] reference app (auth, orders, restore) -- login + orders + POST order + orders after restore
+[PASS] scenario: data_deletion -- baseline=recovery_failed protected=recovered
+[PASS] scenario: app_unavailable -- baseline=recovery_failed protected=recovered
+[PASS] scenario: backup_unavailable -- baseline=blocked protected=blocked
+[PASS] scenario: compromised_app_identity -- baseline=recovery_failed protected=recovered
+[PASS] scenario: recovery_identity_unavailable -- baseline=recovery_failed protected=recovery_failed
+[PASS] scenario: backup_integrity_failure -- baseline=blocked protected=blocked
+[PASS] scenario: shared_dependency_failure -- baseline=blocked protected=blocked
+[PASS] scenario: wrong_business_data -- baseline=recovery_failed protected=recovery_failed
+[PASS] scenario: deadline_exceeded -- recorded as deadline_exceeded, not passed
+[PASS] scenario: interrupted_recovery -- cancelled mid-restore; no partial restore left behind
+
+12 passed, 0 failed, 0 skipped

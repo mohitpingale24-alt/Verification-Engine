@@ -114,9 +114,9 @@ test('revoked flag is a real DataSource field and drives the Data Sources UI', (
   const badge = renderRevokedBadge();
   assert.ok(badge.includes('Destination revoked'), 'badge text');
   assert.ok(dataSourcesSource.includes('<DestinationRevokedBadge />'), 'badge rendered in the list');
-  assert.ok(dataSourcesSource.includes('disabled={readOnly || revoked || testing === source.id}'), 'list Test disabled when revoked');
-  assert.ok(dataSourcesSource.includes('disabled={readOnly || revoked || syncing === source.id}'), 'list Sync disabled when revoked');
-  assert.ok(dataSourcesSource.includes('disabled={readOnly || destinationRevoked(source)}'), 'detail Test/Sync disabled when revoked');
+  assert.ok(dataSourcesSource.includes('disabled={ownerOnly || revoked || testing === source.id}'), 'list Test disabled when revoked');
+  assert.ok(dataSourcesSource.includes('disabled={ownerOnly || revoked || syncing === source.id}'), 'list Sync disabled when revoked');
+  assert.ok(dataSourcesSource.includes('disabled={ownerOnly || destinationRevoked(source)}'), 'detail Test/Sync disabled when revoked');
   assert.ok(dataSourcesSource.includes('This source\'s PostgreSQL destination was revoked or was never approved. Test and sync are disabled until the destination is approved again in Settings.'), 'detail revoked banner');
   assert.ok(dataSourcesSource.includes('PostgreSQL destinations are approved in'), 'Data Sources links to Settings');
   assert.ok(dataSourcesSource.includes('href="#/settings"'), 'link targets Settings');

@@ -1,0 +1,90 @@
+{
+  "checks": [
+    {
+      "name": "setup owner 201 on http://127.0.0.1:8034",
+      "expected": 201,
+      "observed": 201,
+      "status": "pass",
+      "detail": "{\"authenticated\":true,\"setup_required\":false,\"user\":{\"id\":\"ffec22a1-1d82-46d7-828c-f1b6b1e406e4\",\"email\":\"owner@u03c.test\",\"name\":\"U03C Owner\",\"role\":\"collaborator\"},\"csrf_token\":\"0e4820d0bba47228d3e4"
+    },
+    {
+      "name": "setup owner 201 on http://127.0.0.1:8035",
+      "expected": 201,
+      "observed": 201,
+      "status": "pass",
+      "detail": "{\"authenticated\":true,\"setup_required\":false,\"user\":{\"id\":\"62c70def-1142-4140-8be5-6f6382268dc8\",\"email\":\"owner@u03c.test\",\"name\":\"U03C Owner\",\"role\":\"collaborator\"},\"csrf_token\":\"1d12e08a905189405fd8"
+    },
+    {
+      "name": "operator incident 201",
+      "expected": 201,
+      "observed": 201,
+      "status": "pass",
+      "detail": "{\"id\":\"e4430c45-6710-4b13-b35e-fb21f201a4eb\",\"source_id\":null,\"kind\":\"operational\",\"severity\":\"high\",\"status\":\"open\",\"title\":\"U03C operator incident\",\"message\":\"Reported by the U03C probe to exercise "
+    },
+    {
+      "name": "incident persisted with status open",
+      "expected": "open",
+      "observed": "open",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "DB holds exactly 1 incident",
+      "expected": 1,
+      "observed": 1,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "API ?status=open returns the incident",
+      "expected": [
+        200,
+        1
+      ],
+      "observed": [
+        200,
+        1
+      ],
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "API ?status=resolved returns 0 items",
+      "expected": [
+        200,
+        0
+      ],
+      "observed": [
+        200,
+        0
+      ],
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "API unfiltered returns 1 item",
+      "expected": [
+        200,
+        1
+      ],
+      "observed": [
+        200,
+        1
+      ],
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "empty-DB server holds 0 incidents",
+      "expected": 0,
+      "observed": 0,
+      "status": "pass",
+      "detail": ""
+    }
+  ],
+  "summary": {
+    "total": 9,
+    "passed": 9,
+    "failed": 0
+  }
+}

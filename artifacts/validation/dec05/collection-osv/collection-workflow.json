@@ -1,0 +1,21 @@
+{
+  "root": "82fd67aa-3973-40e2-9a55-faee9d479140",
+  "source": "2e124d4c-edb9-4f2c-9431-4b96fb22ffdd",
+  "inventory": "cb42dce6-88a1-498d-883e-6bc18e654507",
+  "scan": {
+    "id": "aa88e557-970d-4e84-8892-0966ba73e402",
+    "status": "completed",
+    "tool": "osv",
+    "count": 8
+  },
+  "finding": {
+    "id": "337eabc1-7de0-4f10-8811-95c6387abb1d",
+    "advisory": "PYSEC-2026-2275"
+  },
+  "incident": "a093f675-a8e9-4fd2-8cd6-5576155f2e5f",
+  "incident_status": "investigating",
+  "drift": {
+    "id": "e640f6d5-ba5c-49e8-a6aa-776ec84d572c",
+    "changed": 1
+  }
+}

@@ -1,0 +1,35 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 265B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for cgr.dev/chainguard/python@sha256:a60f60d6c19d4a9244ad739fbab8927df8f885a7779bfb160f842d7970a7a334
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 1.90kB done
+#4 DONE 0.0s
+
+#5 [1/2] FROM cgr.dev/chainguard/python@sha256:a60f60d6c19d4a9244ad739fbab8927df8f885a7779bfb160f842d7970a7a334
+#5 resolve cgr.dev/chainguard/python@sha256:a60f60d6c19d4a9244ad739fbab8927df8f885a7779bfb160f842d7970a7a334 done
+#5 DONE 0.1s
+
+#6 [2/2] COPY --chmod=0444 payments-2.0.py /payments.py
+#6 DONE 0.1s
+
+#7 exporting to image
+#7 exporting layers 0.0s done
+#7 exporting manifest sha256:4592a8a49cdbf8dbf06418f03cb8bc95c285a16a538728c62de4873f000dfeab done
+#7 exporting config sha256:c651d26bdcd6527fd266296603b7db63012a03e2c995163123f9773c1613268f done
+#7 exporting attestation manifest sha256:7ffe245fe12be305bdc4b37e839e8f643442dde0b64f4be6fb1b1c4b5e0245e0 done
+#7 exporting manifest list sha256:5089ac2c1754b0fd8cf654fe007e49d86d0d067e07047fcdd1d84b6b01d1d9a1 done
+#7 naming to moby-dangling@sha256:5089ac2c1754b0fd8cf654fe007e49d86d0d067e07047fcdd1d84b6b01d1d9a1 done
+#7 unpacking to moby-dangling@sha256:5089ac2c1754b0fd8cf654fe007e49d86d0d067e07047fcdd1d84b6b01d1d9a1 done
+#7 DONE 0.1s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/y8zwqcfe5zlemnwa3jbey3xat

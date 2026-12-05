@@ -1,0 +1,93 @@
+[
+  {
+    "t": "22:13:30",
+    "step": "shoot_filtered",
+    "pages": [
+      "overview"
+    ]
+  },
+  {
+    "t": "22:13:32",
+    "step": "theme_applied",
+    "requested": "light",
+    "applied": "light",
+    "viewport": "desktop"
+  },
+  {
+    "t": "22:13:35",
+    "step": "shot",
+    "file": "overview-desktop-light.png"
+  },
+  {
+    "t": "22:13:37",
+    "step": "theme_applied",
+    "requested": "light",
+    "applied": "light",
+    "viewport": "tablet"
+  },
+  {
+    "t": "22:13:40",
+    "step": "shot",
+    "file": "overview-tablet-light.png"
+  },
+  {
+    "t": "22:13:42",
+    "step": "theme_applied",
+    "requested": "light",
+    "applied": "light",
+    "viewport": "mobile"
+  },
+  {
+    "t": "22:13:44",
+    "step": "shot",
+    "file": "overview-mobile-light.png"
+  },
+  {
+    "t": "22:13:46",
+    "step": "theme_applied",
+    "requested": "dark",
+    "applied": "dark",
+    "viewport": "desktop"
+  },
+  {
+    "t": "22:13:49",
+    "step": "shot",
+    "file": "overview-desktop-dark.png"
+  },
+  {
+    "t": "22:13:51",
+    "step": "theme_applied",
+    "requested": "dark",
+    "applied": "dark",
+    "viewport": "tablet"
+  },
+  {
+    "t": "22:13:54",
+    "step": "shot",
+    "file": "overview-tablet-dark.png"
+  },
+  {
+    "t": "22:13:56",
+    "step": "theme_applied",
+    "requested": "dark",
+    "applied": "dark",
+    "viewport": "mobile"
+  },
+  {
+    "t": "22:13:59",
+    "step": "shot",
+    "file": "overview-mobile-dark.png"
+  },
+  {
+    "t": "22:13:59",
+    "step": "shoot_complete",
+    "outdir": "acceptance/step4-screenshots-after",
+    "count": 6
+  },
+  {
+    "t": "22:13:59",
+    "step": "browser_errors",
+    "count": 0,
+    "errors": []
+  }
+]

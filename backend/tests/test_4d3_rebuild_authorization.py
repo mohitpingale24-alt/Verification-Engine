@@ -10,8 +10,11 @@ denial auditing (exactly one sanitized authz.denied row per denial).
 """
 from sqlalchemy import select
 
+import pytest
+
 from backend.app import auth
 from backend.app.database import Audit, Job, ReleaseRebuild, User, Workspace
+from backend.app.lab.rebuild import tool_availability
 from backend.tests.gate_helpers import add_collaborator, drain, login_as, sign_in, workspace
 
 
@@ -87,6 +90,15 @@ def test_cross_workspace_rebuild_is_403(workspace):
 
 
 def test_owner_rebuild_succeeds_and_reports_environment_honestly(workspace):
+    # This test pins the no-Docker honesty path (status "unsupported",
+    # "Docker is not available"). Where Docker is installed the rebuild is
+    # attempted instead — its outcome then depends on the host's Docker
+    # daemon and Dockerfile build, which this test does not pin — so the
+    # test only applies where the app's own tool check reports Docker
+    # absent.
+    if tool_availability()["docker"]:
+        pytest.skip("Docker is installed on this host; the rebuild is "
+                    "attempted rather than reported unsupported.")
     client, app, settings, tmp_path = workspace
     sign_in(client)
     queued = client.post("/api/lab/releases/2.0/rebuild")

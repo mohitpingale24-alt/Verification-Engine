@@ -9,9 +9,11 @@ import os
 import threading
 from unittest import mock
 
+import pytest
 from sqlalchemy import Insert, select
 from sqlalchemy.orm import Session
 
+from backend.app.data_collection import sbom as sbom_module
 from backend.app.data_collection.service import (
     _propagate_refreshed_findings, _queue_reassessment_detailed, _run_sbom_scan,
     queue_reassessment, requalify_osv_scans)
@@ -29,6 +31,14 @@ from backend.tests.test_data_collection_g2_osv_correctness import (
 from backend.tests.test_step2a_invalidation_requalify import (
     B7_BOUNDS, _cloud_with_release, _make_analysis, _scan_with_finding)
 from backend.tests.test_step2a_relationships import _factory_user, _seed_run
+
+
+@pytest.fixture(autouse=True)
+def _pin_osv_branch(monkeypatch):
+    """F2: pin the OSV branch — a present grype/trivy/pip-audit must not
+    hijack stubbed OSV scans (detect_scanner prefers a real scanner)."""
+    monkeypatch.setattr(sbom_module, "detect_scanner", lambda: (None, None))
+
 
 ADVISORY = "GHSA-9hjg-9r4m-mvj7"
 
@@ -433,7 +443,7 @@ def test_s5a_collaborator_rescan_forbidden_owner_rescan_restores(workspace, tmp_
     _run_sbom_scan(app.state.session_factory, scan2, user_id,
                    fetcher=lambda payload: minimal_batch([ADVISORY]),
                    detail_fetcher=detail_fetcher_factory(),
-                   settings=app.state.settings)
+                   settings=app.state.settings, secret=app.state.settings.secret)
     assert client.get(f"/api/sbom-scans/{scan2}").json()["finding_count"] == 1
     with factory() as db:
         rows = db.scalars(select(DomainRelationship).where(

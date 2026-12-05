@@ -1,0 +1,26 @@
+/Users/mohit/College/ERI/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial persistent application schema.
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Retain independently checked evidence freshness and drift reviews.
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Persist explicit evidence sources and durable local review schedules.
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, Add explicit read-only reviewer accounts; preserve existing writer access.
+INFO  [alembic.runtime.migration] Running upgrade 0004 -> 0005, Composite keyset indexes for bounded workspace browsing.
+INFO  [alembic.runtime.migration] Running upgrade 0005 -> 0006, Persist isolated local exercise evidence separately from cloud assessments.
+INFO  [alembic.runtime.migration] Running upgrade 0006 -> 0007, Persist data sources, collection history, telemetry and SBOM scans.
+INFO  [alembic.runtime.migration] Running upgrade 0007 -> 0008, Owner-approved filesystem roots for data collection.
+INFO  [alembic.runtime.migration] Running upgrade 0008 -> 0009, SBOM scan completion timestamp (D3: cancelled scans record finished_at).
+INFO  [alembic.runtime.migration] Running upgrade 0009 -> 0010, G2 requalification: correct stored OSV scans from the defective correlator.
+INFO  [alembic.runtime.migration] Running upgrade 0010 -> 0011, R1: seal secret-bearing SBOM scan targets at storage.
+INFO  [alembic.runtime.migration] Running upgrade 0011 -> 0012, Step 2a / P1: persistent typed relationship architecture + real records.
+INFO  [alembic.runtime.migration] Running upgrade 0012 -> 0013, Step 3: operator-action tables for the five new pages.
+INFO  [alembic.runtime.migration] Running upgrade 0013 -> 0014, Migration 0014: PostgreSQL destination allowlist.
+INFO  [alembic.runtime.migration] Running upgrade 0014 -> 0015, 0015: merge the Mac's 0008_incidents into the dev incidents table.
+INFO  [alembic.runtime.migration] Running upgrade 0015 -> 0016, 0016: database-level reassessment deduplication (Task 5B).
+INFO  [alembic.runtime.migration] Running upgrade 0016 -> 0017, 0017: widen telemetry_events.resource_id to 2048 characters (Task R03).
+INFO  [alembic.runtime.migration] Running upgrade 0017 -> 0018, 0018: backfill reassessment dedupe keys for legacy rows (Task R05).
+INFO  [alembic.runtime.migration] Running upgrade 0018 -> 0019, 0019: recovery executions (final-gaps worker A).
+INFO  [alembic.runtime.migration] Running upgrade 0019 -> 0020, 0020: notifications table for the final-gaps notification centre.
+INFO  [alembic.runtime.migration] Running upgrade 0020 -> 0021, 0021: job-retry linkage columns on the jobs table.
+INFO  [alembic.runtime.migration] Running upgrade 0021 -> 0022, 0022: indexes for the natural global-search columns (final-gaps item 5).

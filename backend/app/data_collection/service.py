@@ -12,12 +12,13 @@ from pathlib import Path
 
 logger = logging.getLogger("cloudsentinel.data_collection.service")
 
-from sqlalchemy import delete, func, or_, select
+from sqlalchemy import delete, func, or_, select, update
 from sqlalchemy.exc import IntegrityError
 
 from ..database import (AdvisoryCache, Analysis, CollectedResource, CollectionRun, DataSource, Incident, Inventory,
-                        Job, RecoveryContract, ResourceObservation, SbomComponent,
-                        SbomScan, TelemetryEvent, User, VulnerabilityFinding, Workspace, audit, iso)
+                        Job, RecoveryContract, ReleaseRebuild, ResourceObservation, SbomComponent,
+                        SbomScan, TelemetryEvent, User, VulnerabilityFinding,
+                        VulnerabilityFindingReview, Workspace, audit, iso)
 from ..job_admission import reserve_job_admission
 from ..gaps_notify import notify
 from ..relationships import (canonical_component_id, canonical_resource_id as _canonical_resource_id,
@@ -139,7 +140,19 @@ def create_data_source(factory, body, user_id: str, secret: str, settings=None) 
     path = (body.path or "").strip() if body.path else None
     config, sealed = {}, None
     if body.kind == "postgres_db":
-        adapters.validate_postgres_dsn(body.dsn or "")
+        try:
+            adapters.validate_postgres_dsn(body.dsn or "")
+        except ValueError as exc:
+            # R4-L1: a create-time DSN shape rejection (forbidden keyword
+            # host / hostaddr / target_session_attrs / sslmode=disable)
+            # is a denied destination attempt like any allowlist
+            # rejection — write the deny row, matching the approval-path
+            # pattern (Task I02) and the allowlist path below. The helper
+            # stores counts only, never a credential; an unparseable DSN
+            # yields no host attribution instead of failing. The 422
+            # itself is unchanged (same message, same status, 0 rows).
+            destinations.record_destination_denial(factory, body.dsn or "", user_id, str(exc))
+            raise
         # Migration 0014 (POLICY CHANGE): the r4 public-only check is
         # REPLACED by allowlist authorization — a DSN whose effective
         # destination is not in the allowlist is rejected here, before
@@ -262,6 +275,33 @@ def remove_data_source(factory, source_id: str, user_id: str) -> dict | None:
             # Folded into the data_source.deleted audit below (not a
             # separate row: B.1 pins the removal to exactly one audit row).
             removed["edges_superseded"] = orphan_count
+        # A1 (wave-2 item-6 fix): findings carry dependents the delete
+        # below did not clear. A reviewed finding's review row
+        # (vulnerability_finding_reviews.finding_id) and any incident
+        # created from the finding (incidents.finding_id) both FK to the
+        # finding, so the findings delete failed with a FK violation
+        # (HTTP 500, transaction rolled back). Reviews are owned by the
+        # finding and go with it. Incidents are investigation records
+        # with their own lifecycle, so their nullable links are cleared
+        # and the incident is kept — the same for incidents that name
+        # the source itself (incidents.source_id, set by scan failures
+        # and operator reports). A release rebuild keeps its row; only
+        # its rescan link (release_rebuilds.sbom_scan_id) is cleared.
+        finding_ids = [row[0] for row in db.execute(
+            select(VulnerabilityFinding.id).where(
+                VulnerabilityFinding.scan_id.in_(scan_ids))).all()]
+        removed["vulnerability_finding_reviews"] = db.execute(
+            delete(VulnerabilityFindingReview).where(
+                VulnerabilityFindingReview.finding_id.in_(finding_ids))).rowcount
+        removed["incidents_unlinked"] = db.execute(
+            update(Incident).where(or_(
+                Incident.finding_id.in_(finding_ids),
+                Incident.source_id == source_id)).values(
+                    finding_id=None, source_id=None)).rowcount
+        removed["release_rebuilds_unlinked"] = db.execute(
+            update(ReleaseRebuild).where(
+                ReleaseRebuild.sbom_scan_id.in_(scan_ids)).values(
+                    sbom_scan_id=None)).rowcount
         removed["vulnerability_findings"] = db.execute(delete(VulnerabilityFinding).where(
             VulnerabilityFinding.scan_id.in_(scan_ids))).rowcount
         removed["sbom_components"] = db.execute(delete(SbomComponent).where(

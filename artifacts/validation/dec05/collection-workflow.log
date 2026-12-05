@@ -1,0 +1,6 @@
+[]
+Error: POST /collection-roots: 422 {"detail":"Path is inside denied system location /private"}
+    at request (/Users/mohit/College/ERI/artifacts/validation/dec05/collection-workflow.cjs:11:30)
+    at async ops.qualify (/Users/mohit/College/ERI/artifacts/validation/dec05/collection-workflow.cjs:26:16)
+    at async run (/Users/mohit/College/ERI/scripts/qualify_payments_browser.cjs:52:9)
+    at async /Users/mohit/College/ERI/scripts/qualify_payments_browser.cjs:113:153

@@ -1,0 +1,37 @@
+latest: Pulling from chainguard/python
+bdd018e55ba6: Pulling fs layer
+edd05dd182af: Pulling fs layer
+e2fc89ff34a0: Pulling fs layer
+00d02490c17b: Pulling fs layer
+fedfa71cd6f0: Pulling fs layer
+46aab8e5df0c: Pulling fs layer
+3314ff0f40e5: Pulling fs layer
+cbbe22b38a12: Pulling fs layer
+012eb804c450: Pulling fs layer
+3f89ae9a1666: Pulling fs layer
+b4a667907086: Pulling fs layer
+bdd018e55ba6: Already exists
+b4a667907086: Already exists
+edd05dd182af: Already exists
+e2fc89ff34a0: Already exists
+fedfa71cd6f0: Already exists
+3314ff0f40e5: Download complete
+cbbe22b38a12: Download complete
+46aab8e5df0c: Download complete
+3f89ae9a1666: Download complete
+00d02490c17b: Download complete
+012eb804c450: Download complete
+fedfa71cd6f0: Pull complete
+46aab8e5df0c: Pull complete
+00d02490c17b: Pull complete
+012eb804c450: Pull complete
+bdd018e55ba6: Pull complete
+b4a667907086: Pull complete
+edd05dd182af: Pull complete
+e2fc89ff34a0: Pull complete
+cbbe22b38a12: Pull complete
+3f89ae9a1666: Pull complete
+3314ff0f40e5: Pull complete
+Digest: sha256:a60f60d6c19d4a9244ad739fbab8927df8f885a7779bfb160f842d7970a7a334
+Status: Downloaded newer image for cgr.dev/chainguard/python:latest
+cgr.dev/chainguard/python:latest

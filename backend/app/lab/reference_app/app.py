@@ -4,8 +4,10 @@ Standard-library HTTP server only; database access uses psycopg, the
 project's pinned Postgres driver. This is a disposable lab fixture, not a
 production service:
 
-- one seeded demo user and one static demo token, both documented as
+- one demo user and one demo token, both documented as
   demo-only; they must never guard real data or face a real network.
+  The lab adapter supplies fresh random values per run through the
+  environment; the static defaults apply only to a standalone hand-run.
 - the service reads through a read-only database role; it cannot write.
 - all connection details come from the environment set by the lab adapter.
 """
@@ -136,7 +138,9 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    # Bind all interfaces, not loopback: Docker port publishing forwards to
-    # the container's network address, so a loopback-only server is
-    # unreachable from the host even though the container is running.
-    ThreadingHTTPServer(("0.0.0.0", APP_PORT), Handler).serve_forever()
+    # Bind loopback by default. The Docker backend passes BIND_HOST=0.0.0.0:
+    # Docker port publishing forwards to the container's network address,
+    # so a loopback-only server is unreachable from the host even though
+    # the container is running.
+    BIND_HOST = os.environ.get("BIND_HOST", "127.0.0.1")
+    ThreadingHTTPServer((BIND_HOST, APP_PORT), Handler).serve_forever()

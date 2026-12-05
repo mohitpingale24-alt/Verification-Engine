@@ -1,0 +1,38 @@
+{
+  "full-matrix/payments-browser-corrupt.json": {
+    "status": "verified",
+    "scope": "Independent replay of recorded local-model and business evidence; not authentication of execution"
+  },
+  "full-matrix/payments-browser-image.json": {
+    "status": "verified",
+    "scope": "Independent replay of recorded local-model and business evidence; not authentication of execution"
+  },
+  "full-matrix/payments-browser-positive.json": {
+    "status": "verified",
+    "scope": "Independent replay of recorded local-model and business evidence; not authentication of execution"
+  },
+  "full-matrix/payments-browser-real.json": {
+    "status": "verified",
+    "scope": "Independent replay of recorded local-model and business evidence; not authentication of execution"
+  },
+  "full-matrix/payments-browser-stale.json": {
+    "status": "verified",
+    "scope": "Independent replay of recorded local-model and business evidence; not authentication of execution"
+  },
+  "full-matrix/payments-browser-unapproved.json": {
+    "status": "verified",
+    "scope": "Independent replay of recorded local-model and business evidence; not authentication of execution"
+  },
+  "full-matrix/payments-browser-wrong-data.json": {
+    "status": "verified",
+    "scope": "Independent replay of recorded local-model and business evidence; not authentication of execution"
+  },
+  "accessibility/postgres-recovery.json": {
+    "status": "verified",
+    "scope": "Independent replay of recorded local-model and business evidence; not authentication of execution"
+  },
+  "accessibility/sqlite-recovery.json": {
+    "status": "verified",
+    "scope": "Independent replay of recorded local-model and business evidence; not authentication of execution"
+  }
+}

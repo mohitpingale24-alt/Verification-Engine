@@ -1,0 +1,725 @@
+F.FFFFF...F...FF.FF...FF...F.......FFFFFFFFFFFFFFFF..F.F                 [100%]
+=================================== FAILURES ===================================
+E   FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+/usr/lib/python3.12/pathlib.py:1015: FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+/usr/lib/python3.12/pathlib.py:1015: FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+/usr/lib/python3.12/pathlib.py:1015: FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+/usr/lib/python3.12/pathlib.py:1015: FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+/usr/lib/python3.12/pathlib.py:1015: FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+/usr/lib/python3.12/pathlib.py:1015: FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+---------------------------- Captured stderr setup -----------------------------
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial persistent application schema.
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Retain independently checked evidence freshness and drift reviews.
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Persist explicit evidence sources and durable local review schedules.
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, Add explicit read-only reviewer accounts; preserve existing writer access.
+INFO  [alembic.runtime.migration] Running upgrade 0004 -> 0005, Composite keyset indexes for bounded workspace browsing.
+INFO  [alembic.runtime.migration] Running upgrade 0005 -> 0006, Persist isolated local exercise evidence separately from cloud assessments.
+INFO  [alembic.runtime.migration] Running upgrade 0006 -> 0007, Persist data sources, collection history, telemetry and SBOM scans.
+INFO  [alembic.runtime.migration] Running upgrade 0007 -> 0008, Owner-approved filesystem roots for data collection.
+INFO  [alembic.runtime.migration] Running upgrade 0008 -> 0009, SBOM scan completion timestamp (D3: cancelled scans record finished_at).
+INFO  [alembic.runtime.migration] Running upgrade 0009 -> 0010, G2 requalification: correct stored OSV scans from the defective correlator.
+INFO  [alembic.runtime.migration] Running upgrade 0010 -> 0011, R1: seal secret-bearing SBOM scan targets at storage.
+INFO  [alembic.runtime.migration] Running upgrade 0011 -> 0012, Step 2a / P1: persistent typed relationship architecture + real records.
+INFO  [alembic.runtime.migration] Running upgrade 0012 -> 0013, Step 3: operator-action tables for the five new pages.
+INFO  [alembic.runtime.migration] Running upgrade 0013 -> 0014, Migration 0014: PostgreSQL destination allowlist.
+INFO  [alembic.runtime.migration] Running upgrade 0014 -> 0015, 0015: merge the Mac's 0008_incidents into the dev incidents table.
+INFO  [alembic.runtime.migration] Running upgrade 0015 -> 0016, 0016: database-level reassessment deduplication (Task 5B).
+INFO  [alembic.runtime.migration] Running upgrade 0016 -> 0017, 0017: widen telemetry_events.resource_id to 2048 characters (Task R03).
+INFO  [alembic.runtime.migration] Running upgrade 0017 -> 0018, 0018: backfill reassessment dedupe keys for legacy rows (Task R05).
+INFO  [alembic.runtime.migration] Running upgrade 0018 -> 0019, 0019: recovery executions (final-gaps worker A).
+INFO  [alembic.runtime.migration] Running upgrade 0019 -> 0020, 0020: notifications table for the final-gaps notification centre.
+INFO  [alembic.runtime.migration] Running upgrade 0020 -> 0021, 0021: job-retry linkage columns on the jobs table.
+INFO  [alembic.runtime.migration] Running upgrade 0021 -> 0022, 0022: indexes for the natural global-search columns (final-gaps item 5).
+/usr/lib/python3.12/pathlib.py:1015: FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+---------------------------- Captured stderr setup -----------------------------
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial persistent application schema.
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Retain independently checked evidence freshness and drift reviews.
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Persist explicit evidence sources and durable local review schedules.
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, Add explicit read-only reviewer accounts; preserve existing writer access.
+INFO  [alembic.runtime.migration] Running upgrade 0004 -> 0005, Composite keyset indexes for bounded workspace browsing.
+INFO  [alembic.runtime.migration] Running upgrade 0005 -> 0006, Persist isolated local exercise evidence separately from cloud assessments.
+INFO  [alembic.runtime.migration] Running upgrade 0006 -> 0007, Persist data sources, collection history, telemetry and SBOM scans.
+INFO  [alembic.runtime.migration] Running upgrade 0007 -> 0008, Owner-approved filesystem roots for data collection.
+INFO  [alembic.runtime.migration] Running upgrade 0008 -> 0009, SBOM scan completion timestamp (D3: cancelled scans record finished_at).
+INFO  [alembic.runtime.migration] Running upgrade 0009 -> 0010, G2 requalification: correct stored OSV scans from the defective correlator.
+INFO  [alembic.runtime.migration] Running upgrade 0010 -> 0011, R1: seal secret-bearing SBOM scan targets at storage.
+INFO  [alembic.runtime.migration] Running upgrade 0011 -> 0012, Step 2a / P1: persistent typed relationship architecture + real records.
+INFO  [alembic.runtime.migration] Running upgrade 0012 -> 0013, Step 3: operator-action tables for the five new pages.
+INFO  [alembic.runtime.migration] Running upgrade 0013 -> 0014, Migration 0014: PostgreSQL destination allowlist.
+INFO  [alembic.runtime.migration] Running upgrade 0014 -> 0015, 0015: merge the Mac's 0008_incidents into the dev incidents table.
+INFO  [alembic.runtime.migration] Running upgrade 0015 -> 0016, 0016: database-level reassessment deduplication (Task 5B).
+INFO  [alembic.runtime.migration] Running upgrade 0016 -> 0017, 0017: widen telemetry_events.resource_id to 2048 characters (Task R03).
+INFO  [alembic.runtime.migration] Running upgrade 0017 -> 0018, 0018: backfill reassessment dedupe keys for legacy rows (Task R05).
+INFO  [alembic.runtime.migration] Running upgrade 0018 -> 0019, 0019: recovery executions (final-gaps worker A).
+INFO  [alembic.runtime.migration] Running upgrade 0019 -> 0020, 0020: notifications table for the final-gaps notification centre.
+INFO  [alembic.runtime.migration] Running upgrade 0020 -> 0021, 0021: job-retry linkage columns on the jobs table.
+INFO  [alembic.runtime.migration] Running upgrade 0021 -> 0022, 0022: indexes for the natural global-search columns (final-gaps item 5).
+/usr/lib/python3.12/pathlib.py:1015: FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+---------------------------- Captured stderr setup -----------------------------
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial persistent application schema.
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Retain independently checked evidence freshness and drift reviews.
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Persist explicit evidence sources and durable local review schedules.
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, Add explicit read-only reviewer accounts; preserve existing writer access.
+INFO  [alembic.runtime.migration] Running upgrade 0004 -> 0005, Composite keyset indexes for bounded workspace browsing.
+INFO  [alembic.runtime.migration] Running upgrade 0005 -> 0006, Persist isolated local exercise evidence separately from cloud assessments.
+INFO  [alembic.runtime.migration] Running upgrade 0006 -> 0007, Persist data sources, collection history, telemetry and SBOM scans.
+INFO  [alembic.runtime.migration] Running upgrade 0007 -> 0008, Owner-approved filesystem roots for data collection.
+INFO  [alembic.runtime.migration] Running upgrade 0008 -> 0009, SBOM scan completion timestamp (D3: cancelled scans record finished_at).
+INFO  [alembic.runtime.migration] Running upgrade 0009 -> 0010, G2 requalification: correct stored OSV scans from the defective correlator.
+INFO  [alembic.runtime.migration] Running upgrade 0010 -> 0011, R1: seal secret-bearing SBOM scan targets at storage.
+INFO  [alembic.runtime.migration] Running upgrade 0011 -> 0012, Step 2a / P1: persistent typed relationship architecture + real records.
+INFO  [alembic.runtime.migration] Running upgrade 0012 -> 0013, Step 3: operator-action tables for the five new pages.
+INFO  [alembic.runtime.migration] Running upgrade 0013 -> 0014, Migration 0014: PostgreSQL destination allowlist.
+INFO  [alembic.runtime.migration] Running upgrade 0014 -> 0015, 0015: merge the Mac's 0008_incidents into the dev incidents table.
+INFO  [alembic.runtime.migration] Running upgrade 0015 -> 0016, 0016: database-level reassessment deduplication (Task 5B).
+INFO  [alembic.runtime.migration] Running upgrade 0016 -> 0017, 0017: widen telemetry_events.resource_id to 2048 characters (Task R03).
+INFO  [alembic.runtime.migration] Running upgrade 0017 -> 0018, 0018: backfill reassessment dedupe keys for legacy rows (Task R05).
+INFO  [alembic.runtime.migration] Running upgrade 0018 -> 0019, 0019: recovery executions (final-gaps worker A).
+INFO  [alembic.runtime.migration] Running upgrade 0019 -> 0020, 0020: notifications table for the final-gaps notification centre.
+INFO  [alembic.runtime.migration] Running upgrade 0020 -> 0021, 0021: job-retry linkage columns on the jobs table.
+INFO  [alembic.runtime.migration] Running upgrade 0021 -> 0022, 0022: indexes for the natural global-search columns (final-gaps item 5).
+/usr/lib/python3.12/pathlib.py:1015: FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+---------------------------- Captured stderr setup -----------------------------
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial persistent application schema.
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Retain independently checked evidence freshness and drift reviews.
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Persist explicit evidence sources and durable local review schedules.
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, Add explicit read-only reviewer accounts; preserve existing writer access.
+INFO  [alembic.runtime.migration] Running upgrade 0004 -> 0005, Composite keyset indexes for bounded workspace browsing.
+INFO  [alembic.runtime.migration] Running upgrade 0005 -> 0006, Persist isolated local exercise evidence separately from cloud assessments.
+INFO  [alembic.runtime.migration] Running upgrade 0006 -> 0007, Persist data sources, collection history, telemetry and SBOM scans.
+INFO  [alembic.runtime.migration] Running upgrade 0007 -> 0008, Owner-approved filesystem roots for data collection.
+INFO  [alembic.runtime.migration] Running upgrade 0008 -> 0009, SBOM scan completion timestamp (D3: cancelled scans record finished_at).
+INFO  [alembic.runtime.migration] Running upgrade 0009 -> 0010, G2 requalification: correct stored OSV scans from the defective correlator.
+INFO  [alembic.runtime.migration] Running upgrade 0010 -> 0011, R1: seal secret-bearing SBOM scan targets at storage.
+INFO  [alembic.runtime.migration] Running upgrade 0011 -> 0012, Step 2a / P1: persistent typed relationship architecture + real records.
+INFO  [alembic.runtime.migration] Running upgrade 0012 -> 0013, Step 3: operator-action tables for the five new pages.
+INFO  [alembic.runtime.migration] Running upgrade 0013 -> 0014, Migration 0014: PostgreSQL destination allowlist.
+INFO  [alembic.runtime.migration] Running upgrade 0014 -> 0015, 0015: merge the Mac's 0008_incidents into the dev incidents table.
+INFO  [alembic.runtime.migration] Running upgrade 0015 -> 0016, 0016: database-level reassessment deduplication (Task 5B).
+INFO  [alembic.runtime.migration] Running upgrade 0016 -> 0017, 0017: widen telemetry_events.resource_id to 2048 characters (Task R03).
+INFO  [alembic.runtime.migration] Running upgrade 0017 -> 0018, 0018: backfill reassessment dedupe keys for legacy rows (Task R05).
+INFO  [alembic.runtime.migration] Running upgrade 0018 -> 0019, 0019: recovery executions (final-gaps worker A).
+INFO  [alembic.runtime.migration] Running upgrade 0019 -> 0020, 0020: notifications table for the final-gaps notification centre.
+INFO  [alembic.runtime.migration] Running upgrade 0020 -> 0021, 0021: job-retry linkage columns on the jobs table.
+INFO  [alembic.runtime.migration] Running upgrade 0021 -> 0022, 0022: indexes for the natural global-search columns (final-gaps item 5).
+/usr/lib/python3.12/pathlib.py:1015: FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+---------------------------- Captured stderr setup -----------------------------
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial persistent application schema.
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Retain independently checked evidence freshness and drift reviews.
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Persist explicit evidence sources and durable local review schedules.
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, Add explicit read-only reviewer accounts; preserve existing writer access.
+INFO  [alembic.runtime.migration] Running upgrade 0004 -> 0005, Composite keyset indexes for bounded workspace browsing.
+INFO  [alembic.runtime.migration] Running upgrade 0005 -> 0006, Persist isolated local exercise evidence separately from cloud assessments.
+INFO  [alembic.runtime.migration] Running upgrade 0006 -> 0007, Persist data sources, collection history, telemetry and SBOM scans.
+INFO  [alembic.runtime.migration] Running upgrade 0007 -> 0008, Owner-approved filesystem roots for data collection.
+INFO  [alembic.runtime.migration] Running upgrade 0008 -> 0009, SBOM scan completion timestamp (D3: cancelled scans record finished_at).
+INFO  [alembic.runtime.migration] Running upgrade 0009 -> 0010, G2 requalification: correct stored OSV scans from the defective correlator.
+INFO  [alembic.runtime.migration] Running upgrade 0010 -> 0011, R1: seal secret-bearing SBOM scan targets at storage.
+INFO  [alembic.runtime.migration] Running upgrade 0011 -> 0012, Step 2a / P1: persistent typed relationship architecture + real records.
+INFO  [alembic.runtime.migration] Running upgrade 0012 -> 0013, Step 3: operator-action tables for the five new pages.
+INFO  [alembic.runtime.migration] Running upgrade 0013 -> 0014, Migration 0014: PostgreSQL destination allowlist.
+INFO  [alembic.runtime.migration] Running upgrade 0014 -> 0015, 0015: merge the Mac's 0008_incidents into the dev incidents table.
+INFO  [alembic.runtime.migration] Running upgrade 0015 -> 0016, 0016: database-level reassessment deduplication (Task 5B).
+INFO  [alembic.runtime.migration] Running upgrade 0016 -> 0017, 0017: widen telemetry_events.resource_id to 2048 characters (Task R03).
+INFO  [alembic.runtime.migration] Running upgrade 0017 -> 0018, 0018: backfill reassessment dedupe keys for legacy rows (Task R05).
+INFO  [alembic.runtime.migration] Running upgrade 0018 -> 0019, 0019: recovery executions (final-gaps worker A).
+INFO  [alembic.runtime.migration] Running upgrade 0019 -> 0020, 0020: notifications table for the final-gaps notification centre.
+INFO  [alembic.runtime.migration] Running upgrade 0020 -> 0021, 0021: job-retry linkage columns on the jobs table.
+INFO  [alembic.runtime.migration] Running upgrade 0021 -> 0022, 0022: indexes for the natural global-search columns (final-gaps item 5).
+/usr/lib/python3.12/pathlib.py:1015: FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+---------------------------- Captured stderr setup -----------------------------
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial persistent application schema.
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Retain independently checked evidence freshness and drift reviews.
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Persist explicit evidence sources and durable local review schedules.
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, Add explicit read-only reviewer accounts; preserve existing writer access.
+INFO  [alembic.runtime.migration] Running upgrade 0004 -> 0005, Composite keyset indexes for bounded workspace browsing.
+INFO  [alembic.runtime.migration] Running upgrade 0005 -> 0006, Persist isolated local exercise evidence separately from cloud assessments.
+INFO  [alembic.runtime.migration] Running upgrade 0006 -> 0007, Persist data sources, collection history, telemetry and SBOM scans.
+INFO  [alembic.runtime.migration] Running upgrade 0007 -> 0008, Owner-approved filesystem roots for data collection.
+INFO  [alembic.runtime.migration] Running upgrade 0008 -> 0009, SBOM scan completion timestamp (D3: cancelled scans record finished_at).
+INFO  [alembic.runtime.migration] Running upgrade 0009 -> 0010, G2 requalification: correct stored OSV scans from the defective correlator.
+INFO  [alembic.runtime.migration] Running upgrade 0010 -> 0011, R1: seal secret-bearing SBOM scan targets at storage.
+INFO  [alembic.runtime.migration] Running upgrade 0011 -> 0012, Step 2a / P1: persistent typed relationship architecture + real records.
+INFO  [alembic.runtime.migration] Running upgrade 0012 -> 0013, Step 3: operator-action tables for the five new pages.
+INFO  [alembic.runtime.migration] Running upgrade 0013 -> 0014, Migration 0014: PostgreSQL destination allowlist.
+INFO  [alembic.runtime.migration] Running upgrade 0014 -> 0015, 0015: merge the Mac's 0008_incidents into the dev incidents table.
+INFO  [alembic.runtime.migration] Running upgrade 0015 -> 0016, 0016: database-level reassessment deduplication (Task 5B).
+INFO  [alembic.runtime.migration] Running upgrade 0016 -> 0017, 0017: widen telemetry_events.resource_id to 2048 characters (Task R03).
+INFO  [alembic.runtime.migration] Running upgrade 0017 -> 0018, 0018: backfill reassessment dedupe keys for legacy rows (Task R05).
+INFO  [alembic.runtime.migration] Running upgrade 0018 -> 0019, 0019: recovery executions (final-gaps worker A).
+INFO  [alembic.runtime.migration] Running upgrade 0019 -> 0020, 0020: notifications table for the final-gaps notification centre.
+INFO  [alembic.runtime.migration] Running upgrade 0020 -> 0021, 0021: job-retry linkage columns on the jobs table.
+INFO  [alembic.runtime.migration] Running upgrade 0021 -> 0022, 0022: indexes for the natural global-search columns (final-gaps item 5).
+/usr/lib/python3.12/pathlib.py:1015: FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+---------------------------- Captured stderr setup -----------------------------
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial persistent application schema.
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Retain independently checked evidence freshness and drift reviews.
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Persist explicit evidence sources and durable local review schedules.
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, Add explicit read-only reviewer accounts; preserve existing writer access.
+INFO  [alembic.runtime.migration] Running upgrade 0004 -> 0005, Composite keyset indexes for bounded workspace browsing.
+INFO  [alembic.runtime.migration] Running upgrade 0005 -> 0006, Persist isolated local exercise evidence separately from cloud assessments.
+INFO  [alembic.runtime.migration] Running upgrade 0006 -> 0007, Persist data sources, collection history, telemetry and SBOM scans.
+INFO  [alembic.runtime.migration] Running upgrade 0007 -> 0008, Owner-approved filesystem roots for data collection.
+INFO  [alembic.runtime.migration] Running upgrade 0008 -> 0009, SBOM scan completion timestamp (D3: cancelled scans record finished_at).
+INFO  [alembic.runtime.migration] Running upgrade 0009 -> 0010, G2 requalification: correct stored OSV scans from the defective correlator.
+INFO  [alembic.runtime.migration] Running upgrade 0010 -> 0011, R1: seal secret-bearing SBOM scan targets at storage.
+INFO  [alembic.runtime.migration] Running upgrade 0011 -> 0012, Step 2a / P1: persistent typed relationship architecture + real records.
+INFO  [alembic.runtime.migration] Running upgrade 0012 -> 0013, Step 3: operator-action tables for the five new pages.
+INFO  [alembic.runtime.migration] Running upgrade 0013 -> 0014, Migration 0014: PostgreSQL destination allowlist.
+INFO  [alembic.runtime.migration] Running upgrade 0014 -> 0015, 0015: merge the Mac's 0008_incidents into the dev incidents table.
+INFO  [alembic.runtime.migration] Running upgrade 0015 -> 0016, 0016: database-level reassessment deduplication (Task 5B).
+INFO  [alembic.runtime.migration] Running upgrade 0016 -> 0017, 0017: widen telemetry_events.resource_id to 2048 characters (Task R03).
+INFO  [alembic.runtime.migration] Running upgrade 0017 -> 0018, 0018: backfill reassessment dedupe keys for legacy rows (Task R05).
+INFO  [alembic.runtime.migration] Running upgrade 0018 -> 0019, 0019: recovery executions (final-gaps worker A).
+INFO  [alembic.runtime.migration] Running upgrade 0019 -> 0020, 0020: notifications table for the final-gaps notification centre.
+INFO  [alembic.runtime.migration] Running upgrade 0020 -> 0021, 0021: job-retry linkage columns on the jobs table.
+INFO  [alembic.runtime.migration] Running upgrade 0021 -> 0022, 0022: indexes for the natural global-search columns (final-gaps item 5).
+/usr/lib/python3.12/pathlib.py:1015: FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+---------------------------- Captured stderr setup -----------------------------
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial persistent application schema.
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Retain independently checked evidence freshness and drift reviews.
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Persist explicit evidence sources and durable local review schedules.
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, Add explicit read-only reviewer accounts; preserve existing writer access.
+INFO  [alembic.runtime.migration] Running upgrade 0004 -> 0005, Composite keyset indexes for bounded workspace browsing.
+INFO  [alembic.runtime.migration] Running upgrade 0005 -> 0006, Persist isolated local exercise evidence separately from cloud assessments.
+INFO  [alembic.runtime.migration] Running upgrade 0006 -> 0007, Persist data sources, collection history, telemetry and SBOM scans.
+INFO  [alembic.runtime.migration] Running upgrade 0007 -> 0008, Owner-approved filesystem roots for data collection.
+INFO  [alembic.runtime.migration] Running upgrade 0008 -> 0009, SBOM scan completion timestamp (D3: cancelled scans record finished_at).
+INFO  [alembic.runtime.migration] Running upgrade 0009 -> 0010, G2 requalification: correct stored OSV scans from the defective correlator.
+INFO  [alembic.runtime.migration] Running upgrade 0010 -> 0011, R1: seal secret-bearing SBOM scan targets at storage.
+INFO  [alembic.runtime.migration] Running upgrade 0011 -> 0012, Step 2a / P1: persistent typed relationship architecture + real records.
+INFO  [alembic.runtime.migration] Running upgrade 0012 -> 0013, Step 3: operator-action tables for the five new pages.
+INFO  [alembic.runtime.migration] Running upgrade 0013 -> 0014, Migration 0014: PostgreSQL destination allowlist.
+INFO  [alembic.runtime.migration] Running upgrade 0014 -> 0015, 0015: merge the Mac's 0008_incidents into the dev incidents table.
+INFO  [alembic.runtime.migration] Running upgrade 0015 -> 0016, 0016: database-level reassessment deduplication (Task 5B).
+INFO  [alembic.runtime.migration] Running upgrade 0016 -> 0017, 0017: widen telemetry_events.resource_id to 2048 characters (Task R03).
+INFO  [alembic.runtime.migration] Running upgrade 0017 -> 0018, 0018: backfill reassessment dedupe keys for legacy rows (Task R05).
+INFO  [alembic.runtime.migration] Running upgrade 0018 -> 0019, 0019: recovery executions (final-gaps worker A).
+INFO  [alembic.runtime.migration] Running upgrade 0019 -> 0020, 0020: notifications table for the final-gaps notification centre.
+INFO  [alembic.runtime.migration] Running upgrade 0020 -> 0021, 0021: job-retry linkage columns on the jobs table.
+INFO  [alembic.runtime.migration] Running upgrade 0021 -> 0022, 0022: indexes for the natural global-search columns (final-gaps item 5).
+/usr/lib/python3.12/pathlib.py:1015: FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+E   alembic.util.exc.CommandError: Path doesn't exist: /home/hatch/workspace/eri_data_collection/integrated/backend/backend/migrations.  Please use the 'init' command to create a new scripts folder.
+/home/hatch/.local/lib/python3.12/site-packages/alembic/script/base.py:99: alembic.util.exc.CommandError: Path doesn't exist: /home/hatch/workspace/eri_data_collection/integrated/backend/backend/migrations.  Please use the 'init' command to create a new scripts folder.
+E   FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+---------------------------- Captured stderr setup -----------------------------
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial persistent application schema.
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Retain independently checked evidence freshness and drift reviews.
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Persist explicit evidence sources and durable local review schedules.
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, Add explicit read-only reviewer accounts; preserve existing writer access.
+INFO  [alembic.runtime.migration] Running upgrade 0004 -> 0005, Composite keyset indexes for bounded workspace browsing.
+INFO  [alembic.runtime.migration] Running upgrade 0005 -> 0006, Persist isolated local exercise evidence separately from cloud assessments.
+INFO  [alembic.runtime.migration] Running upgrade 0006 -> 0007, Persist data sources, collection history, telemetry and SBOM scans.
+INFO  [alembic.runtime.migration] Running upgrade 0007 -> 0008, Owner-approved filesystem roots for data collection.
+INFO  [alembic.runtime.migration] Running upgrade 0008 -> 0009, SBOM scan completion timestamp (D3: cancelled scans record finished_at).
+INFO  [alembic.runtime.migration] Running upgrade 0009 -> 0010, G2 requalification: correct stored OSV scans from the defective correlator.
+INFO  [alembic.runtime.migration] Running upgrade 0010 -> 0011, R1: seal secret-bearing SBOM scan targets at storage.
+INFO  [alembic.runtime.migration] Running upgrade 0011 -> 0012, Step 2a / P1: persistent typed relationship architecture + real records.
+INFO  [alembic.runtime.migration] Running upgrade 0012 -> 0013, Step 3: operator-action tables for the five new pages.
+INFO  [alembic.runtime.migration] Running upgrade 0013 -> 0014, Migration 0014: PostgreSQL destination allowlist.
+INFO  [alembic.runtime.migration] Running upgrade 0014 -> 0015, 0015: merge the Mac's 0008_incidents into the dev incidents table.
+INFO  [alembic.runtime.migration] Running upgrade 0015 -> 0016, 0016: database-level reassessment deduplication (Task 5B).
+INFO  [alembic.runtime.migration] Running upgrade 0016 -> 0017, 0017: widen telemetry_events.resource_id to 2048 characters (Task R03).
+INFO  [alembic.runtime.migration] Running upgrade 0017 -> 0018, 0018: backfill reassessment dedupe keys for legacy rows (Task R05).
+INFO  [alembic.runtime.migration] Running upgrade 0018 -> 0019, 0019: recovery executions (final-gaps worker A).
+INFO  [alembic.runtime.migration] Running upgrade 0019 -> 0020, 0020: notifications table for the final-gaps notification centre.
+INFO  [alembic.runtime.migration] Running upgrade 0020 -> 0021, 0021: job-retry linkage columns on the jobs table.
+INFO  [alembic.runtime.migration] Running upgrade 0021 -> 0022, 0022: indexes for the natural global-search columns (final-gaps item 5).
+/usr/lib/python3.12/pathlib.py:1015: FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+---------------------------- Captured stderr setup -----------------------------
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial persistent application schema.
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Retain independently checked evidence freshness and drift reviews.
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Persist explicit evidence sources and durable local review schedules.
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, Add explicit read-only reviewer accounts; preserve existing writer access.
+INFO  [alembic.runtime.migration] Running upgrade 0004 -> 0005, Composite keyset indexes for bounded workspace browsing.
+INFO  [alembic.runtime.migration] Running upgrade 0005 -> 0006, Persist isolated local exercise evidence separately from cloud assessments.
+INFO  [alembic.runtime.migration] Running upgrade 0006 -> 0007, Persist data sources, collection history, telemetry and SBOM scans.
+INFO  [alembic.runtime.migration] Running upgrade 0007 -> 0008, Owner-approved filesystem roots for data collection.
+INFO  [alembic.runtime.migration] Running upgrade 0008 -> 0009, SBOM scan completion timestamp (D3: cancelled scans record finished_at).
+INFO  [alembic.runtime.migration] Running upgrade 0009 -> 0010, G2 requalification: correct stored OSV scans from the defective correlator.
+INFO  [alembic.runtime.migration] Running upgrade 0010 -> 0011, R1: seal secret-bearing SBOM scan targets at storage.
+INFO  [alembic.runtime.migration] Running upgrade 0011 -> 0012, Step 2a / P1: persistent typed relationship architecture + real records.
+INFO  [alembic.runtime.migration] Running upgrade 0012 -> 0013, Step 3: operator-action tables for the five new pages.
+INFO  [alembic.runtime.migration] Running upgrade 0013 -> 0014, Migration 0014: PostgreSQL destination allowlist.
+INFO  [alembic.runtime.migration] Running upgrade 0014 -> 0015, 0015: merge the Mac's 0008_incidents into the dev incidents table.
+INFO  [alembic.runtime.migration] Running upgrade 0015 -> 0016, 0016: database-level reassessment deduplication (Task 5B).
+INFO  [alembic.runtime.migration] Running upgrade 0016 -> 0017, 0017: widen telemetry_events.resource_id to 2048 characters (Task R03).
+INFO  [alembic.runtime.migration] Running upgrade 0017 -> 0018, 0018: backfill reassessment dedupe keys for legacy rows (Task R05).
+INFO  [alembic.runtime.migration] Running upgrade 0018 -> 0019, 0019: recovery executions (final-gaps worker A).
+INFO  [alembic.runtime.migration] Running upgrade 0019 -> 0020, 0020: notifications table for the final-gaps notification centre.
+INFO  [alembic.runtime.migration] Running upgrade 0020 -> 0021, 0021: job-retry linkage columns on the jobs table.
+INFO  [alembic.runtime.migration] Running upgrade 0021 -> 0022, 0022: indexes for the natural global-search columns (final-gaps item 5).
+/usr/lib/python3.12/pathlib.py:1015: FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+---------------------------- Captured stderr setup -----------------------------
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial persistent application schema.
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Retain independently checked evidence freshness and drift reviews.
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Persist explicit evidence sources and durable local review schedules.
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, Add explicit read-only reviewer accounts; preserve existing writer access.
+INFO  [alembic.runtime.migration] Running upgrade 0004 -> 0005, Composite keyset indexes for bounded workspace browsing.
+INFO  [alembic.runtime.migration] Running upgrade 0005 -> 0006, Persist isolated local exercise evidence separately from cloud assessments.
+INFO  [alembic.runtime.migration] Running upgrade 0006 -> 0007, Persist data sources, collection history, telemetry and SBOM scans.
+INFO  [alembic.runtime.migration] Running upgrade 0007 -> 0008, Owner-approved filesystem roots for data collection.
+INFO  [alembic.runtime.migration] Running upgrade 0008 -> 0009, SBOM scan completion timestamp (D3: cancelled scans record finished_at).
+INFO  [alembic.runtime.migration] Running upgrade 0009 -> 0010, G2 requalification: correct stored OSV scans from the defective correlator.
+INFO  [alembic.runtime.migration] Running upgrade 0010 -> 0011, R1: seal secret-bearing SBOM scan targets at storage.
+INFO  [alembic.runtime.migration] Running upgrade 0011 -> 0012, Step 2a / P1: persistent typed relationship architecture + real records.
+INFO  [alembic.runtime.migration] Running upgrade 0012 -> 0013, Step 3: operator-action tables for the five new pages.
+INFO  [alembic.runtime.migration] Running upgrade 0013 -> 0014, Migration 0014: PostgreSQL destination allowlist.
+INFO  [alembic.runtime.migration] Running upgrade 0014 -> 0015, 0015: merge the Mac's 0008_incidents into the dev incidents table.
+INFO  [alembic.runtime.migration] Running upgrade 0015 -> 0016, 0016: database-level reassessment deduplication (Task 5B).
+INFO  [alembic.runtime.migration] Running upgrade 0016 -> 0017, 0017: widen telemetry_events.resource_id to 2048 characters (Task R03).
+INFO  [alembic.runtime.migration] Running upgrade 0017 -> 0018, 0018: backfill reassessment dedupe keys for legacy rows (Task R05).
+INFO  [alembic.runtime.migration] Running upgrade 0018 -> 0019, 0019: recovery executions (final-gaps worker A).
+INFO  [alembic.runtime.migration] Running upgrade 0019 -> 0020, 0020: notifications table for the final-gaps notification centre.
+INFO  [alembic.runtime.migration] Running upgrade 0020 -> 0021, 0021: job-retry linkage columns on the jobs table.
+INFO  [alembic.runtime.migration] Running upgrade 0021 -> 0022, 0022: indexes for the natural global-search columns (final-gaps item 5).
+/usr/lib/python3.12/pathlib.py:1015: FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+---------------------------- Captured stderr setup -----------------------------
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial persistent application schema.
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Retain independently checked evidence freshness and drift reviews.
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Persist explicit evidence sources and durable local review schedules.
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, Add explicit read-only reviewer accounts; preserve existing writer access.
+INFO  [alembic.runtime.migration] Running upgrade 0004 -> 0005, Composite keyset indexes for bounded workspace browsing.
+INFO  [alembic.runtime.migration] Running upgrade 0005 -> 0006, Persist isolated local exercise evidence separately from cloud assessments.
+INFO  [alembic.runtime.migration] Running upgrade 0006 -> 0007, Persist data sources, collection history, telemetry and SBOM scans.
+INFO  [alembic.runtime.migration] Running upgrade 0007 -> 0008, Owner-approved filesystem roots for data collection.
+INFO  [alembic.runtime.migration] Running upgrade 0008 -> 0009, SBOM scan completion timestamp (D3: cancelled scans record finished_at).
+INFO  [alembic.runtime.migration] Running upgrade 0009 -> 0010, G2 requalification: correct stored OSV scans from the defective correlator.
+INFO  [alembic.runtime.migration] Running upgrade 0010 -> 0011, R1: seal secret-bearing SBOM scan targets at storage.
+INFO  [alembic.runtime.migration] Running upgrade 0011 -> 0012, Step 2a / P1: persistent typed relationship architecture + real records.
+INFO  [alembic.runtime.migration] Running upgrade 0012 -> 0013, Step 3: operator-action tables for the five new pages.
+INFO  [alembic.runtime.migration] Running upgrade 0013 -> 0014, Migration 0014: PostgreSQL destination allowlist.
+INFO  [alembic.runtime.migration] Running upgrade 0014 -> 0015, 0015: merge the Mac's 0008_incidents into the dev incidents table.
+INFO  [alembic.runtime.migration] Running upgrade 0015 -> 0016, 0016: database-level reassessment deduplication (Task 5B).
+INFO  [alembic.runtime.migration] Running upgrade 0016 -> 0017, 0017: widen telemetry_events.resource_id to 2048 characters (Task R03).
+INFO  [alembic.runtime.migration] Running upgrade 0017 -> 0018, 0018: backfill reassessment dedupe keys for legacy rows (Task R05).
+INFO  [alembic.runtime.migration] Running upgrade 0018 -> 0019, 0019: recovery executions (final-gaps worker A).
+INFO  [alembic.runtime.migration] Running upgrade 0019 -> 0020, 0020: notifications table for the final-gaps notification centre.
+INFO  [alembic.runtime.migration] Running upgrade 0020 -> 0021, 0021: job-retry linkage columns on the jobs table.
+INFO  [alembic.runtime.migration] Running upgrade 0021 -> 0022, 0022: indexes for the natural global-search columns (final-gaps item 5).
+/usr/lib/python3.12/pathlib.py:1015: FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+---------------------------- Captured stderr setup -----------------------------
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial persistent application schema.
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Retain independently checked evidence freshness and drift reviews.
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Persist explicit evidence sources and durable local review schedules.
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, Add explicit read-only reviewer accounts; preserve existing writer access.
+INFO  [alembic.runtime.migration] Running upgrade 0004 -> 0005, Composite keyset indexes for bounded workspace browsing.
+INFO  [alembic.runtime.migration] Running upgrade 0005 -> 0006, Persist isolated local exercise evidence separately from cloud assessments.
+INFO  [alembic.runtime.migration] Running upgrade 0006 -> 0007, Persist data sources, collection history, telemetry and SBOM scans.
+INFO  [alembic.runtime.migration] Running upgrade 0007 -> 0008, Owner-approved filesystem roots for data collection.
+INFO  [alembic.runtime.migration] Running upgrade 0008 -> 0009, SBOM scan completion timestamp (D3: cancelled scans record finished_at).
+INFO  [alembic.runtime.migration] Running upgrade 0009 -> 0010, G2 requalification: correct stored OSV scans from the defective correlator.
+INFO  [alembic.runtime.migration] Running upgrade 0010 -> 0011, R1: seal secret-bearing SBOM scan targets at storage.
+INFO  [alembic.runtime.migration] Running upgrade 0011 -> 0012, Step 2a / P1: persistent typed relationship architecture + real records.
+INFO  [alembic.runtime.migration] Running upgrade 0012 -> 0013, Step 3: operator-action tables for the five new pages.
+INFO  [alembic.runtime.migration] Running upgrade 0013 -> 0014, Migration 0014: PostgreSQL destination allowlist.
+INFO  [alembic.runtime.migration] Running upgrade 0014 -> 0015, 0015: merge the Mac's 0008_incidents into the dev incidents table.
+INFO  [alembic.runtime.migration] Running upgrade 0015 -> 0016, 0016: database-level reassessment deduplication (Task 5B).
+INFO  [alembic.runtime.migration] Running upgrade 0016 -> 0017, 0017: widen telemetry_events.resource_id to 2048 characters (Task R03).
+INFO  [alembic.runtime.migration] Running upgrade 0017 -> 0018, 0018: backfill reassessment dedupe keys for legacy rows (Task R05).
+INFO  [alembic.runtime.migration] Running upgrade 0018 -> 0019, 0019: recovery executions (final-gaps worker A).
+INFO  [alembic.runtime.migration] Running upgrade 0019 -> 0020, 0020: notifications table for the final-gaps notification centre.
+INFO  [alembic.runtime.migration] Running upgrade 0020 -> 0021, 0021: job-retry linkage columns on the jobs table.
+INFO  [alembic.runtime.migration] Running upgrade 0021 -> 0022, 0022: indexes for the natural global-search columns (final-gaps item 5).
+/usr/lib/python3.12/pathlib.py:1015: FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+---------------------------- Captured stderr setup -----------------------------
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial persistent application schema.
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Retain independently checked evidence freshness and drift reviews.
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Persist explicit evidence sources and durable local review schedules.
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, Add explicit read-only reviewer accounts; preserve existing writer access.
+INFO  [alembic.runtime.migration] Running upgrade 0004 -> 0005, Composite keyset indexes for bounded workspace browsing.
+INFO  [alembic.runtime.migration] Running upgrade 0005 -> 0006, Persist isolated local exercise evidence separately from cloud assessments.
+INFO  [alembic.runtime.migration] Running upgrade 0006 -> 0007, Persist data sources, collection history, telemetry and SBOM scans.
+INFO  [alembic.runtime.migration] Running upgrade 0007 -> 0008, Owner-approved filesystem roots for data collection.
+INFO  [alembic.runtime.migration] Running upgrade 0008 -> 0009, SBOM scan completion timestamp (D3: cancelled scans record finished_at).
+INFO  [alembic.runtime.migration] Running upgrade 0009 -> 0010, G2 requalification: correct stored OSV scans from the defective correlator.
+INFO  [alembic.runtime.migration] Running upgrade 0010 -> 0011, R1: seal secret-bearing SBOM scan targets at storage.
+INFO  [alembic.runtime.migration] Running upgrade 0011 -> 0012, Step 2a / P1: persistent typed relationship architecture + real records.
+INFO  [alembic.runtime.migration] Running upgrade 0012 -> 0013, Step 3: operator-action tables for the five new pages.
+INFO  [alembic.runtime.migration] Running upgrade 0013 -> 0014, Migration 0014: PostgreSQL destination allowlist.
+INFO  [alembic.runtime.migration] Running upgrade 0014 -> 0015, 0015: merge the Mac's 0008_incidents into the dev incidents table.
+INFO  [alembic.runtime.migration] Running upgrade 0015 -> 0016, 0016: database-level reassessment deduplication (Task 5B).
+INFO  [alembic.runtime.migration] Running upgrade 0016 -> 0017, 0017: widen telemetry_events.resource_id to 2048 characters (Task R03).
+INFO  [alembic.runtime.migration] Running upgrade 0017 -> 0018, 0018: backfill reassessment dedupe keys for legacy rows (Task R05).
+INFO  [alembic.runtime.migration] Running upgrade 0018 -> 0019, 0019: recovery executions (final-gaps worker A).
+INFO  [alembic.runtime.migration] Running upgrade 0019 -> 0020, 0020: notifications table for the final-gaps notification centre.
+INFO  [alembic.runtime.migration] Running upgrade 0020 -> 0021, 0021: job-retry linkage columns on the jobs table.
+INFO  [alembic.runtime.migration] Running upgrade 0021 -> 0022, 0022: indexes for the natural global-search columns (final-gaps item 5).
+/usr/lib/python3.12/pathlib.py:1015: FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+---------------------------- Captured stderr setup -----------------------------
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial persistent application schema.
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Retain independently checked evidence freshness and drift reviews.
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Persist explicit evidence sources and durable local review schedules.
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, Add explicit read-only reviewer accounts; preserve existing writer access.
+INFO  [alembic.runtime.migration] Running upgrade 0004 -> 0005, Composite keyset indexes for bounded workspace browsing.
+INFO  [alembic.runtime.migration] Running upgrade 0005 -> 0006, Persist isolated local exercise evidence separately from cloud assessments.
+INFO  [alembic.runtime.migration] Running upgrade 0006 -> 0007, Persist data sources, collection history, telemetry and SBOM scans.
+INFO  [alembic.runtime.migration] Running upgrade 0007 -> 0008, Owner-approved filesystem roots for data collection.
+INFO  [alembic.runtime.migration] Running upgrade 0008 -> 0009, SBOM scan completion timestamp (D3: cancelled scans record finished_at).
+INFO  [alembic.runtime.migration] Running upgrade 0009 -> 0010, G2 requalification: correct stored OSV scans from the defective correlator.
+INFO  [alembic.runtime.migration] Running upgrade 0010 -> 0011, R1: seal secret-bearing SBOM scan targets at storage.
+INFO  [alembic.runtime.migration] Running upgrade 0011 -> 0012, Step 2a / P1: persistent typed relationship architecture + real records.
+INFO  [alembic.runtime.migration] Running upgrade 0012 -> 0013, Step 3: operator-action tables for the five new pages.
+INFO  [alembic.runtime.migration] Running upgrade 0013 -> 0014, Migration 0014: PostgreSQL destination allowlist.
+INFO  [alembic.runtime.migration] Running upgrade 0014 -> 0015, 0015: merge the Mac's 0008_incidents into the dev incidents table.
+INFO  [alembic.runtime.migration] Running upgrade 0015 -> 0016, 0016: database-level reassessment deduplication (Task 5B).
+INFO  [alembic.runtime.migration] Running upgrade 0016 -> 0017, 0017: widen telemetry_events.resource_id to 2048 characters (Task R03).
+INFO  [alembic.runtime.migration] Running upgrade 0017 -> 0018, 0018: backfill reassessment dedupe keys for legacy rows (Task R05).
+INFO  [alembic.runtime.migration] Running upgrade 0018 -> 0019, 0019: recovery executions (final-gaps worker A).
+INFO  [alembic.runtime.migration] Running upgrade 0019 -> 0020, 0020: notifications table for the final-gaps notification centre.
+INFO  [alembic.runtime.migration] Running upgrade 0020 -> 0021, 0021: job-retry linkage columns on the jobs table.
+INFO  [alembic.runtime.migration] Running upgrade 0021 -> 0022, 0022: indexes for the natural global-search columns (final-gaps item 5).
+/usr/lib/python3.12/pathlib.py:1015: FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+---------------------------- Captured stderr setup -----------------------------
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial persistent application schema.
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Retain independently checked evidence freshness and drift reviews.
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Persist explicit evidence sources and durable local review schedules.
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, Add explicit read-only reviewer accounts; preserve existing writer access.
+INFO  [alembic.runtime.migration] Running upgrade 0004 -> 0005, Composite keyset indexes for bounded workspace browsing.
+INFO  [alembic.runtime.migration] Running upgrade 0005 -> 0006, Persist isolated local exercise evidence separately from cloud assessments.
+INFO  [alembic.runtime.migration] Running upgrade 0006 -> 0007, Persist data sources, collection history, telemetry and SBOM scans.
+INFO  [alembic.runtime.migration] Running upgrade 0007 -> 0008, Owner-approved filesystem roots for data collection.
+INFO  [alembic.runtime.migration] Running upgrade 0008 -> 0009, SBOM scan completion timestamp (D3: cancelled scans record finished_at).
+INFO  [alembic.runtime.migration] Running upgrade 0009 -> 0010, G2 requalification: correct stored OSV scans from the defective correlator.
+INFO  [alembic.runtime.migration] Running upgrade 0010 -> 0011, R1: seal secret-bearing SBOM scan targets at storage.
+INFO  [alembic.runtime.migration] Running upgrade 0011 -> 0012, Step 2a / P1: persistent typed relationship architecture + real records.
+INFO  [alembic.runtime.migration] Running upgrade 0012 -> 0013, Step 3: operator-action tables for the five new pages.
+INFO  [alembic.runtime.migration] Running upgrade 0013 -> 0014, Migration 0014: PostgreSQL destination allowlist.
+INFO  [alembic.runtime.migration] Running upgrade 0014 -> 0015, 0015: merge the Mac's 0008_incidents into the dev incidents table.
+INFO  [alembic.runtime.migration] Running upgrade 0015 -> 0016, 0016: database-level reassessment deduplication (Task 5B).
+INFO  [alembic.runtime.migration] Running upgrade 0016 -> 0017, 0017: widen telemetry_events.resource_id to 2048 characters (Task R03).
+INFO  [alembic.runtime.migration] Running upgrade 0017 -> 0018, 0018: backfill reassessment dedupe keys for legacy rows (Task R05).
+INFO  [alembic.runtime.migration] Running upgrade 0018 -> 0019, 0019: recovery executions (final-gaps worker A).
+INFO  [alembic.runtime.migration] Running upgrade 0019 -> 0020, 0020: notifications table for the final-gaps notification centre.
+INFO  [alembic.runtime.migration] Running upgrade 0020 -> 0021, 0021: job-retry linkage columns on the jobs table.
+INFO  [alembic.runtime.migration] Running upgrade 0021 -> 0022, 0022: indexes for the natural global-search columns (final-gaps item 5).
+/usr/lib/python3.12/pathlib.py:1015: FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+---------------------------- Captured stderr setup -----------------------------
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial persistent application schema.
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Retain independently checked evidence freshness and drift reviews.
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Persist explicit evidence sources and durable local review schedules.
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, Add explicit read-only reviewer accounts; preserve existing writer access.
+INFO  [alembic.runtime.migration] Running upgrade 0004 -> 0005, Composite keyset indexes for bounded workspace browsing.
+INFO  [alembic.runtime.migration] Running upgrade 0005 -> 0006, Persist isolated local exercise evidence separately from cloud assessments.
+INFO  [alembic.runtime.migration] Running upgrade 0006 -> 0007, Persist data sources, collection history, telemetry and SBOM scans.
+INFO  [alembic.runtime.migration] Running upgrade 0007 -> 0008, Owner-approved filesystem roots for data collection.
+INFO  [alembic.runtime.migration] Running upgrade 0008 -> 0009, SBOM scan completion timestamp (D3: cancelled scans record finished_at).
+INFO  [alembic.runtime.migration] Running upgrade 0009 -> 0010, G2 requalification: correct stored OSV scans from the defective correlator.
+INFO  [alembic.runtime.migration] Running upgrade 0010 -> 0011, R1: seal secret-bearing SBOM scan targets at storage.
+INFO  [alembic.runtime.migration] Running upgrade 0011 -> 0012, Step 2a / P1: persistent typed relationship architecture + real records.
+INFO  [alembic.runtime.migration] Running upgrade 0012 -> 0013, Step 3: operator-action tables for the five new pages.
+INFO  [alembic.runtime.migration] Running upgrade 0013 -> 0014, Migration 0014: PostgreSQL destination allowlist.
+INFO  [alembic.runtime.migration] Running upgrade 0014 -> 0015, 0015: merge the Mac's 0008_incidents into the dev incidents table.
+INFO  [alembic.runtime.migration] Running upgrade 0015 -> 0016, 0016: database-level reassessment deduplication (Task 5B).
+INFO  [alembic.runtime.migration] Running upgrade 0016 -> 0017, 0017: widen telemetry_events.resource_id to 2048 characters (Task R03).
+INFO  [alembic.runtime.migration] Running upgrade 0017 -> 0018, 0018: backfill reassessment dedupe keys for legacy rows (Task R05).
+INFO  [alembic.runtime.migration] Running upgrade 0018 -> 0019, 0019: recovery executions (final-gaps worker A).
+INFO  [alembic.runtime.migration] Running upgrade 0019 -> 0020, 0020: notifications table for the final-gaps notification centre.
+INFO  [alembic.runtime.migration] Running upgrade 0020 -> 0021, 0021: job-retry linkage columns on the jobs table.
+INFO  [alembic.runtime.migration] Running upgrade 0021 -> 0022, 0022: indexes for the natural global-search columns (final-gaps item 5).
+/usr/lib/python3.12/pathlib.py:1015: FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+---------------------------- Captured stderr setup -----------------------------
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial persistent application schema.
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Retain independently checked evidence freshness and drift reviews.
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Persist explicit evidence sources and durable local review schedules.
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, Add explicit read-only reviewer accounts; preserve existing writer access.
+INFO  [alembic.runtime.migration] Running upgrade 0004 -> 0005, Composite keyset indexes for bounded workspace browsing.
+INFO  [alembic.runtime.migration] Running upgrade 0005 -> 0006, Persist isolated local exercise evidence separately from cloud assessments.
+INFO  [alembic.runtime.migration] Running upgrade 0006 -> 0007, Persist data sources, collection history, telemetry and SBOM scans.
+INFO  [alembic.runtime.migration] Running upgrade 0007 -> 0008, Owner-approved filesystem roots for data collection.
+INFO  [alembic.runtime.migration] Running upgrade 0008 -> 0009, SBOM scan completion timestamp (D3: cancelled scans record finished_at).
+INFO  [alembic.runtime.migration] Running upgrade 0009 -> 0010, G2 requalification: correct stored OSV scans from the defective correlator.
+INFO  [alembic.runtime.migration] Running upgrade 0010 -> 0011, R1: seal secret-bearing SBOM scan targets at storage.
+INFO  [alembic.runtime.migration] Running upgrade 0011 -> 0012, Step 2a / P1: persistent typed relationship architecture + real records.
+INFO  [alembic.runtime.migration] Running upgrade 0012 -> 0013, Step 3: operator-action tables for the five new pages.
+INFO  [alembic.runtime.migration] Running upgrade 0013 -> 0014, Migration 0014: PostgreSQL destination allowlist.
+INFO  [alembic.runtime.migration] Running upgrade 0014 -> 0015, 0015: merge the Mac's 0008_incidents into the dev incidents table.
+INFO  [alembic.runtime.migration] Running upgrade 0015 -> 0016, 0016: database-level reassessment deduplication (Task 5B).
+INFO  [alembic.runtime.migration] Running upgrade 0016 -> 0017, 0017: widen telemetry_events.resource_id to 2048 characters (Task R03).
+INFO  [alembic.runtime.migration] Running upgrade 0017 -> 0018, 0018: backfill reassessment dedupe keys for legacy rows (Task R05).
+INFO  [alembic.runtime.migration] Running upgrade 0018 -> 0019, 0019: recovery executions (final-gaps worker A).
+INFO  [alembic.runtime.migration] Running upgrade 0019 -> 0020, 0020: notifications table for the final-gaps notification centre.
+INFO  [alembic.runtime.migration] Running upgrade 0020 -> 0021, 0021: job-retry linkage columns on the jobs table.
+INFO  [alembic.runtime.migration] Running upgrade 0021 -> 0022, 0022: indexes for the natural global-search columns (final-gaps item 5).
+/usr/lib/python3.12/pathlib.py:1015: FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+---------------------------- Captured stderr setup -----------------------------
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial persistent application schema.
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Retain independently checked evidence freshness and drift reviews.
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Persist explicit evidence sources and durable local review schedules.
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, Add explicit read-only reviewer accounts; preserve existing writer access.
+INFO  [alembic.runtime.migration] Running upgrade 0004 -> 0005, Composite keyset indexes for bounded workspace browsing.
+INFO  [alembic.runtime.migration] Running upgrade 0005 -> 0006, Persist isolated local exercise evidence separately from cloud assessments.
+INFO  [alembic.runtime.migration] Running upgrade 0006 -> 0007, Persist data sources, collection history, telemetry and SBOM scans.
+INFO  [alembic.runtime.migration] Running upgrade 0007 -> 0008, Owner-approved filesystem roots for data collection.
+INFO  [alembic.runtime.migration] Running upgrade 0008 -> 0009, SBOM scan completion timestamp (D3: cancelled scans record finished_at).
+INFO  [alembic.runtime.migration] Running upgrade 0009 -> 0010, G2 requalification: correct stored OSV scans from the defective correlator.
+INFO  [alembic.runtime.migration] Running upgrade 0010 -> 0011, R1: seal secret-bearing SBOM scan targets at storage.
+INFO  [alembic.runtime.migration] Running upgrade 0011 -> 0012, Step 2a / P1: persistent typed relationship architecture + real records.
+INFO  [alembic.runtime.migration] Running upgrade 0012 -> 0013, Step 3: operator-action tables for the five new pages.
+INFO  [alembic.runtime.migration] Running upgrade 0013 -> 0014, Migration 0014: PostgreSQL destination allowlist.
+INFO  [alembic.runtime.migration] Running upgrade 0014 -> 0015, 0015: merge the Mac's 0008_incidents into the dev incidents table.
+INFO  [alembic.runtime.migration] Running upgrade 0015 -> 0016, 0016: database-level reassessment deduplication (Task 5B).
+INFO  [alembic.runtime.migration] Running upgrade 0016 -> 0017, 0017: widen telemetry_events.resource_id to 2048 characters (Task R03).
+INFO  [alembic.runtime.migration] Running upgrade 0017 -> 0018, 0018: backfill reassessment dedupe keys for legacy rows (Task R05).
+INFO  [alembic.runtime.migration] Running upgrade 0018 -> 0019, 0019: recovery executions (final-gaps worker A).
+INFO  [alembic.runtime.migration] Running upgrade 0019 -> 0020, 0020: notifications table for the final-gaps notification centre.
+INFO  [alembic.runtime.migration] Running upgrade 0020 -> 0021, 0021: job-retry linkage columns on the jobs table.
+INFO  [alembic.runtime.migration] Running upgrade 0021 -> 0022, 0022: indexes for the natural global-search columns (final-gaps item 5).
+/usr/lib/python3.12/pathlib.py:1015: FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+---------------------------- Captured stderr setup -----------------------------
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial persistent application schema.
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Retain independently checked evidence freshness and drift reviews.
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Persist explicit evidence sources and durable local review schedules.
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, Add explicit read-only reviewer accounts; preserve existing writer access.
+INFO  [alembic.runtime.migration] Running upgrade 0004 -> 0005, Composite keyset indexes for bounded workspace browsing.
+INFO  [alembic.runtime.migration] Running upgrade 0005 -> 0006, Persist isolated local exercise evidence separately from cloud assessments.
+INFO  [alembic.runtime.migration] Running upgrade 0006 -> 0007, Persist data sources, collection history, telemetry and SBOM scans.
+INFO  [alembic.runtime.migration] Running upgrade 0007 -> 0008, Owner-approved filesystem roots for data collection.
+INFO  [alembic.runtime.migration] Running upgrade 0008 -> 0009, SBOM scan completion timestamp (D3: cancelled scans record finished_at).
+INFO  [alembic.runtime.migration] Running upgrade 0009 -> 0010, G2 requalification: correct stored OSV scans from the defective correlator.
+INFO  [alembic.runtime.migration] Running upgrade 0010 -> 0011, R1: seal secret-bearing SBOM scan targets at storage.
+INFO  [alembic.runtime.migration] Running upgrade 0011 -> 0012, Step 2a / P1: persistent typed relationship architecture + real records.
+INFO  [alembic.runtime.migration] Running upgrade 0012 -> 0013, Step 3: operator-action tables for the five new pages.
+INFO  [alembic.runtime.migration] Running upgrade 0013 -> 0014, Migration 0014: PostgreSQL destination allowlist.
+INFO  [alembic.runtime.migration] Running upgrade 0014 -> 0015, 0015: merge the Mac's 0008_incidents into the dev incidents table.
+INFO  [alembic.runtime.migration] Running upgrade 0015 -> 0016, 0016: database-level reassessment deduplication (Task 5B).
+INFO  [alembic.runtime.migration] Running upgrade 0016 -> 0017, 0017: widen telemetry_events.resource_id to 2048 characters (Task R03).
+INFO  [alembic.runtime.migration] Running upgrade 0017 -> 0018, 0018: backfill reassessment dedupe keys for legacy rows (Task R05).
+INFO  [alembic.runtime.migration] Running upgrade 0018 -> 0019, 0019: recovery executions (final-gaps worker A).
+INFO  [alembic.runtime.migration] Running upgrade 0019 -> 0020, 0020: notifications table for the final-gaps notification centre.
+INFO  [alembic.runtime.migration] Running upgrade 0020 -> 0021, 0021: job-retry linkage columns on the jobs table.
+INFO  [alembic.runtime.migration] Running upgrade 0021 -> 0022, 0022: indexes for the natural global-search columns (final-gaps item 5).
+/usr/lib/python3.12/pathlib.py:1015: FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+---------------------------- Captured stderr setup -----------------------------
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial persistent application schema.
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Retain independently checked evidence freshness and drift reviews.
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Persist explicit evidence sources and durable local review schedules.
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, Add explicit read-only reviewer accounts; preserve existing writer access.
+INFO  [alembic.runtime.migration] Running upgrade 0004 -> 0005, Composite keyset indexes for bounded workspace browsing.
+INFO  [alembic.runtime.migration] Running upgrade 0005 -> 0006, Persist isolated local exercise evidence separately from cloud assessments.
+INFO  [alembic.runtime.migration] Running upgrade 0006 -> 0007, Persist data sources, collection history, telemetry and SBOM scans.
+INFO  [alembic.runtime.migration] Running upgrade 0007 -> 0008, Owner-approved filesystem roots for data collection.
+INFO  [alembic.runtime.migration] Running upgrade 0008 -> 0009, SBOM scan completion timestamp (D3: cancelled scans record finished_at).
+INFO  [alembic.runtime.migration] Running upgrade 0009 -> 0010, G2 requalification: correct stored OSV scans from the defective correlator.
+INFO  [alembic.runtime.migration] Running upgrade 0010 -> 0011, R1: seal secret-bearing SBOM scan targets at storage.
+INFO  [alembic.runtime.migration] Running upgrade 0011 -> 0012, Step 2a / P1: persistent typed relationship architecture + real records.
+INFO  [alembic.runtime.migration] Running upgrade 0012 -> 0013, Step 3: operator-action tables for the five new pages.
+INFO  [alembic.runtime.migration] Running upgrade 0013 -> 0014, Migration 0014: PostgreSQL destination allowlist.
+INFO  [alembic.runtime.migration] Running upgrade 0014 -> 0015, 0015: merge the Mac's 0008_incidents into the dev incidents table.
+INFO  [alembic.runtime.migration] Running upgrade 0015 -> 0016, 0016: database-level reassessment deduplication (Task 5B).
+INFO  [alembic.runtime.migration] Running upgrade 0016 -> 0017, 0017: widen telemetry_events.resource_id to 2048 characters (Task R03).
+INFO  [alembic.runtime.migration] Running upgrade 0017 -> 0018, 0018: backfill reassessment dedupe keys for legacy rows (Task R05).
+INFO  [alembic.runtime.migration] Running upgrade 0018 -> 0019, 0019: recovery executions (final-gaps worker A).
+INFO  [alembic.runtime.migration] Running upgrade 0019 -> 0020, 0020: notifications table for the final-gaps notification centre.
+INFO  [alembic.runtime.migration] Running upgrade 0020 -> 0021, 0021: job-retry linkage columns on the jobs table.
+INFO  [alembic.runtime.migration] Running upgrade 0021 -> 0022, 0022: indexes for the natural global-search columns (final-gaps item 5).
+/usr/lib/python3.12/pathlib.py:1015: FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+---------------------------- Captured stderr setup -----------------------------
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial persistent application schema.
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Retain independently checked evidence freshness and drift reviews.
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Persist explicit evidence sources and durable local review schedules.
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, Add explicit read-only reviewer accounts; preserve existing writer access.
+INFO  [alembic.runtime.migration] Running upgrade 0004 -> 0005, Composite keyset indexes for bounded workspace browsing.
+INFO  [alembic.runtime.migration] Running upgrade 0005 -> 0006, Persist isolated local exercise evidence separately from cloud assessments.
+INFO  [alembic.runtime.migration] Running upgrade 0006 -> 0007, Persist data sources, collection history, telemetry and SBOM scans.
+INFO  [alembic.runtime.migration] Running upgrade 0007 -> 0008, Owner-approved filesystem roots for data collection.
+INFO  [alembic.runtime.migration] Running upgrade 0008 -> 0009, SBOM scan completion timestamp (D3: cancelled scans record finished_at).
+INFO  [alembic.runtime.migration] Running upgrade 0009 -> 0010, G2 requalification: correct stored OSV scans from the defective correlator.
+INFO  [alembic.runtime.migration] Running upgrade 0010 -> 0011, R1: seal secret-bearing SBOM scan targets at storage.
+INFO  [alembic.runtime.migration] Running upgrade 0011 -> 0012, Step 2a / P1: persistent typed relationship architecture + real records.
+INFO  [alembic.runtime.migration] Running upgrade 0012 -> 0013, Step 3: operator-action tables for the five new pages.
+INFO  [alembic.runtime.migration] Running upgrade 0013 -> 0014, Migration 0014: PostgreSQL destination allowlist.
+INFO  [alembic.runtime.migration] Running upgrade 0014 -> 0015, 0015: merge the Mac's 0008_incidents into the dev incidents table.
+INFO  [alembic.runtime.migration] Running upgrade 0015 -> 0016, 0016: database-level reassessment deduplication (Task 5B).
+INFO  [alembic.runtime.migration] Running upgrade 0016 -> 0017, 0017: widen telemetry_events.resource_id to 2048 characters (Task R03).
+INFO  [alembic.runtime.migration] Running upgrade 0017 -> 0018, 0018: backfill reassessment dedupe keys for legacy rows (Task R05).
+INFO  [alembic.runtime.migration] Running upgrade 0018 -> 0019, 0019: recovery executions (final-gaps worker A).
+INFO  [alembic.runtime.migration] Running upgrade 0019 -> 0020, 0020: notifications table for the final-gaps notification centre.
+INFO  [alembic.runtime.migration] Running upgrade 0020 -> 0021, 0021: job-retry linkage columns on the jobs table.
+INFO  [alembic.runtime.migration] Running upgrade 0021 -> 0022, 0022: indexes for the natural global-search columns (final-gaps item 5).
+/usr/lib/python3.12/pathlib.py:1015: FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+---------------------------- Captured stderr setup -----------------------------
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial persistent application schema.
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Retain independently checked evidence freshness and drift reviews.
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Persist explicit evidence sources and durable local review schedules.
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, Add explicit read-only reviewer accounts; preserve existing writer access.
+INFO  [alembic.runtime.migration] Running upgrade 0004 -> 0005, Composite keyset indexes for bounded workspace browsing.
+INFO  [alembic.runtime.migration] Running upgrade 0005 -> 0006, Persist isolated local exercise evidence separately from cloud assessments.
+INFO  [alembic.runtime.migration] Running upgrade 0006 -> 0007, Persist data sources, collection history, telemetry and SBOM scans.
+INFO  [alembic.runtime.migration] Running upgrade 0007 -> 0008, Owner-approved filesystem roots for data collection.
+INFO  [alembic.runtime.migration] Running upgrade 0008 -> 0009, SBOM scan completion timestamp (D3: cancelled scans record finished_at).
+INFO  [alembic.runtime.migration] Running upgrade 0009 -> 0010, G2 requalification: correct stored OSV scans from the defective correlator.
+INFO  [alembic.runtime.migration] Running upgrade 0010 -> 0011, R1: seal secret-bearing SBOM scan targets at storage.
+INFO  [alembic.runtime.migration] Running upgrade 0011 -> 0012, Step 2a / P1: persistent typed relationship architecture + real records.
+INFO  [alembic.runtime.migration] Running upgrade 0012 -> 0013, Step 3: operator-action tables for the five new pages.
+INFO  [alembic.runtime.migration] Running upgrade 0013 -> 0014, Migration 0014: PostgreSQL destination allowlist.
+INFO  [alembic.runtime.migration] Running upgrade 0014 -> 0015, 0015: merge the Mac's 0008_incidents into the dev incidents table.
+INFO  [alembic.runtime.migration] Running upgrade 0015 -> 0016, 0016: database-level reassessment deduplication (Task 5B).
+INFO  [alembic.runtime.migration] Running upgrade 0016 -> 0017, 0017: widen telemetry_events.resource_id to 2048 characters (Task R03).
+INFO  [alembic.runtime.migration] Running upgrade 0017 -> 0018, 0018: backfill reassessment dedupe keys for legacy rows (Task R05).
+INFO  [alembic.runtime.migration] Running upgrade 0018 -> 0019, 0019: recovery executions (final-gaps worker A).
+INFO  [alembic.runtime.migration] Running upgrade 0019 -> 0020, 0020: notifications table for the final-gaps notification centre.
+INFO  [alembic.runtime.migration] Running upgrade 0020 -> 0021, 0021: job-retry linkage columns on the jobs table.
+INFO  [alembic.runtime.migration] Running upgrade 0021 -> 0022, 0022: indexes for the natural global-search columns (final-gaps item 5).
+/usr/lib/python3.12/pathlib.py:1015: FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+---------------------------- Captured stderr setup -----------------------------
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial persistent application schema.
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Retain independently checked evidence freshness and drift reviews.
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Persist explicit evidence sources and durable local review schedules.
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, Add explicit read-only reviewer accounts; preserve existing writer access.
+INFO  [alembic.runtime.migration] Running upgrade 0004 -> 0005, Composite keyset indexes for bounded workspace browsing.
+INFO  [alembic.runtime.migration] Running upgrade 0005 -> 0006, Persist isolated local exercise evidence separately from cloud assessments.
+INFO  [alembic.runtime.migration] Running upgrade 0006 -> 0007, Persist data sources, collection history, telemetry and SBOM scans.
+INFO  [alembic.runtime.migration] Running upgrade 0007 -> 0008, Owner-approved filesystem roots for data collection.
+INFO  [alembic.runtime.migration] Running upgrade 0008 -> 0009, SBOM scan completion timestamp (D3: cancelled scans record finished_at).
+INFO  [alembic.runtime.migration] Running upgrade 0009 -> 0010, G2 requalification: correct stored OSV scans from the defective correlator.
+INFO  [alembic.runtime.migration] Running upgrade 0010 -> 0011, R1: seal secret-bearing SBOM scan targets at storage.
+INFO  [alembic.runtime.migration] Running upgrade 0011 -> 0012, Step 2a / P1: persistent typed relationship architecture + real records.
+INFO  [alembic.runtime.migration] Running upgrade 0012 -> 0013, Step 3: operator-action tables for the five new pages.
+INFO  [alembic.runtime.migration] Running upgrade 0013 -> 0014, Migration 0014: PostgreSQL destination allowlist.
+INFO  [alembic.runtime.migration] Running upgrade 0014 -> 0015, 0015: merge the Mac's 0008_incidents into the dev incidents table.
+INFO  [alembic.runtime.migration] Running upgrade 0015 -> 0016, 0016: database-level reassessment deduplication (Task 5B).
+INFO  [alembic.runtime.migration] Running upgrade 0016 -> 0017, 0017: widen telemetry_events.resource_id to 2048 characters (Task R03).
+INFO  [alembic.runtime.migration] Running upgrade 0017 -> 0018, 0018: backfill reassessment dedupe keys for legacy rows (Task R05).
+INFO  [alembic.runtime.migration] Running upgrade 0018 -> 0019, 0019: recovery executions (final-gaps worker A).
+INFO  [alembic.runtime.migration] Running upgrade 0019 -> 0020, 0020: notifications table for the final-gaps notification centre.
+INFO  [alembic.runtime.migration] Running upgrade 0020 -> 0021, 0021: job-retry linkage columns on the jobs table.
+INFO  [alembic.runtime.migration] Running upgrade 0021 -> 0022, 0022: indexes for the natural global-search columns (final-gaps item 5).
+/usr/lib/python3.12/pathlib.py:1015: FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+---------------------------- Captured stderr setup -----------------------------
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial persistent application schema.
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Retain independently checked evidence freshness and drift reviews.
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Persist explicit evidence sources and durable local review schedules.
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, Add explicit read-only reviewer accounts; preserve existing writer access.
+INFO  [alembic.runtime.migration] Running upgrade 0004 -> 0005, Composite keyset indexes for bounded workspace browsing.
+INFO  [alembic.runtime.migration] Running upgrade 0005 -> 0006, Persist isolated local exercise evidence separately from cloud assessments.
+INFO  [alembic.runtime.migration] Running upgrade 0006 -> 0007, Persist data sources, collection history, telemetry and SBOM scans.
+INFO  [alembic.runtime.migration] Running upgrade 0007 -> 0008, Owner-approved filesystem roots for data collection.
+INFO  [alembic.runtime.migration] Running upgrade 0008 -> 0009, SBOM scan completion timestamp (D3: cancelled scans record finished_at).
+INFO  [alembic.runtime.migration] Running upgrade 0009 -> 0010, G2 requalification: correct stored OSV scans from the defective correlator.
+INFO  [alembic.runtime.migration] Running upgrade 0010 -> 0011, R1: seal secret-bearing SBOM scan targets at storage.
+INFO  [alembic.runtime.migration] Running upgrade 0011 -> 0012, Step 2a / P1: persistent typed relationship architecture + real records.
+INFO  [alembic.runtime.migration] Running upgrade 0012 -> 0013, Step 3: operator-action tables for the five new pages.
+INFO  [alembic.runtime.migration] Running upgrade 0013 -> 0014, Migration 0014: PostgreSQL destination allowlist.
+INFO  [alembic.runtime.migration] Running upgrade 0014 -> 0015, 0015: merge the Mac's 0008_incidents into the dev incidents table.
+INFO  [alembic.runtime.migration] Running upgrade 0015 -> 0016, 0016: database-level reassessment deduplication (Task 5B).
+INFO  [alembic.runtime.migration] Running upgrade 0016 -> 0017, 0017: widen telemetry_events.resource_id to 2048 characters (Task R03).
+INFO  [alembic.runtime.migration] Running upgrade 0017 -> 0018, 0018: backfill reassessment dedupe keys for legacy rows (Task R05).
+INFO  [alembic.runtime.migration] Running upgrade 0018 -> 0019, 0019: recovery executions (final-gaps worker A).
+INFO  [alembic.runtime.migration] Running upgrade 0019 -> 0020, 0020: notifications table for the final-gaps notification centre.
+INFO  [alembic.runtime.migration] Running upgrade 0020 -> 0021, 0021: job-retry linkage columns on the jobs table.
+INFO  [alembic.runtime.migration] Running upgrade 0021 -> 0022, 0022: indexes for the natural global-search columns (final-gaps item 5).
+/usr/lib/python3.12/pathlib.py:1015: FileNotFoundError: [Errno 2] No such file or directory: 'backend/app/lab/trust/payments-v1.json'
+=========================== short test summary info ============================
+FAILED tests/test_gaps_recovery.py::test_archive_fallback_corrupt_primary_restores_from_archive
+FAILED tests/test_gaps_recovery.py::test_archive_fallback_damaged_archive_blocks[corrupt]
+FAILED tests/test_gaps_recovery.py::test_archive_fallback_damaged_archive_blocks[migration]
+FAILED tests/test_gaps_recovery.py::test_archive_fallback_damaged_archive_blocks[schema]
+FAILED tests/test_gaps_recovery.py::test_archive_fallback_policy_rejected_archive_blocks
+FAILED tests/test_gaps_recovery.py::test_valid_primary_backup_uses_no_fallback
+FAILED tests/test_gaps_recovery.py::test_evaluate_sqlite_records_predicted_rto
+FAILED tests/test_gaps_recovery.py::test_full_restore_flow_sqlite_then_validate_then_export
+FAILED tests/test_gaps_recovery.py::test_restore_backup_integrity_failure_restores_from_archive_via_api
+FAILED tests/test_gaps_recovery.py::test_lab_selection_backup_executes_backup_point
+FAILED tests/test_gaps_recovery.py::test_lab_selection_archive_executes_archive_point
+FAILED tests/test_gaps_recovery.py::test_archive_fallback_blocked_without_authorization
+FAILED tests/test_gaps_recovery.py::test_archive_fallback_succeeds_with_separately_approved_selection
+FAILED tests/test_gaps_recovery.py::test_duplicate_restore_on_same_execution_is_409
+FAILED tests/test_gaps_recovery.py::test_migration_head_is_0019_upgrade_downgrade_reupgrade
+FAILED tests/test_gaps_recovery.py::test_r01_fresh_approved_selection_restores
+FAILED tests/test_gaps_recovery.py::test_r01_flagged_stale_assessment_blocks_restore
+FAILED tests/test_gaps_recovery.py::test_r01_changed_contract_blocks_restore
+FAILED tests/test_gaps_recovery.py::test_r01_changed_security_policy_blocks_restore
+FAILED tests/test_gaps_recovery.py::test_r01_newer_assessment_blocks_restore
+FAILED tests/test_gaps_recovery.py::test_r01_new_evidence_blocks_restore - Fi...
+FAILED tests/test_gaps_recovery.py::test_r01_missing_fingerprint_blocks_restore
+FAILED tests/test_gaps_recovery.py::test_r01_fresh_approval_after_stale_permits_restore
+FAILED tests/test_gaps_recovery.py::test_r01_rejected_restore_has_no_side_effects
+FAILED tests/test_gaps_recovery.py::test_r01_lab_selection_fresh_restores_and_changed_run_blocks
+FAILED tests/test_gaps_recovery.py::test_r01_manifest_change_blocks_restore
+FAILED tests/test_gaps_recovery.py::test_r02_cancel_running_restore_stops_and_publishes_nothing
+FAILED tests/test_gaps_recovery.py::test_r02_repeated_cancel_while_running_is_idempotent
+FAILED tests/test_gaps_recovery.py::test_r02_cancel_near_completion_still_stops_the_restore
+FAILED tests/test_gaps_recovery.py::test_r02_collaborator_cannot_cancel_running_restore
+FAILED tests/test_gaps_recovery.py::test_r02_late_restore_cannot_overwrite_interrupted_execution
+FAILED tests/test_gaps_recovery.py::test_r02_cancel_succeeded_execution_is_409
+32 failed, 24 passed in 138.28s (0:02:18)

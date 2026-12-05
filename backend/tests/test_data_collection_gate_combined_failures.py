@@ -39,6 +39,26 @@ from backend.tests.gate_helpers import (
 )
 
 
+def _outside_root(name: str) -> Path:
+    """Fresh scratch directory usable as a collection root on any host.
+
+    On macOS every temp dir resolves under /private, and a collection root
+    under a denied prefix can never be approved (validate_collection_root
+    runs the full denied check) — so a root built on tempfile.mkdtemp()
+    registers 422 there. Fall back to the user home when the default temp
+    dir is denied; the app's own denied_reason() decides, so this tracks
+    the enforcement instead of hardcoding the prefix list.
+    """
+    from backend.app.data_collection.boundaries import denied_reason
+    candidate = Path(tempfile.mkdtemp(prefix=f"{name}-"))
+    if denied_reason(candidate.resolve()) is None:
+        return candidate
+    shutil.rmtree(candidate, ignore_errors=True)
+    base = Path.home() / ".cache" / "csx-gate-tests"
+    base.mkdir(parents=True, exist_ok=True)
+    return Path(tempfile.mkdtemp(prefix=f"{name}-", dir=str(base)))
+
+
 def test_c1_cancel_queued_collection_leaves_no_run_or_inventory(workspace):
     """C.1: cancelling a queued collection (before the worker starts it)
     leaves no run row and no inventory; a later sync still works."""
@@ -347,7 +367,7 @@ def test_c11_sync_queued_then_root_removed(workspace):
     the worker picks it up (no stale read)."""
     client, app, settings, tmp_path = workspace
     sign_in(client)
-    outside = Path(tempfile.mkdtemp())
+    outside = _outside_root("c11-notes")
     try:
         (outside / "notes.txt").write_text("hello\n")
         created = client.post("/api/collection-roots", json={"path": str(outside)})

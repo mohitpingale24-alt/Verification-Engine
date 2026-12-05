@@ -1,0 +1,84 @@
+[
+  {
+    "t": "21:43:26",
+    "step": "admin_setup",
+    "done": true
+  },
+  {
+    "t": "21:43:26",
+    "step": "session",
+    "authenticated": true
+  },
+  {
+    "t": "21:43:26",
+    "step": "import",
+    "file": "demo-inventory.json",
+    "id": "0c42f5cb-1cb2-4d9c-a12c-d0f8209ebd09",
+    "name": "Demo import - payments environment with shared-key trap"
+  },
+  {
+    "t": "21:43:26",
+    "step": "import",
+    "file": "demo-inventory-safe.json",
+    "id": "a2e2b74e-2e57-4407-8f78-14280c18b094",
+    "name": "Demo import - payments environment, recovery survives (separate keys)"
+  },
+  {
+    "t": "21:43:26",
+    "step": "contract",
+    "id": "5068b136-035b-4fbc-9ad1-cbb7fa377654"
+  },
+  {
+    "t": "21:43:26",
+    "step": "analyze_job",
+    "id": "d4342013-4499-4b9c-8763-94ae7c45b1c0"
+  },
+  {
+    "t": "21:43:31",
+    "step": "analysis",
+    "id": "338b5fb2-5cd2-4593-9540-aef2c4c0c4df",
+    "status": "unknown"
+  },
+  {
+    "t": "21:43:31",
+    "step": "analysis_plans",
+    "count": 0
+  },
+  {
+    "t": "21:43:31",
+    "step": "sbom_scan",
+    "id": "b7a2b5c0-35fc-4ea6-b62c-56ed6d3c3c33",
+    "target": "/home/hatch/workspace/eri_data_collection/dev/acceptance/step4-work/data/sbom-fixture"
+  },
+  {
+    "t": "21:53:36",
+    "step": "sbom_scan_timeout",
+    "error": "timeout sbom scan: last=None"
+  },
+  {
+    "t": "21:53:36",
+    "step": "components",
+    "count": 4
+  },
+  {
+    "t": "21:53:36",
+    "step": "vulnerabilities",
+    "count": 50
+  },
+  {
+    "t": "21:53:36",
+    "step": "incident_from_finding",
+    "status": 201,
+    "finding": "PYSEC-2026-4177"
+  },
+  {
+    "t": "21:53:36",
+    "step": "seed_complete"
+  },
+  {
+    "t": "21:53:36",
+    "step": "browser_errors",
+    "count": 0,
+    "errors": []
+  }
+]

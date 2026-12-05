@@ -1,0 +1,175 @@
+{
+ "summary": {
+  "total": 22,
+  "passed": 21,
+  "failed": 1
+ },
+ "checks": [
+  {
+   "name": "B1 unfiltered shows both advisories",
+   "expected": true,
+   "observed": true,
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "name": "B1 subtitle says 2 on this page",
+   "expected": true,
+   "observed": true,
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "name": "B2 Critical shows the GHSA row",
+   "expected": true,
+   "observed": true,
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "name": "B2 Critical hides the PYSEC row",
+   "expected": true,
+   "observed": true,
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "name": "B3 High shows 'No matching findings'",
+   "expected": true,
+   "observed": true,
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "name": "B3 High does NOT show the no-data text",
+   "expected": true,
+   "observed": true,
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "name": "B4 Reviewed filter shows 'No matching findings'",
+   "expected": true,
+   "observed": true,
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "name": "B4 Reviewed filter does NOT show the no-data text",
+   "expected": true,
+   "observed": true,
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "name": "B5 cleared filters restore 2 rows",
+   "expected": true,
+   "observed": true,
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "name": "B6 empty DB shows 'No vulnerability findings recorded'",
+   "expected": true,
+   "observed": true,
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "name": "B6 empty DB does NOT show 'No matching findings'",
+   "expected": true,
+   "observed": true,
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "name": "B7 Resolved filter hides the open incident",
+   "expected": true,
+   "observed": true,
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "name": "B7 Resolved filter shows an empty state",
+   "expected": true,
+   "observed": true,
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "name": "B7b Incidents filtered-empty title observed",
+   "expected": "recorded",
+   "observed": "No incidents recorded",
+   "status": "pass",
+   "detail": "observation, not a check"
+  },
+  {
+   "name": "B8 status change persisted in DB",
+   "expected": "investigating",
+   "observed": "investigating",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "name": "B8 UI shows Investigating",
+   "expected": true,
+   "observed": true,
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "name": "B9 UI edit bumped version to 3",
+   "expected": 3,
+   "observed": 3,
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "name": "B9 UI edit persisted rpo 45",
+   "expected": 45,
+   "observed": 45,
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "name": "H1 zero console errors",
+   "expected": 0,
+   "observed": 0,
+   "status": "pass",
+   "detail": "[]"
+  },
+  {
+   "name": "H2 zero page errors",
+   "expected": 0,
+   "observed": 0,
+   "status": "pass",
+   "detail": "[]"
+  },
+  {
+   "name": "H3 zero HTTP 500s",
+   "expected": 0,
+   "observed": 0,
+   "status": "pass",
+   "detail": "[]"
+  },
+  {
+   "name": "H4 zero failed requests",
+   "expected": 0,
+   "observed": 1,
+   "status": "FAIL",
+   "detail": "['http://127.0.0.1:8032/api/vulnerabilities?limit=50']"
+  }
+ ],
+ "browser": {
+  "version": "Chromium 139.0.7258.5 (Playwright)",
+  "viewport": "1440x900"
+ },
+ "hygiene": {
+  "console_errors": [],
+  "page_errors": [],
+  "http_500s": [],
+  "failed_requests": [
+   "http://127.0.0.1:8032/api/vulnerabilities?limit=50"
+  ]
+ }
+}

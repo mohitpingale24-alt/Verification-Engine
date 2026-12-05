@@ -1715,3 +1715,123 @@ def test_r02_cancel_succeeded_execution_is_409(tmp_path, monkeypatch, workspace)
     cancelled = client.post(
         f"/api/recovery-selections/{selection['id']}/executions/{restored['id']}/cancel")
     assert cancelled.status_code == 409, cancelled.text
+
+
+# --- Item 10: pre-execution refusal of ineligible pairs ------------------
+# Until this fix, evaluate ignored the live assessment's verdict on the
+# required pair (binding.note) and recorded an execution with a null
+# prediction, which the owner could approve; the refusal only surfaced
+# at restore, after the lab bundle ran. These tests pin the refusal at
+# evaluate time and at restore time when eligibility lapses in between.
+
+def _item10_refused_audits(factory, target_id):
+    with factory() as db:
+        return [dict(r.details or {}) for r in db.scalars(select(Audit).where(
+            Audit.action == "recovery_execution.refused",
+            Audit.target_id == target_id)).all()]
+
+
+def test_item10_rejected_pair_refused_at_evaluate(tmp_path, monkeypatch, workspace):
+    """Item 10: a 3.0@backup selection (rejected by its artifact pin,
+    which no advisory coverage can fix) is refused at evaluate with
+    409 — no execution is created, no audit row beyond the refusal, and
+    the selection stays approved so the operator can re-evaluate after
+    fixing the cause."""
+    client, app, _settings, _tmp, selection, _lab_run_id = _setup_lab_selection(
+        workspace, "3.0@backup")
+    factory, _user_id = _factory_user(app)
+    _advisory_fixture(tmp_path, monkeypatch)
+    _approve_lab_manifest(client)
+    evaluated = client.post(
+        f"/api/recovery-selections/{selection['id']}/executions/evaluate",
+        json={"adapter": "sqlite"})
+    assert evaluated.status_code == 409, evaluated.text
+    assert "3.0@backup is not eligible in the live assessment" in evaluated.text
+    assert "(decision: rejected)" in evaluated.text
+    assert "no execution was created" in evaluated.text
+    listed = client.get(
+        f"/api/recovery-selections/{selection['id']}/executions").json()
+    assert listed["items"] == []
+    refused = _item10_refused_audits(factory, selection["id"])
+    assert len(refused) == 1
+    assert refused[0]["required_pair"] == {"release": "3.0", "point": "backup"}
+    assert "not eligible in the live assessment" in refused[0]["reason"]
+    state = _r01_selection_state(factory, selection["id"])
+    assert state["status"] == "approved"
+
+
+def test_item10_inconclusive_pair_refused_at_evaluate(tmp_path, monkeypatch, workspace):
+    """Item 10: the same refusal for a pair with no advisory coverage —
+    2.0@backup with the manifest approved but no fixture is
+    inconclusive, and evaluate refuses it before anything is recorded."""
+    client, app, _settings, _tmp, selection, _lab_run_id = _setup_lab_selection(
+        workspace, "2.0@backup")
+    factory, _user_id = _factory_user(app)
+    _approve_lab_manifest(client)
+    evaluated = client.post(
+        f"/api/recovery-selections/{selection['id']}/executions/evaluate",
+        json={"adapter": "sqlite"})
+    assert evaluated.status_code == 409, evaluated.text
+    assert "2.0@backup is not eligible in the live assessment" in evaluated.text
+    assert "(decision: inconclusive)" in evaluated.text
+    listed = client.get(
+        f"/api/recovery-selections/{selection['id']}/executions").json()
+    assert listed["items"] == []
+    refused = _item10_refused_audits(factory, selection["id"])
+    assert len(refused) == 1
+
+
+def test_item10_restore_refuses_when_pair_becomes_ineligible(tmp_path, monkeypatch, workspace):
+    """Item 10: eligibility can lapse between evaluate and restore (the
+    advisory store is re-read live). The restore re-checks the pair and
+    refuses with 409 before any lab work runs: the selection flips back
+    to "selected", the execution stays "approved" with no lab report,
+    and after coverage returns a fresh approval lets the same execution
+    restore successfully."""
+    import glob
+    client, app, _settings, _tmp, selection, _lab_run_id = _setup_lab_selection(
+        workspace, "2.0@backup")
+    factory, _user_id = _factory_user(app)
+    _advisory_fixture(tmp_path, monkeypatch)
+    _approve_lab_manifest(client)
+    evaluated = client.post(
+        f"/api/recovery-selections/{selection['id']}/executions/evaluate",
+        json={"adapter": "sqlite"})
+    assert evaluated.status_code == 201, evaluated.text
+    execution_id = evaluated.json()["id"]
+    approved = client.post(
+        f"/api/recovery-selections/{selection['id']}/executions/{execution_id}/approve")
+    assert approved.status_code == 200, approved.text
+    store = tmp_path / "fixture-advisories"
+    blobs = glob.glob(str(store / "*.grype.json"))
+    assert len(blobs) == 1
+    blob = Path(blobs[0])
+    saved = blob.read_bytes()
+    blob.unlink()  # coverage lapses mid-flight
+    try:
+        restored = client.post(
+            f"/api/recovery-selections/{selection['id']}/executions/{execution_id}/restore",
+            json={"scenario": "data_deletion"})
+    finally:
+        blob.write_bytes(saved)  # coverage restored
+    assert restored.status_code == 409, restored.text
+    assert "2.0@backup is not eligible in the live assessment" in restored.text
+    assert "(decision: inconclusive)" in restored.text
+    assert "fresh approval is required" in restored.text
+    state = _r01_selection_state(factory, selection["id"])
+    assert state["status"] == "selected"
+    assert state["approved_by"] is None
+    assert state["approved_at"] is None
+    execution = _r01_execution_state(factory, execution_id)
+    assert execution["status"] == "approved"
+    assert "lab_report" not in execution["detail"]
+    refused = _item10_refused_audits(factory, execution_id)
+    assert len(refused) == 1
+    assert refused[0]["selection_flipped_to"] == "selected"
+    reapproved = _approve_selection(client, selection["id"])
+    assert reapproved["status"] == "approved"
+    restored = client.post(
+        f"/api/recovery-selections/{selection['id']}/executions/{execution_id}/restore",
+        json={"scenario": "data_deletion"})
+    assert restored.status_code == 200, restored.text
+    assert restored.json()["status"] == "succeeded"

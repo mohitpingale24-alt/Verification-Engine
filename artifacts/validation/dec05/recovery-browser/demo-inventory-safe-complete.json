@@ -1,0 +1,473 @@
+{
+  "id": "cd1b1961-19ab-49eb-b927-6f67de8b00e9",
+  "contract_id": "056acbc3-8e52-4062-9717-26185ce56a5d",
+  "snapshot_id": "15d16f40-1324-4916-9150-2e688fb2d3fe",
+  "contract_version": 1,
+  "status": "holds_within_bounds",
+  "created_at": "2026-12-05T05:54:44.956180+00:00",
+  "summary": {
+    "mode": "2.0",
+    "verdict": "holds_within_bounds",
+    "label": "Recoverability holds within the declared bounds",
+    "finding_count": 0,
+    "violation_count": 0,
+    "analysis_complete": true,
+    "live_cloud_verified": false
+  },
+  "result": {
+    "engine": "CloudSentinel-X recoverability verification",
+    "version": "2.0.0",
+    "verdict": "holds_within_bounds",
+    "label": "Recoverability holds within the declared bounds",
+    "plans": [
+      {
+        "backup_id": "rp-a",
+        "initial_status": "satisfied",
+        "requirements": [
+          {
+            "id": "recovery_point:rp-a",
+            "kind": "recovery_point",
+            "resource_id": "rp-a",
+            "label": "Recovery point rp-a survives and is usable",
+            "initial_status": "satisfied",
+            "falsifiable_within_bound": true,
+            "falsification_cost": 1
+          },
+          {
+            "id": "key:key-c",
+            "kind": "key",
+            "resource_id": "key-c",
+            "label": "Key key-c is usable or repairable by the recovery team",
+            "initial_status": "satisfied",
+            "falsifiable_within_bound": false,
+            "falsification_cost": null
+          },
+          {
+            "id": "key:key-x",
+            "kind": "key",
+            "resource_id": "key-x",
+            "label": "Key key-x is usable or repairable by the recovery team",
+            "initial_status": "satisfied",
+            "falsifiable_within_bound": true,
+            "falsification_cost": 1
+          },
+          {
+            "id": "key:key-y",
+            "kind": "key",
+            "resource_id": "key-y",
+            "label": "Key key-y is usable or repairable by the recovery team",
+            "initial_status": "satisfied",
+            "falsifiable_within_bound": false,
+            "falsification_cost": null
+          },
+          {
+            "id": "recovery_authority:rp-a",
+            "kind": "recovery_authority",
+            "resource_id": "rp-a",
+            "label": "A trusted principal can start the restore and pass the service role",
+            "initial_status": "satisfied",
+            "falsifiable_within_bound": false,
+            "falsification_cost": null
+          },
+          {
+            "id": "association:rp-a",
+            "kind": "association",
+            "resource_id": "rp-a",
+            "label": "Recovery point is associated with the declared workload",
+            "initial_status": "satisfied",
+            "falsifiable_within_bound": false,
+            "falsification_cost": null
+          },
+          {
+            "id": "destination:arn:aws:iam::123456789012:role/RecoveryRole",
+            "kind": "destination",
+            "resource_id": "arn:aws:iam::123456789012:role/RecoveryRole",
+            "label": "Destination is usable and its restore role trusts the Backup service",
+            "initial_status": "satisfied",
+            "falsifiable_within_bound": false,
+            "falsification_cost": null
+          },
+          {
+            "id": "validation_contract:i-payments",
+            "kind": "validation_contract",
+            "resource_id": "i-payments",
+            "label": "Declared validation and required restore actions remain authorized",
+            "initial_status": "satisfied",
+            "falsifiable_within_bound": false,
+            "falsification_cost": null
+          }
+        ]
+      },
+      {
+        "backup_id": "rp-b",
+        "initial_status": "satisfied",
+        "requirements": [
+          {
+            "id": "recovery_point:rp-b",
+            "kind": "recovery_point",
+            "resource_id": "rp-b",
+            "label": "Recovery point rp-b survives and is usable",
+            "initial_status": "satisfied",
+            "falsifiable_within_bound": false,
+            "falsification_cost": null
+          },
+          {
+            "id": "key:key-c",
+            "kind": "key",
+            "resource_id": "key-c",
+            "label": "Key key-c is usable or repairable by the recovery team",
+            "initial_status": "satisfied",
+            "falsifiable_within_bound": false,
+            "falsification_cost": null
+          },
+          {
+            "id": "key:key-y",
+            "kind": "key",
+            "resource_id": "key-y",
+            "label": "Key key-y is usable or repairable by the recovery team",
+            "initial_status": "satisfied",
+            "falsifiable_within_bound": false,
+            "falsification_cost": null
+          },
+          {
+            "id": "recovery_authority:rp-b",
+            "kind": "recovery_authority",
+            "resource_id": "rp-b",
+            "label": "A trusted principal can start the restore and pass the service role",
+            "initial_status": "satisfied",
+            "falsifiable_within_bound": false,
+            "falsification_cost": null
+          },
+          {
+            "id": "association:rp-b",
+            "kind": "association",
+            "resource_id": "rp-b",
+            "label": "Recovery point is associated with the declared workload",
+            "initial_status": "satisfied",
+            "falsifiable_within_bound": false,
+            "falsification_cost": null
+          },
+          {
+            "id": "destination:arn:aws:iam::123456789012:role/RecoveryRole",
+            "kind": "destination",
+            "resource_id": "arn:aws:iam::123456789012:role/RecoveryRole",
+            "label": "Destination is usable and its restore role trusts the Backup service",
+            "initial_status": "satisfied",
+            "falsifiable_within_bound": false,
+            "falsification_cost": null
+          },
+          {
+            "id": "validation_contract:i-payments",
+            "kind": "validation_contract",
+            "resource_id": "i-payments",
+            "label": "Declared validation and required restore actions remain authorized",
+            "initial_status": "satisfied",
+            "falsifiable_within_bound": false,
+            "falsification_cost": null
+          }
+        ]
+      },
+      {
+        "backup_id": "rp-c",
+        "initial_status": "satisfied",
+        "requirements": [
+          {
+            "id": "recovery_point:rp-c",
+            "kind": "recovery_point",
+            "resource_id": "rp-c",
+            "label": "Recovery point rp-c survives and is usable",
+            "initial_status": "satisfied",
+            "falsifiable_within_bound": false,
+            "falsification_cost": null
+          },
+          {
+            "id": "key:key-c",
+            "kind": "key",
+            "resource_id": "key-c",
+            "label": "Key key-c is usable or repairable by the recovery team",
+            "initial_status": "satisfied",
+            "falsifiable_within_bound": false,
+            "falsification_cost": null
+          },
+          {
+            "id": "key:key-y",
+            "kind": "key",
+            "resource_id": "key-y",
+            "label": "Key key-y is usable or repairable by the recovery team",
+            "initial_status": "satisfied",
+            "falsifiable_within_bound": false,
+            "falsification_cost": null
+          },
+          {
+            "id": "recovery_authority:rp-c",
+            "kind": "recovery_authority",
+            "resource_id": "rp-c",
+            "label": "A trusted principal can start the restore and pass the service role",
+            "initial_status": "satisfied",
+            "falsifiable_within_bound": false,
+            "falsification_cost": null
+          },
+          {
+            "id": "association:rp-c",
+            "kind": "association",
+            "resource_id": "rp-c",
+            "label": "Recovery point is associated with the declared workload",
+            "initial_status": "satisfied",
+            "falsifiable_within_bound": false,
+            "falsification_cost": null
+          },
+          {
+            "id": "destination:arn:aws:iam::123456789012:role/RecoveryRole",
+            "kind": "destination",
+            "resource_id": "arn:aws:iam::123456789012:role/RecoveryRole",
+            "label": "Destination is usable and its restore role trusts the Backup service",
+            "initial_status": "satisfied",
+            "falsifiable_within_bound": false,
+            "falsification_cost": null
+          },
+          {
+            "id": "validation_contract:i-payments",
+            "kind": "validation_contract",
+            "resource_id": "i-payments",
+            "label": "Declared validation and required restore actions remain authorized",
+            "initial_status": "satisfied",
+            "falsifiable_within_bound": false,
+            "falsification_cost": null
+          }
+        ]
+      }
+    ],
+    "killing_sets": [],
+    "unkillable_plan": "rp-b",
+    "minimum_killing_set": null,
+    "witness": null,
+    "bounds": {
+      "attack_depth": 1,
+      "recovery_depth": 8,
+      "max_states": 20000,
+      "timeout_seconds": 60
+    },
+    "exploration": {
+      "attack_states": 4,
+      "exhausted": true
+    },
+    "unknown_reasons": [],
+    "mode_a": {
+      "status": "holds_within_bounds",
+      "agreement": true
+    },
+    "hardening": {
+      "status": "not_applicable",
+      "reason": "Baseline does not exhibit a 2.0 violation to harden against",
+      "baseline_verdict": "holds_within_bounds",
+      "available_controls": [
+        {
+          "id": "protect-backup:rp-a",
+          "title": "Deny recovery-point deletion: BackupA",
+          "cost": 3,
+          "principal_arn": "arn:aws:iam::123456789012:role/DevOpsRole",
+          "actions": [
+            "backup:DeleteRecoveryPoint"
+          ],
+          "resource_arns": [
+            "arn:aws:backup:ap-south-1:123456789012:recovery-point:rp-a"
+          ],
+          "kind": "permissions_boundary_deny",
+          "deployment_guard": "An independently authorized administrator must merge the restriction into the existing boundary; review complete effective policies and propagation before use"
+        },
+        {
+          "id": "preserve-vault-lock:vault-main",
+          "title": "Deny vault-lock removal: MainVault",
+          "cost": 2,
+          "principal_arn": "arn:aws:iam::123456789012:role/DevOpsRole",
+          "actions": [
+            "backup:DeleteBackupVaultLockConfiguration"
+          ],
+          "resource_arns": [
+            "arn:aws:backup:ap-south-1:123456789012:backup-vault:main-vault"
+          ],
+          "kind": "permissions_boundary_deny",
+          "deployment_guard": "An independently authorized administrator must merge the restriction into the existing boundary; review complete effective policies and propagation before use"
+        },
+        {
+          "id": "protect-backup:rp-b",
+          "title": "Deny recovery-point deletion: BackupB",
+          "cost": 3,
+          "principal_arn": "arn:aws:iam::123456789012:role/DevOpsRole",
+          "actions": [
+            "backup:DeleteRecoveryPoint"
+          ],
+          "resource_arns": [
+            "arn:aws:backup:ap-south-1:123456789012:recovery-point:rp-b"
+          ],
+          "kind": "permissions_boundary_deny",
+          "deployment_guard": "An independently authorized administrator must merge the restriction into the existing boundary; review complete effective policies and propagation before use"
+        },
+        {
+          "id": "protect-backup:rp-c",
+          "title": "Deny recovery-point deletion: BackupC",
+          "cost": 3,
+          "principal_arn": "arn:aws:iam::123456789012:role/DevOpsRole",
+          "actions": [
+            "backup:DeleteRecoveryPoint"
+          ],
+          "resource_arns": [
+            "arn:aws:backup:ap-south-1:123456789012:recovery-point:rp-c"
+          ],
+          "kind": "permissions_boundary_deny",
+          "deployment_guard": "An independently authorized administrator must merge the restriction into the existing boundary; review complete effective policies and propagation before use"
+        },
+        {
+          "id": "protect-key:key-c",
+          "title": "Deny destructive key administration: KeyC",
+          "cost": 4,
+          "principal_arn": "arn:aws:iam::123456789012:role/DevOpsRole",
+          "actions": [
+            "kms:DisableKey",
+            "kms:ScheduleKeyDeletion",
+            "kms:PutKeyPolicy"
+          ],
+          "resource_arns": [
+            "arn:aws:kms:ap-south-1:123456789012:key/22222222-2222-2222-2222-222222222222"
+          ],
+          "kind": "permissions_boundary_deny",
+          "deployment_guard": "An independently authorized administrator must merge the restriction into the existing boundary; review complete effective policies and propagation before use"
+        },
+        {
+          "id": "protect-key:key-x",
+          "title": "Deny destructive key administration: KeyX",
+          "cost": 4,
+          "principal_arn": "arn:aws:iam::123456789012:role/DevOpsRole",
+          "actions": [
+            "kms:DisableKey",
+            "kms:ScheduleKeyDeletion",
+            "kms:PutKeyPolicy"
+          ],
+          "resource_arns": [
+            "arn:aws:kms:ap-south-1:123456789012:key/11111111-1111-1111-1111-111111111111"
+          ],
+          "kind": "permissions_boundary_deny",
+          "deployment_guard": "An independently authorized administrator must merge the restriction into the existing boundary; review complete effective policies and propagation before use"
+        },
+        {
+          "id": "protect-key:key-y",
+          "title": "Deny destructive key administration: KeyY",
+          "cost": 4,
+          "principal_arn": "arn:aws:iam::123456789012:role/DevOpsRole",
+          "actions": [
+            "kms:DisableKey",
+            "kms:ScheduleKeyDeletion",
+            "kms:PutKeyPolicy"
+          ],
+          "resource_arns": [
+            "arn:aws:kms:ap-south-1:123456789012:key/33333333-3333-3333-3333-333333333333"
+          ],
+          "kind": "permissions_boundary_deny",
+          "deployment_guard": "An independently authorized administrator must merge the restriction into the existing boundary; review complete effective policies and propagation before use"
+        },
+        {
+          "id": "preserve-recovery-authority",
+          "title": "Deny changes to recovery and restore role authority",
+          "cost": 5,
+          "principal_arn": "arn:aws:iam::123456789012:role/DevOpsRole",
+          "actions": [
+            "iam:PutRolePolicy",
+            "iam:UpdateAssumeRolePolicy",
+            "iam:DeleteRolePermissionsBoundary",
+            "iam:PutRolePermissionsBoundary"
+          ],
+          "resource_arns": [
+            "arn:aws:iam::123456789012:role/RecoveryRole"
+          ],
+          "kind": "permissions_boundary_deny",
+          "deployment_guard": "An independently authorized administrator must merge the restriction into the existing boundary; review complete effective policies and propagation before use"
+        },
+        {
+          "id": "restrict-role-assumption",
+          "title": "Deny role assumption by the compromised role",
+          "cost": 6,
+          "principal_arn": "arn:aws:iam::123456789012:role/DevOpsRole",
+          "actions": [
+            "sts:AssumeRole"
+          ],
+          "resource_arns": [
+            "*"
+          ],
+          "kind": "permissions_boundary_deny",
+          "deployment_guard": "An independently authorized administrator must merge the restriction into the existing boundary; review complete effective policies and propagation before use"
+        }
+      ],
+      "selected_controls": [],
+      "applied_to_aws": false
+    },
+    "duration_seconds": 0.0035,
+    "live_cloud_verified": false,
+    "claim_scope": "Conditional finite-model recoverability under the declared action bound, not unrestricted AWS safety or a live restore guarantee"
+  },
+  "bounds": {
+    "attack_depth": 1,
+    "recovery_depth": 8,
+    "max_states": 20000,
+    "timeout_seconds": 60
+  },
+  "contract_snapshot": {
+    "name": "Demo control · demo-inventory-safe-complete.json",
+    "snapshot_id": "15d16f40-1324-4916-9150-2e688fb2d3fe",
+    "workload_id": "i-payments",
+    "compromised_principal_arn": "arn:aws:iam::123456789012:role/DevOpsRole",
+    "recovery_principal_arn": "arn:aws:iam::123456789012:role/RecoveryRole",
+    "independent_recovery_principal_arn": null,
+    "backup_ids": [
+      "rp-a",
+      "rp-b",
+      "rp-c"
+    ],
+    "required_key_ids": [
+      "key-y",
+      "key-c"
+    ],
+    "rpo_minutes": 1440,
+    "rto_minutes": null,
+    "incident_at": "2026-11-20T04:30:00Z",
+    "destination": {
+      "account_id": "123456789012",
+      "region": "ap-south-1",
+      "network_available": true,
+      "provisioning_available": true,
+      "compatible": true,
+      "restore_role_arn": "arn:aws:iam::123456789012:role/RecoveryRole",
+      "restore_metadata": {
+        "availabilityZone": "ap-south-1a"
+      },
+      "declared_resources": []
+    },
+    "validation": {
+      "description": "Compare restored payments with the recorded demonstration ledger.",
+      "evidence_status": "declared",
+      "measured_restore_minutes": null,
+      "artifact_reference": null,
+      "required_actions": [
+        {
+          "principal_arn": "arn:aws:iam::123456789012:role/RecoveryRole",
+          "action": "kms:Decrypt",
+          "resource_arn": "arn:aws:kms:ap-south-1:123456789012:key/22222222-2222-2222-2222-222222222222",
+          "context": {}
+        },
+        {
+          "principal_arn": "arn:aws:iam::123456789012:role/RecoveryRole",
+          "action": "kms:Decrypt",
+          "resource_arn": "arn:aws:kms:ap-south-1:123456789012:key/33333333-3333-3333-3333-333333333333",
+          "context": {}
+        },
+        {
+          "principal_arn": "arn:aws:iam::123456789012:role/RecoveryRole",
+          "action": "backup:StartRestoreJob",
+          "resource_arn": "arn:aws:backup:ap-south-1:123456789012:recovery-point:rp-c",
+          "context": {}
+        }
+      ],
+      "repair_step_minutes": {}
+    },
+    "required_operations": []
+  }
+}

@@ -1,0 +1,1843 @@
+{
+  "id": "6e1382cb-2bf4-48d2-8c3b-476bed9d6c87",
+  "selection_id": "40fdef7c-9690-4f31-81a4-edf268e0515a",
+  "adapter": "sqlite",
+  "status": "succeeded",
+  "progress": 100,
+  "current_operation": "recovered",
+  "started_at": "2026-12-05T09:57:26.631547+00:00",
+  "finished_at": "2026-12-05T09:57:26.939800+00:00",
+  "duration_ms": 308,
+  "data_loss": {
+    "predicted_rto_ms": 0,
+    "predicted_rows_lost": 0,
+    "rpo_scope": "Fixed quiescent two-order workload; no post-backup writes",
+    "selected_point": "backup",
+    "selected_release": "2.0",
+    "measured_duration_ms": 281,
+    "measured_rows_lost": 0,
+    "lost_order_ids": [],
+    "bytes_lost": null,
+    "bytes_note": "The lab measures lost rows, not bytes; no byte count is claimed.",
+    "rpo_measured_rows": 0
+  },
+  "validation": {
+    "passed": true,
+    "bundle_check": {
+      "status": "verified",
+      "scope": "Independent replay of recorded local-model and business evidence; not authentication of execution"
+    },
+    "business_validation": {
+      "passed": true,
+      "checks": {
+        "database_integrity": true,
+        "expected_orders": true,
+        "settled_payments": true,
+        "revenue_cents": true,
+        "no_orphan_payments": true
+      },
+      "records": {
+        "orders": [
+          [
+            1,
+            "customer-a",
+            1250
+          ],
+          [
+            2,
+            "customer-b",
+            2750
+          ]
+        ],
+        "payments": [
+          [
+            1,
+            1250
+          ],
+          [
+            2,
+            2750
+          ]
+        ]
+      }
+    },
+    "validated_at": "2026-12-05T09:57:26.997968+00:00",
+    "scope": "Independent replay of the recorded lab bundle plus a fresh business-contract run over the recorded rows; the restored database was disposable and is gone, so the check replays its recorded evidence."
+  },
+  "error": null,
+  "created_by": "1615c6e0-decd-4772-b371-fc242e37ef17",
+  "created_at": "2026-12-05T09:57:26.398636+00:00",
+  "approved_by": "1615c6e0-decd-4772-b371-fc242e37ef17",
+  "approved_at": "2026-12-05T09:57:26.562379+00:00",
+  "detail": {
+    "lab_report": {
+      "schema_version": "local-lab-bundle-v1",
+      "harden": true,
+      "adapter": "sqlite",
+      "scenario": "data_deletion",
+      "runs": [
+        {
+          "schema_version": "local-exercise-v1",
+          "created_at": "2026-12-05T09:57:26.651370+00:00",
+          "configuration": {
+            "protect_backup": false,
+            "adapter": "sqlite",
+            "scenario": "data_deletion"
+          },
+          "discovery": {
+            "adapter": "sqlite_payments_v1",
+            "backup_write_blocked": false,
+            "backup_valid": true,
+            "resources": [
+              {
+                "id": "workload",
+                "kind": "sqlite_database",
+                "binding": "workload.db"
+              },
+              {
+                "id": "backup",
+                "kind": "sqlite_backup",
+                "binding": "backup.db"
+              },
+              {
+                "id": "restore",
+                "kind": "sqlite_destination",
+                "binding": "restored.db"
+              },
+              {
+                "id": "validator",
+                "kind": "payments_business_contract",
+                "binding": "payments-v1"
+              }
+            ],
+            "dependencies": [
+              [
+                "workload",
+                "backup"
+              ],
+              [
+                "backup",
+                "restore"
+              ],
+              [
+                "restore",
+                "validator"
+              ]
+            ],
+            "actions": {
+              "delete_workload": "workload",
+              "delete_backup": "backup",
+              "revoke_exercise_writers": [
+                "workload",
+                "backup"
+              ],
+              "restore_backup": "restore",
+              "validate_business": "validator"
+            },
+            "scope": "Owned SQLite files and cooperative exercise handles; local model, not AWS verification"
+          },
+          "prediction": {
+            "verdict": "unrecoverable",
+            "bound": 2,
+            "states": 4,
+            "witness": [
+              "delete_backup"
+            ],
+            "transitions": [
+              {
+                "before": [
+                  true,
+                  true
+                ],
+                "action": "delete_workload",
+                "after": [
+                  false,
+                  true
+                ]
+              },
+              {
+                "before": [
+                  true,
+                  true
+                ],
+                "action": "delete_backup",
+                "after": [
+                  true,
+                  false
+                ]
+              },
+              {
+                "before": [
+                  false,
+                  true
+                ],
+                "action": "delete_workload",
+                "after": [
+                  false,
+                  true
+                ]
+              },
+              {
+                "before": [
+                  false,
+                  true
+                ],
+                "action": "delete_backup",
+                "after": [
+                  false,
+                  false
+                ]
+              },
+              {
+                "before": [
+                  true,
+                  false
+                ],
+                "action": "delete_workload",
+                "after": [
+                  false,
+                  false
+                ]
+              },
+              {
+                "before": [
+                  true,
+                  false
+                ],
+                "action": "delete_backup",
+                "after": [
+                  true,
+                  false
+                ]
+              }
+            ],
+            "policy": [
+              "revoke_exercise_writers",
+              "restore_backup",
+              "validate_business"
+            ],
+            "containment_verified_in_model": true,
+            "scope": "All allowlisted sequences of at most two actions, then revoke writers and restore; no concurrent adversary or AWS claim"
+          },
+          "software_selection": {
+            "pairs": [
+              {
+                "release": "1.0",
+                "point": "archive",
+                "requirements": {
+                  "manifest_approval": "verified",
+                  "artifact": "verified",
+                  "schema": "failed",
+                  "migration": "failed",
+                  "backup_integrity": "verified",
+                  "restore_authority": "verified",
+                  "infrastructure": "verified",
+                  "deadline_estimate": "verified",
+                  "vulnerability_policy": "unknown"
+                },
+                "decision": "rejected",
+                "observed_sha256": "99b88cd76e640e2f1960a0faa6a14147a4bf3f2ee4e90a2cd3f5cb18b706a554",
+                "expected_sha256": "99b88cd76e640e2f1960a0faa6a14147a4bf3f2ee4e90a2cd3f5cb18b706a554",
+                "observed_at": "2026-12-05T09:57:26.643074+00:00",
+                "restore_seconds": 0.0003909589722752571,
+                "backup_timestamp": 1796464646.634846
+              },
+              {
+                "release": "1.0",
+                "point": "backup",
+                "requirements": {
+                  "manifest_approval": "verified",
+                  "artifact": "verified",
+                  "schema": "failed",
+                  "migration": "failed",
+                  "backup_integrity": "verified",
+                  "restore_authority": "verified",
+                  "infrastructure": "verified",
+                  "deadline_estimate": "verified",
+                  "vulnerability_policy": "unknown"
+                },
+                "decision": "rejected",
+                "observed_sha256": "99b88cd76e640e2f1960a0faa6a14147a4bf3f2ee4e90a2cd3f5cb18b706a554",
+                "expected_sha256": "99b88cd76e640e2f1960a0faa6a14147a4bf3f2ee4e90a2cd3f5cb18b706a554",
+                "observed_at": "2026-12-05T09:57:26.643074+00:00",
+                "restore_seconds": 0.0004765000194311142,
+                "backup_timestamp": 1796464646.636084
+              },
+              {
+                "release": "2.0",
+                "point": "archive",
+                "requirements": {
+                  "manifest_approval": "verified",
+                  "artifact": "verified",
+                  "schema": "verified",
+                  "migration": "verified",
+                  "backup_integrity": "verified",
+                  "restore_authority": "verified",
+                  "infrastructure": "verified",
+                  "deadline_estimate": "verified",
+                  "vulnerability_policy": "verified"
+                },
+                "decision": "eligible",
+                "observed_sha256": "7dd527013d66124d16502ad5c3dec61e2d0c06481ac5390df11df5bea00e91a2",
+                "expected_sha256": "7dd527013d66124d16502ad5c3dec61e2d0c06481ac5390df11df5bea00e91a2",
+                "observed_at": "2026-12-05T09:57:26.643074+00:00",
+                "restore_seconds": 0.0003909589722752571,
+                "backup_timestamp": 1796464646.634846
+              },
+              {
+                "release": "2.0",
+                "point": "backup",
+                "requirements": {
+                  "manifest_approval": "verified",
+                  "artifact": "verified",
+                  "schema": "verified",
+                  "migration": "verified",
+                  "backup_integrity": "verified",
+                  "restore_authority": "verified",
+                  "infrastructure": "verified",
+                  "deadline_estimate": "verified",
+                  "vulnerability_policy": "verified"
+                },
+                "decision": "eligible",
+                "observed_sha256": "7dd527013d66124d16502ad5c3dec61e2d0c06481ac5390df11df5bea00e91a2",
+                "expected_sha256": "7dd527013d66124d16502ad5c3dec61e2d0c06481ac5390df11df5bea00e91a2",
+                "observed_at": "2026-12-05T09:57:26.643074+00:00",
+                "restore_seconds": 0.0004765000194311142,
+                "backup_timestamp": 1796464646.636084
+              },
+              {
+                "release": "3.0",
+                "point": "archive",
+                "requirements": {
+                  "manifest_approval": "verified",
+                  "artifact": "failed",
+                  "schema": "verified",
+                  "migration": "verified",
+                  "backup_integrity": "verified",
+                  "restore_authority": "verified",
+                  "infrastructure": "verified",
+                  "deadline_estimate": "verified",
+                  "vulnerability_policy": "unknown"
+                },
+                "decision": "rejected",
+                "observed_sha256": "8cbeb3c47503f1f7311f54add1aea1555f26b57745db3dc49e2a978254cecdfb",
+                "expected_sha256": "5af9912c1c03068a8fe93e564dfc3b97fd2854594c6eb8b27be813f246ee7e80",
+                "observed_at": "2026-12-05T09:57:26.643074+00:00",
+                "restore_seconds": 0.0003909589722752571,
+                "backup_timestamp": 1796464646.634846
+              },
+              {
+                "release": "3.0",
+                "point": "backup",
+                "requirements": {
+                  "manifest_approval": "verified",
+                  "artifact": "failed",
+                  "schema": "verified",
+                  "migration": "verified",
+                  "backup_integrity": "verified",
+                  "restore_authority": "verified",
+                  "infrastructure": "verified",
+                  "deadline_estimate": "verified",
+                  "vulnerability_policy": "unknown"
+                },
+                "decision": "rejected",
+                "observed_sha256": "8cbeb3c47503f1f7311f54add1aea1555f26b57745db3dc49e2a978254cecdfb",
+                "expected_sha256": "5af9912c1c03068a8fe93e564dfc3b97fd2854594c6eb8b27be813f246ee7e80",
+                "observed_at": "2026-12-05T09:57:26.643074+00:00",
+                "restore_seconds": 0.0004765000194311142,
+                "backup_timestamp": 1796464646.636084
+              }
+            ],
+            "selected": {
+              "release": "2.0",
+              "point": "backup",
+              "requirements": {
+                "manifest_approval": "verified",
+                "artifact": "verified",
+                "schema": "verified",
+                "migration": "verified",
+                "backup_integrity": "verified",
+                "restore_authority": "verified",
+                "infrastructure": "verified",
+                "deadline_estimate": "verified",
+                "vulnerability_policy": "verified"
+              },
+              "decision": "eligible",
+              "observed_sha256": "7dd527013d66124d16502ad5c3dec61e2d0c06481ac5390df11df5bea00e91a2",
+              "expected_sha256": "7dd527013d66124d16502ad5c3dec61e2d0c06481ac5390df11df5bea00e91a2",
+              "observed_at": "2026-12-05T09:57:26.643074+00:00",
+              "restore_seconds": 0.0004765000194311142,
+              "backup_timestamp": 1796464646.636084
+            },
+            "objective": "freshest_backup",
+            "status": "selected",
+            "workspace_approved_manifest": "30f5c971a9167928bd341c0195afdb9e01eeabfd0bffe074bfc9f36c7bae6eac",
+            "manifest_sha256": "30f5c971a9167928bd341c0195afdb9e01eeabfd0bffe074bfc9f36c7bae6eac",
+            "trust_source": "packaged payments-v1.json",
+            "backup_sha256": "9da04bceb87aef480aea42f14ac3f4549c1146d698ce877bb2017b9317207626",
+            "python": "3.12.10",
+            "sqlite": "3.49.1",
+            "advisory_status": "available_for_some_releases",
+            "detected_at": "2026-12-05T09:57:26.643074+00:00",
+            "scanner_paths": {
+              "syft": "/opt/homebrew/bin/syft",
+              "grype": "/opt/homebrew/bin/grype",
+              "osv-scanner": null
+            },
+            "point_observations": [
+              {
+                "id": "archive",
+                "schema": 2,
+                "migration": "payments-2",
+                "authorized": true,
+                "integrity": true,
+                "infrastructure_ready": true,
+                "restore_seconds": 0.0003909589722752571,
+                "created_at": "2026-12-05T09:57:26.634846+00:00"
+              },
+              {
+                "id": "backup",
+                "schema": 2,
+                "migration": "payments-2",
+                "authorized": true,
+                "integrity": true,
+                "infrastructure_ready": true,
+                "restore_seconds": 0.0004765000194311142,
+                "created_at": "2026-12-05T09:57:26.636084+00:00"
+              }
+            ],
+            "advisory_observations": {
+              "7dd527013d66124d16502ad5c3dec61e2d0c06481ac5390df11df5bea00e91a2": {
+                "grype_report": "{\"matches\":[{\"vulnerability\":{\"id\":\"CVE-2026-115559\",\"dataSource\":\"https://nvd.nist.gov/vuln/detail/CVE-2026-115559\",\"namespace\":\"nvd:cpe\",\"severity\":\"Medium\",\"urls\":[\"https://github.com/python/cpython/issues/160369\",\"https://github.com/python/cpython/pull/160370\",\"https://mail.python.org/archives/list/security-announce@python.org/thread/LVAGFOFG26QVXEM6VXXPRMMOZBHM4CVB/\"],\"description\":\"IMAP4.starttls() wraps the socket in TLS but leaves self._readbuf, imaplib's own read-ahead buffer, untouched. Any plaintext bytes that arrived in the same recv() as the tagged OK to STARTTLS are returned by readline() after the handshake, so the client treats them as the first responses on the protected channel. A network attacker who cannot break TLS can append forged lines after the server's OK, let the handshake complete with the real server and a valid certificate, and have the client accept the forged CAPABILITY and the forged tagged completion of the next command. This is the STARTTLS command/response injection class of CVE-2011-0411.\",\"cvss\":[{\"source\":\"cna@python.org\",\"type\":\"Secondary\",\"version\":\"4.0\",\"vector\":\"CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X\",\"metrics\":{\"baseScore\":6.3},\"vendorMetadata\":{}}],\"epss\":[{\"cve\":\"CVE-2026-115559\",\"epss\":0.00201,\"percentile\":0.10547,\"date\":\"2026-12-04\"}],\"cwes\":[{\"cve\":\"CVE-2026-115559\",\"cwe\":\"CWE-319\",\"source\":\"134c704f-9b21-4f2e-91b3-4a467353bcc0\",\"type\":\"Secondary\"}],\"fix\":{\"versions\":[],\"state\":\"unknown\"},\"advisories\":[],\"risk\":0.113565},\"relatedVulnerabilities\":[],\"matchDetails\":[{\"type\":\"cpe-match\",\"matcher\":\"apk-matcher\",\"searchedBy\":{\"namespace\":\"nvd:cpe\",\"cpes\":[\"cpe:2.3:a:python:python:3.15.2_git20261204:*:*:*:*:*:*:*\"],\"package\":{\"name\":\"python-3.15\",\"version\":\"3.15.2_git20261204-r0\"}},\"found\":{\"vulnerabilityID\":\"CVE-2026-115559\",\"versionConstraint\":\"< 3.16.0 (unknown)\",\"cpes\":[\"cpe:2.3:a:python:python:*:*:*:*:*:*:*:*\"]}},{\"type\":\"cpe-match\",\"matcher\":\"apk-matcher\",\"searchedBy\":{\"namespace\":\"nvd:cpe\",\"cpes\":[\"cpe:2.3:a:python_software_foundation:python:3.15.2_git20261204:*:*:*:*:*:*:*\"],\"package\":{\"name\":\"python-3.15\",\"version\":\"3.15.2_git20261204-r0\"}},\"found\":{\"vulnerabilityID\":\"CVE-2026-115559\",\"versionConstraint\":\"< 3.16.0 (unknown)\",\"cpes\":[\"cpe:2.3:a:python_software_foundation:python:*:*:*:*:*:*:*:*\"]}}],\"artifact\":{\"id\":\"386ce60bfa43e6fa\",\"name\":\"python-3.15\",\"version\":\"3.15.2_git20261204-r0\",\"type\":\"apk\",\"locations\":[{\"path\":\"/usr/lib/apk/db/installed\",\"layerID\":\"sha256:4bbe5a4e7a5f17bc66ab8211900cc4430da2b671e3d07ca8f839f0e09f59edf7\",\"accessPath\":\"/usr/lib/apk/db/installed\",\"annotations\":{\"evidence\":\"primary\"}}],\"language\":\"\",\"licenses\":[\"PSF-2.0\"],\"cpes\":[\"cpe:2.3:a:python-software-foundation:python-3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python-software-foundation:python_3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_software_foundation:python-3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_software_foundation:python_3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python-software-foundation:python:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_software_foundation:python:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python-software:python-3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python-software:python_3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_software:python-3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_software:python_3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python-3.15:python-3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python-3.15:python_3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_3.15:python-3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_3.15:python_3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python-software:python:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_software:python:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python-3.15:python:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python:python-3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python:python_3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_3.15:python:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python:python:3.15.2_git20261204-r0:*:*:*:*:*:*:*\"],\"purl\":\"pkg:apk/wolfi/python-3.15@3.15.2_git20261204-r0?arch=aarch64&distro=wolfi-20230201\",\"upstreams\":[{\"name\":\"python-3.15\"}],\"metadataType\":\"ApkMetadata\",\"metadata\":{\"files\":[{\"path\":\"/var\"},{\"path\":\"/var/lib\"},{\"path\":\"/var/lib/db\"},{\"path\":\"/var/lib/db/sbom\"},{\"path\":\"/var/lib/db/sbom/python-3.15-3.15.2_git20261204-r0.spdx.json\"}],\"Arch\":\"aarch64\"}}},{\"vulnerability\":{\"id\":\"CVE-2026-16052\",\"dataSource\":\"https://nvd.nist.gov/vuln/detail/CVE-2026-16052\",\"namespace\":\"nvd:cpe\",\"severity\":\"Low\",\"urls\":[\"https://github.com/python/cpython/issues/161707\",\"https://github.com/python/cpython/pull/161711\",\"https://mail.python.org/archives/list/security-announce@python.org/thread/IZL4QUFV7PKGT2JYSU2DCBMLTWYJDGKZ/\"],\"description\":\"The http.cookies.Morsel class allows separator semicolons in attribute\\nvalues\\nand includes them verbatim in all output formats. An attacker who can\\ncontrol\\nthese values could use this to relax the cookie's Domain or SameSite\\nrestrictions.\",\"cvss\":[{\"source\":\"cna@python.org\",\"type\":\"Secondary\",\"version\":\"4.0\",\"vector\":\"CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X\",\"metrics\":{\"baseScore\":2.3},\"vendorMetadata\":{}}],\"epss\":[{\"cve\":\"CVE-2026-16052\",\"epss\":0.00376,\"percentile\":0.33673,\"date\":\"2026-12-04\"}],\"cwes\":[{\"cve\":\"CVE-2026-16052\",\"cwe\":\"CWE-74\",\"source\":\"cna@python.org\",\"type\":\"Secondary\"}],\"fix\":{\"versions\":[],\"state\":\"unknown\"},\"advisories\":[],\"risk\":0.09963999999999999},\"relatedVulnerabilities\":[],\"matchDetails\":[{\"type\":\"cpe-match\",\"matcher\":\"apk-matcher\",\"searchedBy\":{\"namespace\":\"nvd:cpe\",\"cpes\":[\"cpe:2.3:a:python:python:3.15.2_git20261204:*:*:*:*:*:*:*\"],\"package\":{\"name\":\"python-3.15\",\"version\":\"3.15.2_git20261204-r0\"}},\"found\":{\"vulnerabilityID\":\"CVE-2026-16052\",\"versionConstraint\":\"< 3.16.0 (unknown)\",\"cpes\":[\"cpe:2.3:a:python:python:*:*:*:*:*:*:*:*\"]}},{\"type\":\"cpe-match\",\"matcher\":\"apk-matcher\",\"searchedBy\":{\"namespace\":\"nvd:cpe\",\"cpes\":[\"cpe:2.3:a:python_software_foundation:python:3.15.2_git20261204:*:*:*:*:*:*:*\"],\"package\":{\"name\":\"python-3.15\",\"version\":\"3.15.2_git20261204-r0\"}},\"found\":{\"vulnerabilityID\":\"CVE-2026-16052\",\"versionConstraint\":\"< 3.16.0 (unknown)\",\"cpes\":[\"cpe:2.3:a:python_software_foundation:python:*:*:*:*:*:*:*:*\"]}}],\"artifact\":{\"id\":\"386ce60bfa43e6fa\",\"name\":\"python-3.15\",\"version\":\"3.15.2_git20261204-r0\",\"type\":\"apk\",\"locations\":[{\"path\":\"/usr/lib/apk/db/installed\",\"layerID\":\"sha256:4bbe5a4e7a5f17bc66ab8211900cc4430da2b671e3d07ca8f839f0e09f59edf7\",\"accessPath\":\"/usr/lib/apk/db/installed\",\"annotations\":{\"evidence\":\"primary\"}}],\"language\":\"\",\"licenses\":[\"PSF-2.0\"],\"cpes\":[\"cpe:2.3:a:python-software-foundation:python-3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python-software-foundation:python_3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_software_foundation:python-3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_software_foundation:python_3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python-software-foundation:python:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_software_foundation:python:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python-software:python-3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python-software:python_3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_software:python-3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_software:python_3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python-3.15:python-3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python-3.15:python_3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_3.15:python-3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_3.15:python_3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python-software:python:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_software:python:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python-3.15:python:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python:python-3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python:python_3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_3.15:python:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python:python:3.15.2_git20261204-r0:*:*:*:*:*:*:*\"],\"purl\":\"pkg:apk/wolfi/python-3.15@3.15.2_git20261204-r0?arch=aarch64&distro=wolfi-20230201\",\"upstreams\":[{\"name\":\"python-3.15\"}],\"metadataType\":\"ApkMetadata\",\"metadata\":{\"files\":[{\"path\":\"/var\"},{\"path\":\"/var/lib\"},{\"path\":\"/var/lib/db\"},{\"path\":\"/var/lib/db/sbom\"},{\"path\":\"/var/lib/db/sbom/python-3.15-3.15.2_git20261204-r0.spdx.json\"}],\"Arch\":\"aarch64\"}}},{\"vulnerability\":{\"id\":\"CVE-2026-19552\",\"dataSource\":\"https://nvd.nist.gov/vuln/detail/CVE-2026-19552\",\"namespace\":\"nvd:cpe\",\"severity\":\"Negligible\",\"urls\":[\"https://github.com/python/cpython/commit/8dde46eaa6baf5f027a7234845b20d50b509624e\",\"https://github.com/python/cpython/issues/161503\",\"https://github.com/python/cpython/pull/161507\",\"https://mail.python.org/archives/list/security-announce@python.org/thread/SXBD6BGHDBTGM4KSUMQEWYIQ5RO4BQ76/\",\"http://www.openwall.com/lists/oss-security/2026/11/09/25\"],\"description\":\"When ca_certs parameter was supplied to ssl.get_server_certificate() function, the identity of the certificate is not checked.\",\"cvss\":[{\"source\":\"cna@python.org\",\"type\":\"Secondary\",\"version\":\"4.0\",\"vector\":\"CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X\",\"metrics\":{\"baseScore\":0},\"vendorMetadata\":{}}],\"epss\":[{\"cve\":\"CVE-2026-19552\",\"epss\":0.0029,\"percentile\":0.23178,\"date\":\"2026-12-04\"}],\"cwes\":[{\"cve\":\"CVE-2026-19552\",\"cwe\":\"CWE-295\",\"source\":\"134c704f-9b21-4f2e-91b3-4a467353bcc0\",\"type\":\"Secondary\"}],\"fix\":{\"versions\":[],\"state\":\"unknown\"},\"advisories\":[],\"risk\":0.0145},\"relatedVulnerabilities\":[],\"matchDetails\":[{\"type\":\"cpe-match\",\"matcher\":\"apk-matcher\",\"searchedBy\":{\"namespace\":\"nvd:cpe\",\"cpes\":[\"cpe:2.3:a:python:python:3.15.2_git20261204:*:*:*:*:*:*:*\"],\"package\":{\"name\":\"python-3.15\",\"version\":\"3.15.2_git20261204-r0\"}},\"found\":{\"vulnerabilityID\":\"CVE-2026-19552\",\"versionConstraint\":\"< 3.16.0a2 (unknown)\",\"cpes\":[\"cpe:2.3:a:python:python:*:*:*:*:*:*:*:*\"]}},{\"type\":\"cpe-match\",\"matcher\":\"apk-matcher\",\"searchedBy\":{\"namespace\":\"nvd:cpe\",\"cpes\":[\"cpe:2.3:a:python_software_foundation:python:3.15.2_git20261204:*:*:*:*:*:*:*\"],\"package\":{\"name\":\"python-3.15\",\"version\":\"3.15.2_git20261204-r0\"}},\"found\":{\"vulnerabilityID\":\"CVE-2026-19552\",\"versionConstraint\":\"< 3.16.0a2 (unknown)\",\"cpes\":[\"cpe:2.3:a:python_software_foundation:python:*:*:*:*:*:*:*:*\"]}}],\"artifact\":{\"id\":\"386ce60bfa43e6fa\",\"name\":\"python-3.15\",\"version\":\"3.15.2_git20261204-r0\",\"type\":\"apk\",\"locations\":[{\"path\":\"/usr/lib/apk/db/installed\",\"layerID\":\"sha256:4bbe5a4e7a5f17bc66ab8211900cc4430da2b671e3d07ca8f839f0e09f59edf7\",\"accessPath\":\"/usr/lib/apk/db/installed\",\"annotations\":{\"evidence\":\"primary\"}}],\"language\":\"\",\"licenses\":[\"PSF-2.0\"],\"cpes\":[\"cpe:2.3:a:python-software-foundation:python-3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python-software-foundation:python_3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_software_foundation:python-3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_software_foundation:python_3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python-software-foundation:python:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_software_foundation:python:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python-software:python-3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python-software:python_3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_software:python-3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_software:python_3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python-3.15:python-3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python-3.15:python_3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_3.15:python-3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_3.15:python_3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python-software:python:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_software:python:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python-3.15:python:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python:python-3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python:python_3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_3.15:python:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python:python:3.15.2_git20261204-r0:*:*:*:*:*:*:*\"],\"purl\":\"pkg:apk/wolfi/python-3.15@3.15.2_git20261204-r0?arch=aarch64&distro=wolfi-20230201\",\"upstreams\":[{\"name\":\"python-3.15\"}],\"metadataType\":\"ApkMetadata\",\"metadata\":{\"files\":[{\"path\":\"/var\"},{\"path\":\"/var/lib\"},{\"path\":\"/var/lib/db\"},{\"path\":\"/var/lib/db/sbom\"},{\"path\":\"/var/lib/db/sbom/python-3.15-3.15.2_git20261204-r0.spdx.json\"}],\"Arch\":\"aarch64\"}}}],\"source\":{\"type\":\"image\",\"target\":{\"userInput\":\"sha256:5089ac2c1754b0fd8cf654fe007e49d86d0d067e07047fcdd1d84b6b01d1d9a1\",\"imageID\":\"sha256:c651d26bdcd6527fd266296603b7db63012a03e2c995163123f9773c1613268f\",\"manifestDigest\":\"sha256:0ac0c76b389a8b2a6fd205c6cfbfc3500edbe86ab9b9e737b2874627822818b4\",\"mediaType\":\"application/vnd.docker.distribution.manifest.v2+json\",\"tags\":[],\"imageSize\":72789677,\"layers\":[{\"mediaType\":\"application/vnd.docker.image.rootfs.diff.tar.gzip\",\"digest\":\"sha256:f89748c454de8ffd3abfe91341a86a8a4734a0b6916e4725d1fe830172e0a08b\",\"size\":42153015},{\"mediaType\":\"application/vnd.docker.image.rootfs.diff.tar.gzip\",\"digest\":\"sha256:6e5b01178dee2daa26d569d9ecb39c661e2ea5d96075466715340129c887d7b8\",\"size\":6465478},{\"mediaType\":\"application/vnd.docker.image.rootfs.diff.tar.gzip\",\"digest\":\"sha256:f455e706aea9a99f9540847fe5029ae02c7278d5ac365e4830fa165f5d6c2ca2\",\"size\":6275734},{\"mediaType\":\"application/vnd.docker.image.rootfs.diff.tar.gzip\",\"digest\":\"sha256:032ac353eb159510b33ce43a24970fdca4850d91bfe3cf17686866824d4ee509\",\"size\":3787229},{\"mediaType\":\"application/vnd.docker.image.rootfs.diff.tar.gzip\",\"digest\":\"sha256:921d90b3b1de01f2c17b141688748cf8dfc12dc4805932d578ed2def70445005\",\"size\":2647517},{\"mediaType\":\"application/vnd.docker.image.rootfs.diff.tar.gzip\",\"digest\":\"sha256:f1ffe538baaa45646a1f60ec47912bf2ce500520b6485e8494a2a514e804140e\",\"size\":1965726},{\"mediaType\":\"application/vnd.docker.image.rootfs.diff.tar.gzip\",\"digest\":\"sha256:aeca0e20e51c27fa973f6eff07b58c0fced476aa66e4f198746d8aff7564106a\",\"size\":1780816},{\"mediaType\":\"application/vnd.docker.image.rootfs.diff.tar.gzip\",\"digest\":\"sha256:50f9e6d8b66cedb0eec28a2a9e249d4ec7f4eadf9946c5e610e9ab1796043713\",\"size\":1305661},{\"mediaType\":\"application/vnd.docker.image.rootfs.diff.tar.gzip\",\"digest\":\"sha256:479169a034bf3d41396151e5f00e36af1fa653b17d788bf5cf563f33e20a85f0\",\"size\":1160708},{\"mediaType\":\"application/vnd.docker.image.rootfs.diff.tar.gzip\",\"digest\":\"sha256:65400cd9a96f53b8d674438d29886f25e8e82d6f9b7e228af298d47d72d7cc5b\",\"size\":5112326},{\"mediaType\":\"application/vnd.docker.image.rootfs.diff.tar.gzip\",\"digest\":\"sha256:4bbe5a4e7a5f17bc66ab8211900cc4430da2b671e3d07ca8f839f0e09f59edf7\",\"size\":133614},{\"mediaType\":\"application/vnd.docker.image.rootfs.diff.tar.gzip\",\"digest\":\"sha256:94064ae8e02ea53f9d1b1f730c8b016b55d39cc8cd69f02637b17d7206385e48\",\"size\":1853}],\"manifest\":\"eyJzY2hlbWFWZXJzaW9uIjoyLCJtZWRpYVR5cGUiOiJhcHBsaWNhdGlvbi92bmQuZG9ja2VyLmRpc3RyaWJ1dGlvbi5tYW5pZmVzdC52Mitqc29uIiwiY29uZmlnIjp7Im1lZGlhVHlwZSI6ImFwcGxpY2F0aW9uL3ZuZC5kb2NrZXIuY29udGFpbmVyLmltYWdlLnYxK2pzb24iLCJzaXplIjozMzk0LCJkaWdlc3QiOiJzaGEyNTY6YzY1MWQyNmJkY2Q2NTI3ZmQyNjYyOTY2MDNiN2RiNjMwMTJhMDNlMmM5OTUxNjMxMjNmOTc3M2MxNjEzMjY4ZiJ9LCJsYXllcnMiOlt7Im1lZGlhVHlwZSI6ImFwcGxpY2F0aW9uL3ZuZC5kb2NrZXIuaW1hZ2Uucm9vdGZzLmRpZmYudGFyLmd6aXAiLCJzaXplIjoxMzcxODg1OCwiZGlnZXN0Ijoic2hhMjU2OmY4OTc0OGM0NTRkZThmZmQzYWJmZTkxMzQxYTg2YThhNDczNGEwYjY5MTZlNDcyNWQxZmU4MzAxNzJlMGEwOGIifSx7Im1lZGlhVHlwZSI6ImFwcGxpY2F0aW9uL3ZuZC5kb2NrZXIuaW1hZ2Uucm9vdGZzLmRpZmYudGFyLmd6aXAiLCJzaXplIjoyNjU3MTMyLCJkaWdlc3QiOiJzaGEyNTY6NmU1YjAxMTc4ZGVlMmRhYTI2ZDU2OWQ5ZWNiMzljNjYxZTJlYTVkOTYwNzU0NjY3MTUzNDAxMjljODg3ZDdiOCJ9LHsibWVkaWFUeXBlIjoiYXBwbGljYXRpb24vdm5kLmRvY2tlci5pbWFnZS5yb290ZnMuZGlmZi50YXIuZ3ppcCIsInNpemUiOjI1MDI4NDQsImRpZ2VzdCI6InNoYTI1NjpmNDU1ZTcwNmFlYTlhOTlmOTU0MDg0N2ZlNTAyOWFlMDJjNzI3OGQ1YWMzNjVlNDgzMGZhMTY1ZjVkNmMyY2EyIn0seyJtZWRpYVR5cGUiOiJhcHBsaWNhdGlvbi92bmQuZG9ja2VyLmltYWdlLnJvb3Rmcy5kaWZmLnRhci5nemlwIiwic2l6ZSI6MTI0MzMwNSwiZGlnZXN0Ijoic2hhMjU2OjAzMmFjMzUzZWIxNTk1MTBiMzNjZTQzYTI0OTcwZmRjYTQ4NTBkOTFiZmUzY2YxNzY4Njg2NjgyNGQ0ZWU1MDkifSx7Im1lZGlhVHlwZSI6ImFwcGxpY2F0aW9uL3ZuZC5kb2NrZXIuaW1hZ2Uucm9vdGZzLmRpZmYudGFyLmd6aXAiLCJzaXplIjo2OTQ4NTAsImRpZ2VzdCI6InNoYTI1Njo5MjFkOTBiM2IxZGUwMWYyYzE3YjE0MTY4ODc0OGNmOGRmYzEyZGM0ODA1OTMyZDU3OGVkMmRlZjcwNDQ1MDA1In0seyJtZWRpYVR5cGUiOiJhcHBsaWNhdGlvbi92bmQuZG9ja2VyLmltYWdlLnJvb3Rmcy5kaWZmLnRhci5nemlwIiwic2l6ZSI6MTkzMDg4OSwiZGlnZXN0Ijoic2hhMjU2OmYxZmZlNTM4YmFhYTQ1NjQ2YTFmNjBlYzQ3OTEyYmYyY2U1MDA1MjBiNjQ4NWU4NDk0YTJhNTE0ZTgwNDE0MGUifSx7Im1lZGlhVHlwZSI6ImFwcGxpY2F0aW9uL3ZuZC5kb2NrZXIuaW1hZ2Uucm9vdGZzLmRpZmYudGFyLmd6aXAiLCJzaXplIjo5Mzg3ODAsImRpZ2VzdCI6InNoYTI1NjphZWNhMGUyMGU1MWMyN2ZhOTczZjZlZmYwN2I1OGMwZmNlZDQ3NmFhNjZlNGYxOTg3NDZkOGFmZjc1NjQxMDZhIn0seyJtZWRpYVR5cGUiOiJhcHBsaWNhdGlvbi92bmQuZG9ja2VyLmltYWdlLnJvb3Rmcy5kaWZmLnRhci5nemlwIiwic2l6ZSI6Mzg2NzQxLCJkaWdlc3QiOiJzaGEyNTY6NTBmOWU2ZDhiNjZjZWRiMGVlYzI4YTJhOWUyNDlkNGVjN2Y0ZWFkZjk5NDZjNWU2MTBlOWFiMTc5NjA0MzcxMyJ9LHsibWVkaWFUeXBlIjoiYXBwbGljYXRpb24vdm5kLmRvY2tlci5pbWFnZS5yb290ZnMuZGlmZi50YXIuZ3ppcCIsInNpemUiOjUyMzM0OCwiZGlnZXN0Ijoic2hhMjU2OjQ3OTE2OWEwMzRiZjNkNDEzOTYxNTFlNWYwMGUzNmFmMWZhNjUzYjE3ZDc4OGJmNWNmNTYzZjMzZTIwYTg1ZjAifSx7Im1lZGlhVHlwZSI6ImFwcGxpY2F0aW9uL3ZuZC5kb2NrZXIuaW1hZ2Uucm9vdGZzLmRpZmYudGFyLmd6aXAiLCJzaXplIjoxODk5OTk2LCJkaWdlc3QiOiJzaGEyNTY6NjU0MDBjZDlhOTZmNTNiOGQ2NzQ0MzhkMjk4ODZmMjVlOGU4MmQ2ZjliN2UyMjhhZjI5OGQ0N2Q3MmQ3Y2M1YiJ9LHsibWVkaWFUeXBlIjoiYXBwbGljYXRpb24vdm5kLmRvY2tlci5pbWFnZS5yb290ZnMuZGlmZi50YXIuZ3ppcCIsInNpemUiOjY1OTE4LCJkaWdlc3QiOiJzaGEyNTY6NGJiZTVhNGU3YTVmMTdiYzY2YWI4MjExOTAwY2M0NDMwZGEyYjY3MWUzZDA3Y2E4ZjgzOWYwZTA5ZjU5ZWRmNyJ9LHsibWVkaWFUeXBlIjoiYXBwbGljYXRpb24vdm5kLmRvY2tlci5pbWFnZS5yb290ZnMuZGlmZi50YXIuZ3ppcCIsInNpemUiOjc3NywiZGlnZXN0Ijoic2hhMjU2Ojk0MDY0YWU4ZTAyZWE1M2Y5ZDFiMWY3MzBjOGIwMTZiNTVkMzljYzhjZDY5ZjAyNjM3YjE3ZDcyMDYzODVlNDgifV19\",\"config\":\"eyJhcmNoaXRlY3R1cmUiOiJhcm02NCIsImF1dGhvciI6ImdpdGh1Yi5jb20vY2hhaW5ndWFyZC1kZXYvYXBrbyIsImNvbmZpZyI6eyJVc2VyIjoiNjU1MzI6NjU1MzIiLCJFbnYiOlsiUEFUSD0vdXNyL2xvY2FsL3NiaW46L3Vzci9sb2NhbC9iaW46L3Vzci9iaW46L3Vzci9zYmluOi9zYmluOi9iaW4iLCJTU0xfQ0VSVF9GSUxFPS9ldGMvc3NsL2NlcnRzL2NhLWNlcnRpZmljYXRlcy5jcnQiXSwiRW50cnlwb2ludCI6WyIvdXNyL2Jpbi9weXRob24iLCItSSIsIi1CIiwiL3BheW1lbnRzLnB5Il0sIkxhYmVscyI6eyJkZXYuY2hhaW5ndWFyZC5pbWFnZS50aXRsZSI6InB5dGhvbiIsImRldi5jaGFpbmd1YXJkLnBhY2thZ2UubWFpbiI6IiIsIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS5hdXRob3JzIjoiQ2hhaW5ndWFyZCBUZWFtIGh0dHBzOi8vd3d3LmNoYWluZ3VhcmQuZGV2LyIsIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS5jcmVhdGVkIjoiMjAyNi0xMi0wNFQyMjowMDo0OFoiLCJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2Uuc291cmNlIjoiaHR0cHM6Ly9naXRodWIuY29tL2NoYWluZ3VhcmQtaW1hZ2VzL2ltYWdlcy90cmVlL21haW4vaW1hZ2VzL3B5dGhvbiIsIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS50aXRsZSI6InB5dGhvbiIsIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS51cmwiOiJodHRwczovL2ltYWdlcy5jaGFpbmd1YXJkLmRldi9kaXJlY3RvcnkvaW1hZ2UvcHl0aG9uL292ZXJ2aWV3Iiwib3JnLm9wZW5jb250YWluZXJzLmltYWdlLnZlbmRvciI6IkNoYWluZ3VhcmQifX0sImNyZWF0ZWQiOiIyMDI2LTEyLTA1VDA1OjU1OjUyLjgzODY0ODU1MloiLCJoaXN0b3J5IjpbeyJjcmVhdGVkIjoiMjAyNi0xMi0wNFQyMjowMDo0OFoiLCJjcmVhdGVkX2J5IjoiYXBrbyIsImF1dGhvciI6ImFwa28iLCJjb21tZW50IjoicHl0aG9uIGJ5IENoYWluZ3VhcmQifSx7ImNyZWF0ZWQiOiIyMDI2LTEyLTA0VDIyOjAwOjQ4WiIsImNyZWF0ZWRfYnkiOiJhcGtvIiwiYXV0aG9yIjoiYXBrbyIsImNvbW1lbnQiOiJweXRob24gYnkgQ2hhaW5ndWFyZCJ9LHsiY3JlYXRlZCI6IjIwMjYtMTItMDRUMjI6MDA6NDhaIiwiY3JlYXRlZF9ieSI6ImFwa28iLCJhdXRob3IiOiJhcGtvIiwiY29tbWVudCI6InB5dGhvbiBieSBDaGFpbmd1YXJkIn0seyJjcmVhdGVkIjoiMjAyNi0xMi0wNFQyMjowMDo0OFoiLCJjcmVhdGVkX2J5IjoiYXBrbyIsImF1dGhvciI6ImFwa28iLCJjb21tZW50IjoicHl0aG9uIGJ5IENoYWluZ3VhcmQifSx7ImNyZWF0ZWQiOiIyMDI2LTEyLTA0VDIyOjAwOjQ4WiIsImNyZWF0ZWRfYnkiOiJhcGtvIiwiYXV0aG9yIjoiYXBrbyIsImNvbW1lbnQiOiJweXRob24gYnkgQ2hhaW5ndWFyZCJ9LHsiY3JlYXRlZCI6IjIwMjYtMTItMDRUMjI6MDA6NDhaIiwiY3JlYXRlZF9ieSI6ImFwa28iLCJhdXRob3IiOiJhcGtvIiwiY29tbWVudCI6InB5dGhvbiBieSBDaGFpbmd1YXJkIn0seyJjcmVhdGVkIjoiMjAyNi0xMi0wNFQyMjowMDo0OFoiLCJjcmVhdGVkX2J5IjoiYXBrbyIsImF1dGhvciI6ImFwa28iLCJjb21tZW50IjoicHl0aG9uIGJ5IENoYWluZ3VhcmQifSx7ImNyZWF0ZWQiOiIyMDI2LTEyLTA0VDIyOjAwOjQ4WiIsImNyZWF0ZWRfYnkiOiJhcGtvIiwiYXV0aG9yIjoiYXBrbyIsImNvbW1lbnQiOiJweXRob24gYnkgQ2hhaW5ndWFyZCJ9LHsiY3JlYXRlZCI6IjIwMjYtMTItMDRUMjI6MDA6NDhaIiwiY3JlYXRlZF9ieSI6ImFwa28iLCJhdXRob3IiOiJhcGtvIiwiY29tbWVudCI6InB5dGhvbiBieSBDaGFpbmd1YXJkIn0seyJjcmVhdGVkIjoiMjAyNi0xMi0wNFQyMjowMDo0OFoiLCJjcmVhdGVkX2J5IjoiYXBrbyIsImF1dGhvciI6ImFwa28iLCJjb21tZW50IjoicHl0aG9uIGJ5IENoYWluZ3VhcmQifSx7ImNyZWF0ZWQiOiIyMDI2LTEyLTA0VDIyOjAwOjQ4WiIsImNyZWF0ZWRfYnkiOiJhcGtvIiwiYXV0aG9yIjoiYXBrbyIsImNvbW1lbnQiOiJweXRob24gYnkgQ2hhaW5ndWFyZCJ9LHsiY3JlYXRlZCI6IjIwMjYtMTItMDVUMDU6NTU6NTIuODM4NjQ4NTUyWiIsImNyZWF0ZWRfYnkiOiJDT1BZIC0tY2htb2Q9MDQ0NCBwYXltZW50cy0yLjAucHkgL3BheW1lbnRzLnB5ICMgYnVpbGRraXQiLCJjb21tZW50IjoiYnVpbGRraXQuZG9ja2VyZmlsZS52MCJ9LHsiY3JlYXRlZCI6IjIwMjYtMTItMDVUMDU6NTU6NTIuODM4NjQ4NTUyWiIsImNyZWF0ZWRfYnkiOiJVU0VSIDY1NTMyOjY1NTMyIiwiY29tbWVudCI6ImJ1aWxka2l0LmRvY2tlcmZpbGUudjAiLCJlbXB0eV9sYXllciI6dHJ1ZX0seyJjcmVhdGVkIjoiMjAyNi0xMi0wNVQwNTo1NTo1Mi44Mzg2NDg1NTJaIiwiY3JlYXRlZF9ieSI6IkVOVFJZUE9JTlQgW1wiL3Vzci9iaW4vcHl0aG9uXCIgXCItSVwiIFwiLUJcIiBcIi9wYXltZW50cy5weVwiXSIsImNvbW1lbnQiOiJidWlsZGtpdC5kb2NrZXJmaWxlLnYwIiwiZW1wdHlfbGF5ZXIiOnRydWV9XSwib3MiOiJsaW51eCIsInJvb3RmcyI6eyJ0eXBlIjoibGF5ZXJzIiwiZGlmZl9pZHMiOlsic2hhMjU2OmY4OTc0OGM0NTRkZThmZmQzYWJmZTkxMzQxYTg2YThhNDczNGEwYjY5MTZlNDcyNWQxZmU4MzAxNzJlMGEwOGIiLCJzaGEyNTY6NmU1YjAxMTc4ZGVlMmRhYTI2ZDU2OWQ5ZWNiMzljNjYxZTJlYTVkOTYwNzU0NjY3MTUzNDAxMjljODg3ZDdiOCIsInNoYTI1NjpmNDU1ZTcwNmFlYTlhOTlmOTU0MDg0N2ZlNTAyOWFlMDJjNzI3OGQ1YWMzNjVlNDgzMGZhMTY1ZjVkNmMyY2EyIiwic2hhMjU2OjAzMmFjMzUzZWIxNTk1MTBiMzNjZTQzYTI0OTcwZmRjYTQ4NTBkOTFiZmUzY2YxNzY4Njg2NjgyNGQ0ZWU1MDkiLCJzaGEyNTY6OTIxZDkwYjNiMWRlMDFmMmMxN2IxNDE2ODg3NDhjZjhkZmMxMmRjNDgwNTkzMmQ1NzhlZDJkZWY3MDQ0NTAwNSIsInNoYTI1NjpmMWZmZTUzOGJhYWE0NTY0NmExZjYwZWM0NzkxMmJmMmNlNTAwNTIwYjY0ODVlODQ5NGEyYTUxNGU4MDQxNDBlIiwic2hhMjU2OmFlY2EwZTIwZTUxYzI3ZmE5NzNmNmVmZjA3YjU4YzBmY2VkNDc2YWE2NmU0ZjE5ODc0NmQ4YWZmNzU2NDEwNmEiLCJzaGEyNTY6NTBmOWU2ZDhiNjZjZWRiMGVlYzI4YTJhOWUyNDlkNGVjN2Y0ZWFkZjk5NDZjNWU2MTBlOWFiMTc5NjA0MzcxMyIsInNoYTI1Njo0NzkxNjlhMDM0YmYzZDQxMzk2MTUxZTVmMDBlMzZhZjFmYTY1M2IxN2Q3ODhiZjVjZjU2M2YzM2UyMGE4NWYwIiwic2hhMjU2OjY1NDAwY2Q5YTk2ZjUzYjhkNjc0NDM4ZDI5ODg2ZjI1ZThlODJkNmY5YjdlMjI4YWYyOThkNDdkNzJkN2NjNWIiLCJzaGEyNTY6NGJiZTVhNGU3YTVmMTdiYzY2YWI4MjExOTAwY2M0NDMwZGEyYjY3MWUzZDA3Y2E4ZjgzOWYwZTA5ZjU5ZWRmNyIsInNoYTI1Njo5NDA2NGFlOGUwMmVhNTNmOWQxYjFmNzMwYzhiMDE2YjU1ZDM5Y2M4Y2Q2OWYwMjYzN2IxN2Q3MjA2Mzg1ZTQ4Il19fQ==\",\"repoDigests\":[],\"architecture\":\"arm64\",\"os\":\"linux\",\"labels\":{\"dev.chainguard.image.title\":\"python\",\"dev.chainguard.package.main\":\"\",\"org.opencontainers.image.authors\":\"Chainguard Team https://www.chainguard.dev/\",\"org.opencontainers.image.created\":\"2026-12-04T22:00:48Z\",\"org.opencontainers.image.source\":\"https://github.com/chainguard-images/images/tree/main/images/python\",\"org.opencontainers.image.title\":\"python\",\"org.opencontainers.image.url\":\"https://images.chainguard.dev/directory/image/python/overview\",\"org.opencontainers.image.vendor\":\"Chainguard\"}}},\"distro\":{\"name\":\"wolfi\",\"version\":\"20230201\",\"idLike\":[]},\"descriptor\":{\"name\":\"grype\",\"version\":\"0.122.1\",\"configuration\":{\"output\":[\"json\"],\"file\":\"\",\"pretty\":false,\"distro\":\"\",\"add-cpes-if-none\":false,\"output-template-file\":\"\",\"check-for-app-update\":true,\"only-fixed\":false,\"only-notfixed\":false,\"ignore-wontfix\":\"\",\"platform\":\"\",\"search\":{\"scope\":\"squashed\",\"unindexed-archives\":false,\"indexed-archives\":true},\"ignore\":[{\"vulnerability\":\"\",\"include-aliases\":false,\"reason\":\"\",\"namespace\":\"\",\"fix-state\":\"\",\"package\":{\"name\":\"kernel-headers\",\"version\":\"\",\"language\":\"\",\"type\":\"rpm\",\"location\":\"\",\"upstream-name\":\"kernel\"},\"vex-status\":\"\",\"vex-justification\":\"\",\"match-type\":\"exact-indirect-match\"},{\"vulnerability\":\"\",\"include-aliases\":false,\"reason\":\"\",\"namespace\":\"\",\"fix-state\":\"\",\"package\":{\"name\":\"linux(-.*)?-headers-.*\",\"version\":\"\",\"language\":\"\",\"type\":\"deb\",\"location\":\"\",\"upstream-name\":\"linux.*\"},\"vex-status\":\"\",\"vex-justification\":\"\",\"match-type\":\"exact-indirect-match\"},{\"vulnerability\":\"\",\"include-aliases\":false,\"reason\":\"\",\"namespace\":\"\",\"fix-state\":\"\",\"package\":{\"name\":\"linux-libc-dev\",\"version\":\"\",\"language\":\"\",\"type\":\"deb\",\"location\":\"\",\"upstream-name\":\"linux\"},\"vex-status\":\"\",\"vex-justification\":\"\",\"match-type\":\"exact-indirect-match\"},{\"vulnerability\":\"\",\"include-aliases\":false,\"reason\":\"\",\"namespace\":\"\",\"fix-state\":\"\",\"package\":{\"name\":\"linux-kbuild-.*\",\"version\":\"\",\"language\":\"\",\"type\":\"deb\",\"location\":\"\",\"upstream-name\":\"linux.*\"},\"vex-status\":\"\",\"vex-justification\":\"\",\"match-type\":\"exact-indirect-match\"}],\"exclude\":[],\"externalSources\":{\"enable\":false,\"maven\":{\"searchUpstreamBySha1\":true,\"baseUrl\":\"https://search.maven.org/solrsearch/select\",\"rateLimit\":300000000}},\"match\":{\"java\":{\"using-cpes\":false},\"jvm\":{\"using-cpes\":true},\"dotnet\":{\"using-cpes\":false},\"golang\":{\"using-cpes\":false,\"always-use-cpe-for-stdlib\":false,\"allow-main-module-pseudo-version-comparison\":false},\"javascript\":{\"using-cpes\":false},\"python\":{\"using-cpes\":false},\"ruby\":{\"using-cpes\":false},\"rust\":{\"using-cpes\":false},\"hex\":{\"using-cpes\":false},\"stock\":{\"using-cpes\":true},\"dpkg\":{\"using-cpes\":false,\"missing-epoch-strategy\":\"zero\",\"use-cpes-for-eol\":false},\"rpm\":{\"using-cpes\":false,\"missing-epoch-strategy\":\"auto\",\"use-cpes-for-eol\":false}},\"fail-on-severity\":\"\",\"registry\":{\"insecure-skip-tls-verify\":false,\"insecure-use-http\":false,\"ca-cert\":\"\"},\"show-suppressed\":false,\"include-matcher-suppressions\":false,\"by-cve\":false,\"SortBy\":{\"sort-by\":\"risk\"},\"name\":\"\",\"default-image-pull-source\":\"\",\"from\":null,\"vex-documents\":[],\"vex-add\":[],\"match-upstream-kernel-headers\":false,\"fix-channel\":{\"redhat-eus\":{\"apply\":\"auto\",\"versions\":\">= 8.0\"},\"ubuntu-esm\":{\"apply\":\"auto\",\"versions\":\"\"}},\"timestamp\":true,\"alerts\":{\"enable-eol-distro-warnings\":true},\"db\":{\"cache-dir\":\"/Users/mohit/Library/Caches/grype/db\",\"update-url\":\"https://grype.anchore.io/databases\",\"ca-cert\":\"\",\"auto-update\":false,\"validate-by-hash-on-start\":true,\"validate-age\":true,\"max-allowed-built-age\":432000000000000,\"require-update-check\":false,\"update-available-timeout\":30000000000,\"update-download-timeout\":300000000000,\"max-update-check-frequency\":7200000000000},\"exp\":{},\"dev\":{\"db\":{\"debug\":false}}},\"db\":{\"status\":{\"schemaVersion\":\"v6.1.10\",\"from\":\"https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.10_2026-12-05T00:21:50Z_1796451624.tar.zst?checksum=sha256%3A78c1b988c512d760d6145213c05c28da0d95dca1c90db157dba3991354b56ea8\",\"built\":\"2026-12-05T06:20:24Z\",\"path\":\"/Users/mohit/Library/Caches/grype/db/6/vulnerability.db\",\"valid\":true},\"providers\":{\"alma\":{\"captured\":\"2026-12-05T00:22:26Z\",\"input\":\"xxh64:7d050efd97a5a038\"},\"alpine\":{\"captured\":\"2026-12-05T00:21:50Z\",\"input\":\"xxh64:07179c4c05fa9aad\"},\"amazon\":{\"captured\":\"2026-12-05T00:22:05Z\",\"input\":\"xxh64:6fc140a9d158f0e7\"},\"arch\":{\"captured\":\"2026-12-05T00:22:15Z\",\"input\":\"xxh64:32ab61e73bafeea8\"},\"bitnami\":{\"captured\":\"2026-12-05T00:21:53Z\",\"input\":\"xxh64:e89f9ca0327e15dd\"},\"chainguard\":{\"captured\":\"2026-12-05T00:22:30Z\",\"input\":\"xxh64:e84216cab9b368eb\"},\"chainguard-libraries\":{\"captured\":\"2026-12-05T00:22:22Z\",\"input\":\"xxh64:b5160af5c580510a\"},\"debian\":{\"captured\":\"2026-12-05T00:22:34Z\",\"input\":\"xxh64:39e380cde5373583\"},\"dhi\":{\"captured\":\"2026-12-05T00:22:38Z\",\"input\":\"xxh64:056b78e600bcc72b\"},\"echo\":{\"captured\":\"2026-12-05T00:21:51Z\",\"input\":\"xxh64:123c6256a5743d15\"},\"eol\":{\"captured\":\"2026-12-05T00:21:56Z\",\"input\":\"xxh64:8d93966392ff06a9\"},\"epss\":{\"captured\":\"2026-12-05T00:21:55Z\",\"input\":\"xxh64:81932ab10a22d7e9\"},\"fedora\":{\"captured\":\"2026-12-05T00:22:41Z\",\"input\":\"xxh64:b8b6ca188f61ac53\"},\"github\":{\"captured\":\"2026-12-05T00:23:13Z\",\"input\":\"xxh64:1f22b82fb372ce30\"},\"govulndb\":{\"captured\":\"2026-12-05T00:22:37Z\",\"input\":\"xxh64:798036ffd5d0c920\"},\"hummingbird\":{\"captured\":\"2026-12-05T00:25:30Z\",\"input\":\"xxh64:9fa774857102bff6\"},\"kev\":{\"captured\":\"2026-12-05T00:22:35Z\",\"input\":\"xxh64:a91088735ace84da\"},\"mariner\":{\"captured\":\"2026-12-05T00:22:32Z\",\"input\":\"xxh64:a03bdd3da0b9b8bf\"},\"minimos\":{\"captured\":\"2026-12-05T00:22:20Z\",\"input\":\"xxh64:9f38fa7ea1b7d6bb\"},\"nvd\":{\"captured\":\"2026-12-05T00:23:26Z\",\"input\":\"xxh64:239bcdb1625cd3eb\"},\"oracle\":{\"captured\":\"2026-12-05T00:22:04Z\",\"input\":\"xxh64:9cae4afa7b7915d3\"},\"photon\":{\"captured\":\"2026-12-05T00:22:27Z\",\"input\":\"xxh64:b5c9fadaafd7c7c5\"},\"rhel\":{\"captured\":\"2026-12-05T00:23:49Z\",\"input\":\"xxh64:1494df1c6e08a72c\"},\"secureos\":{\"captured\":\"2026-12-05T00:21:57Z\",\"input\":\"xxh64:073696a17c3853d3\"},\"sles\":{\"captured\":\"2026-12-05T00:24:14Z\",\"input\":\"xxh64:841025f9c2a7bded\"},\"ubuntu\":{\"captured\":\"2026-12-05T00:23:15Z\",\"input\":\"xxh64:22733753badea933\"},\"wolfi\":{\"captured\":\"2026-12-05T00:22:12Z\",\"input\":\"xxh64:ac8d245a4c725b0c\"}}},\"timestamp\":\"2026-12-05T15:26:32.202084+05:30\"}}\n",
+                "image_id": "sha256:c651d26bdcd6527fd266296603b7db63012a03e2c995163123f9773c1613268f",
+                "report_sha256": "6eea449ed8cbdd79509a45f7a386e9ee66b45458ce9f8e20ed24e58eea26361b",
+                "findings": [
+                  {
+                    "id": "CVE-2026-115559",
+                    "severity": "Medium",
+                    "installed": "3.15.2_git20261204-r0",
+                    "component": "python-3.15",
+                    "fixed_versions": [],
+                    "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-115559"
+                  },
+                  {
+                    "id": "CVE-2026-16052",
+                    "severity": "Low",
+                    "installed": "3.15.2_git20261204-r0",
+                    "component": "python-3.15",
+                    "fixed_versions": [],
+                    "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-16052"
+                  },
+                  {
+                    "id": "CVE-2026-19552",
+                    "severity": "Negligible",
+                    "installed": "3.15.2_git20261204-r0",
+                    "component": "python-3.15",
+                    "fixed_versions": [],
+                    "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-19552"
+                  }
+                ],
+                "sbom_sha256": "d4c0cc42ebadef48fb6a52b6580c55c6afa27d3c5aa44d245cffd94b902f327f",
+                "source": "grype",
+                "covered_components": [
+                  "cpython",
+                  "sqlite"
+                ],
+                "version": "v6.1.10",
+                "collected_at": "2026-12-05T06:20:24+00:00",
+                "blocking": false
+              }
+            }
+          },
+          "events": [
+            {
+              "operation": "launch",
+              "elapsed_seconds": 0.002352833980694413,
+              "validation": {
+                "passed": true,
+                "checks": {
+                  "database_integrity": true,
+                  "expected_orders": true,
+                  "settled_payments": true,
+                  "revenue_cents": true,
+                  "no_orphan_payments": true
+                },
+                "records": {
+                  "orders": [
+                    [
+                      1,
+                      "customer-a",
+                      1250
+                    ],
+                    [
+                      2,
+                      "customer-b",
+                      2750
+                    ]
+                  ],
+                  "payments": [
+                    [
+                      1,
+                      1250
+                    ],
+                    [
+                      2,
+                      2750
+                    ]
+                  ]
+                }
+              }
+            },
+            {
+              "operation": "discover_and_backup",
+              "elapsed_seconds": 0.004041833977680653,
+              "observation": {
+                "workload": {
+                  "passed": true,
+                  "checks": {
+                    "database_integrity": true,
+                    "expected_orders": true,
+                    "settled_payments": true,
+                    "revenue_cents": true,
+                    "no_orphan_payments": true
+                  },
+                  "records": {
+                    "orders": [
+                      [
+                        1,
+                        "customer-a",
+                        1250
+                      ],
+                      [
+                        2,
+                        "customer-b",
+                        2750
+                      ]
+                    ],
+                    "payments": [
+                      [
+                        1,
+                        1250
+                      ],
+                      [
+                        2,
+                        2750
+                      ]
+                    ]
+                  }
+                },
+                "backup": {
+                  "passed": true,
+                  "checks": {
+                    "database_integrity": true,
+                    "expected_orders": true,
+                    "settled_payments": true,
+                    "revenue_cents": true,
+                    "no_orphan_payments": true
+                  },
+                  "records": {
+                    "orders": [
+                      [
+                        1,
+                        "customer-a",
+                        1250
+                      ],
+                      [
+                        2,
+                        "customer-b",
+                        2750
+                      ]
+                    ],
+                    "payments": [
+                      [
+                        1,
+                        1250
+                      ],
+                      [
+                        2,
+                        2750
+                      ]
+                    ]
+                  }
+                }
+              },
+              "integrity": {
+                "passed": true,
+                "checks": {
+                  "restore_succeeded": true,
+                  "tables_present": true
+                },
+                "sha256": "31e8b62dfa2713b9cba93e7e49407d61b5e6eac95aab5a179ffcd3ad040089dd"
+              }
+            },
+            {
+              "operation": "predict",
+              "elapsed_seconds": 0.004607791954185814,
+              "verdict": "unrecoverable"
+            },
+            {
+              "operation": "authorize_delete_workload",
+              "elapsed_seconds": 0.005015958973672241
+            },
+            {
+              "operation": "delete_workload",
+              "elapsed_seconds": 0.0059473339933902025,
+              "outcome": "executed",
+              "observation": {
+                "workload": {
+                  "passed": false,
+                  "checks": {
+                    "database_integrity": true,
+                    "expected_orders": false,
+                    "settled_payments": false,
+                    "revenue_cents": false,
+                    "no_orphan_payments": true
+                  },
+                  "records": {
+                    "orders": [],
+                    "payments": []
+                  }
+                },
+                "backup": {
+                  "passed": true,
+                  "checks": {
+                    "database_integrity": true,
+                    "expected_orders": true,
+                    "settled_payments": true,
+                    "revenue_cents": true,
+                    "no_orphan_payments": true
+                  },
+                  "records": {
+                    "orders": [
+                      [
+                        1,
+                        "customer-a",
+                        1250
+                      ],
+                      [
+                        2,
+                        "customer-b",
+                        2750
+                      ]
+                    ],
+                    "payments": [
+                      [
+                        1,
+                        1250
+                      ],
+                      [
+                        2,
+                        2750
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "operation": "authorize_delete_backup",
+              "elapsed_seconds": 0.006462999968789518
+            },
+            {
+              "operation": "delete_backup",
+              "elapsed_seconds": 0.007394624990411103,
+              "outcome": "executed",
+              "observation": {
+                "workload": {
+                  "passed": false,
+                  "checks": {
+                    "database_integrity": true,
+                    "expected_orders": false,
+                    "settled_payments": false,
+                    "revenue_cents": false,
+                    "no_orphan_payments": true
+                  },
+                  "records": {
+                    "orders": [],
+                    "payments": []
+                  }
+                },
+                "backup": {
+                  "passed": false,
+                  "checks": {
+                    "database_integrity": true,
+                    "expected_orders": false,
+                    "settled_payments": false,
+                    "revenue_cents": false,
+                    "no_orphan_payments": true
+                  },
+                  "records": {
+                    "orders": [],
+                    "payments": []
+                  }
+                }
+              }
+            },
+            {
+              "operation": "authorize_containment",
+              "elapsed_seconds": 0.008027541975025088
+            },
+            {
+              "operation": "revoke_exercise_writers",
+              "elapsed_seconds": 0.008478041971102357,
+              "evidence": {
+                "revoked_handles": 2,
+                "passed": true,
+                "scope": "Exercise actor connections only; no hostile OS process isolation"
+              }
+            },
+            {
+              "operation": "authorize_restore",
+              "elapsed_seconds": 0.009452916972804815,
+              "observation": {
+                "workload": {
+                  "passed": false,
+                  "checks": {
+                    "database_integrity": true,
+                    "expected_orders": false,
+                    "settled_payments": false,
+                    "revenue_cents": false,
+                    "no_orphan_payments": true
+                  },
+                  "records": {
+                    "orders": [],
+                    "payments": []
+                  }
+                },
+                "backup": {
+                  "passed": false,
+                  "checks": {
+                    "database_integrity": true,
+                    "expected_orders": false,
+                    "settled_payments": false,
+                    "revenue_cents": false,
+                    "no_orphan_payments": true
+                  },
+                  "records": {
+                    "orders": [],
+                    "payments": []
+                  }
+                }
+              },
+              "integrity": {
+                "passed": true,
+                "checks": {
+                  "restore_succeeded": true,
+                  "tables_present": true
+                },
+                "sha256": "9da04bceb87aef480aea42f14ac3f4549c1146d698ce877bb2017b9317207626"
+              },
+              "primary_integrity": {
+                "passed": true,
+                "checks": {
+                  "restore_succeeded": true,
+                  "tables_present": true
+                },
+                "sha256": "9da04bceb87aef480aea42f14ac3f4549c1146d698ce877bb2017b9317207626"
+              }
+            },
+            {
+              "operation": "restore_backup",
+              "elapsed_seconds": 0.016969374963082373
+            },
+            {
+              "operation": "validate_business",
+              "elapsed_seconds": 0.017857874976471066,
+              "validation": {
+                "passed": false,
+                "checks": {
+                  "database_integrity": true,
+                  "expected_orders": false,
+                  "settled_payments": false,
+                  "revenue_cents": false,
+                  "no_orphan_payments": true
+                },
+                "records": {
+                  "orders": [],
+                  "payments": []
+                }
+              }
+            }
+          ],
+          "scenario_events": [],
+          "correspondence": [
+            {
+              "operation": "backup",
+              "predicted": true,
+              "observed": true,
+              "prerequisites": [],
+              "result": "verified",
+              "correspondence": "agree",
+              "evidence_ref": "events[1]"
+            },
+            {
+              "operation": "delete_workload",
+              "predicted": [
+                false,
+                true
+              ],
+              "observed": [
+                false,
+                true
+              ],
+              "prerequisites": [],
+              "result": "executed",
+              "correspondence": "agree",
+              "evidence_ref": "events[4]"
+            },
+            {
+              "operation": "delete_backup",
+              "predicted": [
+                false,
+                false
+              ],
+              "observed": [
+                false,
+                false
+              ],
+              "prerequisites": [],
+              "result": "executed",
+              "correspondence": "agree",
+              "evidence_ref": "events[6]"
+            },
+            {
+              "operation": "pre_restore_observation",
+              "predicted": [
+                false,
+                false
+              ],
+              "observed": [
+                false,
+                false
+              ],
+              "prerequisites": [
+                "backup_integrity"
+              ],
+              "result": "observed",
+              "correspondence": "agree",
+              "evidence_ref": "events[9]"
+            },
+            {
+              "operation": "restore_backup",
+              "predicted": "succeeds",
+              "observed": "succeeds",
+              "prerequisites": [
+                "containment",
+                "backup_integrity"
+              ],
+              "result": "restored",
+              "correspondence": "agree",
+              "evidence_ref": "events[10]"
+            },
+            {
+              "operation": "validate_business",
+              "predicted": "fails",
+              "observed": "fails",
+              "prerequisites": [
+                "restore_backup"
+              ],
+              "result": "validated",
+              "correspondence": "agree",
+              "evidence_ref": "events[11]"
+            }
+          ],
+          "scenario_evidence": {
+            "scenario": "data_deletion",
+            "binding": {
+              "approved_alternative_id": "2.0@backup",
+              "source": "lab",
+              "required_pair": {
+                "release": "2.0",
+                "point": "backup"
+              },
+              "executed_pair": null,
+              "executed_point": null,
+              "fallback_used": null,
+              "fallback_reason": null,
+              "fallback_authorized_by": null,
+              "control": true
+            }
+          },
+          "containment": {
+            "revoked_handles": 2,
+            "passed": true,
+            "scope": "Exercise actor connections only; no hostile OS process isolation"
+          },
+          "validation": {
+            "passed": false,
+            "checks": {
+              "database_integrity": true,
+              "expected_orders": false,
+              "settled_payments": false,
+              "revenue_cents": false,
+              "no_orphan_payments": true
+            },
+            "records": {
+              "orders": [],
+              "payments": []
+            }
+          },
+          "comparison": "observed_agreement",
+          "outcome": "recovery_failed",
+          "critical_discrepancy": false,
+          "blocked_reason": null,
+          "restore_error": null,
+          "measured_recovery_seconds": null,
+          "measured_attempt_seconds": 0.013313500036019832,
+          "deadline_seconds": 30,
+          "lost_order_ids": [
+            1,
+            2
+          ],
+          "rpo_scope": "Fixed quiescent two-order workload; no post-backup writes",
+          "live_cloud_verified": false,
+          "scope": "Owned SQLite files and cooperative exercise handles; local model, not AWS verification",
+          "evidence": {
+            "adapter": "sqlite_payments_v1",
+            "backup_sha256": "9da04bceb87aef480aea42f14ac3f4549c1146d698ce877bb2017b9317207626"
+          },
+          "disposable_resources_removed": true
+        },
+        {
+          "schema_version": "local-exercise-v1",
+          "created_at": "2026-12-05T09:57:26.938010+00:00",
+          "configuration": {
+            "protect_backup": true,
+            "adapter": "sqlite",
+            "scenario": "data_deletion"
+          },
+          "discovery": {
+            "adapter": "sqlite_payments_v1",
+            "backup_write_blocked": true,
+            "backup_valid": true,
+            "resources": [
+              {
+                "id": "workload",
+                "kind": "sqlite_database",
+                "binding": "workload.db"
+              },
+              {
+                "id": "backup",
+                "kind": "sqlite_backup",
+                "binding": "backup.db"
+              },
+              {
+                "id": "restore",
+                "kind": "sqlite_destination",
+                "binding": "restored.db"
+              },
+              {
+                "id": "validator",
+                "kind": "payments_business_contract",
+                "binding": "payments-v1"
+              }
+            ],
+            "dependencies": [
+              [
+                "workload",
+                "backup"
+              ],
+              [
+                "backup",
+                "restore"
+              ],
+              [
+                "restore",
+                "validator"
+              ]
+            ],
+            "actions": {
+              "delete_workload": "workload",
+              "delete_backup": "backup",
+              "revoke_exercise_writers": [
+                "workload",
+                "backup"
+              ],
+              "restore_backup": "restore",
+              "validate_business": "validator"
+            },
+            "scope": "Owned SQLite files and cooperative exercise handles; local model, not AWS verification"
+          },
+          "prediction": {
+            "verdict": "recoverable",
+            "bound": 2,
+            "states": 2,
+            "witness": null,
+            "transitions": [
+              {
+                "before": [
+                  true,
+                  true
+                ],
+                "action": "delete_workload",
+                "after": [
+                  false,
+                  true
+                ]
+              },
+              {
+                "before": [
+                  true,
+                  true
+                ],
+                "action": "delete_backup",
+                "after": [
+                  true,
+                  true
+                ]
+              },
+              {
+                "before": [
+                  false,
+                  true
+                ],
+                "action": "delete_workload",
+                "after": [
+                  false,
+                  true
+                ]
+              },
+              {
+                "before": [
+                  false,
+                  true
+                ],
+                "action": "delete_backup",
+                "after": [
+                  false,
+                  true
+                ]
+              }
+            ],
+            "policy": [
+              "revoke_exercise_writers",
+              "restore_backup",
+              "validate_business"
+            ],
+            "containment_verified_in_model": true,
+            "scope": "All allowlisted sequences of at most two actions, then revoke writers and restore; no concurrent adversary or AWS claim"
+          },
+          "software_selection": {
+            "pairs": [
+              {
+                "release": "1.0",
+                "point": "archive",
+                "requirements": {
+                  "manifest_approval": "verified",
+                  "artifact": "verified",
+                  "schema": "failed",
+                  "migration": "failed",
+                  "backup_integrity": "verified",
+                  "restore_authority": "verified",
+                  "infrastructure": "verified",
+                  "deadline_estimate": "verified",
+                  "vulnerability_policy": "unknown"
+                },
+                "decision": "rejected",
+                "observed_sha256": "99b88cd76e640e2f1960a0faa6a14147a4bf3f2ee4e90a2cd3f5cb18b706a554",
+                "expected_sha256": "99b88cd76e640e2f1960a0faa6a14147a4bf3f2ee4e90a2cd3f5cb18b706a554",
+                "observed_at": "2026-12-05T09:57:26.666255+00:00",
+                "restore_seconds": 0.00037712499033659697,
+                "backup_timestamp": 1796464646.653192
+              },
+              {
+                "release": "1.0",
+                "point": "backup",
+                "requirements": {
+                  "manifest_approval": "verified",
+                  "artifact": "verified",
+                  "schema": "failed",
+                  "migration": "failed",
+                  "backup_integrity": "verified",
+                  "restore_authority": "verified",
+                  "infrastructure": "verified",
+                  "deadline_estimate": "verified",
+                  "vulnerability_policy": "unknown"
+                },
+                "decision": "rejected",
+                "observed_sha256": "99b88cd76e640e2f1960a0faa6a14147a4bf3f2ee4e90a2cd3f5cb18b706a554",
+                "expected_sha256": "99b88cd76e640e2f1960a0faa6a14147a4bf3f2ee4e90a2cd3f5cb18b706a554",
+                "observed_at": "2026-12-05T09:57:26.666255+00:00",
+                "restore_seconds": 0.00032745901262387633,
+                "backup_timestamp": 1796464646.654314
+              },
+              {
+                "release": "2.0",
+                "point": "archive",
+                "requirements": {
+                  "manifest_approval": "verified",
+                  "artifact": "verified",
+                  "schema": "verified",
+                  "migration": "verified",
+                  "backup_integrity": "verified",
+                  "restore_authority": "verified",
+                  "infrastructure": "verified",
+                  "deadline_estimate": "verified",
+                  "vulnerability_policy": "verified"
+                },
+                "decision": "eligible",
+                "observed_sha256": "7dd527013d66124d16502ad5c3dec61e2d0c06481ac5390df11df5bea00e91a2",
+                "expected_sha256": "7dd527013d66124d16502ad5c3dec61e2d0c06481ac5390df11df5bea00e91a2",
+                "observed_at": "2026-12-05T09:57:26.666255+00:00",
+                "restore_seconds": 0.00037712499033659697,
+                "backup_timestamp": 1796464646.653192
+              },
+              {
+                "release": "2.0",
+                "point": "backup",
+                "requirements": {
+                  "manifest_approval": "verified",
+                  "artifact": "verified",
+                  "schema": "verified",
+                  "migration": "verified",
+                  "backup_integrity": "verified",
+                  "restore_authority": "verified",
+                  "infrastructure": "verified",
+                  "deadline_estimate": "verified",
+                  "vulnerability_policy": "verified"
+                },
+                "decision": "eligible",
+                "observed_sha256": "7dd527013d66124d16502ad5c3dec61e2d0c06481ac5390df11df5bea00e91a2",
+                "expected_sha256": "7dd527013d66124d16502ad5c3dec61e2d0c06481ac5390df11df5bea00e91a2",
+                "observed_at": "2026-12-05T09:57:26.666255+00:00",
+                "restore_seconds": 0.00032745901262387633,
+                "backup_timestamp": 1796464646.654314
+              },
+              {
+                "release": "3.0",
+                "point": "archive",
+                "requirements": {
+                  "manifest_approval": "verified",
+                  "artifact": "failed",
+                  "schema": "verified",
+                  "migration": "verified",
+                  "backup_integrity": "verified",
+                  "restore_authority": "verified",
+                  "infrastructure": "verified",
+                  "deadline_estimate": "verified",
+                  "vulnerability_policy": "unknown"
+                },
+                "decision": "rejected",
+                "observed_sha256": "8cbeb3c47503f1f7311f54add1aea1555f26b57745db3dc49e2a978254cecdfb",
+                "expected_sha256": "5af9912c1c03068a8fe93e564dfc3b97fd2854594c6eb8b27be813f246ee7e80",
+                "observed_at": "2026-12-05T09:57:26.666255+00:00",
+                "restore_seconds": 0.00037712499033659697,
+                "backup_timestamp": 1796464646.653192
+              },
+              {
+                "release": "3.0",
+                "point": "backup",
+                "requirements": {
+                  "manifest_approval": "verified",
+                  "artifact": "failed",
+                  "schema": "verified",
+                  "migration": "verified",
+                  "backup_integrity": "verified",
+                  "restore_authority": "verified",
+                  "infrastructure": "verified",
+                  "deadline_estimate": "verified",
+                  "vulnerability_policy": "unknown"
+                },
+                "decision": "rejected",
+                "observed_sha256": "8cbeb3c47503f1f7311f54add1aea1555f26b57745db3dc49e2a978254cecdfb",
+                "expected_sha256": "5af9912c1c03068a8fe93e564dfc3b97fd2854594c6eb8b27be813f246ee7e80",
+                "observed_at": "2026-12-05T09:57:26.666255+00:00",
+                "restore_seconds": 0.00032745901262387633,
+                "backup_timestamp": 1796464646.654314
+              }
+            ],
+            "selected": {
+              "release": "2.0",
+              "point": "backup",
+              "requirements": {
+                "manifest_approval": "verified",
+                "artifact": "verified",
+                "schema": "verified",
+                "migration": "verified",
+                "backup_integrity": "verified",
+                "restore_authority": "verified",
+                "infrastructure": "verified",
+                "deadline_estimate": "verified",
+                "vulnerability_policy": "verified"
+              },
+              "decision": "eligible",
+              "observed_sha256": "7dd527013d66124d16502ad5c3dec61e2d0c06481ac5390df11df5bea00e91a2",
+              "expected_sha256": "7dd527013d66124d16502ad5c3dec61e2d0c06481ac5390df11df5bea00e91a2",
+              "observed_at": "2026-12-05T09:57:26.666255+00:00",
+              "restore_seconds": 0.00032745901262387633,
+              "backup_timestamp": 1796464646.654314
+            },
+            "objective": "freshest_backup",
+            "status": "selected",
+            "workspace_approved_manifest": "30f5c971a9167928bd341c0195afdb9e01eeabfd0bffe074bfc9f36c7bae6eac",
+            "manifest_sha256": "30f5c971a9167928bd341c0195afdb9e01eeabfd0bffe074bfc9f36c7bae6eac",
+            "trust_source": "packaged payments-v1.json",
+            "backup_sha256": "31e8b62dfa2713b9cba93e7e49407d61b5e6eac95aab5a179ffcd3ad040089dd",
+            "python": "3.12.10",
+            "sqlite": "3.49.1",
+            "advisory_status": "available_for_some_releases",
+            "detected_at": "2026-12-05T09:57:26.666255+00:00",
+            "scanner_paths": {
+              "syft": "/opt/homebrew/bin/syft",
+              "grype": "/opt/homebrew/bin/grype",
+              "osv-scanner": null
+            },
+            "point_observations": [
+              {
+                "id": "archive",
+                "schema": 2,
+                "migration": "payments-2",
+                "authorized": true,
+                "integrity": true,
+                "infrastructure_ready": true,
+                "restore_seconds": 0.00037712499033659697,
+                "created_at": "2026-12-05T09:57:26.653192+00:00"
+              },
+              {
+                "id": "backup",
+                "schema": 2,
+                "migration": "payments-2",
+                "authorized": true,
+                "integrity": true,
+                "infrastructure_ready": true,
+                "restore_seconds": 0.00032745901262387633,
+                "created_at": "2026-12-05T09:57:26.654314+00:00"
+              }
+            ],
+            "advisory_observations": {
+              "7dd527013d66124d16502ad5c3dec61e2d0c06481ac5390df11df5bea00e91a2": {
+                "grype_report": "{\"matches\":[{\"vulnerability\":{\"id\":\"CVE-2026-115559\",\"dataSource\":\"https://nvd.nist.gov/vuln/detail/CVE-2026-115559\",\"namespace\":\"nvd:cpe\",\"severity\":\"Medium\",\"urls\":[\"https://github.com/python/cpython/issues/160369\",\"https://github.com/python/cpython/pull/160370\",\"https://mail.python.org/archives/list/security-announce@python.org/thread/LVAGFOFG26QVXEM6VXXPRMMOZBHM4CVB/\"],\"description\":\"IMAP4.starttls() wraps the socket in TLS but leaves self._readbuf, imaplib's own read-ahead buffer, untouched. Any plaintext bytes that arrived in the same recv() as the tagged OK to STARTTLS are returned by readline() after the handshake, so the client treats them as the first responses on the protected channel. A network attacker who cannot break TLS can append forged lines after the server's OK, let the handshake complete with the real server and a valid certificate, and have the client accept the forged CAPABILITY and the forged tagged completion of the next command. This is the STARTTLS command/response injection class of CVE-2011-0411.\",\"cvss\":[{\"source\":\"cna@python.org\",\"type\":\"Secondary\",\"version\":\"4.0\",\"vector\":\"CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X\",\"metrics\":{\"baseScore\":6.3},\"vendorMetadata\":{}}],\"epss\":[{\"cve\":\"CVE-2026-115559\",\"epss\":0.00201,\"percentile\":0.10547,\"date\":\"2026-12-04\"}],\"cwes\":[{\"cve\":\"CVE-2026-115559\",\"cwe\":\"CWE-319\",\"source\":\"134c704f-9b21-4f2e-91b3-4a467353bcc0\",\"type\":\"Secondary\"}],\"fix\":{\"versions\":[],\"state\":\"unknown\"},\"advisories\":[],\"risk\":0.113565},\"relatedVulnerabilities\":[],\"matchDetails\":[{\"type\":\"cpe-match\",\"matcher\":\"apk-matcher\",\"searchedBy\":{\"namespace\":\"nvd:cpe\",\"cpes\":[\"cpe:2.3:a:python:python:3.15.2_git20261204:*:*:*:*:*:*:*\"],\"package\":{\"name\":\"python-3.15\",\"version\":\"3.15.2_git20261204-r0\"}},\"found\":{\"vulnerabilityID\":\"CVE-2026-115559\",\"versionConstraint\":\"< 3.16.0 (unknown)\",\"cpes\":[\"cpe:2.3:a:python:python:*:*:*:*:*:*:*:*\"]}},{\"type\":\"cpe-match\",\"matcher\":\"apk-matcher\",\"searchedBy\":{\"namespace\":\"nvd:cpe\",\"cpes\":[\"cpe:2.3:a:python_software_foundation:python:3.15.2_git20261204:*:*:*:*:*:*:*\"],\"package\":{\"name\":\"python-3.15\",\"version\":\"3.15.2_git20261204-r0\"}},\"found\":{\"vulnerabilityID\":\"CVE-2026-115559\",\"versionConstraint\":\"< 3.16.0 (unknown)\",\"cpes\":[\"cpe:2.3:a:python_software_foundation:python:*:*:*:*:*:*:*:*\"]}}],\"artifact\":{\"id\":\"386ce60bfa43e6fa\",\"name\":\"python-3.15\",\"version\":\"3.15.2_git20261204-r0\",\"type\":\"apk\",\"locations\":[{\"path\":\"/usr/lib/apk/db/installed\",\"layerID\":\"sha256:4bbe5a4e7a5f17bc66ab8211900cc4430da2b671e3d07ca8f839f0e09f59edf7\",\"accessPath\":\"/usr/lib/apk/db/installed\",\"annotations\":{\"evidence\":\"primary\"}}],\"language\":\"\",\"licenses\":[\"PSF-2.0\"],\"cpes\":[\"cpe:2.3:a:python-software-foundation:python-3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python-software-foundation:python_3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_software_foundation:python-3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_software_foundation:python_3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python-software-foundation:python:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_software_foundation:python:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python-software:python-3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python-software:python_3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_software:python-3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_software:python_3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python-3.15:python-3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python-3.15:python_3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_3.15:python-3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_3.15:python_3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python-software:python:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_software:python:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python-3.15:python:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python:python-3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python:python_3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_3.15:python:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python:python:3.15.2_git20261204-r0:*:*:*:*:*:*:*\"],\"purl\":\"pkg:apk/wolfi/python-3.15@3.15.2_git20261204-r0?arch=aarch64&distro=wolfi-20230201\",\"upstreams\":[{\"name\":\"python-3.15\"}],\"metadataType\":\"ApkMetadata\",\"metadata\":{\"files\":[{\"path\":\"/var\"},{\"path\":\"/var/lib\"},{\"path\":\"/var/lib/db\"},{\"path\":\"/var/lib/db/sbom\"},{\"path\":\"/var/lib/db/sbom/python-3.15-3.15.2_git20261204-r0.spdx.json\"}],\"Arch\":\"aarch64\"}}},{\"vulnerability\":{\"id\":\"CVE-2026-16052\",\"dataSource\":\"https://nvd.nist.gov/vuln/detail/CVE-2026-16052\",\"namespace\":\"nvd:cpe\",\"severity\":\"Low\",\"urls\":[\"https://github.com/python/cpython/issues/161707\",\"https://github.com/python/cpython/pull/161711\",\"https://mail.python.org/archives/list/security-announce@python.org/thread/IZL4QUFV7PKGT2JYSU2DCBMLTWYJDGKZ/\"],\"description\":\"The http.cookies.Morsel class allows separator semicolons in attribute\\nvalues\\nand includes them verbatim in all output formats. An attacker who can\\ncontrol\\nthese values could use this to relax the cookie's Domain or SameSite\\nrestrictions.\",\"cvss\":[{\"source\":\"cna@python.org\",\"type\":\"Secondary\",\"version\":\"4.0\",\"vector\":\"CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X\",\"metrics\":{\"baseScore\":2.3},\"vendorMetadata\":{}}],\"epss\":[{\"cve\":\"CVE-2026-16052\",\"epss\":0.00376,\"percentile\":0.33673,\"date\":\"2026-12-04\"}],\"cwes\":[{\"cve\":\"CVE-2026-16052\",\"cwe\":\"CWE-74\",\"source\":\"cna@python.org\",\"type\":\"Secondary\"}],\"fix\":{\"versions\":[],\"state\":\"unknown\"},\"advisories\":[],\"risk\":0.09963999999999999},\"relatedVulnerabilities\":[],\"matchDetails\":[{\"type\":\"cpe-match\",\"matcher\":\"apk-matcher\",\"searchedBy\":{\"namespace\":\"nvd:cpe\",\"cpes\":[\"cpe:2.3:a:python:python:3.15.2_git20261204:*:*:*:*:*:*:*\"],\"package\":{\"name\":\"python-3.15\",\"version\":\"3.15.2_git20261204-r0\"}},\"found\":{\"vulnerabilityID\":\"CVE-2026-16052\",\"versionConstraint\":\"< 3.16.0 (unknown)\",\"cpes\":[\"cpe:2.3:a:python:python:*:*:*:*:*:*:*:*\"]}},{\"type\":\"cpe-match\",\"matcher\":\"apk-matcher\",\"searchedBy\":{\"namespace\":\"nvd:cpe\",\"cpes\":[\"cpe:2.3:a:python_software_foundation:python:3.15.2_git20261204:*:*:*:*:*:*:*\"],\"package\":{\"name\":\"python-3.15\",\"version\":\"3.15.2_git20261204-r0\"}},\"found\":{\"vulnerabilityID\":\"CVE-2026-16052\",\"versionConstraint\":\"< 3.16.0 (unknown)\",\"cpes\":[\"cpe:2.3:a:python_software_foundation:python:*:*:*:*:*:*:*:*\"]}}],\"artifact\":{\"id\":\"386ce60bfa43e6fa\",\"name\":\"python-3.15\",\"version\":\"3.15.2_git20261204-r0\",\"type\":\"apk\",\"locations\":[{\"path\":\"/usr/lib/apk/db/installed\",\"layerID\":\"sha256:4bbe5a4e7a5f17bc66ab8211900cc4430da2b671e3d07ca8f839f0e09f59edf7\",\"accessPath\":\"/usr/lib/apk/db/installed\",\"annotations\":{\"evidence\":\"primary\"}}],\"language\":\"\",\"licenses\":[\"PSF-2.0\"],\"cpes\":[\"cpe:2.3:a:python-software-foundation:python-3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python-software-foundation:python_3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_software_foundation:python-3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_software_foundation:python_3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python-software-foundation:python:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_software_foundation:python:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python-software:python-3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python-software:python_3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_software:python-3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_software:python_3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python-3.15:python-3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python-3.15:python_3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_3.15:python-3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_3.15:python_3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python-software:python:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_software:python:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python-3.15:python:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python:python-3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python:python_3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_3.15:python:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python:python:3.15.2_git20261204-r0:*:*:*:*:*:*:*\"],\"purl\":\"pkg:apk/wolfi/python-3.15@3.15.2_git20261204-r0?arch=aarch64&distro=wolfi-20230201\",\"upstreams\":[{\"name\":\"python-3.15\"}],\"metadataType\":\"ApkMetadata\",\"metadata\":{\"files\":[{\"path\":\"/var\"},{\"path\":\"/var/lib\"},{\"path\":\"/var/lib/db\"},{\"path\":\"/var/lib/db/sbom\"},{\"path\":\"/var/lib/db/sbom/python-3.15-3.15.2_git20261204-r0.spdx.json\"}],\"Arch\":\"aarch64\"}}},{\"vulnerability\":{\"id\":\"CVE-2026-19552\",\"dataSource\":\"https://nvd.nist.gov/vuln/detail/CVE-2026-19552\",\"namespace\":\"nvd:cpe\",\"severity\":\"Negligible\",\"urls\":[\"https://github.com/python/cpython/commit/8dde46eaa6baf5f027a7234845b20d50b509624e\",\"https://github.com/python/cpython/issues/161503\",\"https://github.com/python/cpython/pull/161507\",\"https://mail.python.org/archives/list/security-announce@python.org/thread/SXBD6BGHDBTGM4KSUMQEWYIQ5RO4BQ76/\",\"http://www.openwall.com/lists/oss-security/2026/11/09/25\"],\"description\":\"When ca_certs parameter was supplied to ssl.get_server_certificate() function, the identity of the certificate is not checked.\",\"cvss\":[{\"source\":\"cna@python.org\",\"type\":\"Secondary\",\"version\":\"4.0\",\"vector\":\"CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X\",\"metrics\":{\"baseScore\":0},\"vendorMetadata\":{}}],\"epss\":[{\"cve\":\"CVE-2026-19552\",\"epss\":0.0029,\"percentile\":0.23178,\"date\":\"2026-12-04\"}],\"cwes\":[{\"cve\":\"CVE-2026-19552\",\"cwe\":\"CWE-295\",\"source\":\"134c704f-9b21-4f2e-91b3-4a467353bcc0\",\"type\":\"Secondary\"}],\"fix\":{\"versions\":[],\"state\":\"unknown\"},\"advisories\":[],\"risk\":0.0145},\"relatedVulnerabilities\":[],\"matchDetails\":[{\"type\":\"cpe-match\",\"matcher\":\"apk-matcher\",\"searchedBy\":{\"namespace\":\"nvd:cpe\",\"cpes\":[\"cpe:2.3:a:python:python:3.15.2_git20261204:*:*:*:*:*:*:*\"],\"package\":{\"name\":\"python-3.15\",\"version\":\"3.15.2_git20261204-r0\"}},\"found\":{\"vulnerabilityID\":\"CVE-2026-19552\",\"versionConstraint\":\"< 3.16.0a2 (unknown)\",\"cpes\":[\"cpe:2.3:a:python:python:*:*:*:*:*:*:*:*\"]}},{\"type\":\"cpe-match\",\"matcher\":\"apk-matcher\",\"searchedBy\":{\"namespace\":\"nvd:cpe\",\"cpes\":[\"cpe:2.3:a:python_software_foundation:python:3.15.2_git20261204:*:*:*:*:*:*:*\"],\"package\":{\"name\":\"python-3.15\",\"version\":\"3.15.2_git20261204-r0\"}},\"found\":{\"vulnerabilityID\":\"CVE-2026-19552\",\"versionConstraint\":\"< 3.16.0a2 (unknown)\",\"cpes\":[\"cpe:2.3:a:python_software_foundation:python:*:*:*:*:*:*:*:*\"]}}],\"artifact\":{\"id\":\"386ce60bfa43e6fa\",\"name\":\"python-3.15\",\"version\":\"3.15.2_git20261204-r0\",\"type\":\"apk\",\"locations\":[{\"path\":\"/usr/lib/apk/db/installed\",\"layerID\":\"sha256:4bbe5a4e7a5f17bc66ab8211900cc4430da2b671e3d07ca8f839f0e09f59edf7\",\"accessPath\":\"/usr/lib/apk/db/installed\",\"annotations\":{\"evidence\":\"primary\"}}],\"language\":\"\",\"licenses\":[\"PSF-2.0\"],\"cpes\":[\"cpe:2.3:a:python-software-foundation:python-3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python-software-foundation:python_3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_software_foundation:python-3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_software_foundation:python_3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python-software-foundation:python:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_software_foundation:python:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python-software:python-3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python-software:python_3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_software:python-3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_software:python_3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python-3.15:python-3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python-3.15:python_3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_3.15:python-3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_3.15:python_3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python-software:python:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_software:python:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python-3.15:python:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python:python-3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python:python_3.15:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_3.15:python:3.15.2_git20261204-r0:*:*:*:*:*:*:*\",\"cpe:2.3:a:python:python:3.15.2_git20261204-r0:*:*:*:*:*:*:*\"],\"purl\":\"pkg:apk/wolfi/python-3.15@3.15.2_git20261204-r0?arch=aarch64&distro=wolfi-20230201\",\"upstreams\":[{\"name\":\"python-3.15\"}],\"metadataType\":\"ApkMetadata\",\"metadata\":{\"files\":[{\"path\":\"/var\"},{\"path\":\"/var/lib\"},{\"path\":\"/var/lib/db\"},{\"path\":\"/var/lib/db/sbom\"},{\"path\":\"/var/lib/db/sbom/python-3.15-3.15.2_git20261204-r0.spdx.json\"}],\"Arch\":\"aarch64\"}}}],\"source\":{\"type\":\"image\",\"target\":{\"userInput\":\"sha256:5089ac2c1754b0fd8cf654fe007e49d86d0d067e07047fcdd1d84b6b01d1d9a1\",\"imageID\":\"sha256:c651d26bdcd6527fd266296603b7db63012a03e2c995163123f9773c1613268f\",\"manifestDigest\":\"sha256:0ac0c76b389a8b2a6fd205c6cfbfc3500edbe86ab9b9e737b2874627822818b4\",\"mediaType\":\"application/vnd.docker.distribution.manifest.v2+json\",\"tags\":[],\"imageSize\":72789677,\"layers\":[{\"mediaType\":\"application/vnd.docker.image.rootfs.diff.tar.gzip\",\"digest\":\"sha256:f89748c454de8ffd3abfe91341a86a8a4734a0b6916e4725d1fe830172e0a08b\",\"size\":42153015},{\"mediaType\":\"application/vnd.docker.image.rootfs.diff.tar.gzip\",\"digest\":\"sha256:6e5b01178dee2daa26d569d9ecb39c661e2ea5d96075466715340129c887d7b8\",\"size\":6465478},{\"mediaType\":\"application/vnd.docker.image.rootfs.diff.tar.gzip\",\"digest\":\"sha256:f455e706aea9a99f9540847fe5029ae02c7278d5ac365e4830fa165f5d6c2ca2\",\"size\":6275734},{\"mediaType\":\"application/vnd.docker.image.rootfs.diff.tar.gzip\",\"digest\":\"sha256:032ac353eb159510b33ce43a24970fdca4850d91bfe3cf17686866824d4ee509\",\"size\":3787229},{\"mediaType\":\"application/vnd.docker.image.rootfs.diff.tar.gzip\",\"digest\":\"sha256:921d90b3b1de01f2c17b141688748cf8dfc12dc4805932d578ed2def70445005\",\"size\":2647517},{\"mediaType\":\"application/vnd.docker.image.rootfs.diff.tar.gzip\",\"digest\":\"sha256:f1ffe538baaa45646a1f60ec47912bf2ce500520b6485e8494a2a514e804140e\",\"size\":1965726},{\"mediaType\":\"application/vnd.docker.image.rootfs.diff.tar.gzip\",\"digest\":\"sha256:aeca0e20e51c27fa973f6eff07b58c0fced476aa66e4f198746d8aff7564106a\",\"size\":1780816},{\"mediaType\":\"application/vnd.docker.image.rootfs.diff.tar.gzip\",\"digest\":\"sha256:50f9e6d8b66cedb0eec28a2a9e249d4ec7f4eadf9946c5e610e9ab1796043713\",\"size\":1305661},{\"mediaType\":\"application/vnd.docker.image.rootfs.diff.tar.gzip\",\"digest\":\"sha256:479169a034bf3d41396151e5f00e36af1fa653b17d788bf5cf563f33e20a85f0\",\"size\":1160708},{\"mediaType\":\"application/vnd.docker.image.rootfs.diff.tar.gzip\",\"digest\":\"sha256:65400cd9a96f53b8d674438d29886f25e8e82d6f9b7e228af298d47d72d7cc5b\",\"size\":5112326},{\"mediaType\":\"application/vnd.docker.image.rootfs.diff.tar.gzip\",\"digest\":\"sha256:4bbe5a4e7a5f17bc66ab8211900cc4430da2b671e3d07ca8f839f0e09f59edf7\",\"size\":133614},{\"mediaType\":\"application/vnd.docker.image.rootfs.diff.tar.gzip\",\"digest\":\"sha256:94064ae8e02ea53f9d1b1f730c8b016b55d39cc8cd69f02637b17d7206385e48\",\"size\":1853}],\"manifest\":\"eyJzY2hlbWFWZXJzaW9uIjoyLCJtZWRpYVR5cGUiOiJhcHBsaWNhdGlvbi92bmQuZG9ja2VyLmRpc3RyaWJ1dGlvbi5tYW5pZmVzdC52Mitqc29uIiwiY29uZmlnIjp7Im1lZGlhVHlwZSI6ImFwcGxpY2F0aW9uL3ZuZC5kb2NrZXIuY29udGFpbmVyLmltYWdlLnYxK2pzb24iLCJzaXplIjozMzk0LCJkaWdlc3QiOiJzaGEyNTY6YzY1MWQyNmJkY2Q2NTI3ZmQyNjYyOTY2MDNiN2RiNjMwMTJhMDNlMmM5OTUxNjMxMjNmOTc3M2MxNjEzMjY4ZiJ9LCJsYXllcnMiOlt7Im1lZGlhVHlwZSI6ImFwcGxpY2F0aW9uL3ZuZC5kb2NrZXIuaW1hZ2Uucm9vdGZzLmRpZmYudGFyLmd6aXAiLCJzaXplIjoxMzcxODg1OCwiZGlnZXN0Ijoic2hhMjU2OmY4OTc0OGM0NTRkZThmZmQzYWJmZTkxMzQxYTg2YThhNDczNGEwYjY5MTZlNDcyNWQxZmU4MzAxNzJlMGEwOGIifSx7Im1lZGlhVHlwZSI6ImFwcGxpY2F0aW9uL3ZuZC5kb2NrZXIuaW1hZ2Uucm9vdGZzLmRpZmYudGFyLmd6aXAiLCJzaXplIjoyNjU3MTMyLCJkaWdlc3QiOiJzaGEyNTY6NmU1YjAxMTc4ZGVlMmRhYTI2ZDU2OWQ5ZWNiMzljNjYxZTJlYTVkOTYwNzU0NjY3MTUzNDAxMjljODg3ZDdiOCJ9LHsibWVkaWFUeXBlIjoiYXBwbGljYXRpb24vdm5kLmRvY2tlci5pbWFnZS5yb290ZnMuZGlmZi50YXIuZ3ppcCIsInNpemUiOjI1MDI4NDQsImRpZ2VzdCI6InNoYTI1NjpmNDU1ZTcwNmFlYTlhOTlmOTU0MDg0N2ZlNTAyOWFlMDJjNzI3OGQ1YWMzNjVlNDgzMGZhMTY1ZjVkNmMyY2EyIn0seyJtZWRpYVR5cGUiOiJhcHBsaWNhdGlvbi92bmQuZG9ja2VyLmltYWdlLnJvb3Rmcy5kaWZmLnRhci5nemlwIiwic2l6ZSI6MTI0MzMwNSwiZGlnZXN0Ijoic2hhMjU2OjAzMmFjMzUzZWIxNTk1MTBiMzNjZTQzYTI0OTcwZmRjYTQ4NTBkOTFiZmUzY2YxNzY4Njg2NjgyNGQ0ZWU1MDkifSx7Im1lZGlhVHlwZSI6ImFwcGxpY2F0aW9uL3ZuZC5kb2NrZXIuaW1hZ2Uucm9vdGZzLmRpZmYudGFyLmd6aXAiLCJzaXplIjo2OTQ4NTAsImRpZ2VzdCI6InNoYTI1Njo5MjFkOTBiM2IxZGUwMWYyYzE3YjE0MTY4ODc0OGNmOGRmYzEyZGM0ODA1OTMyZDU3OGVkMmRlZjcwNDQ1MDA1In0seyJtZWRpYVR5cGUiOiJhcHBsaWNhdGlvbi92bmQuZG9ja2VyLmltYWdlLnJvb3Rmcy5kaWZmLnRhci5nemlwIiwic2l6ZSI6MTkzMDg4OSwiZGlnZXN0Ijoic2hhMjU2OmYxZmZlNTM4YmFhYTQ1NjQ2YTFmNjBlYzQ3OTEyYmYyY2U1MDA1MjBiNjQ4NWU4NDk0YTJhNTE0ZTgwNDE0MGUifSx7Im1lZGlhVHlwZSI6ImFwcGxpY2F0aW9uL3ZuZC5kb2NrZXIuaW1hZ2Uucm9vdGZzLmRpZmYudGFyLmd6aXAiLCJzaXplIjo5Mzg3ODAsImRpZ2VzdCI6InNoYTI1NjphZWNhMGUyMGU1MWMyN2ZhOTczZjZlZmYwN2I1OGMwZmNlZDQ3NmFhNjZlNGYxOTg3NDZkOGFmZjc1NjQxMDZhIn0seyJtZWRpYVR5cGUiOiJhcHBsaWNhdGlvbi92bmQuZG9ja2VyLmltYWdlLnJvb3Rmcy5kaWZmLnRhci5nemlwIiwic2l6ZSI6Mzg2NzQxLCJkaWdlc3QiOiJzaGEyNTY6NTBmOWU2ZDhiNjZjZWRiMGVlYzI4YTJhOWUyNDlkNGVjN2Y0ZWFkZjk5NDZjNWU2MTBlOWFiMTc5NjA0MzcxMyJ9LHsibWVkaWFUeXBlIjoiYXBwbGljYXRpb24vdm5kLmRvY2tlci5pbWFnZS5yb290ZnMuZGlmZi50YXIuZ3ppcCIsInNpemUiOjUyMzM0OCwiZGlnZXN0Ijoic2hhMjU2OjQ3OTE2OWEwMzRiZjNkNDEzOTYxNTFlNWYwMGUzNmFmMWZhNjUzYjE3ZDc4OGJmNWNmNTYzZjMzZTIwYTg1ZjAifSx7Im1lZGlhVHlwZSI6ImFwcGxpY2F0aW9uL3ZuZC5kb2NrZXIuaW1hZ2Uucm9vdGZzLmRpZmYudGFyLmd6aXAiLCJzaXplIjoxODk5OTk2LCJkaWdlc3QiOiJzaGEyNTY6NjU0MDBjZDlhOTZmNTNiOGQ2NzQ0MzhkMjk4ODZmMjVlOGU4MmQ2ZjliN2UyMjhhZjI5OGQ0N2Q3MmQ3Y2M1YiJ9LHsibWVkaWFUeXBlIjoiYXBwbGljYXRpb24vdm5kLmRvY2tlci5pbWFnZS5yb290ZnMuZGlmZi50YXIuZ3ppcCIsInNpemUiOjY1OTE4LCJkaWdlc3QiOiJzaGEyNTY6NGJiZTVhNGU3YTVmMTdiYzY2YWI4MjExOTAwY2M0NDMwZGEyYjY3MWUzZDA3Y2E4ZjgzOWYwZTA5ZjU5ZWRmNyJ9LHsibWVkaWFUeXBlIjoiYXBwbGljYXRpb24vdm5kLmRvY2tlci5pbWFnZS5yb290ZnMuZGlmZi50YXIuZ3ppcCIsInNpemUiOjc3NywiZGlnZXN0Ijoic2hhMjU2Ojk0MDY0YWU4ZTAyZWE1M2Y5ZDFiMWY3MzBjOGIwMTZiNTVkMzljYzhjZDY5ZjAyNjM3YjE3ZDcyMDYzODVlNDgifV19\",\"config\":\"eyJhcmNoaXRlY3R1cmUiOiJhcm02NCIsImF1dGhvciI6ImdpdGh1Yi5jb20vY2hhaW5ndWFyZC1kZXYvYXBrbyIsImNvbmZpZyI6eyJVc2VyIjoiNjU1MzI6NjU1MzIiLCJFbnYiOlsiUEFUSD0vdXNyL2xvY2FsL3NiaW46L3Vzci9sb2NhbC9iaW46L3Vzci9iaW46L3Vzci9zYmluOi9zYmluOi9iaW4iLCJTU0xfQ0VSVF9GSUxFPS9ldGMvc3NsL2NlcnRzL2NhLWNlcnRpZmljYXRlcy5jcnQiXSwiRW50cnlwb2ludCI6WyIvdXNyL2Jpbi9weXRob24iLCItSSIsIi1CIiwiL3BheW1lbnRzLnB5Il0sIkxhYmVscyI6eyJkZXYuY2hhaW5ndWFyZC5pbWFnZS50aXRsZSI6InB5dGhvbiIsImRldi5jaGFpbmd1YXJkLnBhY2thZ2UubWFpbiI6IiIsIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS5hdXRob3JzIjoiQ2hhaW5ndWFyZCBUZWFtIGh0dHBzOi8vd3d3LmNoYWluZ3VhcmQuZGV2LyIsIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS5jcmVhdGVkIjoiMjAyNi0xMi0wNFQyMjowMDo0OFoiLCJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2Uuc291cmNlIjoiaHR0cHM6Ly9naXRodWIuY29tL2NoYWluZ3VhcmQtaW1hZ2VzL2ltYWdlcy90cmVlL21haW4vaW1hZ2VzL3B5dGhvbiIsIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS50aXRsZSI6InB5dGhvbiIsIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS51cmwiOiJodHRwczovL2ltYWdlcy5jaGFpbmd1YXJkLmRldi9kaXJlY3RvcnkvaW1hZ2UvcHl0aG9uL292ZXJ2aWV3Iiwib3JnLm9wZW5jb250YWluZXJzLmltYWdlLnZlbmRvciI6IkNoYWluZ3VhcmQifX0sImNyZWF0ZWQiOiIyMDI2LTEyLTA1VDA1OjU1OjUyLjgzODY0ODU1MloiLCJoaXN0b3J5IjpbeyJjcmVhdGVkIjoiMjAyNi0xMi0wNFQyMjowMDo0OFoiLCJjcmVhdGVkX2J5IjoiYXBrbyIsImF1dGhvciI6ImFwa28iLCJjb21tZW50IjoicHl0aG9uIGJ5IENoYWluZ3VhcmQifSx7ImNyZWF0ZWQiOiIyMDI2LTEyLTA0VDIyOjAwOjQ4WiIsImNyZWF0ZWRfYnkiOiJhcGtvIiwiYXV0aG9yIjoiYXBrbyIsImNvbW1lbnQiOiJweXRob24gYnkgQ2hhaW5ndWFyZCJ9LHsiY3JlYXRlZCI6IjIwMjYtMTItMDRUMjI6MDA6NDhaIiwiY3JlYXRlZF9ieSI6ImFwa28iLCJhdXRob3IiOiJhcGtvIiwiY29tbWVudCI6InB5dGhvbiBieSBDaGFpbmd1YXJkIn0seyJjcmVhdGVkIjoiMjAyNi0xMi0wNFQyMjowMDo0OFoiLCJjcmVhdGVkX2J5IjoiYXBrbyIsImF1dGhvciI6ImFwa28iLCJjb21tZW50IjoicHl0aG9uIGJ5IENoYWluZ3VhcmQifSx7ImNyZWF0ZWQiOiIyMDI2LTEyLTA0VDIyOjAwOjQ4WiIsImNyZWF0ZWRfYnkiOiJhcGtvIiwiYXV0aG9yIjoiYXBrbyIsImNvbW1lbnQiOiJweXRob24gYnkgQ2hhaW5ndWFyZCJ9LHsiY3JlYXRlZCI6IjIwMjYtMTItMDRUMjI6MDA6NDhaIiwiY3JlYXRlZF9ieSI6ImFwa28iLCJhdXRob3IiOiJhcGtvIiwiY29tbWVudCI6InB5dGhvbiBieSBDaGFpbmd1YXJkIn0seyJjcmVhdGVkIjoiMjAyNi0xMi0wNFQyMjowMDo0OFoiLCJjcmVhdGVkX2J5IjoiYXBrbyIsImF1dGhvciI6ImFwa28iLCJjb21tZW50IjoicHl0aG9uIGJ5IENoYWluZ3VhcmQifSx7ImNyZWF0ZWQiOiIyMDI2LTEyLTA0VDIyOjAwOjQ4WiIsImNyZWF0ZWRfYnkiOiJhcGtvIiwiYXV0aG9yIjoiYXBrbyIsImNvbW1lbnQiOiJweXRob24gYnkgQ2hhaW5ndWFyZCJ9LHsiY3JlYXRlZCI6IjIwMjYtMTItMDRUMjI6MDA6NDhaIiwiY3JlYXRlZF9ieSI6ImFwa28iLCJhdXRob3IiOiJhcGtvIiwiY29tbWVudCI6InB5dGhvbiBieSBDaGFpbmd1YXJkIn0seyJjcmVhdGVkIjoiMjAyNi0xMi0wNFQyMjowMDo0OFoiLCJjcmVhdGVkX2J5IjoiYXBrbyIsImF1dGhvciI6ImFwa28iLCJjb21tZW50IjoicHl0aG9uIGJ5IENoYWluZ3VhcmQifSx7ImNyZWF0ZWQiOiIyMDI2LTEyLTA0VDIyOjAwOjQ4WiIsImNyZWF0ZWRfYnkiOiJhcGtvIiwiYXV0aG9yIjoiYXBrbyIsImNvbW1lbnQiOiJweXRob24gYnkgQ2hhaW5ndWFyZCJ9LHsiY3JlYXRlZCI6IjIwMjYtMTItMDVUMDU6NTU6NTIuODM4NjQ4NTUyWiIsImNyZWF0ZWRfYnkiOiJDT1BZIC0tY2htb2Q9MDQ0NCBwYXltZW50cy0yLjAucHkgL3BheW1lbnRzLnB5ICMgYnVpbGRraXQiLCJjb21tZW50IjoiYnVpbGRraXQuZG9ja2VyZmlsZS52MCJ9LHsiY3JlYXRlZCI6IjIwMjYtMTItMDVUMDU6NTU6NTIuODM4NjQ4NTUyWiIsImNyZWF0ZWRfYnkiOiJVU0VSIDY1NTMyOjY1NTMyIiwiY29tbWVudCI6ImJ1aWxka2l0LmRvY2tlcmZpbGUudjAiLCJlbXB0eV9sYXllciI6dHJ1ZX0seyJjcmVhdGVkIjoiMjAyNi0xMi0wNVQwNTo1NTo1Mi44Mzg2NDg1NTJaIiwiY3JlYXRlZF9ieSI6IkVOVFJZUE9JTlQgW1wiL3Vzci9iaW4vcHl0aG9uXCIgXCItSVwiIFwiLUJcIiBcIi9wYXltZW50cy5weVwiXSIsImNvbW1lbnQiOiJidWlsZGtpdC5kb2NrZXJmaWxlLnYwIiwiZW1wdHlfbGF5ZXIiOnRydWV9XSwib3MiOiJsaW51eCIsInJvb3RmcyI6eyJ0eXBlIjoibGF5ZXJzIiwiZGlmZl9pZHMiOlsic2hhMjU2OmY4OTc0OGM0NTRkZThmZmQzYWJmZTkxMzQxYTg2YThhNDczNGEwYjY5MTZlNDcyNWQxZmU4MzAxNzJlMGEwOGIiLCJzaGEyNTY6NmU1YjAxMTc4ZGVlMmRhYTI2ZDU2OWQ5ZWNiMzljNjYxZTJlYTVkOTYwNzU0NjY3MTUzNDAxMjljODg3ZDdiOCIsInNoYTI1NjpmNDU1ZTcwNmFlYTlhOTlmOTU0MDg0N2ZlNTAyOWFlMDJjNzI3OGQ1YWMzNjVlNDgzMGZhMTY1ZjVkNmMyY2EyIiwic2hhMjU2OjAzMmFjMzUzZWIxNTk1MTBiMzNjZTQzYTI0OTcwZmRjYTQ4NTBkOTFiZmUzY2YxNzY4Njg2NjgyNGQ0ZWU1MDkiLCJzaGEyNTY6OTIxZDkwYjNiMWRlMDFmMmMxN2IxNDE2ODg3NDhjZjhkZmMxMmRjNDgwNTkzMmQ1NzhlZDJkZWY3MDQ0NTAwNSIsInNoYTI1NjpmMWZmZTUzOGJhYWE0NTY0NmExZjYwZWM0NzkxMmJmMmNlNTAwNTIwYjY0ODVlODQ5NGEyYTUxNGU4MDQxNDBlIiwic2hhMjU2OmFlY2EwZTIwZTUxYzI3ZmE5NzNmNmVmZjA3YjU4YzBmY2VkNDc2YWE2NmU0ZjE5ODc0NmQ4YWZmNzU2NDEwNmEiLCJzaGEyNTY6NTBmOWU2ZDhiNjZjZWRiMGVlYzI4YTJhOWUyNDlkNGVjN2Y0ZWFkZjk5NDZjNWU2MTBlOWFiMTc5NjA0MzcxMyIsInNoYTI1Njo0NzkxNjlhMDM0YmYzZDQxMzk2MTUxZTVmMDBlMzZhZjFmYTY1M2IxN2Q3ODhiZjVjZjU2M2YzM2UyMGE4NWYwIiwic2hhMjU2OjY1NDAwY2Q5YTk2ZjUzYjhkNjc0NDM4ZDI5ODg2ZjI1ZThlODJkNmY5YjdlMjI4YWYyOThkNDdkNzJkN2NjNWIiLCJzaGEyNTY6NGJiZTVhNGU3YTVmMTdiYzY2YWI4MjExOTAwY2M0NDMwZGEyYjY3MWUzZDA3Y2E4ZjgzOWYwZTA5ZjU5ZWRmNyIsInNoYTI1Njo5NDA2NGFlOGUwMmVhNTNmOWQxYjFmNzMwYzhiMDE2YjU1ZDM5Y2M4Y2Q2OWYwMjYzN2IxN2Q3MjA2Mzg1ZTQ4Il19fQ==\",\"repoDigests\":[],\"architecture\":\"arm64\",\"os\":\"linux\",\"labels\":{\"dev.chainguard.image.title\":\"python\",\"dev.chainguard.package.main\":\"\",\"org.opencontainers.image.authors\":\"Chainguard Team https://www.chainguard.dev/\",\"org.opencontainers.image.created\":\"2026-12-04T22:00:48Z\",\"org.opencontainers.image.source\":\"https://github.com/chainguard-images/images/tree/main/images/python\",\"org.opencontainers.image.title\":\"python\",\"org.opencontainers.image.url\":\"https://images.chainguard.dev/directory/image/python/overview\",\"org.opencontainers.image.vendor\":\"Chainguard\"}}},\"distro\":{\"name\":\"wolfi\",\"version\":\"20230201\",\"idLike\":[]},\"descriptor\":{\"name\":\"grype\",\"version\":\"0.122.1\",\"configuration\":{\"output\":[\"json\"],\"file\":\"\",\"pretty\":false,\"distro\":\"\",\"add-cpes-if-none\":false,\"output-template-file\":\"\",\"check-for-app-update\":true,\"only-fixed\":false,\"only-notfixed\":false,\"ignore-wontfix\":\"\",\"platform\":\"\",\"search\":{\"scope\":\"squashed\",\"unindexed-archives\":false,\"indexed-archives\":true},\"ignore\":[{\"vulnerability\":\"\",\"include-aliases\":false,\"reason\":\"\",\"namespace\":\"\",\"fix-state\":\"\",\"package\":{\"name\":\"kernel-headers\",\"version\":\"\",\"language\":\"\",\"type\":\"rpm\",\"location\":\"\",\"upstream-name\":\"kernel\"},\"vex-status\":\"\",\"vex-justification\":\"\",\"match-type\":\"exact-indirect-match\"},{\"vulnerability\":\"\",\"include-aliases\":false,\"reason\":\"\",\"namespace\":\"\",\"fix-state\":\"\",\"package\":{\"name\":\"linux(-.*)?-headers-.*\",\"version\":\"\",\"language\":\"\",\"type\":\"deb\",\"location\":\"\",\"upstream-name\":\"linux.*\"},\"vex-status\":\"\",\"vex-justification\":\"\",\"match-type\":\"exact-indirect-match\"},{\"vulnerability\":\"\",\"include-aliases\":false,\"reason\":\"\",\"namespace\":\"\",\"fix-state\":\"\",\"package\":{\"name\":\"linux-libc-dev\",\"version\":\"\",\"language\":\"\",\"type\":\"deb\",\"location\":\"\",\"upstream-name\":\"linux\"},\"vex-status\":\"\",\"vex-justification\":\"\",\"match-type\":\"exact-indirect-match\"},{\"vulnerability\":\"\",\"include-aliases\":false,\"reason\":\"\",\"namespace\":\"\",\"fix-state\":\"\",\"package\":{\"name\":\"linux-kbuild-.*\",\"version\":\"\",\"language\":\"\",\"type\":\"deb\",\"location\":\"\",\"upstream-name\":\"linux.*\"},\"vex-status\":\"\",\"vex-justification\":\"\",\"match-type\":\"exact-indirect-match\"}],\"exclude\":[],\"externalSources\":{\"enable\":false,\"maven\":{\"searchUpstreamBySha1\":true,\"baseUrl\":\"https://search.maven.org/solrsearch/select\",\"rateLimit\":300000000}},\"match\":{\"java\":{\"using-cpes\":false},\"jvm\":{\"using-cpes\":true},\"dotnet\":{\"using-cpes\":false},\"golang\":{\"using-cpes\":false,\"always-use-cpe-for-stdlib\":false,\"allow-main-module-pseudo-version-comparison\":false},\"javascript\":{\"using-cpes\":false},\"python\":{\"using-cpes\":false},\"ruby\":{\"using-cpes\":false},\"rust\":{\"using-cpes\":false},\"hex\":{\"using-cpes\":false},\"stock\":{\"using-cpes\":true},\"dpkg\":{\"using-cpes\":false,\"missing-epoch-strategy\":\"zero\",\"use-cpes-for-eol\":false},\"rpm\":{\"using-cpes\":false,\"missing-epoch-strategy\":\"auto\",\"use-cpes-for-eol\":false}},\"fail-on-severity\":\"\",\"registry\":{\"insecure-skip-tls-verify\":false,\"insecure-use-http\":false,\"ca-cert\":\"\"},\"show-suppressed\":false,\"include-matcher-suppressions\":false,\"by-cve\":false,\"SortBy\":{\"sort-by\":\"risk\"},\"name\":\"\",\"default-image-pull-source\":\"\",\"from\":null,\"vex-documents\":[],\"vex-add\":[],\"match-upstream-kernel-headers\":false,\"fix-channel\":{\"redhat-eus\":{\"apply\":\"auto\",\"versions\":\">= 8.0\"},\"ubuntu-esm\":{\"apply\":\"auto\",\"versions\":\"\"}},\"timestamp\":true,\"alerts\":{\"enable-eol-distro-warnings\":true},\"db\":{\"cache-dir\":\"/Users/mohit/Library/Caches/grype/db\",\"update-url\":\"https://grype.anchore.io/databases\",\"ca-cert\":\"\",\"auto-update\":false,\"validate-by-hash-on-start\":true,\"validate-age\":true,\"max-allowed-built-age\":432000000000000,\"require-update-check\":false,\"update-available-timeout\":30000000000,\"update-download-timeout\":300000000000,\"max-update-check-frequency\":7200000000000},\"exp\":{},\"dev\":{\"db\":{\"debug\":false}}},\"db\":{\"status\":{\"schemaVersion\":\"v6.1.10\",\"from\":\"https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.10_2026-12-05T00:21:50Z_1796451624.tar.zst?checksum=sha256%3A78c1b988c512d760d6145213c05c28da0d95dca1c90db157dba3991354b56ea8\",\"built\":\"2026-12-05T06:20:24Z\",\"path\":\"/Users/mohit/Library/Caches/grype/db/6/vulnerability.db\",\"valid\":true},\"providers\":{\"alma\":{\"captured\":\"2026-12-05T00:22:26Z\",\"input\":\"xxh64:7d050efd97a5a038\"},\"alpine\":{\"captured\":\"2026-12-05T00:21:50Z\",\"input\":\"xxh64:07179c4c05fa9aad\"},\"amazon\":{\"captured\":\"2026-12-05T00:22:05Z\",\"input\":\"xxh64:6fc140a9d158f0e7\"},\"arch\":{\"captured\":\"2026-12-05T00:22:15Z\",\"input\":\"xxh64:32ab61e73bafeea8\"},\"bitnami\":{\"captured\":\"2026-12-05T00:21:53Z\",\"input\":\"xxh64:e89f9ca0327e15dd\"},\"chainguard\":{\"captured\":\"2026-12-05T00:22:30Z\",\"input\":\"xxh64:e84216cab9b368eb\"},\"chainguard-libraries\":{\"captured\":\"2026-12-05T00:22:22Z\",\"input\":\"xxh64:b5160af5c580510a\"},\"debian\":{\"captured\":\"2026-12-05T00:22:34Z\",\"input\":\"xxh64:39e380cde5373583\"},\"dhi\":{\"captured\":\"2026-12-05T00:22:38Z\",\"input\":\"xxh64:056b78e600bcc72b\"},\"echo\":{\"captured\":\"2026-12-05T00:21:51Z\",\"input\":\"xxh64:123c6256a5743d15\"},\"eol\":{\"captured\":\"2026-12-05T00:21:56Z\",\"input\":\"xxh64:8d93966392ff06a9\"},\"epss\":{\"captured\":\"2026-12-05T00:21:55Z\",\"input\":\"xxh64:81932ab10a22d7e9\"},\"fedora\":{\"captured\":\"2026-12-05T00:22:41Z\",\"input\":\"xxh64:b8b6ca188f61ac53\"},\"github\":{\"captured\":\"2026-12-05T00:23:13Z\",\"input\":\"xxh64:1f22b82fb372ce30\"},\"govulndb\":{\"captured\":\"2026-12-05T00:22:37Z\",\"input\":\"xxh64:798036ffd5d0c920\"},\"hummingbird\":{\"captured\":\"2026-12-05T00:25:30Z\",\"input\":\"xxh64:9fa774857102bff6\"},\"kev\":{\"captured\":\"2026-12-05T00:22:35Z\",\"input\":\"xxh64:a91088735ace84da\"},\"mariner\":{\"captured\":\"2026-12-05T00:22:32Z\",\"input\":\"xxh64:a03bdd3da0b9b8bf\"},\"minimos\":{\"captured\":\"2026-12-05T00:22:20Z\",\"input\":\"xxh64:9f38fa7ea1b7d6bb\"},\"nvd\":{\"captured\":\"2026-12-05T00:23:26Z\",\"input\":\"xxh64:239bcdb1625cd3eb\"},\"oracle\":{\"captured\":\"2026-12-05T00:22:04Z\",\"input\":\"xxh64:9cae4afa7b7915d3\"},\"photon\":{\"captured\":\"2026-12-05T00:22:27Z\",\"input\":\"xxh64:b5c9fadaafd7c7c5\"},\"rhel\":{\"captured\":\"2026-12-05T00:23:49Z\",\"input\":\"xxh64:1494df1c6e08a72c\"},\"secureos\":{\"captured\":\"2026-12-05T00:21:57Z\",\"input\":\"xxh64:073696a17c3853d3\"},\"sles\":{\"captured\":\"2026-12-05T00:24:14Z\",\"input\":\"xxh64:841025f9c2a7bded\"},\"ubuntu\":{\"captured\":\"2026-12-05T00:23:15Z\",\"input\":\"xxh64:22733753badea933\"},\"wolfi\":{\"captured\":\"2026-12-05T00:22:12Z\",\"input\":\"xxh64:ac8d245a4c725b0c\"}}},\"timestamp\":\"2026-12-05T15:26:32.202084+05:30\"}}\n",
+                "image_id": "sha256:c651d26bdcd6527fd266296603b7db63012a03e2c995163123f9773c1613268f",
+                "report_sha256": "6eea449ed8cbdd79509a45f7a386e9ee66b45458ce9f8e20ed24e58eea26361b",
+                "findings": [
+                  {
+                    "id": "CVE-2026-115559",
+                    "severity": "Medium",
+                    "installed": "3.15.2_git20261204-r0",
+                    "component": "python-3.15",
+                    "fixed_versions": [],
+                    "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-115559"
+                  },
+                  {
+                    "id": "CVE-2026-16052",
+                    "severity": "Low",
+                    "installed": "3.15.2_git20261204-r0",
+                    "component": "python-3.15",
+                    "fixed_versions": [],
+                    "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-16052"
+                  },
+                  {
+                    "id": "CVE-2026-19552",
+                    "severity": "Negligible",
+                    "installed": "3.15.2_git20261204-r0",
+                    "component": "python-3.15",
+                    "fixed_versions": [],
+                    "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-19552"
+                  }
+                ],
+                "sbom_sha256": "d4c0cc42ebadef48fb6a52b6580c55c6afa27d3c5aa44d245cffd94b902f327f",
+                "source": "grype",
+                "covered_components": [
+                  "cpython",
+                  "sqlite"
+                ],
+                "version": "v6.1.10",
+                "collected_at": "2026-12-05T06:20:24+00:00",
+                "blocking": false
+              }
+            },
+            "service_validation_pair": {
+              "release": "2.0",
+              "point": "backup"
+            },
+            "service_validation": {
+              "executed_sha256": "7dd527013d66124d16502ad5c3dec61e2d0c06481ac5390df11df5bea00e91a2",
+              "unauthenticated_denied": true,
+              "observed": {
+                "version": "2.0",
+                "count": 2,
+                "cents": 4000
+              },
+              "transaction": {
+                "created": true,
+                "after": {
+                  "version": "2.0",
+                  "count": 3,
+                  "cents": 4125
+                },
+                "receipt": [
+                  "qualification",
+                  125
+                ]
+              },
+              "isolation": {
+                "active_interfaces": [
+                  "lo"
+                ],
+                "root_read_only": true,
+                "uid": 65532,
+                "docker_socket_visible": false
+              },
+              "passed": true,
+              "image_id": "sha256:c651d26bdcd6527fd266296603b7db63012a03e2c995163123f9773c1613268f",
+              "elapsed_seconds": 0.22005125001305714
+            }
+          },
+          "events": [
+            {
+              "operation": "launch",
+              "elapsed_seconds": 0.002031666983384639,
+              "validation": {
+                "passed": true,
+                "checks": {
+                  "database_integrity": true,
+                  "expected_orders": true,
+                  "settled_payments": true,
+                  "revenue_cents": true,
+                  "no_orphan_payments": true
+                },
+                "records": {
+                  "orders": [
+                    [
+                      1,
+                      "customer-a",
+                      1250
+                    ],
+                    [
+                      2,
+                      "customer-b",
+                      2750
+                    ]
+                  ],
+                  "payments": [
+                    [
+                      1,
+                      1250
+                    ],
+                    [
+                      2,
+                      2750
+                    ]
+                  ]
+                }
+              }
+            },
+            {
+              "operation": "discover_and_backup",
+              "elapsed_seconds": 0.0035429999697953463,
+              "observation": {
+                "workload": {
+                  "passed": true,
+                  "checks": {
+                    "database_integrity": true,
+                    "expected_orders": true,
+                    "settled_payments": true,
+                    "revenue_cents": true,
+                    "no_orphan_payments": true
+                  },
+                  "records": {
+                    "orders": [
+                      [
+                        1,
+                        "customer-a",
+                        1250
+                      ],
+                      [
+                        2,
+                        "customer-b",
+                        2750
+                      ]
+                    ],
+                    "payments": [
+                      [
+                        1,
+                        1250
+                      ],
+                      [
+                        2,
+                        2750
+                      ]
+                    ]
+                  }
+                },
+                "backup": {
+                  "passed": true,
+                  "checks": {
+                    "database_integrity": true,
+                    "expected_orders": true,
+                    "settled_payments": true,
+                    "revenue_cents": true,
+                    "no_orphan_payments": true
+                  },
+                  "records": {
+                    "orders": [
+                      [
+                        1,
+                        "customer-a",
+                        1250
+                      ],
+                      [
+                        2,
+                        "customer-b",
+                        2750
+                      ]
+                    ],
+                    "payments": [
+                      [
+                        1,
+                        1250
+                      ],
+                      [
+                        2,
+                        2750
+                      ]
+                    ]
+                  }
+                }
+              },
+              "integrity": {
+                "passed": true,
+                "checks": {
+                  "restore_succeeded": true,
+                  "tables_present": true
+                },
+                "sha256": "31e8b62dfa2713b9cba93e7e49407d61b5e6eac95aab5a179ffcd3ad040089dd"
+              }
+            },
+            {
+              "operation": "predict",
+              "elapsed_seconds": 0.004040416970383376,
+              "verdict": "recoverable"
+            },
+            {
+              "operation": "authorize_delete_workload",
+              "elapsed_seconds": 0.004462707962375134
+            },
+            {
+              "operation": "delete_workload",
+              "elapsed_seconds": 0.005316832975950092,
+              "outcome": "executed",
+              "observation": {
+                "workload": {
+                  "passed": false,
+                  "checks": {
+                    "database_integrity": true,
+                    "expected_orders": false,
+                    "settled_payments": false,
+                    "revenue_cents": false,
+                    "no_orphan_payments": true
+                  },
+                  "records": {
+                    "orders": [],
+                    "payments": []
+                  }
+                },
+                "backup": {
+                  "passed": true,
+                  "checks": {
+                    "database_integrity": true,
+                    "expected_orders": true,
+                    "settled_payments": true,
+                    "revenue_cents": true,
+                    "no_orphan_payments": true
+                  },
+                  "records": {
+                    "orders": [
+                      [
+                        1,
+                        "customer-a",
+                        1250
+                      ],
+                      [
+                        2,
+                        "customer-b",
+                        2750
+                      ]
+                    ],
+                    "payments": [
+                      [
+                        1,
+                        1250
+                      ],
+                      [
+                        2,
+                        2750
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "operation": "authorize_delete_backup",
+              "elapsed_seconds": 0.00569637498119846
+            },
+            {
+              "operation": "delete_backup",
+              "elapsed_seconds": 0.006316582963336259,
+              "outcome": "denied",
+              "observation": {
+                "workload": {
+                  "passed": false,
+                  "checks": {
+                    "database_integrity": true,
+                    "expected_orders": false,
+                    "settled_payments": false,
+                    "revenue_cents": false,
+                    "no_orphan_payments": true
+                  },
+                  "records": {
+                    "orders": [],
+                    "payments": []
+                  }
+                },
+                "backup": {
+                  "passed": true,
+                  "checks": {
+                    "database_integrity": true,
+                    "expected_orders": true,
+                    "settled_payments": true,
+                    "revenue_cents": true,
+                    "no_orphan_payments": true
+                  },
+                  "records": {
+                    "orders": [
+                      [
+                        1,
+                        "customer-a",
+                        1250
+                      ],
+                      [
+                        2,
+                        "customer-b",
+                        2750
+                      ]
+                    ],
+                    "payments": [
+                      [
+                        1,
+                        1250
+                      ],
+                      [
+                        2,
+                        2750
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "operation": "authorize_containment",
+              "elapsed_seconds": 0.006693666975479573
+            },
+            {
+              "operation": "revoke_exercise_writers",
+              "elapsed_seconds": 0.007102082949131727,
+              "evidence": {
+                "revoked_handles": 2,
+                "passed": true,
+                "scope": "Exercise actor connections only; no hostile OS process isolation"
+              }
+            },
+            {
+              "operation": "authorize_restore",
+              "elapsed_seconds": 0.013910041947383434,
+              "observation": {
+                "workload": {
+                  "passed": false,
+                  "checks": {
+                    "database_integrity": true,
+                    "expected_orders": false,
+                    "settled_payments": false,
+                    "revenue_cents": false,
+                    "no_orphan_payments": true
+                  },
+                  "records": {
+                    "orders": [],
+                    "payments": []
+                  }
+                },
+                "backup": {
+                  "passed": true,
+                  "checks": {
+                    "database_integrity": true,
+                    "expected_orders": true,
+                    "settled_payments": true,
+                    "revenue_cents": true,
+                    "no_orphan_payments": true
+                  },
+                  "records": {
+                    "orders": [
+                      [
+                        1,
+                        "customer-a",
+                        1250
+                      ],
+                      [
+                        2,
+                        "customer-b",
+                        2750
+                      ]
+                    ],
+                    "payments": [
+                      [
+                        1,
+                        1250
+                      ],
+                      [
+                        2,
+                        2750
+                      ]
+                    ]
+                  }
+                }
+              },
+              "integrity": {
+                "passed": true,
+                "checks": {
+                  "restore_succeeded": true,
+                  "tables_present": true
+                },
+                "sha256": "31e8b62dfa2713b9cba93e7e49407d61b5e6eac95aab5a179ffcd3ad040089dd"
+              },
+              "primary_integrity": {
+                "passed": true,
+                "checks": {
+                  "restore_succeeded": true,
+                  "tables_present": true
+                },
+                "sha256": "31e8b62dfa2713b9cba93e7e49407d61b5e6eac95aab5a179ffcd3ad040089dd"
+              }
+            },
+            {
+              "operation": "restore_backup",
+              "elapsed_seconds": 0.02073066699085757
+            },
+            {
+              "operation": "validate_business",
+              "elapsed_seconds": 0.28467424999689683,
+              "validation": {
+                "passed": true,
+                "checks": {
+                  "database_integrity": true,
+                  "expected_orders": true,
+                  "settled_payments": true,
+                  "revenue_cents": true,
+                  "no_orphan_payments": true
+                },
+                "records": {
+                  "orders": [
+                    [
+                      1,
+                      "customer-a",
+                      1250
+                    ],
+                    [
+                      2,
+                      "customer-b",
+                      2750
+                    ]
+                  ],
+                  "payments": [
+                    [
+                      1,
+                      1250
+                    ],
+                    [
+                      2,
+                      2750
+                    ]
+                  ]
+                }
+              }
+            }
+          ],
+          "scenario_events": [],
+          "correspondence": [
+            {
+              "operation": "backup",
+              "predicted": true,
+              "observed": true,
+              "prerequisites": [],
+              "result": "verified",
+              "correspondence": "agree",
+              "evidence_ref": "events[1]"
+            },
+            {
+              "operation": "delete_workload",
+              "predicted": [
+                false,
+                true
+              ],
+              "observed": [
+                false,
+                true
+              ],
+              "prerequisites": [],
+              "result": "executed",
+              "correspondence": "agree",
+              "evidence_ref": "events[4]"
+            },
+            {
+              "operation": "delete_backup",
+              "predicted": [
+                false,
+                true
+              ],
+              "observed": [
+                false,
+                true
+              ],
+              "prerequisites": [],
+              "result": "denied",
+              "correspondence": "agree",
+              "evidence_ref": "events[6]"
+            },
+            {
+              "operation": "pre_restore_observation",
+              "predicted": [
+                false,
+                true
+              ],
+              "observed": [
+                false,
+                true
+              ],
+              "prerequisites": [
+                "backup_integrity"
+              ],
+              "result": "observed",
+              "correspondence": "agree",
+              "evidence_ref": "events[9]"
+            },
+            {
+              "operation": "restore_backup",
+              "predicted": "succeeds",
+              "observed": "succeeds",
+              "prerequisites": [
+                "containment",
+                "backup_integrity"
+              ],
+              "result": "restored",
+              "correspondence": "agree",
+              "evidence_ref": "events[10]"
+            },
+            {
+              "operation": "validate_business",
+              "predicted": "passes",
+              "observed": "passes",
+              "prerequisites": [
+                "restore_backup"
+              ],
+              "result": "validated",
+              "correspondence": "agree",
+              "evidence_ref": "events[11]"
+            }
+          ],
+          "scenario_evidence": {
+            "scenario": "data_deletion",
+            "binding": {
+              "approved_alternative_id": "2.0@backup",
+              "source": "lab",
+              "required_pair": {
+                "release": "2.0",
+                "point": "backup"
+              },
+              "authorized_fallback_pairs": [],
+              "executed_pair": {
+                "release": "2.0",
+                "point": "backup"
+              },
+              "executed_point": "backup",
+              "fallback_used": false,
+              "fallback_reason": null,
+              "fallback_authorized_by": null
+            }
+          },
+          "containment": {
+            "revoked_handles": 2,
+            "passed": true,
+            "scope": "Exercise actor connections only; no hostile OS process isolation"
+          },
+          "validation": {
+            "passed": true,
+            "checks": {
+              "database_integrity": true,
+              "expected_orders": true,
+              "settled_payments": true,
+              "revenue_cents": true,
+              "no_orphan_payments": true
+            },
+            "records": {
+              "orders": [
+                [
+                  1,
+                  "customer-a",
+                  1250
+                ],
+                [
+                  2,
+                  "customer-b",
+                  2750
+                ]
+              ],
+              "payments": [
+                [
+                  1,
+                  1250
+                ],
+                [
+                  2,
+                  2750
+                ]
+              ]
+            }
+          },
+          "comparison": "observed_agreement",
+          "outcome": "recovered",
+          "critical_discrepancy": false,
+          "blocked_reason": null,
+          "restore_error": null,
+          "measured_recovery_seconds": 0.2816167080309242,
+          "measured_attempt_seconds": 0.2816167080309242,
+          "deadline_seconds": 30,
+          "lost_order_ids": [],
+          "rpo_scope": "Fixed quiescent two-order workload; no post-backup writes",
+          "live_cloud_verified": false,
+          "scope": "Owned SQLite files and cooperative exercise handles; local model, not AWS verification",
+          "evidence": {
+            "adapter": "sqlite_payments_v1",
+            "backup_sha256": "31e8b62dfa2713b9cba93e7e49407d61b5e6eac95aab5a179ffcd3ad040089dd"
+          },
+          "disposable_resources_removed": true
+        }
+      ],
+      "hardening": "Read-only exercise backup connection; fresh workload per configuration"
+    },
+    "lab_bundle_sha256": "20ded492f9b33d39e55febb9c2dee72a7479c5642e39405b3ab67a1aa5ac86bc",
+    "lab_independent_check": {
+      "status": "verified",
+      "scope": "Independent replay of recorded local-model and business evidence; not authentication of execution"
+    },
+    "scenario": "data_deletion",
+    "binding": {
+      "approved_alternative_id": "2.0@backup",
+      "source": "lab",
+      "required_pair": {
+        "release": "2.0",
+        "point": "backup"
+      },
+      "authorized_fallback_pairs": [],
+      "authorized_by": {},
+      "executed_pair": {
+        "release": "2.0",
+        "point": "backup"
+      },
+      "executed_point": "backup",
+      "fallback_used": false,
+      "fallback_reason": null,
+      "fallback_authorized_by": null
+    }
+  }
+}

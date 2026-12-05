@@ -27,6 +27,26 @@ PATH_KINDS = ("local_directory", "git_repo", "sqlite_db", "app_logs",
               "release_artifacts", "backup_repo", "sbom_import", "cloud_import")
 
 
+def _outside_root(name: str) -> Path:
+    """Fresh scratch directory usable as a collection root on any host.
+
+    On macOS every temp dir resolves under /private, and a collection root
+    under a denied prefix can never be approved (validate_collection_root
+    runs the full denied check) — so a root built on tempfile.mkdtemp()
+    registers 422 there. Fall back to the user home when the default temp
+    dir is denied; the app's own denied_reason() decides, so this tracks
+    the enforcement instead of hardcoding the prefix list.
+    """
+    from backend.app.data_collection.boundaries import denied_reason
+    candidate = Path(tempfile.mkdtemp(prefix=f"{name}-"))
+    if denied_reason(candidate.resolve()) is None:
+        return candidate
+    shutil.rmtree(candidate, ignore_errors=True)
+    base = Path.home() / ".cache" / "csx-gate-tests"
+    base.mkdir(parents=True, exist_ok=True)
+    return Path(tempfile.mkdtemp(prefix=f"{name}-", dir=str(base)))
+
+
 @pytest.mark.parametrize("kind", PATH_KINDS)
 def test_d10_discover_rejects_unapproved_root_per_kind(workspace, kind):
     client, app, settings, tmp_path = workspace
@@ -54,7 +74,7 @@ def test_d10_discover_rejects_unregistered_tmpdir(workspace):
 def test_d10_test_endpoint_rechecks_after_root_removal(workspace):
     client, app, settings, tmp_path = workspace
     sign_in(client)
-    outside = Path(tempfile.mkdtemp())
+    outside = _outside_root("d10-notes")
     try:
         (outside / "notes.txt").write_text("hello\n")
         created = client.post("/api/collection-roots", json={"path": str(outside)})

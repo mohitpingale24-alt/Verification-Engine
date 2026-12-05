@@ -1,0 +1,295 @@
+{
+  "source_fingerprint": "8f84e4ac50524030248819a214ff69640b1a5dad7ddaa8271249d93b522009ff",
+  "verified_files": 465,
+  "head": "4de7463ec3cbbfe9cc4bb2a7499f0581f7cb3ee5",
+  "differences_from_head": {
+    "acceptance/ROLE_PERMISSION_MATRIX.md": {
+      "sha256": "3729747f38c81536971ee7ffe20e572526a83d1a66ff137d8ab0c3adae254a8f",
+      "matches_dec05": true,
+      "matches_head": false,
+      "present_at_head": false
+    },
+    "artifacts/validation/dec05/release-evidence/native/7dd527013d66124d16502ad5c3dec61e2d0c06481ac5390df11df5bea00e91a2.cdx.json": {
+      "sha256": "42de399d797c6105977a4943a3b53cea9bb71d52e6239eba06e32a29769f8ad4",
+      "matches_dec05": true,
+      "matches_head": false,
+      "present_at_head": false
+    },
+    "artifacts/validation/dec05/release-evidence/native/7dd527013d66124d16502ad5c3dec61e2d0c06481ac5390df11df5bea00e91a2.grype.json": {
+      "sha256": "ac7db292348c53cada944477bc269bd3e948378e9b7541fe5ce97db95c25411f",
+      "matches_dec05": true,
+      "matches_head": false,
+      "present_at_head": false
+    },
+    "artifacts/validation/dec05/release-evidence/native/8cbeb3c47503f1f7311f54add1aea1555f26b57745db3dc49e2a978254cecdfb.cdx.json": {
+      "sha256": "10c70d20e162da925405e43b63d961d21baad6e97bb959bcb74a4c193639e868",
+      "matches_dec05": true,
+      "matches_head": false,
+      "present_at_head": false
+    },
+    "artifacts/validation/dec05/release-evidence/native/8cbeb3c47503f1f7311f54add1aea1555f26b57745db3dc49e2a978254cecdfb.grype.json": {
+      "sha256": "98d99ebb2fd61d4166ba1ebd8d4bb094aa174523bcc17bcf79a1ed92d10bfc86",
+      "matches_dec05": true,
+      "matches_head": false,
+      "present_at_head": false
+    },
+    "artifacts/validation/dec05/release-evidence/native/99b88cd76e640e2f1960a0faa6a14147a4bf3f2ee4e90a2cd3f5cb18b706a554.cdx.json": {
+      "sha256": "8dba61f77596d67382a8310ef35793bb0f31d6f7be65de1c93d4a2d2a3feae22",
+      "matches_dec05": true,
+      "matches_head": false,
+      "present_at_head": false
+    },
+    "artifacts/validation/dec05/release-evidence/native/99b88cd76e640e2f1960a0faa6a14147a4bf3f2ee4e90a2cd3f5cb18b706a554.grype.json": {
+      "sha256": "80d0e45ffc89a6c8af658ed23f33de1ef3bcf87f938f5d1c75d25cab4f4cf050",
+      "matches_dec05": true,
+      "matches_head": false,
+      "present_at_head": false
+    },
+    "artifacts/validation/dec05/release-evidence/native/index.json": {
+      "sha256": "66f785a483a871e9d459057b15ad97d38a69c855667d22d01e8086f34d7246cf",
+      "matches_dec05": true,
+      "matches_head": false,
+      "present_at_head": false
+    },
+    "artifacts/validation/dec05/release-evidence/payments-image.grype.json": {
+      "sha256": "f18eb8d28baa88111833ba0331394008b4cb4ee0f48e7baea005ba0250d890c2",
+      "matches_dec05": true,
+      "matches_head": false,
+      "present_at_head": false
+    },
+    "artifacts/validation/dec05/release-evidence/payments-image.sbom.json": {
+      "sha256": "d4c0cc42ebadef48fb6a52b6580c55c6afa27d3c5aa44d245cffd94b902f327f",
+      "matches_dec05": true,
+      "matches_head": false,
+      "present_at_head": false
+    },
+    "backend/app/auth.py": {
+      "sha256": "35b472651c9d0905ffcf22a0f97f6201232484b057fdfe8ffc367445edb1873e",
+      "matches_dec05": true,
+      "matches_head": false,
+      "present_at_head": true
+    },
+    "backend/app/data_collection/adapters.py": {
+      "sha256": "93cafe389a5271972582874be0704d42fb17d2dba58b6f40d61238d79bab3901",
+      "matches_dec05": true,
+      "matches_head": false,
+      "present_at_head": true
+    },
+    "backend/app/data_collection/redact.py": {
+      "sha256": "415a6a72a63602278f664b60f7e769307b3b9964f59955e4d1bc5e318d781acc",
+      "matches_dec05": true,
+      "matches_head": false,
+      "present_at_head": true
+    },
+    "backend/app/gaps_recovery.py": {
+      "sha256": "12a8678838510ee3485467bfdd11703915f909d975ee4d378c1ac222541004c6",
+      "matches_dec05": true,
+      "matches_head": false,
+      "present_at_head": true
+    },
+    "backend/app/gaps_retry.py": {
+      "sha256": "40ea9b38fc677b387b99889e548c25c52b632a3fddb7cc12cb88ee980cf6f157",
+      "matches_dec05": true,
+      "matches_head": false,
+      "present_at_head": true
+    },
+    "backend/app/lab/checker.py": {
+      "sha256": "84e2fe8e5c78fd7e166027bd7e87b4a00bbb1c3e62002c7e70ce55bab2394f3e",
+      "matches_dec05": true,
+      "matches_head": false,
+      "present_at_head": true
+    },
+    "backend/app/lab/releases/Dockerfile": {
+      "sha256": "b68a6effe789d9585f23e19d08f521c7447cf33e58e5e43a585a710445d937da",
+      "matches_dec05": true,
+      "matches_head": false,
+      "present_at_head": true
+    },
+    "backend/app/lab/software.py": {
+      "sha256": "3ea646b36da730b25a5f7e54dc816d093f3a1c73a62846e61c8c2789132ecb47",
+      "matches_dec05": true,
+      "matches_head": false,
+      "present_at_head": true
+    },
+    "backend/app/lab/trust/payments-c46cec27bcb57988f137123d75e997a679dfc59d0ebce889e4b0cdba78a3f39d.json": {
+      "sha256": "c46cec27bcb57988f137123d75e997a679dfc59d0ebce889e4b0cdba78a3f39d",
+      "matches_dec05": true,
+      "matches_head": false,
+      "present_at_head": false
+    },
+    "backend/app/lab/trust/payments-v1.json": {
+      "sha256": "e3f946c36ba7c78a4e48f2690c58a7b6eb7ae252b9b4bfd4e2c20427315f1e1e",
+      "matches_dec05": true,
+      "matches_head": false,
+      "present_at_head": true
+    },
+    "backend/app/lab/workflow.py": {
+      "sha256": "8d39bb9e72894c7bfb28638ee82ffce77cd08bf560550dad607655bc40ba73a7",
+      "matches_dec05": true,
+      "matches_head": false,
+      "present_at_head": true
+    },
+    "backend/app/main.py": {
+      "sha256": "3182e828834d410d6eb803885330eda65477ea6fb2ba282bbf030ab4911fdcba",
+      "matches_dec05": true,
+      "matches_head": false,
+      "present_at_head": true
+    },
+    "backend/tests/test_4d3_rebuild_authorization.py": {
+      "sha256": "767615e58866c7fec0ae9ee0b51c2ae05bcca2043660d162e58d949ed584c480",
+      "matches_dec05": true,
+      "matches_head": false,
+      "present_at_head": true
+    },
+    "backend/tests/test_8b_restoration_corrections.py": {
+      "sha256": "5c6f7e1015e902241f6c191d759ffb2eeaf3b6e518c71f7d3f23613b6762bc80",
+      "matches_dec05": true,
+      "matches_head": false,
+      "present_at_head": true
+    },
+    "backend/tests/test_data_collection.py": {
+      "sha256": "4dcd6b22058e3d1ec040e897ab1ee650bc5c756b4933a66715a882228e28e837",
+      "matches_dec05": true,
+      "matches_head": false,
+      "present_at_head": true
+    },
+    "backend/tests/test_data_collection_g2_osv_correctness.py": {
+      "sha256": "e93d19a8bfe208845ed6ef601abea6d38ee3d94ba3ceb848da5a58efa16f773d",
+      "matches_dec05": true,
+      "matches_head": false,
+      "present_at_head": true
+    },
+    "backend/tests/test_data_collection_gate_combined_failures.py": {
+      "sha256": "fac09740ca5dc79f48d4f2c503808c6ead3c73b29ffcd8e6a85ca66aacc1cdaf",
+      "matches_dec05": true,
+      "matches_head": false,
+      "present_at_head": true
+    },
+    "backend/tests/test_data_collection_gate_d10_boundaries.py": {
+      "sha256": "687afdf3c3695afaa3e518e5a4e552129630cddb5dec866598883d5511c26ab5",
+      "matches_dec05": true,
+      "matches_head": false,
+      "present_at_head": true
+    },
+    "backend/tests/test_data_collection_gate_d2_budgets.py": {
+      "sha256": "68971de19908946939bb1b82b0d6760571e019276f36c26857c8abe285926853",
+      "matches_dec05": true,
+      "matches_head": false,
+      "present_at_head": true
+    },
+    "backend/tests/test_data_collection_gate_d3_d4_d5_lifecycle.py": {
+      "sha256": "ca2e39d1a6d9eec5498d28628df793fcce7ea78cc11d6a20294d658673adbd0a",
+      "matches_dec05": true,
+      "matches_head": false,
+      "present_at_head": true
+    },
+    "backend/tests/test_data_collection_gate_d8_audit.py": {
+      "sha256": "ddf7651f7eb8af605a06c38106108f142ee665299eb929bc28990e3bf604eea8",
+      "matches_dec05": true,
+      "matches_head": false,
+      "present_at_head": true
+    },
+    "backend/tests/test_drift_reassessment.py": {
+      "sha256": "378e8bb1f34dd18c24df907be810eb3836f0b56934044512966e7346a23812ff",
+      "matches_dec05": true,
+      "matches_head": false,
+      "present_at_head": true
+    },
+    "backend/tests/test_gaps_authz_matrix.py": {
+      "sha256": "97af00e75a8bc7df12bc82142c385f14425391bcaadb7588f942c8c7b077d204",
+      "matches_dec05": true,
+      "matches_head": false,
+      "present_at_head": true
+    },
+    "backend/tests/test_gaps_recovery.py": {
+      "sha256": "d5e63832df2dd50412270ae7227529722b37e9aa229290360352da96641fc3f6",
+      "matches_dec05": true,
+      "matches_head": false,
+      "present_at_head": true
+    },
+    "backend/tests/test_gaps_retry.py": {
+      "sha256": "5cd0c5c8ba32c8aa35ba5b42b14328c314161cb6c141129919b3e1058c36099e",
+      "matches_dec05": true,
+      "matches_head": false,
+      "present_at_head": true
+    },
+    "backend/tests/test_i04_live_probe.py": {
+      "sha256": "6f4a87f4e7fc33023c723ca361390a7738975a767b1088514df9d05399ff63dc",
+      "matches_dec05": true,
+      "matches_head": false,
+      "present_at_head": true
+    },
+    "backend/tests/test_m02_merged_chain.py": {
+      "sha256": "4ec684c68bc84f8e81de01a0e5a8b5fccbf55c7a6c4a7ea8602143e860fca897",
+      "matches_dec05": true,
+      "matches_head": false,
+      "present_at_head": true
+    },
+    "backend/tests/test_residuals_o2_o4_t1_t2.py": {
+      "sha256": "3d2219fbcabd81183a0e7f6c2d5103b3dca582cbb3c7784bcd1fd1d9083b0e72",
+      "matches_dec05": true,
+      "matches_head": false,
+      "present_at_head": true
+    },
+    "backend/tests/test_step2a_invalidation_requalify.py": {
+      "sha256": "2f34e7ab655625cf08560fcf47d4f024ea3dc9f006cdea8159bf6b8f2dfcedac",
+      "matches_dec05": true,
+      "matches_head": false,
+      "present_at_head": true
+    },
+    "backend/tests/test_step2a_relationships.py": {
+      "sha256": "f634e268e49e271522e7377b7804aa5b11f3cfdbafa88f1bb797dfa4ee516630",
+      "matches_dec05": true,
+      "matches_head": false,
+      "present_at_head": true
+    },
+    "backend/tests/test_worker_b_nf1_nf3_nf4_restoration.py": {
+      "sha256": "02b134f2e837070a7e8815c5584e029dc52b9453200f7238be039c8acf6dee6c",
+      "matches_dec05": true,
+      "matches_head": false,
+      "present_at_head": true
+    },
+    "docs/local-candidate-qualification.md": {
+      "sha256": "7d83cd11a8e7b077192257d243b60e9652b4a94a7dee83c9d1d0ee82eee9908b",
+      "matches_dec05": true,
+      "matches_head": false,
+      "present_at_head": true
+    },
+    "docs/mac-acceptance.md": {
+      "sha256": "3c0d294b94f1ca65f7de3f9252d3b35c783e6e154bc735b454fad8f62a478731",
+      "matches_dec05": true,
+      "matches_head": false,
+      "present_at_head": false
+    },
+    "frontend/src/App.tsx": {
+      "sha256": "18c783915252ae5abcfcdec6706bf05070a1cb245de3493160dafa807197bb03",
+      "matches_dec05": true,
+      "matches_head": false,
+      "present_at_head": true
+    },
+    "frontend/src/RecoverySelection.tsx": {
+      "sha256": "d155e60a15eb6936c552628795d7b743799a580d13b931a3a963f64a9a0c0956",
+      "matches_dec05": true,
+      "matches_head": false,
+      "present_at_head": true
+    },
+    "frontend/src/ResilienceLab.tsx": {
+      "sha256": "b823d18e52311b0adb7d03d5ef9cb875a997fbe409a73452f430fd4fad723602",
+      "matches_dec05": true,
+      "matches_head": false,
+      "present_at_head": true
+    },
+    "frontend/src/types.ts": {
+      "sha256": "2ab08c4d37015cf00fb8f43e225e8d7faf395d4d4fd994cb2cf5a50f1dc6248a",
+      "matches_dec05": true,
+      "matches_head": false,
+      "present_at_head": true
+    },
+    "scripts/qualify_payments_browser.cjs": {
+      "sha256": "39cfdca82fb6ccb8439870795ad48a9922db7c78307756a57ccd8ba2b00a01b3",
+      "matches_dec05": true,
+      "matches_head": false,
+      "present_at_head": true
+    }
+  }
+}

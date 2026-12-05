@@ -1,0 +1,10 @@
+{
+  "shape_guard": {
+    "http_status": 422,
+    "deny_rows_added": 0
+  },
+  "allowlist_guard": {
+    "http_status": 422,
+    "deny_rows_added": 1
+  }
+}

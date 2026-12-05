@@ -1,0 +1,66 @@
+{
+  "health": {
+    "status": "ok",
+    "version": "1.0.0",
+    "mode": "free_local",
+    "cloud_access_enabled": false,
+    "cloud_cost_policy": {
+      "id": "documented_free_metadata_v1",
+      "checked_on": "2026-10-11",
+      "allowed_services": [
+        "iam",
+        "sts"
+      ],
+      "blocked_services": [
+        "ec2",
+        "backup",
+        "kms"
+      ],
+      "allowed_operations": {
+        "iam": [
+          "GetInstanceProfile",
+          "GetPolicy",
+          "GetPolicyVersion",
+          "GetRole",
+          "GetRolePolicy",
+          "ListAttachedRolePolicies",
+          "ListRolePolicies",
+          "ListRoles"
+        ],
+        "sts": [
+          "AssumeRole",
+          "GetCallerIdentity"
+        ]
+      },
+      "references": {
+        "iam": {
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+          "checked_on": "2026-10-11"
+        },
+        "sts": {
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+          "checked_on": "2026-10-11"
+        }
+      },
+      "supported_partitions": [
+        "aws"
+      ],
+      "credential_sources": [
+        "environment",
+        "shared static credentials",
+        "static profile credentials",
+        "explicit existing STS role"
+      ],
+      "endpoint_scope": "Configured endpoint overrides are ignored; only commercial AWS HTTPS endpoints are permitted.",
+      "direct_api_cost_scope": "Only these documented-free IAM and STS API requests are permitted. Existing AWS resources, separately configured logging and other account activity can still generate charges. EC2, Backup and KMS collection is blocked because zero-cost requests were not established; free-tier credits and request allowances are not used as a guarantee."
+    }
+  },
+  "session": {
+    "authenticated": false,
+    "setup_required": false
+  },
+  "assets": {
+    "/assets/index-Bd8ePJg8.js": "296e102f2d40a72d20466b41254fbec791a219b6570a9bf72aaa7dfac1b84d98",
+    "/assets/index-JP7oj6X9.css": "0527e99caea3c607e82e96c6dcb8fa7e7a7bce56a09aa4bddcc55f36f94550e6"
+  }
+}

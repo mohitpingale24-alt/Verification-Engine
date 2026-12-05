@@ -1,0 +1,260 @@
+{
+  "tests": [
+    {
+      "kind": "contrast",
+      "page": "tokens",
+      "name": "light body text on card: #1c2b3a on #ffffff = 14.42:1",
+      "status": "pass",
+      "detail": "ratio=14.42 (AA normal text needs 4.5:1; meets)"
+    },
+    {
+      "kind": "contrast",
+      "page": "tokens",
+      "name": "light body text on page bg: #1c2b3a on #f4f6f8 = 13.31:1",
+      "status": "pass",
+      "detail": "ratio=13.31 (AA normal text needs 4.5:1; meets)"
+    },
+    {
+      "kind": "contrast",
+      "page": "tokens",
+      "name": "light headings on card: #101e2c on #ffffff = 16.88:1",
+      "status": "pass",
+      "detail": "ratio=16.88 (AA normal text needs 4.5:1; meets)"
+    },
+    {
+      "kind": "contrast",
+      "page": "tokens",
+      "name": "light muted text on card: #5a6b7c on #ffffff = 5.48:1",
+      "status": "pass",
+      "detail": "ratio=5.48 (AA normal text needs 4.5:1; meets)"
+    },
+    {
+      "kind": "contrast",
+      "page": "tokens",
+      "name": "light muted text on page bg: #5a6b7c on #f4f6f8 = 5.06:1",
+      "status": "pass",
+      "detail": "ratio=5.06 (AA normal text needs 4.5:1; meets)"
+    },
+    {
+      "kind": "contrast",
+      "page": "tokens",
+      "name": "light faint metadata on card: #5f7284 on #ffffff = 4.97:1",
+      "status": "pass",
+      "detail": "ratio=4.97 (AA normal text needs 4.5:1; meets)"
+    },
+    {
+      "kind": "contrast",
+      "page": "tokens",
+      "name": "light accent text/links on card: #1668b4 on #ffffff = 5.72:1",
+      "status": "pass",
+      "detail": "ratio=5.72 (AA normal text needs 4.5:1; meets)"
+    },
+    {
+      "kind": "contrast",
+      "page": "tokens",
+      "name": "light good/status text on card: #22784f on #ffffff = 5.43:1",
+      "status": "pass",
+      "detail": "ratio=5.43 (AA normal text needs 4.5:1; meets)"
+    },
+    {
+      "kind": "contrast",
+      "page": "tokens",
+      "name": "light good text on good soft bg: #22784f on #e7f4ec = 4.80:1",
+      "status": "pass",
+      "detail": "ratio=4.80 (AA normal text needs 4.5:1; meets)"
+    },
+    {
+      "kind": "contrast",
+      "page": "tokens",
+      "name": "light warn text on card: #8a6100 on #ffffff = 5.54:1",
+      "status": "pass",
+      "detail": "ratio=5.54 (AA normal text needs 4.5:1; meets)"
+    },
+    {
+      "kind": "contrast",
+      "page": "tokens",
+      "name": "light warn text on warn soft bg: #8a6100 on #fdf3df = 5.03:1",
+      "status": "pass",
+      "detail": "ratio=5.03 (AA normal text needs 4.5:1; meets)"
+    },
+    {
+      "kind": "contrast",
+      "page": "tokens",
+      "name": "light bad text on card: #a83226 on #ffffff = 6.67:1",
+      "status": "pass",
+      "detail": "ratio=6.67 (AA normal text needs 4.5:1; meets)"
+    },
+    {
+      "kind": "contrast",
+      "page": "tokens",
+      "name": "light bad text on bad soft bg: #a83226 on #fdecea = 5.83:1",
+      "status": "pass",
+      "detail": "ratio=5.83 (AA normal text needs 4.5:1; meets)"
+    },
+    {
+      "kind": "contrast",
+      "page": "tokens",
+      "name": "light info text on card: #4a6b84 on #ffffff = 5.63:1",
+      "status": "pass",
+      "detail": "ratio=5.63 (AA normal text needs 4.5:1; meets)"
+    },
+    {
+      "kind": "contrast",
+      "page": "tokens",
+      "name": "light nav text on nav bg: #b8c7d4 on #16283a = 8.69:1",
+      "status": "pass",
+      "detail": "ratio=8.69 (AA normal text needs 4.5:1; meets)"
+    },
+    {
+      "kind": "contrast",
+      "page": "tokens",
+      "name": "light nav dim text on nav bg: #7e93a6 on #16283a = 4.73:1",
+      "status": "pass",
+      "detail": "ratio=4.73 (AA normal text needs 4.5:1; meets)"
+    },
+    {
+      "kind": "contrast",
+      "page": "tokens",
+      "name": "light active nav item: #ffffff on #23405a = 10.76:1",
+      "status": "pass",
+      "detail": "ratio=10.76 (AA normal text needs 4.5:1; meets)"
+    },
+    {
+      "kind": "contrast",
+      "page": "tokens",
+      "name": "light accent-strong on card: #0f4f8c on #ffffff = 8.34:1",
+      "status": "pass",
+      "detail": "ratio=8.34 (AA normal text needs 4.5:1; meets)"
+    },
+    {
+      "kind": "contrast",
+      "page": "tokens",
+      "name": "dark body text on card: #dbe4ec on #16222e = 12.53:1",
+      "status": "pass",
+      "detail": "ratio=12.53 (AA normal text needs 4.5:1; meets)"
+    },
+    {
+      "kind": "contrast",
+      "page": "tokens",
+      "name": "dark body text on page bg: #dbe4ec on #0f171f = 14.04:1",
+      "status": "pass",
+      "detail": "ratio=14.04 (AA normal text needs 4.5:1; meets)"
+    },
+    {
+      "kind": "contrast",
+      "page": "tokens",
+      "name": "dark headings on card: #f2f6f9 on #16222e = 14.84:1",
+      "status": "pass",
+      "detail": "ratio=14.84 (AA normal text needs 4.5:1; meets)"
+    },
+    {
+      "kind": "contrast",
+      "page": "tokens",
+      "name": "dark muted text on card: #93a5b5 on #16222e = 6.37:1",
+      "status": "pass",
+      "detail": "ratio=6.37 (AA normal text needs 4.5:1; meets)"
+    },
+    {
+      "kind": "contrast",
+      "page": "tokens",
+      "name": "dark muted text on page bg: #93a5b5 on #0f171f = 7.13:1",
+      "status": "pass",
+      "detail": "ratio=7.13 (AA normal text needs 4.5:1; meets)"
+    },
+    {
+      "kind": "contrast",
+      "page": "tokens",
+      "name": "dark faint metadata on card: #8498a9 on #16222e = 5.41:1",
+      "status": "pass",
+      "detail": "ratio=5.41 (AA normal text needs 4.5:1; meets)"
+    },
+    {
+      "kind": "contrast",
+      "page": "tokens",
+      "name": "dark accent text/links on card: #6ea8d8 on #16222e = 6.34:1",
+      "status": "pass",
+      "detail": "ratio=6.34 (AA normal text needs 4.5:1; meets)"
+    },
+    {
+      "kind": "contrast",
+      "page": "tokens",
+      "name": "dark good/status text on card: #5cb98a on #16222e = 6.73:1",
+      "status": "pass",
+      "detail": "ratio=6.73 (AA normal text needs 4.5:1; meets)"
+    },
+    {
+      "kind": "contrast",
+      "page": "tokens",
+      "name": "dark good text on good soft bg: #5cb98a on #173626 = 5.50:1",
+      "status": "pass",
+      "detail": "ratio=5.50 (AA normal text needs 4.5:1; meets)"
+    },
+    {
+      "kind": "contrast",
+      "page": "tokens",
+      "name": "dark warn text on card: #e0aa3e on #16222e = 7.67:1",
+      "status": "pass",
+      "detail": "ratio=7.67 (AA normal text needs 4.5:1; meets)"
+    },
+    {
+      "kind": "contrast",
+      "page": "tokens",
+      "name": "dark warn text on warn soft bg: #e0aa3e on #3a2f14 = 6.26:1",
+      "status": "pass",
+      "detail": "ratio=6.26 (AA normal text needs 4.5:1; meets)"
+    },
+    {
+      "kind": "contrast",
+      "page": "tokens",
+      "name": "dark bad text on card: #e07a6a on #16222e = 5.50:1",
+      "status": "pass",
+      "detail": "ratio=5.50 (AA normal text needs 4.5:1; meets)"
+    },
+    {
+      "kind": "contrast",
+      "page": "tokens",
+      "name": "dark bad text on bad soft bg: #e07a6a on #3d211d = 5.00:1",
+      "status": "pass",
+      "detail": "ratio=5.00 (AA normal text needs 4.5:1; meets)"
+    },
+    {
+      "kind": "contrast",
+      "page": "tokens",
+      "name": "dark info text on card: #9db4c6 on #16222e = 7.51:1",
+      "status": "pass",
+      "detail": "ratio=7.51 (AA normal text needs 4.5:1; meets)"
+    },
+    {
+      "kind": "contrast",
+      "page": "tokens",
+      "name": "dark nav text on nav bg: #aebfce on #0d141c = 9.83:1",
+      "status": "pass",
+      "detail": "ratio=9.83 (AA normal text needs 4.5:1; meets)"
+    },
+    {
+      "kind": "contrast",
+      "page": "tokens",
+      "name": "dark nav dim text on nav bg: #6d8093 on #0d141c = 4.55:1",
+      "status": "pass",
+      "detail": "ratio=4.55 (AA normal text needs 4.5:1; meets)"
+    },
+    {
+      "kind": "contrast",
+      "page": "tokens",
+      "name": "dark active nav item: #ffffff on #1d3247 = 13.13:1",
+      "status": "pass",
+      "detail": "ratio=13.13 (AA normal text needs 4.5:1; meets)"
+    },
+    {
+      "kind": "contrast",
+      "page": "tokens",
+      "name": "dark accent-strong on card: #8fbde6 on #16222e = 8.13:1",
+      "status": "pass",
+      "detail": "ratio=8.13 (AA normal text needs 4.5:1; meets)"
+    }
+  ],
+  "started": "2026-11-30 23:19:30",
+  "summary": {
+    "pass": 36
+  }
+}

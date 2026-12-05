@@ -1,0 +1,1 @@
+cgr.dev/chainguard/python@sha256:a60f60d6c19d4a9244ad739fbab8927df8f885a7779bfb160f842d7970a7a334

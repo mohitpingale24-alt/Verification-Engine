@@ -1,0 +1,94 @@
+{
+  "status": "ok",
+  "detail": "PostgreSQL database payments with 2 tables",
+  "resources": [
+    {
+      "kind": "postgres_database",
+      "external_id": "127.0.0.1/payments",
+      "name": "payments",
+      "details": {
+        "host": "127.0.0.1",
+        "database": "payments",
+        "table_count": 2,
+        "roles": [
+          "csx_admin",
+          "csx_app",
+          "csx_recovery",
+          "pg_checkpoint",
+          "pg_create_subscription",
+          "pg_database_owner",
+          "pg_execute_server_program",
+          "pg_monitor",
+          "pg_read_all_data",
+          "pg_read_all_settings",
+          "pg_read_all_stats",
+          "pg_read_server_files",
+          "pg_signal_backend",
+          "pg_stat_scan_tables",
+          "pg_use_reserved_connections",
+          "pg_write_all_data",
+          "pg_write_server_files",
+          "postgres"
+        ]
+      },
+      "relationships": []
+    },
+    {
+      "kind": "postgres_table",
+      "external_id": "127.0.0.1/payments.public.orders",
+      "name": "public.orders",
+      "details": {
+        "schema": "public",
+        "table": "orders",
+        "estimated_row_count": -1,
+        "row_count_estimated": true
+      },
+      "relationships": [
+        {
+          "target_kind": "postgres_database",
+          "target_external_id": "127.0.0.1/payments",
+          "kind": "contains"
+        }
+      ]
+    },
+    {
+      "kind": "postgres_table",
+      "external_id": "127.0.0.1/payments.public.payments",
+      "name": "public.payments",
+      "details": {
+        "schema": "public",
+        "table": "payments",
+        "estimated_row_count": -1,
+        "row_count_estimated": true
+      },
+      "relationships": [
+        {
+          "target_kind": "postgres_database",
+          "target_external_id": "127.0.0.1/payments",
+          "kind": "contains"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "service": "postgres_db",
+      "operation": "role_grants",
+      "message": "Role permission grants were listed by name only and were not normalized to IAM principals",
+      "region": null,
+      "resource_id": "127.0.0.1/payments"
+    }
+  ],
+  "telemetry": [
+    {
+      "kind": "db_observation",
+      "resource_id": "127.0.0.1/payments",
+      "message": "PostgreSQL schema discovery: 2 tables in payments",
+      "details": {
+        "table_count": 2,
+        "role_count": 18
+      }
+    }
+  ],
+  "latency_ms": 4
+}

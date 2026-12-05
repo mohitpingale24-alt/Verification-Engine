@@ -18,8 +18,10 @@ the dev working tree only; no frozen tree is touched.
 import threading
 from multiprocessing import get_context
 
+import pytest
 from sqlalchemy import select
 
+from backend.app.data_collection import sbom as sbom_module
 from backend.app.data_collection.service import _run_sbom_scan
 from backend.app.database import Audit, DomainRelationship, Job
 from backend.app.relationships import (
@@ -29,6 +31,14 @@ from backend.tests.test_data_collection_g2_osv_correctness import (
     detail_fetcher_factory, minimal_batch)
 from backend.tests.test_worker_b_nf1_nf3_nf4_restoration import (
     ADVISORY, _g2_invalidated_scan, _user_id)
+
+
+@pytest.fixture(autouse=True)
+def _pin_osv_branch(monkeypatch):
+    """F2: pin the OSV branch — a present grype/trivy/pip-audit must not
+    hijack stubbed OSV scans (detect_scanner prefers a real scanner)."""
+    monkeypatch.setattr(sbom_module, "detect_scanner", lambda: (None, None))
+
 
 COMPONENT = "pkg:pypi/requests@2.28.0"
 AFFECTS = {"source_type": "ADVISORY", "source_id": ADVISORY,
@@ -61,7 +71,7 @@ def _rescan_with(client, app, user_id, scan1, findings):
     _run_sbom_scan(app.state.session_factory, scan_id, user_id,
                    fetcher=lambda payload: minimal_batch(findings),
                    detail_fetcher=detail_fetcher_factory(),
-                   settings=app.state.settings)
+                   settings=app.state.settings, secret=app.state.settings.secret)
     with app.state.session_factory() as db:
         for job in db.scalars(select(Job).where(
                 Job.kind == "sbom_scan", Job.status == "queued")).all():

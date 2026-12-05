@@ -1,0 +1,7 @@
+tmpdir: /home/hatch/workspace/eri_data_collection/integrated/.tmp-test/step3-migchain-ge6wozkk
+1. fresh install: head=0022, 2 new tables present, incidents.finding_id present, status check widened, autogenerate diff empty: PASS
+2a. seeded at 0012: open incident kept; 'contained' rejected by the old check: PASS
+2b. 0012 -> 0013: old incident survives with finding_id NULL, new tables present, 'contained' now accepted: PASS
+3a. 0013 -> 0012: tables + column dropped, old incident kept, 'contained' rejected again: PASS
+3b. re-upgrade to head: 0022: PASS
+ALL MIGRATION CHAIN CHECKS PASSED

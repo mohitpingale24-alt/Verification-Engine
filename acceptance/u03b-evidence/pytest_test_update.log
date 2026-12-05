@@ -1,0 +1,10 @@
+.................................................F...................... [ 25%]
+........................................................................ [ 50%]
+........................................................................ [ 76%]
+...................................................................      [100%]
+=================================== FAILURES ===================================
+E   KeyError: "getpwnam(): name not found: 'postgres'"
+/home/hatch/workspace/eri_data_collection/integrated/backend/app/lab/postgres_adapter.py:296: KeyError: "getpwnam(): name not found: 'postgres'"
+=========================== short test summary info ============================
+FAILED backend/tests/test_gaps_recovery.py::test_archive_fallback_postgres_has_no_archive_so_still_blocks
+1 failed, 282 passed in 776.46s (0:12:56)

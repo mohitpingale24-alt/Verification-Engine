@@ -1,0 +1,1398 @@
+{
+  "checks": [
+    {
+      "leg": "H1",
+      "name": "screen reader present in VM (orca/espeak/nvda)",
+      "ok": false,
+      "detail": "checked: orca=no, espeak=no, espeak-ng=no, nvda=no, orca-speech=no; Linux VM, no screen reader installed"
+    },
+    {
+      "leg": "H1",
+      "name": "VoiceOver available",
+      "ok": false,
+      "detail": "platform=Linux x86_64 \u2014 VoiceOver is macOS-only; this VM is Linux, no macOS host, no VoiceOver binary"
+    },
+    {
+      "leg": "H1",
+      "name": "physical mobile device paired",
+      "ok": false,
+      "detail": "no paired device in this environment (no adb device, no USB device, no device pairing); mobile touch is emulation-only"
+    },
+    {
+      "leg": "H1",
+      "name": "real-device half verdict",
+      "ok": false,
+      "detail": "BLOCKED / NOT VERIFIED per the brief and Addendum 167 \u2014 genuine VoiceOver or a physical device is unavailable; Mac/VoiceOver route left blocked by GPT 2 ruling, not pursued with Mohit"
+    },
+    {
+      "leg": "A0",
+      "name": "login form: all controls named",
+      "ok": true,
+      "detail": "unnamed=[] interactive=3"
+    },
+    {
+      "leg": "A0",
+      "name": "login form: submit button named 'Sign in'",
+      "ok": true,
+      "detail": "submit text='Sign in'"
+    },
+    {
+      "leg": "A0",
+      "name": "empty vulnerabilities: role=status empty state present",
+      "ok": true,
+      "detail": "role=status count=1"
+    },
+    {
+      "leg": "A0",
+      "name": "empty vulnerabilities: no unnamed interactive elements",
+      "ok": true,
+      "detail": "unnamed=[]"
+    },
+    {
+      "leg": "A0",
+      "name": "empty vulnerabilities: exactly one h1",
+      "ok": true,
+      "detail": "h1=1 headings=['h1: Vulnerabilities', 'h2: Findings', 'h2: No vulnerability findings recorded']"
+    },
+    {
+      "leg": "A0",
+      "name": "empty incidents: role=status empty state present",
+      "ok": true,
+      "detail": "role=status count=1"
+    },
+    {
+      "leg": "A0",
+      "name": "empty incidents: no unnamed interactive elements",
+      "ok": true,
+      "detail": "unnamed=[]"
+    },
+    {
+      "leg": "A0",
+      "name": "empty incidents: exactly one h1",
+      "ok": true,
+      "detail": "h1=1 headings=['h1: Incidents', 'h2: No incidents recorded']"
+    },
+    {
+      "leg": "A0",
+      "name": "empty contracts: role=status empty state present",
+      "ok": true,
+      "detail": "role=status count=1"
+    },
+    {
+      "leg": "A0",
+      "name": "empty contracts: no unnamed interactive elements",
+      "ok": true,
+      "detail": "unnamed=[]"
+    },
+    {
+      "leg": "A0",
+      "name": "empty contracts: exactly one h1",
+      "ok": true,
+      "detail": "h1=1 headings=['h1: Recovery contracts', 'h2: Make recovery explicit']"
+    },
+    {
+      "leg": "A0",
+      "name": "hygiene: 0 console errors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "leg": "A0",
+      "name": "hygiene: 0 page errors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "leg": "A0",
+      "name": "hygiene: 0 failed requests / 0 HTTP 500s",
+      "ok": true,
+      "detail": "failed=[] 500s=[]"
+    },
+    {
+      "leg": "SETUP",
+      "name": "cloud sync discovered 67 resources",
+      "ok": true,
+      "detail": "67"
+    },
+    {
+      "leg": "SETUP",
+      "name": "live OSV SBOM scan produced findings",
+      "ok": true,
+      "detail": "scan_ok=True findings=2"
+    },
+    {
+      "leg": "SETUP",
+      "name": "empty-result analysis seeded for detail leg",
+      "ok": true,
+      "detail": "9b7502eb-2b9e-426f-9cc0-a3184fd10f75"
+    },
+    {
+      "leg": "A1",
+      "name": "overview: no unnamed interactive elements",
+      "ok": true,
+      "detail": "interactive=40 unnamed=[]"
+    },
+    {
+      "leg": "A1",
+      "name": "overview: exactly one h1, no heading-level skips",
+      "ok": true,
+      "detail": "h1=1 skips=[]"
+    },
+    {
+      "leg": "A1",
+      "name": "overview: landmarks header/nav/main present",
+      "ok": true,
+      "detail": "{'header': 4, 'nav': 6, 'main': 1, 'footer': 1}"
+    },
+    {
+      "leg": "A1",
+      "name": "inventories: no unnamed interactive elements",
+      "ok": true,
+      "detail": "interactive=42 unnamed=[]"
+    },
+    {
+      "leg": "A1",
+      "name": "inventories: exactly one h1, no heading-level skips",
+      "ok": true,
+      "detail": "h1=1 skips=[]"
+    },
+    {
+      "leg": "A1",
+      "name": "inventories: landmarks header/nav/main present",
+      "ok": true,
+      "detail": "{'header': 2, 'nav': 6, 'main': 1, 'footer': 1}"
+    },
+    {
+      "leg": "A1",
+      "name": "twin: no unnamed interactive elements",
+      "ok": true,
+      "detail": "interactive=110 unnamed=[]"
+    },
+    {
+      "leg": "A1",
+      "name": "twin: exactly one h1, no heading-level skips",
+      "ok": true,
+      "detail": "h1=1 skips=[]"
+    },
+    {
+      "leg": "A1",
+      "name": "twin: landmarks header/nav/main present",
+      "ok": true,
+      "detail": "{'header': 3, 'nav': 6, 'main': 1, 'footer': 1}"
+    },
+    {
+      "leg": "A1",
+      "name": "assessments: no unnamed interactive elements",
+      "ok": true,
+      "detail": "interactive=47 unnamed=[]"
+    },
+    {
+      "leg": "A1",
+      "name": "assessments: exactly one h1, no heading-level skips",
+      "ok": true,
+      "detail": "h1=1 skips=[]"
+    },
+    {
+      "leg": "A1",
+      "name": "assessments: landmarks header/nav/main present",
+      "ok": true,
+      "detail": "{'header': 1, 'nav': 6, 'main': 1, 'footer': 1}"
+    },
+    {
+      "leg": "A1",
+      "name": "lab: no unnamed interactive elements",
+      "ok": true,
+      "detail": "interactive=48 unnamed=[]"
+    },
+    {
+      "leg": "A1",
+      "name": "lab: exactly one h1, no heading-level skips",
+      "ok": true,
+      "detail": "h1=1 skips=[]"
+    },
+    {
+      "leg": "A1",
+      "name": "lab: landmarks header/nav/main present",
+      "ok": true,
+      "detail": "{'header': 7, 'nav': 6, 'main': 1, 'footer': 1}"
+    },
+    {
+      "leg": "A1",
+      "name": "data-sources: no unnamed interactive elements",
+      "ok": true,
+      "detail": "interactive=55 unnamed=[]"
+    },
+    {
+      "leg": "A1",
+      "name": "data-sources: exactly one h1, no heading-level skips",
+      "ok": true,
+      "detail": "h1=1 skips=[]"
+    },
+    {
+      "leg": "A1",
+      "name": "data-sources: landmarks header/nav/main present",
+      "ok": true,
+      "detail": "{'header': 3, 'nav': 6, 'main': 1, 'footer': 1}"
+    },
+    {
+      "leg": "A1",
+      "name": "releases: no unnamed interactive elements",
+      "ok": true,
+      "detail": "interactive=41 unnamed=[]"
+    },
+    {
+      "leg": "A1",
+      "name": "releases: exactly one h1, no heading-level skips",
+      "ok": true,
+      "detail": "h1=1 skips=[]"
+    },
+    {
+      "leg": "A1",
+      "name": "releases: landmarks header/nav/main present",
+      "ok": true,
+      "detail": "{'header': 3, 'nav': 6, 'main': 1, 'footer': 1}"
+    },
+    {
+      "leg": "A1",
+      "name": "dependencies: no unnamed interactive elements",
+      "ok": true,
+      "detail": "interactive=42 unnamed=[]"
+    },
+    {
+      "leg": "A1",
+      "name": "dependencies: exactly one h1, no heading-level skips",
+      "ok": true,
+      "detail": "h1=1 skips=[]"
+    },
+    {
+      "leg": "A1",
+      "name": "dependencies: landmarks header/nav/main present",
+      "ok": true,
+      "detail": "{'header': 2, 'nav': 6, 'main': 1, 'footer': 1}"
+    },
+    {
+      "leg": "A1",
+      "name": "vulnerabilities: no unnamed interactive elements",
+      "ok": true,
+      "detail": "interactive=45 unnamed=[]"
+    },
+    {
+      "leg": "A1",
+      "name": "vulnerabilities: exactly one h1, no heading-level skips",
+      "ok": true,
+      "detail": "h1=1 skips=[]"
+    },
+    {
+      "leg": "A1",
+      "name": "vulnerabilities: landmarks header/nav/main present",
+      "ok": true,
+      "detail": "{'header': 2, 'nav': 6, 'main': 1, 'footer': 1}"
+    },
+    {
+      "leg": "A1",
+      "name": "contracts: no unnamed interactive elements",
+      "ok": true,
+      "detail": "interactive=39 unnamed=[]"
+    },
+    {
+      "leg": "A1",
+      "name": "contracts: exactly one h1, no heading-level skips",
+      "ok": true,
+      "detail": "h1=1 skips=[]"
+    },
+    {
+      "leg": "A1",
+      "name": "contracts: landmarks header/nav/main present",
+      "ok": true,
+      "detail": "{'header': 1, 'nav': 6, 'main': 1, 'footer': 1}"
+    },
+    {
+      "leg": "A1",
+      "name": "recovery: no unnamed interactive elements",
+      "ok": true,
+      "detail": "interactive=40 unnamed=[]"
+    },
+    {
+      "leg": "A1",
+      "name": "recovery: exactly one h1, no heading-level skips",
+      "ok": true,
+      "detail": "h1=1 skips=[]"
+    },
+    {
+      "leg": "A1",
+      "name": "recovery: landmarks header/nav/main present",
+      "ok": true,
+      "detail": "{'header': 5, 'nav': 6, 'main': 1, 'footer': 1}"
+    },
+    {
+      "leg": "A1",
+      "name": "containment: no unnamed interactive elements",
+      "ok": true,
+      "detail": "interactive=37 unnamed=[]"
+    },
+    {
+      "leg": "A1",
+      "name": "containment: exactly one h1, no heading-level skips",
+      "ok": true,
+      "detail": "h1=1 skips=[]"
+    },
+    {
+      "leg": "A1",
+      "name": "containment: landmarks header/nav/main present",
+      "ok": true,
+      "detail": "{'header': 2, 'nav': 6, 'main': 1, 'footer': 1}"
+    },
+    {
+      "leg": "A1",
+      "name": "hardening: no unnamed interactive elements",
+      "ok": true,
+      "detail": "interactive=37 unnamed=[]"
+    },
+    {
+      "leg": "A1",
+      "name": "hardening: exactly one h1, no heading-level skips",
+      "ok": true,
+      "detail": "h1=1 skips=[]"
+    },
+    {
+      "leg": "A1",
+      "name": "hardening: landmarks header/nav/main present",
+      "ok": true,
+      "detail": "{'header': 2, 'nav': 6, 'main': 1, 'footer': 1}"
+    },
+    {
+      "leg": "A1",
+      "name": "monitoring: no unnamed interactive elements",
+      "ok": true,
+      "detail": "interactive=44 unnamed=[]"
+    },
+    {
+      "leg": "A1",
+      "name": "monitoring: exactly one h1, no heading-level skips",
+      "ok": true,
+      "detail": "h1=1 skips=[]"
+    },
+    {
+      "leg": "A1",
+      "name": "monitoring: landmarks header/nav/main present",
+      "ok": true,
+      "detail": "{'header': 3, 'nav': 6, 'main': 1, 'footer': 1}"
+    },
+    {
+      "leg": "A1",
+      "name": "evidence: no unnamed interactive elements",
+      "ok": true,
+      "detail": "interactive=36 unnamed=[]"
+    },
+    {
+      "leg": "A1",
+      "name": "evidence: exactly one h1, no heading-level skips",
+      "ok": true,
+      "detail": "h1=1 skips=[]"
+    },
+    {
+      "leg": "A1",
+      "name": "evidence: landmarks header/nav/main present",
+      "ok": true,
+      "detail": "{'header': 3, 'nav': 6, 'main': 1, 'footer': 1}"
+    },
+    {
+      "leg": "A1",
+      "name": "incidents: no unnamed interactive elements",
+      "ok": true,
+      "detail": "interactive=43 unnamed=[]"
+    },
+    {
+      "leg": "A1",
+      "name": "incidents: exactly one h1, no heading-level skips",
+      "ok": true,
+      "detail": "h1=1 skips=[]"
+    },
+    {
+      "leg": "A1",
+      "name": "incidents: landmarks header/nav/main present",
+      "ok": true,
+      "detail": "{'header': 1, 'nav': 6, 'main': 1, 'footer': 1}"
+    },
+    {
+      "leg": "A1",
+      "name": "activity: no unnamed interactive elements",
+      "ok": true,
+      "detail": "interactive=36 unnamed=[]"
+    },
+    {
+      "leg": "A1",
+      "name": "activity: exactly one h1, no heading-level skips",
+      "ok": true,
+      "detail": "h1=1 skips=[]"
+    },
+    {
+      "leg": "A1",
+      "name": "activity: landmarks header/nav/main present",
+      "ok": true,
+      "detail": "{'header': 1, 'nav': 6, 'main': 1, 'footer': 1}"
+    },
+    {
+      "leg": "A1",
+      "name": "settings: no unnamed interactive elements",
+      "ok": true,
+      "detail": "interactive=52 unnamed=[]"
+    },
+    {
+      "leg": "A1",
+      "name": "settings: exactly one h1, no heading-level skips",
+      "ok": true,
+      "detail": "h1=1 skips=[]"
+    },
+    {
+      "leg": "A1",
+      "name": "settings: landmarks header/nav/main present",
+      "ok": true,
+      "detail": "{'header': 8, 'nav': 6, 'main': 1, 'footer': 1}"
+    },
+    {
+      "leg": "A1",
+      "name": "hygiene: 0 console errors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "leg": "A1",
+      "name": "hygiene: 0 page errors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "leg": "A1",
+      "name": "hygiene: 0 failed requests / 0 HTTP 500s",
+      "ok": true,
+      "detail": "failed=[] 500s=[]"
+    },
+    {
+      "leg": "B1",
+      "name": "toast appears with role=status on queued assessment",
+      "ok": true,
+      "detail": "Assessment queued. Results will be saved when the job completes."
+    },
+    {
+      "leg": "B1",
+      "name": "loading indicator renders role=status while fetching",
+      "ok": true,
+      "detail": "spinner text='Loading findings'"
+    },
+    {
+      "leg": "B1",
+      "name": "inventory aria-live count updates on search",
+      "ok": true,
+      "detail": "before='1\u201367 of 67 resources' after='0\u20130 of 0 resources \u00b7 67 total'"
+    },
+    {
+      "leg": "B1",
+      "name": "collaborator rescan denial surfaces role=alert with owner-only text",
+      "ok": true,
+      "detail": "Only the workspace owner can perform this action"
+    },
+    {
+      "leg": "B1",
+      "name": "hygiene live-regions legs: 0 console errors (excl. deliberate 403)",
+      "ok": false,
+      "detail": "['Failed to load resource: the server responded with a status of 403 (Forbidden)']"
+    },
+    {
+      "leg": "B1",
+      "name": "hygiene live-regions legs: 0 page errors / 0 HTTP 500s",
+      "ok": true,
+      "detail": "page_errors=[] 500s=[]"
+    },
+    {
+      "leg": "C1",
+      "name": "modal: focus moves inside the dialog on open",
+      "ok": true,
+      "detail": "activeElement=DIV.modal "
+    },
+    {
+      "leg": "C1",
+      "name": "modal: dialog has an accessible name (aria-label)",
+      "ok": true,
+      "detail": "Report an incident"
+    },
+    {
+      "leg": "C1",
+      "name": "modal: Tab cycles inside the dialog (focus trap)",
+      "ok": true,
+      "detail": "12 Tabs, focus stayed inside"
+    },
+    {
+      "leg": "C1",
+      "name": "modal: Escape closes and focus returns to the opener",
+      "ok": true,
+      "detail": "activeElement after close: Report incident"
+    },
+    {
+      "leg": "C1",
+      "name": "tablist: ArrowRight moves aria-selected",
+      "ok": true,
+      "detail": "aria-selected=['false', 'true']"
+    },
+    {
+      "leg": "C1",
+      "name": "tablist: ArrowLeft moves aria-selected back",
+      "ok": true,
+      "detail": "aria-selected=['true', 'false']"
+    },
+    {
+      "leg": "C1",
+      "name": "clickable rows: none focusable on vulnerabilities",
+      "ok": true,
+      "detail": "no tr[tabindex=0] on this page \u2014 rows are not clickable here (no onRowClick)"
+    },
+    {
+      "leg": "C1",
+      "name": "graph node: role=button with aria-label, Enter selects",
+      "ok": true,
+      "detail": "nodes=70 first label='vol-00000000000000001, ebs_volume. 123456789012 \u00b7 us-east-1' detail-after-enter=False"
+    },
+    {
+      "leg": "C1",
+      "name": "hygiene focus leg: 0 console errors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "leg": "C1",
+      "name": "hygiene focus leg: 0 page errors / 0 HTTP 500s",
+      "ok": true,
+      "detail": "page_errors=[] 500s=[]"
+    },
+    {
+      "leg": "D1",
+      "name": "iphone overview: tap targets >= 24x24 (WCAG 2.2 AA)",
+      "ok": false,
+      "detail": "total=10 small=[{'tag': 'button', 'cls': 'ds-crumb-link', 'label': 'Workspace', 'w': 60, 'h': 14}]"
+    },
+    {
+      "leg": "D1",
+      "name": "iphone overview: no page-level horizontal overflow",
+      "ok": true,
+      "detail": "docOverflow=0 overflowEls=[]"
+    },
+    {
+      "leg": "D1",
+      "name": "iphone vulnerabilities: tap targets >= 24x24 (WCAG 2.2 AA)",
+      "ok": false,
+      "detail": "total=13 small=[{'tag': 'button', 'cls': 'ds-crumb-link', 'label': 'Workspace', 'w': 60, 'h': 14}, {'tag': 'button', 'cls': 'ds-th-sort', 'label': 'Advisory', 'w': 55, 'h': 11}]"
+    },
+    {
+      "leg": "D1",
+      "name": "iphone vulnerabilities: no page-level horizontal overflow",
+      "ok": true,
+      "detail": "docOverflow=0 overflowEls=[]"
+    },
+    {
+      "leg": "D1",
+      "name": "iphone incidents: tap targets >= 24x24 (WCAG 2.2 AA)",
+      "ok": false,
+      "detail": "total=13 small=[{'tag': 'button', 'cls': 'ds-crumb-link', 'label': 'Workspace', 'w': 60, 'h': 14}, {'tag': 'button', 'cls': 'ds-th-sort', 'label': 'Incident', 'w': 50, 'h': 11}]"
+    },
+    {
+      "leg": "D1",
+      "name": "iphone incidents: no page-level horizontal overflow",
+      "ok": true,
+      "detail": "docOverflow=0 overflowEls=[]"
+    },
+    {
+      "leg": "D1",
+      "name": "iphone contracts: tap targets >= 24x24 (WCAG 2.2 AA)",
+      "ok": false,
+      "detail": "total=12 small=[{'tag': 'button', 'cls': 'ds-crumb-link', 'label': 'Workspace', 'w': 60, 'h': 14}, {'tag': 'button', 'cls': 'table-link', 'label': 'U10 contract \u2014 Z\u00fcrich \u2713', 'w': 141, 'h': 18}]"
+    },
+    {
+      "leg": "D1",
+      "name": "iphone contracts: no page-level horizontal overflow",
+      "ok": true,
+      "detail": "docOverflow=0 overflowEls=[]"
+    },
+    {
+      "leg": "D1",
+      "name": "iphone assessments: tap targets >= 24x24 (WCAG 2.2 AA)",
+      "ok": false,
+      "detail": "total=16 small=[{'tag': 'button', 'cls': 'ds-crumb-link', 'label': 'Workspace', 'w': 60, 'h': 14}, {'tag': 'input', 'cls': '', 'label': 'input', 'w': 14, 'h': 14}]"
+    },
+    {
+      "leg": "D1",
+      "name": "iphone assessments: no page-level horizontal overflow",
+      "ok": true,
+      "detail": "docOverflow=0 overflowEls=[]"
+    },
+    {
+      "leg": "D1",
+      "name": "iphone data-sources: tap targets >= 24x24 (WCAG 2.2 AA)",
+      "ok": false,
+      "detail": "total=14 small=[{'tag': 'button', 'cls': 'ds-crumb-link', 'label': 'Workspace', 'w': 60, 'h': 14}, {'tag': 'button', 'cls': 'ds-th-sort', 'label': 'Name', 'w': 31, 'h': 11}, {'tag': 'button', 'cls': 'ds-th-sort', 'label': 'Kind', 'w': 26, 'h': 11}, {'tag': 'button', 'cls': 'ds-th-sort', 'label': 'Last success', 'w': 82, 'h': 11}, {'tag': 'button', 'cls': 'ds-th-sort', 'label': 'Coverage', 'w': 60, 'h': 11}, {'tag': 'button', 'cls': 'table-link', 'label': 'U10 cloud', 'w': 57, 'h': 18}, {'tag': 'button', 'cls': 'table-link', 'label': 'U10 local', 'w': 53, 'h': 18}]"
+    },
+    {
+      "leg": "D1",
+      "name": "iphone data-sources: no page-level horizontal overflow",
+      "ok": false,
+      "detail": "docOverflow=0 overflowEls=[{'tag': 'DIV', 'cls': '', 'right': 403, 'text': '/home/hatch/workspace/eri_data_collection/integrat'}, {'tag': 'H3', 'cls': 'mono', 'right': 403, 'text': '/home/hatch/workspace/eri_data_collection/integrat'}, {'tag': 'P', 'cls': '', 'right': 403, 'text': 'Repository \u00b7 Default'}]"
+    },
+    {
+      "leg": "D2",
+      "name": "iphone data-sources: collection-root not clipped (U07 D2 re-check)",
+      "ok": false,
+      "detail": "right=403 vw=390 text=/home/hatch/workspace/eri_data"
+    },
+    {
+      "leg": "D2",
+      "name": "iphone data-sources: collection-root not clipped (U07 D2 re-check)",
+      "ok": true,
+      "detail": "right=245 vw=390 text=/var/tmp/u10-u10-xt_21q58/data"
+    },
+    {
+      "leg": "D2",
+      "name": "iphone data-sources: collection-root not clipped (U07 D2 re-check)",
+      "ok": true,
+      "detail": "right=286 vw=390 text=/var/tmp/u10-root-z7x7nmfl"
+    },
+    {
+      "leg": "D1",
+      "name": "iphone lab: tap targets >= 24x24 (WCAG 2.2 AA)",
+      "ok": false,
+      "detail": "total=9 small=[{'tag': 'button', 'cls': 'ds-crumb-link', 'label': 'Workspace', 'w': 60, 'h': 14}]"
+    },
+    {
+      "leg": "D1",
+      "name": "iphone lab: no page-level horizontal overflow",
+      "ok": false,
+      "detail": "docOverflow=0 overflowEls=[{'tag': 'SMALL', 'cls': '', 'right': 407, 'text': 'Manifest SHA-256 c46cec27bcb57988f137123d75e997a67'}]"
+    },
+    {
+      "leg": "D2",
+      "name": "iphone lab: manifest not clipped (U07 D2 re-check)",
+      "ok": false,
+      "detail": "right=407 vw=390 text="
+    },
+    {
+      "leg": "D1",
+      "name": "iphone releases: tap targets >= 24x24 (WCAG 2.2 AA)",
+      "ok": false,
+      "detail": "total=6 small=[{'tag': 'button', 'cls': 'ds-crumb-link', 'label': 'Workspace', 'w': 60, 'h': 14}]"
+    },
+    {
+      "leg": "D1",
+      "name": "iphone releases: no page-level horizontal overflow",
+      "ok": false,
+      "detail": "docOverflow=0 overflowEls=[{'tag': 'SMALL', 'cls': '', 'right': 407, 'text': 'Manifest SHA-256 c46cec27bcb57988f137123d75e997a67'}]"
+    },
+    {
+      "leg": "D2",
+      "name": "iphone releases: manifest not clipped (U07 D2 re-check)",
+      "ok": false,
+      "detail": "right=407 vw=390 text="
+    },
+    {
+      "leg": "D1",
+      "name": "iphone: hamburger tap opens the mobile drawer",
+      "ok": false,
+      "detail": "sidebar.open/nav-scrim present=False"
+    },
+    {
+      "leg": "D1",
+      "name": "iphone: drawer nav-item tap navigates to incidents",
+      "ok": false,
+      "detail": "url=http://127.0.0.1:8040/#/overview"
+    },
+    {
+      "leg": "D1",
+      "name": "iphone: touch tap opens the Report incident dialog",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "leg": "D2",
+      "name": "iphone: command palette reachable by touch (U07 O1 re-check)",
+      "ok": true,
+      "detail": "topbar-search display=none; visible palette/search triggers=['Search incidents']"
+    },
+    {
+      "leg": "D1",
+      "name": "iphone: hygiene 0 console errors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "leg": "D1",
+      "name": "iphone: hygiene 0 page errors / 0 HTTP 500s",
+      "ok": true,
+      "detail": "page_errors=[] 500s=[]"
+    },
+    {
+      "leg": "D1",
+      "name": "pixel overview: tap targets >= 24x24 (WCAG 2.2 AA)",
+      "ok": false,
+      "detail": "total=10 small=[{'tag': 'button', 'cls': 'ds-crumb-link', 'label': 'Workspace', 'w': 60, 'h': 14}]"
+    },
+    {
+      "leg": "D1",
+      "name": "pixel overview: no page-level horizontal overflow",
+      "ok": true,
+      "detail": "docOverflow=0 overflowEls=[]"
+    },
+    {
+      "leg": "D1",
+      "name": "pixel vulnerabilities: tap targets >= 24x24 (WCAG 2.2 AA)",
+      "ok": false,
+      "detail": "total=13 small=[{'tag': 'button', 'cls': 'ds-crumb-link', 'label': 'Workspace', 'w': 60, 'h': 14}, {'tag': 'button', 'cls': 'ds-th-sort', 'label': 'Advisory', 'w': 55, 'h': 11}]"
+    },
+    {
+      "leg": "D1",
+      "name": "pixel vulnerabilities: no page-level horizontal overflow",
+      "ok": true,
+      "detail": "docOverflow=0 overflowEls=[]"
+    },
+    {
+      "leg": "D1",
+      "name": "pixel incidents: tap targets >= 24x24 (WCAG 2.2 AA)",
+      "ok": false,
+      "detail": "total=13 small=[{'tag': 'button', 'cls': 'ds-crumb-link', 'label': 'Workspace', 'w': 60, 'h': 14}, {'tag': 'button', 'cls': 'ds-th-sort', 'label': 'Incident', 'w': 50, 'h': 11}]"
+    },
+    {
+      "leg": "D1",
+      "name": "pixel incidents: no page-level horizontal overflow",
+      "ok": true,
+      "detail": "docOverflow=0 overflowEls=[]"
+    },
+    {
+      "leg": "D1",
+      "name": "pixel contracts: tap targets >= 24x24 (WCAG 2.2 AA)",
+      "ok": false,
+      "detail": "total=12 small=[{'tag': 'button', 'cls': 'ds-crumb-link', 'label': 'Workspace', 'w': 60, 'h': 14}, {'tag': 'button', 'cls': 'table-link', 'label': 'U10 contract \u2014 Z\u00fcrich \u2713', 'w': 141, 'h': 18}]"
+    },
+    {
+      "leg": "D1",
+      "name": "pixel contracts: no page-level horizontal overflow",
+      "ok": true,
+      "detail": "docOverflow=0 overflowEls=[]"
+    },
+    {
+      "leg": "D1",
+      "name": "pixel assessments: tap targets >= 24x24 (WCAG 2.2 AA)",
+      "ok": false,
+      "detail": "total=17 small=[{'tag': 'button', 'cls': 'ds-crumb-link', 'label': 'Workspace', 'w': 60, 'h': 14}, {'tag': 'input', 'cls': '', 'label': 'input', 'w': 14, 'h': 14}]"
+    },
+    {
+      "leg": "D1",
+      "name": "pixel assessments: no page-level horizontal overflow",
+      "ok": true,
+      "detail": "docOverflow=0 overflowEls=[]"
+    },
+    {
+      "leg": "D1",
+      "name": "pixel data-sources: tap targets >= 24x24 (WCAG 2.2 AA)",
+      "ok": false,
+      "detail": "total=15 small=[{'tag': 'button', 'cls': 'ds-crumb-link', 'label': 'Workspace', 'w': 60, 'h': 14}, {'tag': 'button', 'cls': 'ds-th-sort', 'label': 'Name', 'w': 31, 'h': 11}, {'tag': 'button', 'cls': 'ds-th-sort', 'label': 'Kind', 'w': 26, 'h': 11}, {'tag': 'button', 'cls': 'ds-th-sort', 'label': 'Last success', 'w': 82, 'h': 11}, {'tag': 'button', 'cls': 'ds-th-sort', 'label': 'Coverage', 'w': 60, 'h': 11}, {'tag': 'button', 'cls': 'table-link', 'label': 'U10 cloud', 'w': 57, 'h': 18}, {'tag': 'button', 'cls': 'table-link', 'label': 'U10 local', 'w': 53, 'h': 18}]"
+    },
+    {
+      "leg": "D1",
+      "name": "pixel data-sources: no page-level horizontal overflow",
+      "ok": true,
+      "detail": "docOverflow=0 overflowEls=[]"
+    },
+    {
+      "leg": "D2",
+      "name": "pixel data-sources: collection-root not clipped (U07 D2 re-check)",
+      "ok": true,
+      "detail": "right=403 vw=412 text=/home/hatch/workspace/eri_data"
+    },
+    {
+      "leg": "D2",
+      "name": "pixel data-sources: collection-root not clipped (U07 D2 re-check)",
+      "ok": true,
+      "detail": "right=245 vw=412 text=/var/tmp/u10-u10-xt_21q58/data"
+    },
+    {
+      "leg": "D2",
+      "name": "pixel data-sources: collection-root not clipped (U07 D2 re-check)",
+      "ok": true,
+      "detail": "right=308 vw=412 text=/var/tmp/u10-root-z7x7nmfl"
+    },
+    {
+      "leg": "D1",
+      "name": "pixel lab: tap targets >= 24x24 (WCAG 2.2 AA)",
+      "ok": false,
+      "detail": "total=9 small=[{'tag': 'button', 'cls': 'ds-crumb-link', 'label': 'Workspace', 'w': 60, 'h': 14}]"
+    },
+    {
+      "leg": "D1",
+      "name": "pixel lab: no page-level horizontal overflow",
+      "ok": true,
+      "detail": "docOverflow=0 overflowEls=[]"
+    },
+    {
+      "leg": "D2",
+      "name": "pixel lab: manifest not clipped (U07 D2 re-check)",
+      "ok": true,
+      "detail": "right=407 vw=412 text="
+    },
+    {
+      "leg": "D1",
+      "name": "pixel releases: tap targets >= 24x24 (WCAG 2.2 AA)",
+      "ok": false,
+      "detail": "total=6 small=[{'tag': 'button', 'cls': 'ds-crumb-link', 'label': 'Workspace', 'w': 60, 'h': 14}]"
+    },
+    {
+      "leg": "D1",
+      "name": "pixel releases: no page-level horizontal overflow",
+      "ok": true,
+      "detail": "docOverflow=0 overflowEls=[]"
+    },
+    {
+      "leg": "D2",
+      "name": "pixel releases: manifest not clipped (U07 D2 re-check)",
+      "ok": true,
+      "detail": "right=407 vw=412 text="
+    },
+    {
+      "leg": "D1",
+      "name": "pixel: hamburger tap opens the mobile drawer",
+      "ok": false,
+      "detail": "sidebar.open/nav-scrim present=False"
+    },
+    {
+      "leg": "D1",
+      "name": "pixel: drawer nav-item tap navigates to incidents",
+      "ok": false,
+      "detail": "url=http://127.0.0.1:8040/#/overview"
+    },
+    {
+      "leg": "D1",
+      "name": "pixel: touch tap opens the Report incident dialog",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "leg": "D2",
+      "name": "pixel: command palette reachable by touch (U07 O1 re-check)",
+      "ok": true,
+      "detail": "topbar-search display=none; visible palette/search triggers=['Search incidents']"
+    },
+    {
+      "leg": "D1",
+      "name": "pixel: hygiene 0 console errors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "leg": "D1",
+      "name": "pixel: hygiene 0 page errors / 0 HTTP 500s",
+      "ok": true,
+      "detail": "page_errors=[] 500s=[]"
+    },
+    {
+      "leg": "D1",
+      "name": "small360 overview: tap targets >= 24x24 (WCAG 2.2 AA)",
+      "ok": false,
+      "detail": "total=10 small=[{'tag': 'button', 'cls': 'ds-crumb-link', 'label': 'Workspace', 'w': 60, 'h': 14}]"
+    },
+    {
+      "leg": "D1",
+      "name": "small360 overview: no page-level horizontal overflow",
+      "ok": true,
+      "detail": "docOverflow=0 overflowEls=[]"
+    },
+    {
+      "leg": "D1",
+      "name": "small360 vulnerabilities: tap targets >= 24x24 (WCAG 2.2 AA)",
+      "ok": false,
+      "detail": "total=13 small=[{'tag': 'button', 'cls': 'ds-crumb-link', 'label': 'Workspace', 'w': 60, 'h': 14}, {'tag': 'button', 'cls': 'ds-th-sort', 'label': 'Advisory', 'w': 55, 'h': 11}]"
+    },
+    {
+      "leg": "D1",
+      "name": "small360 vulnerabilities: no page-level horizontal overflow",
+      "ok": true,
+      "detail": "docOverflow=0 overflowEls=[]"
+    },
+    {
+      "leg": "D1",
+      "name": "small360 incidents: tap targets >= 24x24 (WCAG 2.2 AA)",
+      "ok": false,
+      "detail": "total=13 small=[{'tag': 'button', 'cls': 'ds-crumb-link', 'label': 'Workspace', 'w': 60, 'h': 14}, {'tag': 'button', 'cls': 'ds-th-sort', 'label': 'Incident', 'w': 50, 'h': 11}]"
+    },
+    {
+      "leg": "D1",
+      "name": "small360 incidents: no page-level horizontal overflow",
+      "ok": true,
+      "detail": "docOverflow=0 overflowEls=[]"
+    },
+    {
+      "leg": "D1",
+      "name": "small360 contracts: tap targets >= 24x24 (WCAG 2.2 AA)",
+      "ok": false,
+      "detail": "total=12 small=[{'tag': 'button', 'cls': 'ds-crumb-link', 'label': 'Workspace', 'w': 60, 'h': 14}, {'tag': 'button', 'cls': 'table-link', 'label': 'U10 contract \u2014 Z\u00fcrich \u2713', 'w': 141, 'h': 18}]"
+    },
+    {
+      "leg": "D1",
+      "name": "small360 contracts: no page-level horizontal overflow",
+      "ok": true,
+      "detail": "docOverflow=0 overflowEls=[]"
+    },
+    {
+      "leg": "D1",
+      "name": "small360 assessments: tap targets >= 24x24 (WCAG 2.2 AA)",
+      "ok": false,
+      "detail": "total=16 small=[{'tag': 'button', 'cls': 'ds-crumb-link', 'label': 'Workspace', 'w': 60, 'h': 14}, {'tag': 'input', 'cls': '', 'label': 'input', 'w': 14, 'h': 14}]"
+    },
+    {
+      "leg": "D1",
+      "name": "small360 assessments: no page-level horizontal overflow",
+      "ok": true,
+      "detail": "docOverflow=0 overflowEls=[]"
+    },
+    {
+      "leg": "D1",
+      "name": "small360 data-sources: tap targets >= 24x24 (WCAG 2.2 AA)",
+      "ok": false,
+      "detail": "total=13 small=[{'tag': 'button', 'cls': 'ds-crumb-link', 'label': 'Workspace', 'w': 60, 'h': 14}, {'tag': 'button', 'cls': 'ds-th-sort', 'label': 'Name', 'w': 31, 'h': 11}, {'tag': 'button', 'cls': 'ds-th-sort', 'label': 'Kind', 'w': 26, 'h': 11}, {'tag': 'button', 'cls': 'ds-th-sort', 'label': 'Last success', 'w': 82, 'h': 11}, {'tag': 'button', 'cls': 'table-link', 'label': 'U10 cloud', 'w': 57, 'h': 18}, {'tag': 'button', 'cls': 'table-link', 'label': 'U10 local', 'w': 53, 'h': 18}]"
+    },
+    {
+      "leg": "D1",
+      "name": "small360 data-sources: no page-level horizontal overflow",
+      "ok": false,
+      "detail": "docOverflow=0 overflowEls=[{'tag': 'DIV', 'cls': '', 'right': 403, 'text': '/home/hatch/workspace/eri_data_collection/integrat'}, {'tag': 'H3', 'cls': 'mono', 'right': 403, 'text': '/home/hatch/workspace/eri_data_collection/integrat'}, {'tag': 'P', 'cls': '', 'right': 403, 'text': 'Repository \u00b7 Default'}]"
+    },
+    {
+      "leg": "D2",
+      "name": "small360 data-sources: collection-root not clipped (U07 D2 re-check)",
+      "ok": false,
+      "detail": "right=403 vw=360 text=/home/hatch/workspace/eri_data"
+    },
+    {
+      "leg": "D2",
+      "name": "small360 data-sources: collection-root not clipped (U07 D2 re-check)",
+      "ok": true,
+      "detail": "right=245 vw=360 text=/var/tmp/u10-u10-xt_21q58/data"
+    },
+    {
+      "leg": "D2",
+      "name": "small360 data-sources: collection-root not clipped (U07 D2 re-check)",
+      "ok": true,
+      "detail": "right=256 vw=360 text=/var/tmp/u10-root-z7x7nmfl"
+    },
+    {
+      "leg": "D1",
+      "name": "small360 lab: tap targets >= 24x24 (WCAG 2.2 AA)",
+      "ok": false,
+      "detail": "total=9 small=[{'tag': 'button', 'cls': 'ds-crumb-link', 'label': 'Workspace', 'w': 60, 'h': 14}]"
+    },
+    {
+      "leg": "D1",
+      "name": "small360 lab: no page-level horizontal overflow",
+      "ok": false,
+      "detail": "docOverflow=0 overflowEls=[{'tag': 'SMALL', 'cls': '', 'right': 407, 'text': 'Manifest SHA-256 c46cec27bcb57988f137123d75e997a67'}]"
+    },
+    {
+      "leg": "D2",
+      "name": "small360 lab: manifest not clipped (U07 D2 re-check)",
+      "ok": false,
+      "detail": "right=407 vw=360 text="
+    },
+    {
+      "leg": "D1",
+      "name": "small360 releases: tap targets >= 24x24 (WCAG 2.2 AA)",
+      "ok": false,
+      "detail": "total=6 small=[{'tag': 'button', 'cls': 'ds-crumb-link', 'label': 'Workspace', 'w': 60, 'h': 14}]"
+    },
+    {
+      "leg": "D1",
+      "name": "small360 releases: no page-level horizontal overflow",
+      "ok": false,
+      "detail": "docOverflow=0 overflowEls=[{'tag': 'SMALL', 'cls': '', 'right': 407, 'text': 'Manifest SHA-256 c46cec27bcb57988f137123d75e997a67'}]"
+    },
+    {
+      "leg": "D2",
+      "name": "small360 releases: manifest not clipped (U07 D2 re-check)",
+      "ok": false,
+      "detail": "right=407 vw=360 text="
+    },
+    {
+      "leg": "D1",
+      "name": "small360: hamburger tap opens the mobile drawer",
+      "ok": false,
+      "detail": "sidebar.open/nav-scrim present=False"
+    },
+    {
+      "leg": "D1",
+      "name": "small360: drawer nav-item tap navigates to incidents",
+      "ok": false,
+      "detail": "url=http://127.0.0.1:8040/#/overview"
+    },
+    {
+      "leg": "D1",
+      "name": "small360: touch tap opens the Report incident dialog",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "leg": "D2",
+      "name": "small360: command palette reachable by touch (U07 O1 re-check)",
+      "ok": true,
+      "detail": "topbar-search display=none; visible palette/search triggers=['Search incidents']"
+    },
+    {
+      "leg": "D1",
+      "name": "small360: hygiene 0 console errors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "leg": "D1",
+      "name": "small360: hygiene 0 page errors / 0 HTTP 500s",
+      "ok": true,
+      "detail": "page_errors=[] 500s=[]"
+    },
+    {
+      "leg": "D2",
+      "name": "1024 overview coverage list: no overlapping text (U07 D1 re-check)",
+      "ok": true,
+      "detail": "overlap pairs=[]"
+    },
+    {
+      "leg": "E1",
+      "name": "populated analysis detail renders (no white-screen)",
+      "ok": true,
+      "detail": "url=http://127.0.0.1:8040/#/assessments/67419a63-8a47-4963-9e70-39a771ceeef0"
+    },
+    {
+      "leg": "E1",
+      "name": "populated detail: no unnamed interactive elements",
+      "ok": true,
+      "detail": "unnamed=[]"
+    },
+    {
+      "leg": "E1",
+      "name": "empty-result analysis detail renders (U09B crash case, no white-screen)",
+      "ok": true,
+      "detail": "root-empty=False body-start='Skip to workspace\\nCloudSentinel-X\\nLOCAL WORKSPACE\\nOPERATE\\nOverview\\nInventory\\nDigital Twin\\nAssessments\\nResilience Lab\\nDat'"
+    },
+    {
+      "leg": "E1",
+      "name": "empty-result detail: no unnamed interactive elements",
+      "ok": true,
+      "detail": "unnamed=[]"
+    },
+    {
+      "leg": "E1",
+      "name": "empty-result detail: no page error from the {} result",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "leg": "E1",
+      "name": "hygiene detail leg: 0 console errors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "leg": "E1",
+      "name": "hygiene detail leg: 0 HTTP 500s",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "leg": "SETUP",
+      "name": "final DB state",
+      "ok": true,
+      "detail": "audit_events=56 analyses=4 head=0022"
+    }
+  ],
+  "flags": [
+    {
+      "leg": "H1",
+      "name": "screen reader present in VM (orca/espeak/nvda)",
+      "ok": false,
+      "detail": "checked: orca=no, espeak=no, espeak-ng=no, nvda=no, orca-speech=no; Linux VM, no screen reader installed"
+    },
+    {
+      "leg": "H1",
+      "name": "VoiceOver available",
+      "ok": false,
+      "detail": "platform=Linux x86_64 \u2014 VoiceOver is macOS-only; this VM is Linux, no macOS host, no VoiceOver binary"
+    },
+    {
+      "leg": "H1",
+      "name": "physical mobile device paired",
+      "ok": false,
+      "detail": "no paired device in this environment (no adb device, no USB device, no device pairing); mobile touch is emulation-only"
+    },
+    {
+      "leg": "H1",
+      "name": "real-device half verdict",
+      "ok": false,
+      "detail": "BLOCKED / NOT VERIFIED per the brief and Addendum 167 \u2014 genuine VoiceOver or a physical device is unavailable; Mac/VoiceOver route left blocked by GPT 2 ruling, not pursued with Mohit"
+    },
+    {
+      "leg": "B1",
+      "name": "hygiene live-regions legs: 0 console errors (excl. deliberate 403)",
+      "ok": false,
+      "detail": "['Failed to load resource: the server responded with a status of 403 (Forbidden)']"
+    },
+    {
+      "leg": "D1",
+      "name": "iphone overview: tap targets >= 24x24 (WCAG 2.2 AA)",
+      "ok": false,
+      "detail": "total=10 small=[{'tag': 'button', 'cls': 'ds-crumb-link', 'label': 'Workspace', 'w': 60, 'h': 14}]"
+    },
+    {
+      "leg": "D1",
+      "name": "iphone vulnerabilities: tap targets >= 24x24 (WCAG 2.2 AA)",
+      "ok": false,
+      "detail": "total=13 small=[{'tag': 'button', 'cls': 'ds-crumb-link', 'label': 'Workspace', 'w': 60, 'h': 14}, {'tag': 'button', 'cls': 'ds-th-sort', 'label': 'Advisory', 'w': 55, 'h': 11}]"
+    },
+    {
+      "leg": "D1",
+      "name": "iphone incidents: tap targets >= 24x24 (WCAG 2.2 AA)",
+      "ok": false,
+      "detail": "total=13 small=[{'tag': 'button', 'cls': 'ds-crumb-link', 'label': 'Workspace', 'w': 60, 'h': 14}, {'tag': 'button', 'cls': 'ds-th-sort', 'label': 'Incident', 'w': 50, 'h': 11}]"
+    },
+    {
+      "leg": "D1",
+      "name": "iphone contracts: tap targets >= 24x24 (WCAG 2.2 AA)",
+      "ok": false,
+      "detail": "total=12 small=[{'tag': 'button', 'cls': 'ds-crumb-link', 'label': 'Workspace', 'w': 60, 'h': 14}, {'tag': 'button', 'cls': 'table-link', 'label': 'U10 contract \u2014 Z\u00fcrich \u2713', 'w': 141, 'h': 18}]"
+    },
+    {
+      "leg": "D1",
+      "name": "iphone assessments: tap targets >= 24x24 (WCAG 2.2 AA)",
+      "ok": false,
+      "detail": "total=16 small=[{'tag': 'button', 'cls': 'ds-crumb-link', 'label': 'Workspace', 'w': 60, 'h': 14}, {'tag': 'input', 'cls': '', 'label': 'input', 'w': 14, 'h': 14}]"
+    },
+    {
+      "leg": "D1",
+      "name": "iphone data-sources: tap targets >= 24x24 (WCAG 2.2 AA)",
+      "ok": false,
+      "detail": "total=14 small=[{'tag': 'button', 'cls': 'ds-crumb-link', 'label': 'Workspace', 'w': 60, 'h': 14}, {'tag': 'button', 'cls': 'ds-th-sort', 'label': 'Name', 'w': 31, 'h': 11}, {'tag': 'button', 'cls': 'ds-th-sort', 'label': 'Kind', 'w': 26, 'h': 11}, {'tag': 'button', 'cls': 'ds-th-sort', 'label': 'Last success', 'w': 82, 'h': 11}, {'tag': 'button', 'cls': 'ds-th-sort', 'label': 'Coverage', 'w': 60, 'h': 11}, {'tag': 'button', 'cls': 'table-link', 'label': 'U10 cloud', 'w': 57, 'h': 18}, {'tag': 'button', 'cls': 'table-link', 'label': 'U10 local', 'w': 53, 'h': 18}]"
+    },
+    {
+      "leg": "D1",
+      "name": "iphone data-sources: no page-level horizontal overflow",
+      "ok": false,
+      "detail": "docOverflow=0 overflowEls=[{'tag': 'DIV', 'cls': '', 'right': 403, 'text': '/home/hatch/workspace/eri_data_collection/integrat'}, {'tag': 'H3', 'cls': 'mono', 'right': 403, 'text': '/home/hatch/workspace/eri_data_collection/integrat'}, {'tag': 'P', 'cls': '', 'right': 403, 'text': 'Repository \u00b7 Default'}]"
+    },
+    {
+      "leg": "D2",
+      "name": "iphone data-sources: collection-root not clipped (U07 D2 re-check)",
+      "ok": false,
+      "detail": "right=403 vw=390 text=/home/hatch/workspace/eri_data"
+    },
+    {
+      "leg": "D1",
+      "name": "iphone lab: tap targets >= 24x24 (WCAG 2.2 AA)",
+      "ok": false,
+      "detail": "total=9 small=[{'tag': 'button', 'cls': 'ds-crumb-link', 'label': 'Workspace', 'w': 60, 'h': 14}]"
+    },
+    {
+      "leg": "D1",
+      "name": "iphone lab: no page-level horizontal overflow",
+      "ok": false,
+      "detail": "docOverflow=0 overflowEls=[{'tag': 'SMALL', 'cls': '', 'right': 407, 'text': 'Manifest SHA-256 c46cec27bcb57988f137123d75e997a67'}]"
+    },
+    {
+      "leg": "D2",
+      "name": "iphone lab: manifest not clipped (U07 D2 re-check)",
+      "ok": false,
+      "detail": "right=407 vw=390 text="
+    },
+    {
+      "leg": "D1",
+      "name": "iphone releases: tap targets >= 24x24 (WCAG 2.2 AA)",
+      "ok": false,
+      "detail": "total=6 small=[{'tag': 'button', 'cls': 'ds-crumb-link', 'label': 'Workspace', 'w': 60, 'h': 14}]"
+    },
+    {
+      "leg": "D1",
+      "name": "iphone releases: no page-level horizontal overflow",
+      "ok": false,
+      "detail": "docOverflow=0 overflowEls=[{'tag': 'SMALL', 'cls': '', 'right': 407, 'text': 'Manifest SHA-256 c46cec27bcb57988f137123d75e997a67'}]"
+    },
+    {
+      "leg": "D2",
+      "name": "iphone releases: manifest not clipped (U07 D2 re-check)",
+      "ok": false,
+      "detail": "right=407 vw=390 text="
+    },
+    {
+      "leg": "D1",
+      "name": "iphone: hamburger tap opens the mobile drawer",
+      "ok": false,
+      "detail": "sidebar.open/nav-scrim present=False"
+    },
+    {
+      "leg": "D1",
+      "name": "iphone: drawer nav-item tap navigates to incidents",
+      "ok": false,
+      "detail": "url=http://127.0.0.1:8040/#/overview"
+    },
+    {
+      "leg": "D1",
+      "name": "pixel overview: tap targets >= 24x24 (WCAG 2.2 AA)",
+      "ok": false,
+      "detail": "total=10 small=[{'tag': 'button', 'cls': 'ds-crumb-link', 'label': 'Workspace', 'w': 60, 'h': 14}]"
+    },
+    {
+      "leg": "D1",
+      "name": "pixel vulnerabilities: tap targets >= 24x24 (WCAG 2.2 AA)",
+      "ok": false,
+      "detail": "total=13 small=[{'tag': 'button', 'cls': 'ds-crumb-link', 'label': 'Workspace', 'w': 60, 'h': 14}, {'tag': 'button', 'cls': 'ds-th-sort', 'label': 'Advisory', 'w': 55, 'h': 11}]"
+    },
+    {
+      "leg": "D1",
+      "name": "pixel incidents: tap targets >= 24x24 (WCAG 2.2 AA)",
+      "ok": false,
+      "detail": "total=13 small=[{'tag': 'button', 'cls': 'ds-crumb-link', 'label': 'Workspace', 'w': 60, 'h': 14}, {'tag': 'button', 'cls': 'ds-th-sort', 'label': 'Incident', 'w': 50, 'h': 11}]"
+    },
+    {
+      "leg": "D1",
+      "name": "pixel contracts: tap targets >= 24x24 (WCAG 2.2 AA)",
+      "ok": false,
+      "detail": "total=12 small=[{'tag': 'button', 'cls': 'ds-crumb-link', 'label': 'Workspace', 'w': 60, 'h': 14}, {'tag': 'button', 'cls': 'table-link', 'label': 'U10 contract \u2014 Z\u00fcrich \u2713', 'w': 141, 'h': 18}]"
+    },
+    {
+      "leg": "D1",
+      "name": "pixel assessments: tap targets >= 24x24 (WCAG 2.2 AA)",
+      "ok": false,
+      "detail": "total=17 small=[{'tag': 'button', 'cls': 'ds-crumb-link', 'label': 'Workspace', 'w': 60, 'h': 14}, {'tag': 'input', 'cls': '', 'label': 'input', 'w': 14, 'h': 14}]"
+    },
+    {
+      "leg": "D1",
+      "name": "pixel data-sources: tap targets >= 24x24 (WCAG 2.2 AA)",
+      "ok": false,
+      "detail": "total=15 small=[{'tag': 'button', 'cls': 'ds-crumb-link', 'label': 'Workspace', 'w': 60, 'h': 14}, {'tag': 'button', 'cls': 'ds-th-sort', 'label': 'Name', 'w': 31, 'h': 11}, {'tag': 'button', 'cls': 'ds-th-sort', 'label': 'Kind', 'w': 26, 'h': 11}, {'tag': 'button', 'cls': 'ds-th-sort', 'label': 'Last success', 'w': 82, 'h': 11}, {'tag': 'button', 'cls': 'ds-th-sort', 'label': 'Coverage', 'w': 60, 'h': 11}, {'tag': 'button', 'cls': 'table-link', 'label': 'U10 cloud', 'w': 57, 'h': 18}, {'tag': 'button', 'cls': 'table-link', 'label': 'U10 local', 'w': 53, 'h': 18}]"
+    },
+    {
+      "leg": "D1",
+      "name": "pixel lab: tap targets >= 24x24 (WCAG 2.2 AA)",
+      "ok": false,
+      "detail": "total=9 small=[{'tag': 'button', 'cls': 'ds-crumb-link', 'label': 'Workspace', 'w': 60, 'h': 14}]"
+    },
+    {
+      "leg": "D1",
+      "name": "pixel releases: tap targets >= 24x24 (WCAG 2.2 AA)",
+      "ok": false,
+      "detail": "total=6 small=[{'tag': 'button', 'cls': 'ds-crumb-link', 'label': 'Workspace', 'w': 60, 'h': 14}]"
+    },
+    {
+      "leg": "D1",
+      "name": "pixel: hamburger tap opens the mobile drawer",
+      "ok": false,
+      "detail": "sidebar.open/nav-scrim present=False"
+    },
+    {
+      "leg": "D1",
+      "name": "pixel: drawer nav-item tap navigates to incidents",
+      "ok": false,
+      "detail": "url=http://127.0.0.1:8040/#/overview"
+    },
+    {
+      "leg": "D1",
+      "name": "small360 overview: tap targets >= 24x24 (WCAG 2.2 AA)",
+      "ok": false,
+      "detail": "total=10 small=[{'tag': 'button', 'cls': 'ds-crumb-link', 'label': 'Workspace', 'w': 60, 'h': 14}]"
+    },
+    {
+      "leg": "D1",
+      "name": "small360 vulnerabilities: tap targets >= 24x24 (WCAG 2.2 AA)",
+      "ok": false,
+      "detail": "total=13 small=[{'tag': 'button', 'cls': 'ds-crumb-link', 'label': 'Workspace', 'w': 60, 'h': 14}, {'tag': 'button', 'cls': 'ds-th-sort', 'label': 'Advisory', 'w': 55, 'h': 11}]"
+    },
+    {
+      "leg": "D1",
+      "name": "small360 incidents: tap targets >= 24x24 (WCAG 2.2 AA)",
+      "ok": false,
+      "detail": "total=13 small=[{'tag': 'button', 'cls': 'ds-crumb-link', 'label': 'Workspace', 'w': 60, 'h': 14}, {'tag': 'button', 'cls': 'ds-th-sort', 'label': 'Incident', 'w': 50, 'h': 11}]"
+    },
+    {
+      "leg": "D1",
+      "name": "small360 contracts: tap targets >= 24x24 (WCAG 2.2 AA)",
+      "ok": false,
+      "detail": "total=12 small=[{'tag': 'button', 'cls': 'ds-crumb-link', 'label': 'Workspace', 'w': 60, 'h': 14}, {'tag': 'button', 'cls': 'table-link', 'label': 'U10 contract \u2014 Z\u00fcrich \u2713', 'w': 141, 'h': 18}]"
+    },
+    {
+      "leg": "D1",
+      "name": "small360 assessments: tap targets >= 24x24 (WCAG 2.2 AA)",
+      "ok": false,
+      "detail": "total=16 small=[{'tag': 'button', 'cls': 'ds-crumb-link', 'label': 'Workspace', 'w': 60, 'h': 14}, {'tag': 'input', 'cls': '', 'label': 'input', 'w': 14, 'h': 14}]"
+    },
+    {
+      "leg": "D1",
+      "name": "small360 data-sources: tap targets >= 24x24 (WCAG 2.2 AA)",
+      "ok": false,
+      "detail": "total=13 small=[{'tag': 'button', 'cls': 'ds-crumb-link', 'label': 'Workspace', 'w': 60, 'h': 14}, {'tag': 'button', 'cls': 'ds-th-sort', 'label': 'Name', 'w': 31, 'h': 11}, {'tag': 'button', 'cls': 'ds-th-sort', 'label': 'Kind', 'w': 26, 'h': 11}, {'tag': 'button', 'cls': 'ds-th-sort', 'label': 'Last success', 'w': 82, 'h': 11}, {'tag': 'button', 'cls': 'table-link', 'label': 'U10 cloud', 'w': 57, 'h': 18}, {'tag': 'button', 'cls': 'table-link', 'label': 'U10 local', 'w': 53, 'h': 18}]"
+    },
+    {
+      "leg": "D1",
+      "name": "small360 data-sources: no page-level horizontal overflow",
+      "ok": false,
+      "detail": "docOverflow=0 overflowEls=[{'tag': 'DIV', 'cls': '', 'right': 403, 'text': '/home/hatch/workspace/eri_data_collection/integrat'}, {'tag': 'H3', 'cls': 'mono', 'right': 403, 'text': '/home/hatch/workspace/eri_data_collection/integrat'}, {'tag': 'P', 'cls': '', 'right': 403, 'text': 'Repository \u00b7 Default'}]"
+    },
+    {
+      "leg": "D2",
+      "name": "small360 data-sources: collection-root not clipped (U07 D2 re-check)",
+      "ok": false,
+      "detail": "right=403 vw=360 text=/home/hatch/workspace/eri_data"
+    },
+    {
+      "leg": "D1",
+      "name": "small360 lab: tap targets >= 24x24 (WCAG 2.2 AA)",
+      "ok": false,
+      "detail": "total=9 small=[{'tag': 'button', 'cls': 'ds-crumb-link', 'label': 'Workspace', 'w': 60, 'h': 14}]"
+    },
+    {
+      "leg": "D1",
+      "name": "small360 lab: no page-level horizontal overflow",
+      "ok": false,
+      "detail": "docOverflow=0 overflowEls=[{'tag': 'SMALL', 'cls': '', 'right': 407, 'text': 'Manifest SHA-256 c46cec27bcb57988f137123d75e997a67'}]"
+    },
+    {
+      "leg": "D2",
+      "name": "small360 lab: manifest not clipped (U07 D2 re-check)",
+      "ok": false,
+      "detail": "right=407 vw=360 text="
+    },
+    {
+      "leg": "D1",
+      "name": "small360 releases: tap targets >= 24x24 (WCAG 2.2 AA)",
+      "ok": false,
+      "detail": "total=6 small=[{'tag': 'button', 'cls': 'ds-crumb-link', 'label': 'Workspace', 'w': 60, 'h': 14}]"
+    },
+    {
+      "leg": "D1",
+      "name": "small360 releases: no page-level horizontal overflow",
+      "ok": false,
+      "detail": "docOverflow=0 overflowEls=[{'tag': 'SMALL', 'cls': '', 'right': 407, 'text': 'Manifest SHA-256 c46cec27bcb57988f137123d75e997a67'}]"
+    },
+    {
+      "leg": "D2",
+      "name": "small360 releases: manifest not clipped (U07 D2 re-check)",
+      "ok": false,
+      "detail": "right=407 vw=360 text="
+    },
+    {
+      "leg": "D1",
+      "name": "small360: hamburger tap opens the mobile drawer",
+      "ok": false,
+      "detail": "sidebar.open/nav-scrim present=False"
+    },
+    {
+      "leg": "D1",
+      "name": "small360: drawer nav-item tap navigates to incidents",
+      "ok": false,
+      "detail": "url=http://127.0.0.1:8040/#/overview"
+    }
+  ],
+  "summary": {
+    "desktop_interactive_total": 834,
+    "total": 184,
+    "passed": 137,
+    "failed": 47
+  }
+}

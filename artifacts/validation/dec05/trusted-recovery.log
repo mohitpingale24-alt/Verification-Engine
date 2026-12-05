@@ -1,0 +1,12 @@
+image selected true
+locator.waitFor: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByText('Exercise decision: Eligible', { exact: true }).first() to be visible[22m
+
+    at run (/Users/mohit/College/ERI/scripts/qualify_payments_browser.cjs:91:81)
+    at async /Users/mohit/College/ERI/scripts/qualify_payments_browser.cjs:112:153 {
+  log: [
+    "  - waiting for getByText('Exercise decision: Eligible', { exact: true }).first() to be visible"
+  ],
+  name: 'TimeoutError'
+}

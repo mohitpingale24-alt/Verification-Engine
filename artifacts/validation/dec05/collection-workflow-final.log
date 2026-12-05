@@ -1,0 +1,5 @@
+[]
+Error: No observed findings: {"id":"cb0b3219-40b5-4402-a484-88377cb53f3c","status":"unknown","tool":"grype","count":4}
+    at ops.qualify (/Users/mohit/College/ERI/artifacts/validation/dec05/collection-workflow.cjs:42:61)
+    at async run (/Users/mohit/College/ERI/scripts/qualify_payments_browser.cjs:52:9)
+    at async /Users/mohit/College/ERI/scripts/qualify_payments_browser.cjs:113:153

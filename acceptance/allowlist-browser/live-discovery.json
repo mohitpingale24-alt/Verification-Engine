@@ -1,0 +1,264 @@
+[
+  {
+    "step": "approve-127.0.0.1",
+    "pass": true,
+    "detail": {
+      "items": [
+        {
+          "id": "9e433035-73bd-4810-85aa-ea699b9618b9",
+          "host": "127.0.0.1",
+          "port": 5432,
+          "kind": "localhost",
+          "resolved_addresses": [
+            "127.0.0.1"
+          ],
+          "resolved_address_count": 1,
+          "label": "Live lab",
+          "approved_by": "8d703e49-3dbb-4ded-8201-adcc3e7e5dd0",
+          "approved_at": "2026-12-01T04:54:08.047255+00:00",
+          "revoked_at": null,
+          "revoked_by": null,
+          "notes": null,
+          "created_at": "2026-12-01T04:54:08.047617+00:00"
+        },
+        {
+          "id": "3222373f-5e6e-47e2-86a5-4d0d252742c1",
+          "host": "8.8.8.8",
+          "port": 5432,
+          "kind": "public",
+          "resolved_addresses": [
+            "8.8.8.8"
+          ],
+          "resolved_address_count": 1,
+          "label": null,
+          "approved_by": "8d703e49-3dbb-4ded-8201-adcc3e7e5dd0",
+          "approved_at": "2026-12-01T04:50:45.803262+00:00",
+          "revoked_at": "2026-12-01T04:50:45.824530+00:00",
+          "revoked_by": "8d703e49-3dbb-4ded-8201-adcc3e7e5dd0",
+          "notes": null,
+          "created_at": "2026-12-01T04:50:45.803582+00:00"
+        },
+        {
+          "id": "9d70ec19-238f-4441-b96d-5a3053418fe2",
+          "host": "127.0.0.1",
+          "port": 5432,
+          "kind": "localhost",
+          "resolved_addresses": [
+            "127.0.0.1"
+          ],
+          "resolved_address_count": 1,
+          "label": "Local lab again",
+          "approved_by": "8d703e49-3dbb-4ded-8201-adcc3e7e5dd0",
+          "approved_at": "2026-12-01T04:50:27.114462+00:00",
+          "revoked_at": "2026-12-01T04:50:36.247732+00:00",
+          "revoked_by": "8d703e49-3dbb-4ded-8201-adcc3e7e5dd0",
+          "notes": null,
+          "created_at": "2026-12-01T04:50:27.114817+00:00"
+        },
+        {
+          "id": "f6e8ba0a-d54c-4321-94c7-0aaa1ea95280",
+          "host": "127.0.0.1",
+          "port": 5432,
+          "kind": "localhost",
+          "resolved_addresses": [
+            "127.0.0.1"
+          ],
+          "resolved_address_count": 1,
+          "label": "Local lab",
+          "approved_by": "8d703e49-3dbb-4ded-8201-adcc3e7e5dd0",
+          "approved_at": "2026-12-01T04:49:41.751426+00:00",
+          "revoked_at": "2026-12-01T04:50:12.036818+00:00",
+          "revoked_by": "8d703e49-3dbb-4ded-8201-adcc3e7e5dd0",
+          "notes": null,
+          "created_at": "2026-12-01T04:49:41.782795+00:00"
+        }
+      ]
+    }
+  },
+  {
+    "step": "create-source",
+    "pass": false,
+    "detail": {
+      "items": [
+        {
+          "id": "d0ea3232-9747-4c25-b2b1-4dc27e22a6da",
+          "kind": "postgres_db",
+          "name": "Live Lab PG",
+          "status": "never_synced",
+          "enabled": true,
+          "schedule_seconds": 0,
+          "last_success_at": null,
+          "last_error": null,
+          "coverage": {},
+          "config_summary": {
+            "scheme": "postgresql",
+            "host": "127.0.0.1",
+            "port": 5432,
+            "database": "postgres",
+            "username": "postgres"
+          },
+          "destination_revoked": false,
+          "created_at": "2026-12-01T04:55:41.990862+00:00",
+          "updated_at": "2026-12-01T04:55:41.990863+00:00"
+        },
+        {
+          "id": "b2983951-a08a-4333-88c9-e8e4fe86c90e",
+          "kind": "postgres_db",
+          "name": "Live Lab PG",
+          "status": "error",
+          "enabled": true,
+          "schedule_seconds": 0,
+          "last_success_at": null,
+          "last_error": "PostgreSQL connection failed: connection failed: connection to server at \"127.0.0.1\", port 5432 failed: FATAL:  password authentication failed for user \"postgres\"\nconnection to server at \"127.0.0.1\", port 5432 failed: FATAL:  password authentication failed for user \"postgres\"",
+          "coverage": {},
+          "config_summary": {
+            "scheme": "postgresql",
+            "host": "127.0.0.1",
+            "port": 5432,
+            "database": "postgres",
+            "username": "postgres"
+          },
+          "destination_revoked": false,
+          "created_at": "2026-12-01T04:54:13.860193+00:00",
+          "updated_at": "2026-12-01T04:54:17.845398+00:00"
+        },
+        {
+          "id": "002aae6d-0050-4ab7-a351-d3029d156634",
+          "kind": "postgres_db",
+          "name": "Local PG",
+          "status": "never_synced",
+          "enabled": false,
+          "schedule_seconds": 0,
+          "last_success_at": null,
+          "last_error": null,
+          "coverage": {},
+          "config_summary": {
+            "scheme": "postgresql",
+            "host": "127.0.0.1",
+            "port": 5432,
+            "database": "postgres",
+            "username": "pguser"
+          },
+          "destination_revoked": true,
+          "created_at": "2026-12-01T04:50:33.282368+00:00",
+          "updated_at": "2026-12-01T04:50:36.295321+00:00"
+        }
+      ],
+      "next_cursor": null,
+      "has_more": false,
+      "limit": 200
+    }
+  },
+  {
+    "step": "test",
+    "pass": true,
+    "detail": {
+      "status": 200,
+      "json": {
+        "status": "ok",
+        "latency_ms": 141,
+        "detail": "PostgreSQL database postgres with 0 tables",
+        "discovered": 1
+      },
+      "text": "{\"status\":\"ok\",\"latency_ms\":141,\"detail\":\"PostgreSQL database postgres with 0 tables\",\"discovered\":1}"
+    }
+  },
+  {
+    "step": "sync-queued",
+    "pass": true,
+    "detail": {
+      "status": 202,
+      "json": {
+        "id": "30fc8e33-4977-4615-b38b-9d76766aa98e",
+        "kind": "collection",
+        "status": "queued",
+        "progress": 0,
+        "message": "Waiting for worker",
+        "created_at": "2026-12-01T04:55:45.172330+00:00",
+        "started_at": null,
+        "finished_at": null,
+        "result_id": null,
+        "error": null,
+        "cancel_requested": false
+      },
+      "text": "{\"id\":\"30fc8e33-4977-4615-b38b-9d76766aa98e\",\"kind\":\"collection\",\"status\":\"queued\",\"progress\":0,\"message\":\"Waiting for worker\",\"created_at\":\"2026-12-01T04:55:45.172330+00:00\",\"started_at\":null,\"finished_at\":null,\"result_id\":null,\"error\":null,\"cancel_requested\":false}"
+    }
+  },
+  {
+    "step": "sync-job-terminal",
+    "pass": true,
+    "detail": {
+      "status": 200,
+      "json": {
+        "id": "30fc8e33-4977-4615-b38b-9d76766aa98e",
+        "kind": "collection",
+        "status": "succeeded",
+        "progress": 100,
+        "message": "Completed",
+        "created_at": "2026-12-01T04:55:45.172330+00:00",
+        "started_at": "2026-12-01T04:55:45.434771+00:00",
+        "finished_at": "2026-12-01T04:55:45.566658+00:00",
+        "result_id": "c5b7fe6d-f17a-4637-9c03-09b6f35ef5d0",
+        "error": null,
+        "cancel_requested": false
+      },
+      "text": "{\"id\":\"30fc8e33-4977-4615-b38b-9d76766aa98e\",\"kind\":\"collection\",\"status\":\"succeeded\",\"progress\":100,\"message\":\"Completed\",\"created_at\":\"2026-12-01T04:55:45.172330+00:00\",\"started_at\":\"2026-12-01T04:55:45.434771+00:00\",\"finished_at\":\"2026-12-01T04:55:45.566658+00:00\",\"result_id\":\"c5b7fe6d-f17a-4637-9c03-09b6f35ef5d0\",\"error\":null,\"cancel_requested\":false}"
+    }
+  },
+  {
+    "step": "resources-listed",
+    "pass": true,
+    "detail": {
+      "count": 1,
+      "sample": [
+        {
+          "kind": "postgres_database",
+          "external_id": "127.0.0.1/postgres",
+          "name": "postgres"
+        }
+      ]
+    }
+  },
+  {
+    "step": "run-recorded",
+    "pass": true,
+    "detail": {
+      "items": [
+        {
+          "id": "c5b7fe6d-f17a-4637-9c03-09b6f35ef5d0",
+          "source_id": "d0ea3232-9747-4c25-b2b1-4dc27e22a6da",
+          "status": "succeeded",
+          "started_at": "2026-12-01T04:55:45.438759+00:00",
+          "finished_at": "2026-12-01T04:55:45.560136+00:00",
+          "discovered": 1,
+          "new_count": 1,
+          "changed_count": 0,
+          "removed_count": 0,
+          "inventory_id": "6af7f009-f34c-4fff-b496-c3a03aa0ee0c",
+          "summary": {
+            "reassessment_needed": false,
+            "contract_ids": [],
+            "errors": [],
+            "unsupported": []
+          },
+          "error": null
+        }
+      ],
+      "next_cursor": null,
+      "has_more": false,
+      "limit": 5
+    }
+  },
+  {
+    "step": "use-audit",
+    "pass": true,
+    "detail": {
+      "use_rows": 2
+    }
+  },
+  {
+    "step": "pageerrors",
+    "pass": true,
+    "detail": []
+  }
+]

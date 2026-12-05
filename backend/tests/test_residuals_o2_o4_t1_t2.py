@@ -230,7 +230,7 @@ def test_o2_cache_read_failure_in_osv_fallback_fails_scan(workspace, monkeypatch
         raise ConnectionError("OSV unreachable in test")
 
     _run_sbom_scan(app.state.session_factory, scan_id, "test-user",
-                   fetcher=_boom_fetcher, settings=settings)
+                   fetcher=_boom_fetcher, settings=settings, secret=settings.secret)
     scan = client.get(f"/api/sbom-scans/{scan_id}").json()
     assert scan["status"] == "failed", scan
     assert scan["finished_at"] is not None
@@ -249,7 +249,7 @@ def test_o2_cache_read_failure_in_offline_scan_fails_scan(workspace, monkeypatch
     scan_id = _make_scan(client, tmp_path, offline=True)
     monkeypatch.setattr(service_module, "_cached_for", _cache_read_boom)
     _run_sbom_scan(app.state.session_factory, scan_id, "test-user",
-                   offline=True, settings=settings)
+                   offline=True, settings=settings, secret=settings.secret)
     scan = client.get(f"/api/sbom-scans/{scan_id}").json()
     assert scan["status"] == "failed", scan
     assert scan["finished_at"] is not None
@@ -405,7 +405,7 @@ def test_t2_duplicate_malformed_copy_scan_ends_unknown(workspace, monkeypatch):
     _run_sbom_scan(app.state.session_factory, scan_id, "test-user",
                    fetcher=lambda payload: _t2_payload(12345),
                    detail_fetcher=detail_fetcher_factory(),
-                   settings=settings)
+                   settings=settings, secret=settings.secret)
     scan = client.get(f"/api/sbom-scans/{scan_id}").json()
     assert scan["status"] == "unknown", scan
     assert scan["finished_at"] is not None
@@ -434,7 +434,7 @@ def test_remote_disconnected_scan_ends_unknown_with_cached_findings(workspace, m
     assert [f["advisory_id"] for f in findings] == ["GHSA-9hjg-9r4m-mvj7"]
     scan_id = _make_scan(client, tmp_path)
     monkeypatch.setattr(sbom_module.urllib.request, "urlopen", _drop_connection)
-    _run_sbom_scan(app.state.session_factory, scan_id, "test-user", settings=settings)
+    _run_sbom_scan(app.state.session_factory, scan_id, "test-user", settings=settings, secret=settings.secret)
     scan = client.get(f"/api/sbom-scans/{scan_id}").json()
     assert scan["status"] == "unknown", scan
     assert scan["finished_at"] is not None

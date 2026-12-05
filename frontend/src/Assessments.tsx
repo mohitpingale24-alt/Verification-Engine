@@ -383,9 +383,13 @@ function hasUsableResult(result: unknown): boolean {
     && isRecord(result.strategy);
 }
 
-export function AnalysisDetail({ id, contracts, snapshots, onBack, onCreated, initialTab }: { id: string; initialTab?: string; contracts: Contract[]; snapshots: Snapshot[]; onBack: () => void; onCreated: (job: Job) => void }) {
+export function AnalysisDetail({ id, contracts, snapshots, onBack, onCreated, initialTab, jobs = [], onCancel = async () => {}, onJobResult = () => {} }: { id: string; initialTab?: string; contracts: Contract[]; snapshots: Snapshot[]; onBack: () => void; onCreated: (job: Job) => void; jobs?: Job[]; onCancel?: (id: string) => Promise<void>; onJobResult?: (job: Job) => void }) {
   const [analysis, setAnalysis] = useState<Analysis>(), [loading, setLoading] = useState(true), [error, setError] = useState('');
-  const [tab, setTab] = useState(initialTab ?? 'findings'), [hardening, setHardening] = useState(false);
+  // Tab fallback (wave-2 follow-up to B1/B2): an unknown ?tab value falls back
+  // to findings instead of rendering an empty panel. The two sibling views
+  // already guard by allowlist (Assessments list, RecoverabilityDetail); the
+  // 1.0 detail was the only unguarded one. No jobs tab is added here.
+  const [tab, setTab] = useState<string>(['findings', 'recovery', 'attacks', 'strategy', 'hardening', 'evidence', 'reviews', 'monitoring'].includes(initialTab ?? '') ? initialTab ?? 'findings' : 'findings'), [hardening, setHardening] = useState(false);
   const closeHardening = useCallback(() => setHardening(false), []);
   const load = useCallback(async (signal?: AbortSignal) => { setLoading(true); setError(''); try { setAnalysis(await api<Analysis>(`/analyses/${id}`, { signal })); } catch (e) { if ((e as Error).name !== 'AbortError') setError((e as Error).message); } finally { setLoading(false); } }, [id]);
   useEffect(() => { const controller = new AbortController(); void load(controller.signal); return () => controller.abort(); }, [load]);
@@ -393,7 +397,7 @@ export function AnalysisDetail({ id, contracts, snapshots, onBack, onCreated, in
   if (!analysis?.result || !hasUsableResult(analysis.result)) return <><button className="back-button" onClick={onBack}><ArrowLeft size={16} />Assessments</button><ErrorBanner message={error || 'This assessment does not contain an evidence result.'} onRetry={() => void load()} /></>;
   const result = analysis.result;
   const contract = analysis.contract_snapshot ?? contracts.find(c => c.id === analysis.contract_id);
-  if ((result as unknown as Record<string, unknown>).version === '2.0.0') return <RecoverabilityDetail analysis={analysis} contracts={contracts} snapshots={snapshots} onBack={onBack} />;
+    if ((result as unknown as Record<string, unknown>).version === '2.0.0') return <RecoverabilityDetail analysis={analysis} contracts={contracts} snapshots={snapshots} onBack={onBack} initialTab={initialTab} jobs={jobs} onCancelJob={onCancel} onJobResult={onJobResult} />;
   const modeA = String(result.summary.mode ?? '').toUpperCase() === 'A';
   const containmentUnverified = result.summary.mode_b_verified !== true;
   const tabs = [{ key: 'findings', name: 'Findings', count: result.findings.length }, { key: 'recovery', name: 'Recovery plans', count: result.recovery_plans.length }, { key: 'attacks', name: 'Attack sequences', count: result.attack_sequences.length }, { key: 'strategy', name: 'Containment strategy' }, { key: 'hardening', name: 'Hardening' }, { key: 'evidence', name: 'Coverage & evidence' }, { key: 'reviews', name: 'Evidence reviews' }, { key: 'monitoring', name: 'Evidence monitoring' }];

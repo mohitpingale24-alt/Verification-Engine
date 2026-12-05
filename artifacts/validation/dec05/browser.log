@@ -1,0 +1,5 @@
+[]
+Error: Acceptance discrepancy
+    at ops.qualify (/Users/mohit/College/ERI/artifacts/validation/dec05/browser-acceptance.cjs:72:147)
+    at async run (/Users/mohit/College/ERI/scripts/qualify_payments_browser.cjs:52:9)
+    at async /Users/mohit/College/ERI/scripts/qualify_payments_browser.cjs:112:153

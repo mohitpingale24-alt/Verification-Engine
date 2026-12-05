@@ -1,0 +1,107 @@
+tokens: /home/hatch/workspace/eri_data_collection/dev/frontend/src/design-system/tokens.css
+styles: /home/hatch/workspace/eri_data_collection/dev/frontend/src/styles.css
+.button.primary  background=--accent text=#fff; hover background=--accent-strong
+.button.danger   background=--bad text=#fff
+.ds-crumb-sep    color=--border-strong; .path-divider color=--border-strong
+light --accent=#1668b4 --accent-strong=#0f4f8c --bad=#a83226 --nav-active-bar=#5b9bd5
+dark  --accent=#6ea8d8 --accent-strong=#8fbde6 --bad=#e07a6a --nav-active-bar=#6ea8d8
+light --accent-fill=None --accent-fill-hover=None --bad-fill=None
+dark  --accent-fill=None --accent-fill-hover=None --bad-fill=None
+
+== light ==
+   5.72:1  PASS       primary fill vs text (.button.primary)  (#fff on #1668b4)
+   8.34:1  PASS       primary hover fill vs text (.button.primary:hover)  (#fff on #0f4f8c)
+   6.67:1  PASS       danger fill vs text (.button.danger)  (#fff on #a83226)
+  10.76:1  PASS       nav active bg vs white (.nav-item.active, .nav-counter, .avatar)  (#ffffff on #23405a)
+  15.01:1  PASS       nav bg vs white (.brand)  (#ffffff on #16283a)
+  11.67:1  PASS       nav bg vs #dbe4ec (.toast, .profile-card strong)  (#dbe4ec on #16283a)
+   4.32:1  ** FAIL ** nav bg-soft vs nav-active-bar (.brand-symbol icon)  (#5b9bd5 on #1e3449)
+   3.63:1  ** FAIL ** nav-active-bg vs nav-active-bar (active nav icon)  (#5b9bd5 on #23405a)
+   5.07:1  PASS       nav bg vs nav-active-bar (.toast icon)  (#5b9bd5 on #16283a)
+   1.53:1  ** FAIL ** breadcrumb sep vs surface (.ds-crumb-sep)  (#c9d2da on #ffffff)
+   1.53:1  ** FAIL ** path divider vs surface (.path-divider)  (#c9d2da on #ffffff)
+   5.72:1  PASS       accent text on surface (.eyebrow, .text-button, tabs)  (#1668b4 on #ffffff)
+   8.34:1  PASS       accent-strong text on surface (.text-button:hover)  (#0f4f8c on #ffffff)
+   5.00:1  PASS       accent text on accent-soft (badge-info, topbar-avatar, step no.)  (#1668b4 on #e8f1f9)
+   5.83:1  PASS       bad text on bad-soft (.error-banner, .ds-error, badge.bad)  (#a83226 on #fdecea)
+   6.67:1  PASS       bad text on surface (.danger-quiet, .result-symbol.bad)  (#a83226 on #ffffff)
+   4.80:1  PASS       good text on good-soft (.badge.good, .jobs-indicator)  (#22784f on #e7f4ec)
+   5.43:1  PASS       good text on surface (.result-symbol)  (#22784f on #ffffff)
+   5.03:1  PASS       warn text on warn-soft (.badge.warn, .gap-card, .inline-warning)  (#8a6100 on #fdf3df)
+   5.54:1  PASS       warn text on surface (.metric-warn strong, .result-symbol.warn)  (#8a6100 on #ffffff)
+   5.00:1  PASS       info text on info-soft (.badge, .resource-kind)  (#4a6b84 on #edf2f6)
+  14.42:1  PASS       ink on surface  (#1c2b3a on #ffffff)
+  16.88:1  PASS       ink-strong on surface  (#101e2c on #ffffff)
+   5.48:1  PASS       muted on surface  (#5a6b7c on #ffffff)
+   5.24:1  PASS       muted on surface-muted (.step-number, thead)  (#5a6b7c on #f8fafb)
+   4.97:1  PASS       faint on surface (.ds-crumbs, .topbar-path)  (#5f7284 on #ffffff)
+   4.59:1  PASS       faint on bg (.workspace-footer)  (#5f7284 on #f4f6f8)
+   4.75:1  PASS       faint on surface-muted (.upload-zone span, graph label)  (#5f7284 on #f8fafb)
+   8.69:1  PASS       nav-ink on nav-bg (.nav-item)  (#b8c7d4 on #16283a)
+   4.73:1  PASS       nav-ink-dim on nav-bg (nav group, brand small)  (#7e93a6 on #16283a)
+  10.76:1  PASS       nav-active-ink on nav-active-bg (active nav text)  (#ffffff on #23405a)
+
+== dark ==
+   2.54:1  ** FAIL ** primary fill vs text (.button.primary)  (#fff on #6ea8d8)
+   1.98:1  ** FAIL ** primary hover fill vs text (.button.primary:hover)  (#fff on #8fbde6)
+   2.93:1  ** FAIL ** danger fill vs text (.button.danger)  (#fff on #e07a6a)
+  13.13:1  PASS       nav active bg vs white (.nav-item.active, .nav-counter, .avatar)  (#ffffff on #1d3247)
+  18.52:1  PASS       nav bg vs white (.brand)  (#ffffff on #0d141c)
+  14.39:1  PASS       nav bg vs #dbe4ec (.toast, .profile-card strong)  (#dbe4ec on #0d141c)
+   6.63:1  PASS       nav bg-soft vs nav-active-bar (.brand-symbol icon)  (#6ea8d8 on #131e29)
+   5.16:1  PASS       nav-active-bg vs nav-active-bar (active nav icon)  (#6ea8d8 on #1d3247)
+   7.28:1  PASS       nav bg vs nav-active-bar (.toast icon)  (#6ea8d8 on #0d141c)
+   1.74:1  ** FAIL ** breadcrumb sep vs surface (.ds-crumb-sep)  (#35495f on #16222e)
+   1.74:1  ** FAIL ** path divider vs surface (.path-divider)  (#35495f on #16222e)
+   6.34:1  PASS       accent text on surface (.eyebrow, .text-button, tabs)  (#6ea8d8 on #16222e)
+   8.13:1  PASS       accent-strong text on surface (.text-button:hover)  (#8fbde6 on #16222e)
+   5.18:1  PASS       accent text on accent-soft (badge-info, topbar-avatar, step no.)  (#6ea8d8 on #1b3247)
+   5.00:1  PASS       bad text on bad-soft (.error-banner, .ds-error, badge.bad)  (#e07a6a on #3d211d)
+   5.50:1  PASS       bad text on surface (.danger-quiet, .result-symbol.bad)  (#e07a6a on #16222e)
+   5.50:1  PASS       good text on good-soft (.badge.good, .jobs-indicator)  (#5cb98a on #173626)
+   6.73:1  PASS       good text on surface (.result-symbol)  (#5cb98a on #16222e)
+   6.26:1  PASS       warn text on warn-soft (.badge.warn, .gap-card, .inline-warning)  (#e0aa3e on #3a2f14)
+   7.67:1  PASS       warn text on surface (.metric-warn strong, .result-symbol.warn)  (#e0aa3e on #16222e)
+   6.27:1  PASS       info text on info-soft (.badge, .resource-kind)  (#9db4c6 on #22303e)
+  12.53:1  PASS       ink on surface  (#dbe4ec on #16222e)
+  14.84:1  PASS       ink-strong on surface  (#f2f6f9 on #16222e)
+   6.37:1  PASS       muted on surface  (#93a5b5 on #16222e)
+   5.92:1  PASS       muted on surface-muted (.step-number, thead)  (#93a5b5 on #1a2836)
+   5.41:1  PASS       faint on surface (.ds-crumbs, .topbar-path)  (#8498a9 on #16222e)
+   6.06:1  PASS       faint on bg (.workspace-footer)  (#8498a9 on #0f171f)
+   5.03:1  PASS       faint on surface-muted (.upload-zone span, graph label)  (#8498a9 on #1a2836)
+   9.83:1  PASS       nav-ink on nav-bg (.nav-item)  (#aebfce on #0d141c)
+   4.55:1  PASS       nav-ink-dim on nav-bg (nav group, brand small)  (#6d8093 on #0d141c)
+  13.13:1  PASS       nav-active-ink on nav-active-bg (active nav text)  (#ffffff on #1d3247)
+
+== candidate dark fills, white text ==
+  white on #2769a9:  5.71:1
+  white on #2b6cb0:  5.42:1
+  white on #25639f:  6.24:1
+  white on #1f66a8:  5.96:1
+  white on #1d5a92:  7.17:1
+  white on #174f82:  8.48:1
+  white on #1a5488:  7.87:1
+  white on #b53428:  6.02:1
+  white on #c0392b:  5.44:1
+  white on #b93226:  5.92:1
+  white on #c23b2e:  5.30:1
+== candidate light --nav-active-bar (icon) on light nav bgs ==
+  #5b9bd5 on #23405a/#1e3449/#16283a:  3.63:1 /  4.32:1 /  5.07:1
+  #6ea8d8 on #23405a/#1e3449/#16283a:  4.23:1 /  5.03:1 /  5.90:1
+  #79aede on #23405a/#1e3449/#16283a:  4.57:1 /  5.43:1 /  6.38:1
+  #7fb2dd on #23405a/#1e3449/#16283a:  4.77:1 /  5.67:1 /  6.66:1
+  #82b6e2 on #23405a/#1e3449/#16283a:  4.99:1 /  5.93:1 /  6.96:1
+  #86b8e4 on #23405a/#1e3449/#16283a:  5.12:1 /  6.08:1 /  7.14:1
+  #8fbde6 on #23405a/#1e3449/#16283a:  5.42:1 /  6.45:1 /  7.57:1
+
+RESULT: FAIL — 9 pair(s) below 4.5:1
+  light: nav bg-soft vs nav-active-bar (.brand-symbol icon) 4.32:1
+  light: nav-active-bg vs nav-active-bar (active nav icon) 3.63:1
+  light: breadcrumb sep vs surface (.ds-crumb-sep) 1.53:1
+  light: path divider vs surface (.path-divider) 1.53:1
+  dark: primary fill vs text (.button.primary) 2.54:1
+  dark: primary hover fill vs text (.button.primary:hover) 1.98:1
+  dark: danger fill vs text (.button.danger) 2.93:1
+  dark: breadcrumb sep vs surface (.ds-crumb-sep) 1.74:1
+  dark: path divider vs surface (.path-divider) 1.74:1

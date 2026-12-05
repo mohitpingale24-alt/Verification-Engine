@@ -1,0 +1,5 @@
+Command: cd ~/workspace/eri_data_collection/integrated && TMPDIR=/var/tmp PYTHONDONTWRITEBYTECODE=1 <venv>/bin/python -m pytest backend/tests/test_l1_incident_status_machine.py backend/tests/test_7b_incident_association_preservation.py backend/tests/test_7c_narrow_field_preservation.py backend/tests/test_l10_incident_downgrade_preserves.py backend/tests/test_nf2_incident_denial_audit.py backend/tests/test_4c_scan_authorization.py backend/tests/test_step1_r1_sbom_target_sealed.py backend/tests/test_composition_contract.py backend/tests/test_nf2_contract_denial_audit.py -p no:cacheprovider -q
+Result (terminal tail, 2026-12-02):
+................................................                         [100%]
+48 passed in 149.10s (0:02:29)
+EXIT=0

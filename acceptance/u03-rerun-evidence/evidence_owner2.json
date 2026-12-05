@@ -1,0 +1,409 @@
+{
+  "checks": [
+    {
+      "name": "P1 incidents exist from run 1 (>= 4; an I6 incident from an earlier run may persist)",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": "[('U03 rerun pump failure', 'open'), ('U03 rerun finding incident', 'open'), ('SBOM scan failed for /var/tmp/u03rerun/scan-target/does-not-exist', 'open'), ('U03 rerun PYSEC incident', 'open'), ('U03 rerun UI-reported incident', 'open'), ('U03 rerun UI-reported incident', 'open'), ('U03 rerun UI-reported incident', 'open'), ('U03 rerun UI-reported incident', 'open'), ('U03 rerun UI-reported incide"
+    },
+    {
+      "name": "P2 four findings exist (2 scans x 2)",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "P3 GHSA review persisted (run 1)",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "V9c each operator/finding-linked incident has exactly one incident.reported row",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": "total=11 per-incident={'2c2d64ea-e2e2-4cbe-8ea7-e2a652276381': 1, '818af2ad-be61-49dc-aded-6f2582ce04e4': 1, '99d4182b-2247-43e5-8a3e-3c7f5fb14558': 1}"
+    },
+    {
+      "name": "V9c-b scan-failure creation audited as sbom_scan.failed",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "V9c-c scan-failure incident has no incident.reported row",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "I4a evidence attach with a valid data_source reference renders as '19 attached'",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "I4b evidence link persisted in details.evidence_links",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": "count=19"
+    },
+    {
+      "name": "I4c incident.evidence_attached audit row written",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "console.error",
+      "expected": "no error",
+      "observed": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "status": "fail",
+      "detail": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "name": "I4d bogus evidence reference surfaces the 404 detail in the error banner",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": "No data_source record with that id"
+    },
+    {
+      "name": "I4e bogus evidence reference writes no evidence link",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "I4f note-kind evidence (text only, no reference) attaches",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "console.error",
+      "expected": "no error",
+      "observed": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "status": "fail",
+      "detail": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "name": "I5a bogus alternative surfaces the 404 detail in the error banner",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": "No recorded recovery selection for that alternative"
+    },
+    {
+      "name": "I5b recovery decision with the recorded selection renders in the row",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "I5c recovery decision persisted in DB",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": "('recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001', 'Restore from the selected recovery point.')"
+    },
+    {
+      "name": "I5d incident.recovery_decision audit row written",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "I6a Report incident modal creates the incident and it renders",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": "('open', 'operational')"
+    },
+    {
+      "name": "I6b operator incident count grew by one",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "I7a search 'pump' returns the pump row",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "I7b search 'pump' hides the finding incident",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "I7c non-matching search shows 'No matching incidents'",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "I7d non-matching search does NOT show 'No incidents recorded'",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "I7e clearing the search restores all rows",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "I8a status filter Resolved (0 rows) shows 'No matching incidents'",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "I8b status filter Resolved does NOT show 'No incidents recorded'",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "I8c status filter Open shows the open rows",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "C1a contracts list shows the real contract with its DB RPO",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": "('Volume recovery', 60, 1)"
+    },
+    {
+      "name": "C1b contracts list shows both contracts (real + readiness probe)",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "C1c contract detail shows the workload id",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "C1d readiness panel renders ('Assessment input readiness')",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "C1e readiness panel shows Present references for the real contract",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "C2a Run assessment via the UI produces a real analysis row",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": "('bec1ee4a-d85d-4ed8-8c76-93f2ec98cd1c', 'holds_within_bounds')"
+    },
+    {
+      "name": "C2b new analysis has a terminal status",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": "holds_within_bounds"
+    },
+    {
+      "name": "C2c analysis count for the contract grew by one",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "C4a UI edit RPO 60 -> 30 bumps the version to 2",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "C4b list page shows the new RPO after the edit",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "C5a the real-contract analysis is flagged reassessment_needed after the edit",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "C5b Assessments page shows the 'need reassessment' notice",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "C5c Assessments page marks the analysis Stale",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "C6a API bump v2 -> v3 while the UI editor is open",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "console.error",
+      "expected": "no error",
+      "observed": "Failed to load resource: the server responded with a status of 409 (Conflict)",
+      "status": "fail",
+      "detail": "Failed to load resource: the server responded with a status of 409 (Conflict)"
+    },
+    {
+      "name": "C6b stale UI save surfaces the 409 detail in the editor banner",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": "This contract changed. Reload it before saving your edits."
+    },
+    {
+      "name": "C6c version stays 3 after the rejected stale UI save",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "C6d re-opened editor on the current version saves (v3 -> v4)",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "C7a measured validation with no duration/artifact does not save",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "C3a UI create persists the contract (v1)",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": "('f895fbf5-a99e-4e50-8907-d7fca435d093', 1)"
+    },
+    {
+      "name": "C3b UI create shows the new contract in the list",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "C10a seed contract readiness panel labels references Missing",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": "missing cells=1"
+    },
+    {
+      "name": "C10b readiness panel status says a reference needs attention",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "console.error",
+      "expected": "no error",
+      "observed": "Failed to load resource: the server responded with a status of 409 (Conflict)",
+      "status": "fail",
+      "detail": "Failed to load resource: the server responded with a status of 409 (Conflict)"
+    },
+    {
+      "name": "C8a delete of the analysis-referenced contract surfaces the 409 detail",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": "Contract is referenced by an analysis or active job"
+    },
+    {
+      "name": "C8b real contract still exists after the blocked delete",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "C9a delete of the unreferenced UI-created contract removes it",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "C9b deleted contract no longer appears in the list",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "H1 no HTTP 500 responses during the owner part-2 legs",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": "[]"
+    }
+  ],
+  "summary": {
+    "total": 57,
+    "passed": 53,
+    "failed": 4
+  },
+  "failed_requests": []
+}

@@ -1,0 +1,195 @@
+✔ changed server limits drive attributes and submission validation (2.605208ms)
+✔ exclusive lower bound allows fractions but rejects zero (0.736856ms)
+✔ missing or malformed timing metadata fails closed (0.729585ms)
+✔ operation choices follow server additions, removal and order with blank delay declarations (0.708783ms)
+✔ operation metadata cannot fall back to embedded lists (0.615583ms)
+ℹ Error: A resource generated asynchronous activity after the test ended. This activity created the error "Error: spawnSync .venv/bin/python ENOENT" which triggered an uncaughtException event, caught by the test runner.
+✖ tests/capabilities.test.mjs (473.286797ms)
+✔ certificate collection is an explicit unchecked choice with model scope (5.5196ms)
+✔ certificate evidence shows returned verification, completeness, counts, and hash (73.5471ms)
+✔ unsupported and invalid independent checks keep their recorded conclusions (17.653781ms)
+✔ incomplete certificates explain the missing check and offer no certificate download (1.081943ms)
+✔ older evidence without a requested certificate does not invent a check (0.999389ms)
+✔ the download contains the complete certificate from the current saved result (3.370416ms)
+✔ loads beyond a page, carries filters and deduplicates repeated records (65.509144ms)
+✔ a later page failure never publishes a partial successful list (4.310355ms)
+✔ repeated cursors and missing pagination metadata fail explicitly (1.578518ms)
+✔ ready means selected reference presence only, with optional independent role unselected (9.663826ms)
+✔ missing, loading, failed, mismatched and summary-only inventory cannot approve (5.343215ms)
+✔ all selected resources and required principals are checked against the full payload (3.143555ms)
+✔ independent and restore roles remain optional, but selected absent roles need attention (2.872689ms)
+✔ resource types are distinguished from ID presence and no empty backup list is approved (57.63378ms)
+✔ recorded gaps are disclosed without pretending they block a diagnostic assessment (2.336935ms)
+✔ timestamps and declared validation are exposed without assumed freshness or restore success (1.25346ms)
+✔ measured labels require recorded duration and artifact but never authenticate that evidence (0.657526ms)
+✔ identifiers and server errors are escaped as text (0.591647ms)
+✔ required operation and validation-action principals must be recorded (2.756755ms)
+✔ gate: Configure dialog fetches the fresh source on open, never the stale list copy (61.659209ms)
+✔ gate: detail reloads after a Configure save (14.244497ms)
+✔ gate: detail refetches its source while mounted (Observation 1 stale-render fix) (0.388372ms)
+✔ gate: collection-roots panel is owner-only for management (0.402614ms)
+✔ gate: remove flow deletes, refreshes, notifies, and states the retention contract (0.376374ms)
+✔ gate: boundary and create errors surface in the dialog, not silently (0.195784ms)
+✔ gate: runs table renders a null discovered count instead of crashing (G1 surface) (7.777537ms)
+✔ page renders with live environment, add action, and no metrics before any data loads (13.247381ms)
+✔ live environment counts come from the fetched environment, never from literals (80.896364ms)
+✔ page defines the Add, Test, Sync, Configure and Remove actions against the real endpoints (0.48639ms)
+✔ empty lists render EmptyState with an action, and kinds carry their labels (0.424787ms)
+✔ stale or unknown SBOM scans warn explicitly and findings render from the scan (1.110135ms)
+✔ App wires the data-sources route, nav item, and overview counts (0.378748ms)
+✔ types match the frozen contract (0.238078ms)
+✔ configure dialog loads fresh state on open, never the stale prop (0.270115ms)
+✔ detail view remounts after a configure save (0.157827ms)
+✔ remove modal states the transactional delete honestly (1.189835ms)
+✔ approved collection roots panel uses the contracted endpoints and owner gating (1.475694ms)
+✔ monitoring starts with explicit blank source, inventory and timing declarations and stays paused (12.154381ms)
+✔ monitoring explains its saved-evidence scope, unchanged timestamps and paused-job behavior (4.914572ms)
+✔ source scope comes from the explicitly chosen actual inventory and cannot be created without selection (2.083015ms)
+✔ new monitors require strict explicit bounded intervals, age policies and enabled choices (1.196495ms)
+✔ monitor updates carry the saved revision and do not change the selected source (0.524447ms)
+✔ submission accepts reordered complete scope and preserves one retry token across ambiguous responses (4.536966ms)
+✔ submission rejects absent selections and partial or different account scopes (0.541242ms)
+✔ run results display their frozen policy, actual job and persisted reassessment conclusion (163.076754ms)
+✔ pending or failed jobs never manufacture a saved review conclusion or export (1.945658ms)
+✔ saved monitor summary shows actual source head and scheduling impediments without inventing progress (3.168372ms)
+✔ review controls begin with blank inventory and age declarations (9.672268ms)
+✔ review controls state their declared and review-only scope (2.612148ms)
+✔ request validation requires a chosen inventory and a strict bounded age (65.070315ms)
+✔ saved matching reviews show the actual comparison, hashes and original window (98.9139ms)
+✔ stale or changed evidence keeps its persisted reassessment result and reason (8.225558ms)
+✔ missing replay or age evidence never creates a positive conclusion (4.450465ms)
+✔ recorded future freshness and unsupported replay remain visible (3.701452ms)
+✔ review download preserves the entire saved view record (2.773651ms)
+✔ G1 reproductions render instead of whitescreening: null discovered, status + error visible (11.65969ms)
+✔ vuln_intel success with discovered:null renders as a success with an unknown count (0.501532ms)
+✔ undefined discovered renders the same unknown state (the old `!== undefined` guard missed null) (1.069243ms)
+✔ malformed test result (missing fields, wrong types) normalizes to a renderable result (20.682453ms)
+✔ successful-path rendering is unchanged: "166 ms · 50 discovered", no banner (0.875373ms)
+✔ partial run result: null/wrong-typed counts render "unknown" and sort below real counts (0.764807ms)
+✔ live environment with null counts and null health renders "unknown", never throws (64.478657ms)
+✔ SBOM scan with null counts and malformed findings renders instead of throwing (1.263886ms)
+✔ safe text helpers never throw on null/missing/wrong-typed fields (1.001813ms)
+✔ no unguarded toLocaleString on a nullable collection-result field remains in DataSources (1.271216ms)
+✔ an edited or reverted draft requires a fresh check and rejects late results (4.583565ms)
+✔ name changes, new checks and request errors withdraw save permission (0.464076ms)
+✔ parser accepts a raw document or export wrapper without inventing evidence (2.050005ms)
+✔ malformed server reports cannot authorize saving (0.541803ms)
+✔ diagnostics retain field paths and disclose truncation safely (14.958077ms)
+✔ valid empty structure does not imply recovery success and remains unsaved (1.977326ms)
+✔ skip navigation focuses the workspace and prevents hash-router navigation (3.259329ms)
+✔ skip navigation does not navigate away when its target is temporarily unavailable (0.483134ms)
+✔ paging keeps filters and escapes query and cursor values (4.174672ms)
+✔ missing pagination metadata is a failure rather than an empty complete result (1.383065ms)
+✔ panel renders under Settings with the one-line authorization rule and a loading state (7.17994ms)
+✔ destination table renders rows from the API with status, kind, and resolved addresses (85.683625ms)
+✔ empty destination list is honest and the filter empty state is distinct (0.872469ms)
+✔ approve and revoke actions are owner-only in the UI (4.916184ms)
+✔ approve form carries host, port, label, and notes with client-side validation (0.991037ms)
+✔ revoke dialog states the consequence and posts to the revoke route (0.983846ms)
+✔ audit dialog loads per-destination history from the owner-only audit route (0.756394ms)
+✔ panel talks to the contracted allowlist endpoints and nothing else (0.797315ms)
+✔ revoked flag is a real DataSource field and drives the Data Sources UI (2.280762ms)
+✔ reader preserves the complete recorded graph without mutating it (56.414321ms)
+✔ branch traversal uses recorded targets across the containment/recovery handoff (2.602744ms)
+✔ navigation guards repeated nodes even if an external graph changes after reading (0.837066ms)
+✔ unknown schemas and malformed graph fields fail closed (13.129635ms)
+✔ duplicate IDs, missing roots/targets, and ambiguous or mismatched observations are diagnosed (2.226069ms)
+✔ cycles and unreachable records are rejected instead of silently omitted (1.496545ms)
+✔ paging retains every node and branch and search covers the whole graph (10.682584ms)
+✔ viewer displays recorded evidence and separates its browsing scope from verification (72.217827ms)
+✔ large graph limits produce an explicit error rather than a partial navigation view (0.956515ms)
+✔ HTML-shaped identifiers and actions are rendered as text (2.021883ms)
+✔ only three object-shaped inputs are submitted (3.45356ms)
+✔ initial view distinguishes hypothetical review (8.307972ms)
+✔ change preview keeps additions, removals and escaped field paths (0.596375ms)
+✔ guided edits preserve unrelated facts and reject missing fields (1.943125ms)
+node:internal/test_runner/harness:124
+      throw err;
+      ^
+
+<ref *1> Error: spawnSync ./.venv/bin/python ENOENT
+    at Object.spawnSync (node:internal/child_process:1191:20)
+    at spawnSync (node:child_process:929:24)
+    at execFileSync (node:child_process:972:15)
+    at file:///home/hatch/workspace/eri_data_collection/integrated/frontend/tests/recoverability.test.mjs:37:27 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'spawnSync ./.venv/bin/python',
+  path: './.venv/bin/python',
+  spawnargs: [
+    '-c',
+    '\n' +
+      'import json\n' +
+      'from backend.tests.test_recoverability import *\n' +
+      "print(json.dumps(verify_recoverability(load('demo-inventory.json'), make_contract(['key-x', 'key-c'], [KEY_X, KEY_C]), BOUNDS)))\n"
+  ],
+  error: [Circular *1],
+  status: null,
+  signal: null,
+  output: null,
+  pid: 0,
+  stdout: undefined,
+  stderr: undefined
+}
+
+Node.js v24.22.1
+✖ tests/recoverability.test.mjs (1370.657555ms)
+✔ the safety choice explains the selected scope without supplying timing assumptions (4.88705ms)
+✔ strategy-specific evidence displays the returned safety criterion, scope, and counters (3.423795ms)
+✔ older saved evidence keeps its recorded criterion without inventing a new mode (1.83329ms)
+node:internal/test_runner/harness:124
+      throw err;
+      ^
+
+<ref *1> Error: spawnSync ./.venv/bin/python ENOENT
+    at Object.spawnSync (node:internal/child_process:1191:20)
+    at spawnSync (node:child_process:929:24)
+    at execFileSync (node:child_process:972:15)
+    at file:///home/hatch/workspace/eri_data_collection/integrated/frontend/tests/resilience-lab.test.mjs:22:27 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'spawnSync ./.venv/bin/python',
+  path: './.venv/bin/python',
+  spawnargs: [
+    '-c',
+    'import json; from backend.app.lab.workflow import run_lab; print(json.dumps(run_lab(True)))'
+  ],
+  error: [Circular *1],
+  status: null,
+  signal: null,
+  output: null,
+  pid: 0,
+  stdout: undefined,
+  stderr: undefined
+}
+
+Node.js v24.22.1
+✖ tests/resilience-lab.test.mjs (909.714164ms)
+✔ nav lists all five Step 3 pages with unique routes and icons (2.156024ms)
+✔ software releases page renders heading, reject validation and rebuild action (5.188172ms)
+✔ dependencies page renders heading and stale-only filter (2.415603ms)
+✔ vulnerabilities page renders heading and its filters (2.712118ms)
+✔ incidents page renders heading, lifecycle statuses and request builders (2.017076ms)
+✔ recovery selection page renders heading, selection sources and request builders (2.327221ms)
+ℹ tests 115
+ℹ suites 0
+ℹ pass 112
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8167.187729
+
+✖ failing tests:
+
+test at tests/capabilities.test.mjs:1:1
+✖ tests/capabilities.test.mjs (473.286797ms)
+  'test failed'
+
+test at tests/recoverability.test.mjs:1:1
+✖ tests/recoverability.test.mjs (1370.657555ms)
+  'test failed'
+
+test at tests/resilience-lab.test.mjs:1:1
+✖ tests/resilience-lab.test.mjs (909.714164ms)
+  'test failed'

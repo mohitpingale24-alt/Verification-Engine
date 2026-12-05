@@ -1,0 +1,221 @@
+{
+  "summary": {
+    "total": 41,
+    "passed": 41,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "name": "setup owner 201",
+      "passed": true,
+      "detail": "201"
+    },
+    {
+      "name": "owner login 200",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "create collaborator 201",
+      "passed": true,
+      "detail": "201"
+    },
+    {
+      "name": "create reviewer 201",
+      "passed": true,
+      "detail": "201"
+    },
+    {
+      "name": "collaborator login 200",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "reviewer login 200",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "create incident 'U03D pump failure' 201",
+      "passed": true,
+      "detail": "201"
+    },
+    {
+      "name": "create incident 'U03D sensor drift' 201",
+      "passed": true,
+      "detail": "201"
+    },
+    {
+      "name": "create incident 'U03D backup overdue' 201",
+      "passed": true,
+      "detail": "201"
+    },
+    {
+      "name": "create incident 'U03D valve leak' 201",
+      "passed": true,
+      "detail": "201"
+    },
+    {
+      "name": "create incident 'U03D network outage' 201",
+      "passed": true,
+      "detail": "201"
+    },
+    {
+      "name": "move sensor drift to investigating 200",
+      "passed": true,
+      "detail": "200"
+    },
+    {
+      "name": "unfiltered returns 5 items",
+      "passed": true,
+      "detail": "200 5"
+    },
+    {
+      "name": "q=pump (title match) returns 1 item",
+      "passed": true,
+      "detail": "200 ['U03D pump failure']"
+    },
+    {
+      "name": "q=PUMP (case-insensitive) returns 1 item",
+      "passed": true,
+      "detail": "200 ['U03D pump failure']"
+    },
+    {
+      "name": "q=telemetry (kind match) returns 1 item",
+      "passed": true,
+      "detail": "200 ['U03D sensor drift']"
+    },
+    {
+      "name": "q=id-prefix 'b4fa5bfd' returns 1 item",
+      "passed": true,
+      "detail": "200 ['U03D backup overdue']"
+    },
+    {
+      "name": "q=zzz-no-such returns 0 items",
+      "passed": true,
+      "detail": "200 0"
+    },
+    {
+      "name": "q=operational (kind, 2 rows) returns 2 items",
+      "passed": true,
+      "detail": "200 ['U03D pump failure', 'U03D valve leak']"
+    },
+    {
+      "name": "q=U03D returns all 5 items",
+      "passed": true,
+      "detail": "200 5"
+    },
+    {
+      "name": "status=investigating returns 1 item",
+      "passed": true,
+      "detail": "200 ['U03D sensor drift']"
+    },
+    {
+      "name": "q=operational + status=open returns 2 items",
+      "passed": true,
+      "detail": "200 ['U03D pump failure', 'U03D valve leak']"
+    },
+    {
+      "name": "q=telemetry + status=open returns 0 items (both filters apply)",
+      "passed": true,
+      "detail": "200 0"
+    },
+    {
+      "name": "q=sensor + status=investigating returns 1 item",
+      "passed": true,
+      "detail": "200 ['U03D sensor drift']"
+    },
+    {
+      "name": "q=% is literal, returns 0 items",
+      "passed": true,
+      "detail": "200 0"
+    },
+    {
+      "name": "q=U03_ is literal (not a wildcard), returns 0 items",
+      "passed": true,
+      "detail": "200 0"
+    },
+    {
+      "name": "q=_ is literal, returns 0 items",
+      "passed": true,
+      "detail": "200 0"
+    },
+    {
+      "name": "collaborator q=pump returns 1 item",
+      "passed": true,
+      "detail": "200 ['U03D pump failure']"
+    },
+    {
+      "name": "reviewer q=pump returns 1 item",
+      "passed": true,
+      "detail": "200 ['U03D pump failure']"
+    },
+    {
+      "name": "limit=2 unfiltered page 1 has 2 items + next_cursor",
+      "passed": true,
+      "detail": "200 2 has_more=True"
+    },
+    {
+      "name": "unfiltered page 2 has 2 items",
+      "passed": true,
+      "detail": "200 2"
+    },
+    {
+      "name": "unfiltered page 3 has 1 item, has_more false",
+      "passed": true,
+      "detail": "200 1 has_more=False"
+    },
+    {
+      "name": "pagination covers all 5 distinct ids",
+      "passed": true,
+      "detail": "5"
+    },
+    {
+      "name": "q=operational limit=1 page 1 has 1 item + next_cursor",
+      "passed": true,
+      "detail": "200 1"
+    },
+    {
+      "name": "same q+cursor continues to the 2nd operational row",
+      "passed": true,
+      "detail": "200 1"
+    },
+    {
+      "name": "cursor from q=operational reused with q=pump -> 422",
+      "passed": true,
+      "detail": "422 {'detail': 'Invalid collection cursor'}"
+    },
+    {
+      "name": "cursor from unfiltered page reused with q=pump -> 422",
+      "passed": true,
+      "detail": "422 {'detail': 'Invalid collection cursor'}"
+    },
+    {
+      "name": "status=open limit=2 page 1 has 2 items + next_cursor",
+      "passed": true,
+      "detail": "200 2"
+    },
+    {
+      "name": "cursor from status=open page reused unfiltered -> 422",
+      "passed": true,
+      "detail": "422 {'detail': 'Invalid collection cursor'}"
+    },
+    {
+      "name": "cursor from q-only page reused with q+status -> 422",
+      "passed": true,
+      "detail": "422 {'detail': 'Invalid collection cursor'}"
+    },
+    {
+      "name": "same status+cursor continues page 2 (2 items)",
+      "passed": true,
+      "detail": "200 2"
+    }
+  ],
+  "incident_ids": {
+    "U03D pump failure": "aeefcd5c-0805-431e-9b81-a0614a7bcab6",
+    "U03D sensor drift": "196b00fb-ed5e-4f11-8b55-315961e85062",
+    "U03D backup overdue": "b4fa5bfd-7336-47e1-9890-1c67ac6c90d9",
+    "U03D valve leak": "e4dfae61-3b65-42a4-bd41-8c78eec8a91d",
+    "U03D network outage": "68d22ae2-f5dd-4cf0-b65b-9fb3f79d4b93"
+  }
+}

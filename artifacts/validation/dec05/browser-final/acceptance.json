@@ -1,0 +1,781 @@
+{
+  "routes": [
+    {
+      "device": "desktop",
+      "theme": "light",
+      "href": "#/overview",
+      "title": "Overview",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "light",
+      "href": "#/inventories",
+      "title": "Cloud inventories",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "light",
+      "href": "#/twin",
+      "title": "Digital Twin",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "light",
+      "href": "#/assessments",
+      "title": "Assessments",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "light",
+      "href": "#/lab",
+      "title": "Resilience Lab",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "light",
+      "href": "#/data-sources",
+      "title": "Data Sources",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "light",
+      "href": "#/releases",
+      "title": "Software Releases",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "light",
+      "href": "#/dependencies",
+      "title": "Dependencies",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "light",
+      "href": "#/vulnerabilities",
+      "title": "Vulnerabilities",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "light",
+      "href": "#/contracts",
+      "title": "Recovery contracts",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "light",
+      "href": "#/recovery",
+      "title": "Recovery Selection",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "light",
+      "href": "#/containment",
+      "title": "Containment",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "light",
+      "href": "#/hardening",
+      "title": "Hardening",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "light",
+      "href": "#/monitoring",
+      "title": "Monitoring",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "light",
+      "href": "#/evidence",
+      "title": "Evidence",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "light",
+      "href": "#/incidents",
+      "title": "Incidents",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "light",
+      "href": "#/activity",
+      "title": "Audit Logs",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "light",
+      "href": "#/settings",
+      "title": "Settings",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "dark",
+      "href": "#/overview",
+      "title": "Overview",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "dark",
+      "href": "#/inventories",
+      "title": "Cloud inventories",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "dark",
+      "href": "#/twin",
+      "title": "Digital Twin",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "dark",
+      "href": "#/assessments",
+      "title": "Assessments",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "dark",
+      "href": "#/lab",
+      "title": "Resilience Lab",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "dark",
+      "href": "#/data-sources",
+      "title": "Data Sources",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "dark",
+      "href": "#/releases",
+      "title": "Software Releases",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "dark",
+      "href": "#/dependencies",
+      "title": "Dependencies",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "dark",
+      "href": "#/vulnerabilities",
+      "title": "Vulnerabilities",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "dark",
+      "href": "#/contracts",
+      "title": "Recovery contracts",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "dark",
+      "href": "#/recovery",
+      "title": "Recovery Selection",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "dark",
+      "href": "#/containment",
+      "title": "Containment",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "dark",
+      "href": "#/hardening",
+      "title": "Hardening",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "dark",
+      "href": "#/monitoring",
+      "title": "Monitoring",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "dark",
+      "href": "#/evidence",
+      "title": "Evidence",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "dark",
+      "href": "#/incidents",
+      "title": "Incidents",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "dark",
+      "href": "#/activity",
+      "title": "Audit Logs",
+      "overflow": 0
+    },
+    {
+      "device": "desktop",
+      "theme": "dark",
+      "href": "#/settings",
+      "title": "Settings",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "light",
+      "href": "#/overview",
+      "title": "Overview",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "light",
+      "href": "#/inventories",
+      "title": "Cloud inventories",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "light",
+      "href": "#/twin",
+      "title": "Digital Twin",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "light",
+      "href": "#/assessments",
+      "title": "Assessments",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "light",
+      "href": "#/lab",
+      "title": "Resilience Lab",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "light",
+      "href": "#/data-sources",
+      "title": "Data Sources",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "light",
+      "href": "#/releases",
+      "title": "Software Releases",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "light",
+      "href": "#/dependencies",
+      "title": "Dependencies",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "light",
+      "href": "#/vulnerabilities",
+      "title": "Vulnerabilities",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "light",
+      "href": "#/contracts",
+      "title": "Recovery contracts",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "light",
+      "href": "#/recovery",
+      "title": "Recovery Selection",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "light",
+      "href": "#/containment",
+      "title": "Containment",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "light",
+      "href": "#/hardening",
+      "title": "Hardening",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "light",
+      "href": "#/monitoring",
+      "title": "Monitoring",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "light",
+      "href": "#/evidence",
+      "title": "Evidence",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "light",
+      "href": "#/incidents",
+      "title": "Incidents",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "light",
+      "href": "#/activity",
+      "title": "Audit Logs",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "light",
+      "href": "#/settings",
+      "title": "Settings",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "dark",
+      "href": "#/overview",
+      "title": "Overview",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "dark",
+      "href": "#/inventories",
+      "title": "Cloud inventories",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "dark",
+      "href": "#/twin",
+      "title": "Digital Twin",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "dark",
+      "href": "#/assessments",
+      "title": "Assessments",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "dark",
+      "href": "#/lab",
+      "title": "Resilience Lab",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "dark",
+      "href": "#/data-sources",
+      "title": "Data Sources",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "dark",
+      "href": "#/releases",
+      "title": "Software Releases",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "dark",
+      "href": "#/dependencies",
+      "title": "Dependencies",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "dark",
+      "href": "#/vulnerabilities",
+      "title": "Vulnerabilities",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "dark",
+      "href": "#/contracts",
+      "title": "Recovery contracts",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "dark",
+      "href": "#/recovery",
+      "title": "Recovery Selection",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "dark",
+      "href": "#/containment",
+      "title": "Containment",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "dark",
+      "href": "#/hardening",
+      "title": "Hardening",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "dark",
+      "href": "#/monitoring",
+      "title": "Monitoring",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "dark",
+      "href": "#/evidence",
+      "title": "Evidence",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "dark",
+      "href": "#/incidents",
+      "title": "Incidents",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "dark",
+      "href": "#/activity",
+      "title": "Audit Logs",
+      "overflow": 0
+    },
+    {
+      "device": "tablet",
+      "theme": "dark",
+      "href": "#/settings",
+      "title": "Settings",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "light",
+      "href": "#/overview",
+      "title": "Overview",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "light",
+      "href": "#/inventories",
+      "title": "Cloud inventories",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "light",
+      "href": "#/twin",
+      "title": "Digital Twin",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "light",
+      "href": "#/assessments",
+      "title": "Assessments",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "light",
+      "href": "#/lab",
+      "title": "Resilience Lab",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "light",
+      "href": "#/data-sources",
+      "title": "Data Sources",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "light",
+      "href": "#/releases",
+      "title": "Software Releases",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "light",
+      "href": "#/dependencies",
+      "title": "Dependencies",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "light",
+      "href": "#/vulnerabilities",
+      "title": "Vulnerabilities",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "light",
+      "href": "#/contracts",
+      "title": "Recovery contracts",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "light",
+      "href": "#/recovery",
+      "title": "Recovery Selection",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "light",
+      "href": "#/containment",
+      "title": "Containment",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "light",
+      "href": "#/hardening",
+      "title": "Hardening",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "light",
+      "href": "#/monitoring",
+      "title": "Monitoring",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "light",
+      "href": "#/evidence",
+      "title": "Evidence",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "light",
+      "href": "#/incidents",
+      "title": "Incidents",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "light",
+      "href": "#/activity",
+      "title": "Audit Logs",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "light",
+      "href": "#/settings",
+      "title": "Settings",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "dark",
+      "href": "#/overview",
+      "title": "Overview",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "dark",
+      "href": "#/inventories",
+      "title": "Cloud inventories",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "dark",
+      "href": "#/twin",
+      "title": "Digital Twin",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "dark",
+      "href": "#/assessments",
+      "title": "Assessments",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "dark",
+      "href": "#/lab",
+      "title": "Resilience Lab",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "dark",
+      "href": "#/data-sources",
+      "title": "Data Sources",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "dark",
+      "href": "#/releases",
+      "title": "Software Releases",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "dark",
+      "href": "#/dependencies",
+      "title": "Dependencies",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "dark",
+      "href": "#/vulnerabilities",
+      "title": "Vulnerabilities",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "dark",
+      "href": "#/contracts",
+      "title": "Recovery contracts",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "dark",
+      "href": "#/recovery",
+      "title": "Recovery Selection",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "dark",
+      "href": "#/containment",
+      "title": "Containment",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "dark",
+      "href": "#/hardening",
+      "title": "Hardening",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "dark",
+      "href": "#/monitoring",
+      "title": "Monitoring",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "dark",
+      "href": "#/evidence",
+      "title": "Evidence",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "dark",
+      "href": "#/incidents",
+      "title": "Incidents",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "dark",
+      "href": "#/activity",
+      "title": "Audit Logs",
+      "overflow": 0
+    },
+    {
+      "device": "mobile",
+      "theme": "dark",
+      "href": "#/settings",
+      "title": "Settings",
+      "overflow": 0
+    }
+  ],
+  "demos": [
+    {
+      "file": "demo-inventory-complete.json",
+      "expected": "violation_found",
+      "verdict": "violation_found",
+      "id": "9737d653-0db3-41c9-b336-9bbe563c47fd"
+    },
+    {
+      "file": "demo-inventory-safe-complete.json",
+      "expected": "holds_within_bounds",
+      "verdict": "holds_within_bounds",
+      "id": "1a5aa57d-d483-4d84-88fa-a22ca54d6e6c"
+    },
+    {
+      "file": "demo-inventory-shared-role-complete.json",
+      "expected": "violation_found",
+      "verdict": "violation_found",
+      "id": "6af5bb2d-7eab-410f-80cd-5e34bbf35941"
+    }
+  ],
+  "errors": []
+}

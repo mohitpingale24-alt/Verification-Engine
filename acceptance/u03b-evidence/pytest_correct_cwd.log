@@ -1,0 +1,275 @@
+.............F..F......................FF............................... [ 25%]
+........F....................F.F.....................F..F............... [ 50%]
+........................................................................ [ 76%]
+...................................................................      [100%]
+=================================== FAILURES ===================================
+E   AssertionError: {"detail":"If-Match header is required"}
+    assert 400 == 200
+     +  where 400 = <Response [400 Bad Request]>.status_code
+---------------------------- Captured stderr setup -----------------------------
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial persistent application schema.
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Retain independently checked evidence freshness and drift reviews.
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Persist explicit evidence sources and durable local review schedules.
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, Add explicit read-only reviewer accounts; preserve existing writer access.
+INFO  [alembic.runtime.migration] Running upgrade 0004 -> 0005, Composite keyset indexes for bounded workspace browsing.
+INFO  [alembic.runtime.migration] Running upgrade 0005 -> 0006, Persist isolated local exercise evidence separately from cloud assessments.
+INFO  [alembic.runtime.migration] Running upgrade 0006 -> 0007, Persist data sources, collection history, telemetry and SBOM scans.
+INFO  [alembic.runtime.migration] Running upgrade 0007 -> 0008, Owner-approved filesystem roots for data collection.
+INFO  [alembic.runtime.migration] Running upgrade 0008 -> 0009, SBOM scan completion timestamp (D3: cancelled scans record finished_at).
+INFO  [alembic.runtime.migration] Running upgrade 0009 -> 0010, G2 requalification: correct stored OSV scans from the defective correlator.
+INFO  [alembic.runtime.migration] Running upgrade 0010 -> 0011, R1: seal secret-bearing SBOM scan targets at storage.
+INFO  [alembic.runtime.migration] Running upgrade 0011 -> 0012, Step 2a / P1: persistent typed relationship architecture + real records.
+INFO  [alembic.runtime.migration] Running upgrade 0012 -> 0013, Step 3: operator-action tables for the five new pages.
+INFO  [alembic.runtime.migration] Running upgrade 0013 -> 0014, Migration 0014: PostgreSQL destination allowlist.
+INFO  [alembic.runtime.migration] Running upgrade 0014 -> 0015, 0015: merge the Mac's 0008_incidents into the dev incidents table.
+INFO  [alembic.runtime.migration] Running upgrade 0015 -> 0016, 0016: database-level reassessment deduplication (Task 5B).
+INFO  [alembic.runtime.migration] Running upgrade 0016 -> 0017, 0017: widen telemetry_events.resource_id to 2048 characters (Task R03).
+INFO  [alembic.runtime.migration] Running upgrade 0017 -> 0018, 0018: backfill reassessment dedupe keys for legacy rows (Task R05).
+INFO  [alembic.runtime.migration] Running upgrade 0018 -> 0019, 0019: recovery executions (final-gaps worker A).
+INFO  [alembic.runtime.migration] Running upgrade 0019 -> 0020, 0020: notifications table for the final-gaps notification centre.
+INFO  [alembic.runtime.migration] Running upgrade 0020 -> 0021, 0021: job-retry linkage columns on the jobs table.
+INFO  [alembic.runtime.migration] Running upgrade 0021 -> 0022, 0022: indexes for the natural global-search columns (final-gaps item 5).
+/home/hatch/workspace/eri_data_collection/integrated/backend/tests/test_nf2_contract_denial_audit.py:100: AssertionError: {"detail":"If-Match header is required"}
+E   KeyError: 'version'
+---------------------------- Captured stderr setup -----------------------------
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial persistent application schema.
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Retain independently checked evidence freshness and drift reviews.
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Persist explicit evidence sources and durable local review schedules.
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, Add explicit read-only reviewer accounts; preserve existing writer access.
+INFO  [alembic.runtime.migration] Running upgrade 0004 -> 0005, Composite keyset indexes for bounded workspace browsing.
+INFO  [alembic.runtime.migration] Running upgrade 0005 -> 0006, Persist isolated local exercise evidence separately from cloud assessments.
+INFO  [alembic.runtime.migration] Running upgrade 0006 -> 0007, Persist data sources, collection history, telemetry and SBOM scans.
+INFO  [alembic.runtime.migration] Running upgrade 0007 -> 0008, Owner-approved filesystem roots for data collection.
+INFO  [alembic.runtime.migration] Running upgrade 0008 -> 0009, SBOM scan completion timestamp (D3: cancelled scans record finished_at).
+INFO  [alembic.runtime.migration] Running upgrade 0009 -> 0010, G2 requalification: correct stored OSV scans from the defective correlator.
+INFO  [alembic.runtime.migration] Running upgrade 0010 -> 0011, R1: seal secret-bearing SBOM scan targets at storage.
+INFO  [alembic.runtime.migration] Running upgrade 0011 -> 0012, Step 2a / P1: persistent typed relationship architecture + real records.
+INFO  [alembic.runtime.migration] Running upgrade 0012 -> 0013, Step 3: operator-action tables for the five new pages.
+INFO  [alembic.runtime.migration] Running upgrade 0013 -> 0014, Migration 0014: PostgreSQL destination allowlist.
+INFO  [alembic.runtime.migration] Running upgrade 0014 -> 0015, 0015: merge the Mac's 0008_incidents into the dev incidents table.
+INFO  [alembic.runtime.migration] Running upgrade 0015 -> 0016, 0016: database-level reassessment deduplication (Task 5B).
+INFO  [alembic.runtime.migration] Running upgrade 0016 -> 0017, 0017: widen telemetry_events.resource_id to 2048 characters (Task R03).
+INFO  [alembic.runtime.migration] Running upgrade 0017 -> 0018, 0018: backfill reassessment dedupe keys for legacy rows (Task R05).
+INFO  [alembic.runtime.migration] Running upgrade 0018 -> 0019, 0019: recovery executions (final-gaps worker A).
+INFO  [alembic.runtime.migration] Running upgrade 0019 -> 0020, 0020: notifications table for the final-gaps notification centre.
+INFO  [alembic.runtime.migration] Running upgrade 0020 -> 0021, 0021: job-retry linkage columns on the jobs table.
+INFO  [alembic.runtime.migration] Running upgrade 0021 -> 0022, 0022: indexes for the natural global-search columns (final-gaps item 5).
+/home/hatch/workspace/eri_data_collection/integrated/backend/tests/test_application.py:97: KeyError: 'version'
+E   AssertionError: {"detail":"If-Match header is required"}
+    assert 400 == 200
+     +  where 400 = <Response [400 Bad Request]>.status_code
+---------------------------- Captured stderr setup -----------------------------
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial persistent application schema.
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Retain independently checked evidence freshness and drift reviews.
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Persist explicit evidence sources and durable local review schedules.
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, Add explicit read-only reviewer accounts; preserve existing writer access.
+INFO  [alembic.runtime.migration] Running upgrade 0004 -> 0005, Composite keyset indexes for bounded workspace browsing.
+INFO  [alembic.runtime.migration] Running upgrade 0005 -> 0006, Persist isolated local exercise evidence separately from cloud assessments.
+INFO  [alembic.runtime.migration] Running upgrade 0006 -> 0007, Persist data sources, collection history, telemetry and SBOM scans.
+INFO  [alembic.runtime.migration] Running upgrade 0007 -> 0008, Owner-approved filesystem roots for data collection.
+INFO  [alembic.runtime.migration] Running upgrade 0008 -> 0009, SBOM scan completion timestamp (D3: cancelled scans record finished_at).
+INFO  [alembic.runtime.migration] Running upgrade 0009 -> 0010, G2 requalification: correct stored OSV scans from the defective correlator.
+INFO  [alembic.runtime.migration] Running upgrade 0010 -> 0011, R1: seal secret-bearing SBOM scan targets at storage.
+INFO  [alembic.runtime.migration] Running upgrade 0011 -> 0012, Step 2a / P1: persistent typed relationship architecture + real records.
+INFO  [alembic.runtime.migration] Running upgrade 0012 -> 0013, Step 3: operator-action tables for the five new pages.
+INFO  [alembic.runtime.migration] Running upgrade 0013 -> 0014, Migration 0014: PostgreSQL destination allowlist.
+INFO  [alembic.runtime.migration] Running upgrade 0014 -> 0015, 0015: merge the Mac's 0008_incidents into the dev incidents table.
+INFO  [alembic.runtime.migration] Running upgrade 0015 -> 0016, 0016: database-level reassessment deduplication (Task 5B).
+INFO  [alembic.runtime.migration] Running upgrade 0016 -> 0017, 0017: widen telemetry_events.resource_id to 2048 characters (Task R03).
+INFO  [alembic.runtime.migration] Running upgrade 0017 -> 0018, 0018: backfill reassessment dedupe keys for legacy rows (Task R05).
+INFO  [alembic.runtime.migration] Running upgrade 0018 -> 0019, 0019: recovery executions (final-gaps worker A).
+INFO  [alembic.runtime.migration] Running upgrade 0019 -> 0020, 0020: notifications table for the final-gaps notification centre.
+INFO  [alembic.runtime.migration] Running upgrade 0020 -> 0021, 0021: job-retry linkage columns on the jobs table.
+INFO  [alembic.runtime.migration] Running upgrade 0021 -> 0022, 0022: indexes for the natural global-search columns (final-gaps item 5).
+/home/hatch/workspace/eri_data_collection/integrated/backend/tests/test_authz_denial_audit.py:150: AssertionError: {"detail":"If-Match header is required"}
+E   AssertionError: {"detail":"If-Match header is required"}
+    assert 400 == 200
+     +  where 400 = <Response [400 Bad Request]>.status_code
+---------------------------- Captured stderr setup -----------------------------
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial persistent application schema.
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Retain independently checked evidence freshness and drift reviews.
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Persist explicit evidence sources and durable local review schedules.
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, Add explicit read-only reviewer accounts; preserve existing writer access.
+INFO  [alembic.runtime.migration] Running upgrade 0004 -> 0005, Composite keyset indexes for bounded workspace browsing.
+INFO  [alembic.runtime.migration] Running upgrade 0005 -> 0006, Persist isolated local exercise evidence separately from cloud assessments.
+INFO  [alembic.runtime.migration] Running upgrade 0006 -> 0007, Persist data sources, collection history, telemetry and SBOM scans.
+INFO  [alembic.runtime.migration] Running upgrade 0007 -> 0008, Owner-approved filesystem roots for data collection.
+INFO  [alembic.runtime.migration] Running upgrade 0008 -> 0009, SBOM scan completion timestamp (D3: cancelled scans record finished_at).
+INFO  [alembic.runtime.migration] Running upgrade 0009 -> 0010, G2 requalification: correct stored OSV scans from the defective correlator.
+INFO  [alembic.runtime.migration] Running upgrade 0010 -> 0011, R1: seal secret-bearing SBOM scan targets at storage.
+INFO  [alembic.runtime.migration] Running upgrade 0011 -> 0012, Step 2a / P1: persistent typed relationship architecture + real records.
+INFO  [alembic.runtime.migration] Running upgrade 0012 -> 0013, Step 3: operator-action tables for the five new pages.
+INFO  [alembic.runtime.migration] Running upgrade 0013 -> 0014, Migration 0014: PostgreSQL destination allowlist.
+INFO  [alembic.runtime.migration] Running upgrade 0014 -> 0015, 0015: merge the Mac's 0008_incidents into the dev incidents table.
+INFO  [alembic.runtime.migration] Running upgrade 0015 -> 0016, 0016: database-level reassessment deduplication (Task 5B).
+INFO  [alembic.runtime.migration] Running upgrade 0016 -> 0017, 0017: widen telemetry_events.resource_id to 2048 characters (Task R03).
+INFO  [alembic.runtime.migration] Running upgrade 0017 -> 0018, 0018: backfill reassessment dedupe keys for legacy rows (Task R05).
+INFO  [alembic.runtime.migration] Running upgrade 0018 -> 0019, 0019: recovery executions (final-gaps worker A).
+INFO  [alembic.runtime.migration] Running upgrade 0019 -> 0020, 0020: notifications table for the final-gaps notification centre.
+INFO  [alembic.runtime.migration] Running upgrade 0020 -> 0021, 0021: job-retry linkage columns on the jobs table.
+INFO  [alembic.runtime.migration] Running upgrade 0021 -> 0022, 0022: indexes for the natural global-search columns (final-gaps item 5).
+/home/hatch/workspace/eri_data_collection/integrated/backend/tests/test_authz_denial_audit.py:45: AssertionError: {"detail":"If-Match header is required"}
+E   AssertionError: {"detail":"If-Match header is required"}
+    assert 400 == 200
+     +  where 400 = <Response [400 Bad Request]>.status_code
+---------------------------- Captured stderr setup -----------------------------
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial persistent application schema.
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Retain independently checked evidence freshness and drift reviews.
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Persist explicit evidence sources and durable local review schedules.
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, Add explicit read-only reviewer accounts; preserve existing writer access.
+INFO  [alembic.runtime.migration] Running upgrade 0004 -> 0005, Composite keyset indexes for bounded workspace browsing.
+INFO  [alembic.runtime.migration] Running upgrade 0005 -> 0006, Persist isolated local exercise evidence separately from cloud assessments.
+INFO  [alembic.runtime.migration] Running upgrade 0006 -> 0007, Persist data sources, collection history, telemetry and SBOM scans.
+INFO  [alembic.runtime.migration] Running upgrade 0007 -> 0008, Owner-approved filesystem roots for data collection.
+INFO  [alembic.runtime.migration] Running upgrade 0008 -> 0009, SBOM scan completion timestamp (D3: cancelled scans record finished_at).
+INFO  [alembic.runtime.migration] Running upgrade 0009 -> 0010, G2 requalification: correct stored OSV scans from the defective correlator.
+INFO  [alembic.runtime.migration] Running upgrade 0010 -> 0011, R1: seal secret-bearing SBOM scan targets at storage.
+INFO  [alembic.runtime.migration] Running upgrade 0011 -> 0012, Step 2a / P1: persistent typed relationship architecture + real records.
+INFO  [alembic.runtime.migration] Running upgrade 0012 -> 0013, Step 3: operator-action tables for the five new pages.
+INFO  [alembic.runtime.migration] Running upgrade 0013 -> 0014, Migration 0014: PostgreSQL destination allowlist.
+INFO  [alembic.runtime.migration] Running upgrade 0014 -> 0015, 0015: merge the Mac's 0008_incidents into the dev incidents table.
+INFO  [alembic.runtime.migration] Running upgrade 0015 -> 0016, 0016: database-level reassessment deduplication (Task 5B).
+INFO  [alembic.runtime.migration] Running upgrade 0016 -> 0017, 0017: widen telemetry_events.resource_id to 2048 characters (Task R03).
+INFO  [alembic.runtime.migration] Running upgrade 0017 -> 0018, 0018: backfill reassessment dedupe keys for legacy rows (Task R05).
+INFO  [alembic.runtime.migration] Running upgrade 0018 -> 0019, 0019: recovery executions (final-gaps worker A).
+INFO  [alembic.runtime.migration] Running upgrade 0019 -> 0020, 0020: notifications table for the final-gaps notification centre.
+INFO  [alembic.runtime.migration] Running upgrade 0020 -> 0021, 0021: job-retry linkage columns on the jobs table.
+INFO  [alembic.runtime.migration] Running upgrade 0021 -> 0022, 0022: indexes for the natural global-search columns (final-gaps item 5).
+/home/hatch/workspace/eri_data_collection/integrated/backend/tests/test_gaps_recovery.py:1168: AssertionError: {"detail":"If-Match header is required"}
+E   AssertionError: {"detail":"If-Match header is required"}
+    assert 400 == 200
+     +  where 400 = <Response [400 Bad Request]>.status_code
+---------------------------- Captured stderr setup -----------------------------
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial persistent application schema.
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Retain independently checked evidence freshness and drift reviews.
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Persist explicit evidence sources and durable local review schedules.
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, Add explicit read-only reviewer accounts; preserve existing writer access.
+INFO  [alembic.runtime.migration] Running upgrade 0004 -> 0005, Composite keyset indexes for bounded workspace browsing.
+INFO  [alembic.runtime.migration] Running upgrade 0005 -> 0006, Persist isolated local exercise evidence separately from cloud assessments.
+INFO  [alembic.runtime.migration] Running upgrade 0006 -> 0007, Persist data sources, collection history, telemetry and SBOM scans.
+INFO  [alembic.runtime.migration] Running upgrade 0007 -> 0008, Owner-approved filesystem roots for data collection.
+INFO  [alembic.runtime.migration] Running upgrade 0008 -> 0009, SBOM scan completion timestamp (D3: cancelled scans record finished_at).
+INFO  [alembic.runtime.migration] Running upgrade 0009 -> 0010, G2 requalification: correct stored OSV scans from the defective correlator.
+INFO  [alembic.runtime.migration] Running upgrade 0010 -> 0011, R1: seal secret-bearing SBOM scan targets at storage.
+INFO  [alembic.runtime.migration] Running upgrade 0011 -> 0012, Step 2a / P1: persistent typed relationship architecture + real records.
+INFO  [alembic.runtime.migration] Running upgrade 0012 -> 0013, Step 3: operator-action tables for the five new pages.
+INFO  [alembic.runtime.migration] Running upgrade 0013 -> 0014, Migration 0014: PostgreSQL destination allowlist.
+INFO  [alembic.runtime.migration] Running upgrade 0014 -> 0015, 0015: merge the Mac's 0008_incidents into the dev incidents table.
+INFO  [alembic.runtime.migration] Running upgrade 0015 -> 0016, 0016: database-level reassessment deduplication (Task 5B).
+INFO  [alembic.runtime.migration] Running upgrade 0016 -> 0017, 0017: widen telemetry_events.resource_id to 2048 characters (Task R03).
+INFO  [alembic.runtime.migration] Running upgrade 0017 -> 0018, 0018: backfill reassessment dedupe keys for legacy rows (Task R05).
+INFO  [alembic.runtime.migration] Running upgrade 0018 -> 0019, 0019: recovery executions (final-gaps worker A).
+INFO  [alembic.runtime.migration] Running upgrade 0019 -> 0020, 0020: notifications table for the final-gaps notification centre.
+INFO  [alembic.runtime.migration] Running upgrade 0020 -> 0021, 0021: job-retry linkage columns on the jobs table.
+INFO  [alembic.runtime.migration] Running upgrade 0021 -> 0022, 0022: indexes for the natural global-search columns (final-gaps item 5).
+/home/hatch/workspace/eri_data_collection/integrated/backend/tests/test_nf2_nf5_delete_inventory.py:190: AssertionError: {"detail":"If-Match header is required"}
+E   AssertionError: {"detail":"If-Match header is required"}
+    assert 400 == 200
+     +  where 400 = <Response [400 Bad Request]>.status_code
+---------------------------- Captured stderr setup -----------------------------
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial persistent application schema.
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Retain independently checked evidence freshness and drift reviews.
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Persist explicit evidence sources and durable local review schedules.
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, Add explicit read-only reviewer accounts; preserve existing writer access.
+INFO  [alembic.runtime.migration] Running upgrade 0004 -> 0005, Composite keyset indexes for bounded workspace browsing.
+INFO  [alembic.runtime.migration] Running upgrade 0005 -> 0006, Persist isolated local exercise evidence separately from cloud assessments.
+INFO  [alembic.runtime.migration] Running upgrade 0006 -> 0007, Persist data sources, collection history, telemetry and SBOM scans.
+INFO  [alembic.runtime.migration] Running upgrade 0007 -> 0008, Owner-approved filesystem roots for data collection.
+INFO  [alembic.runtime.migration] Running upgrade 0008 -> 0009, SBOM scan completion timestamp (D3: cancelled scans record finished_at).
+INFO  [alembic.runtime.migration] Running upgrade 0009 -> 0010, G2 requalification: correct stored OSV scans from the defective correlator.
+INFO  [alembic.runtime.migration] Running upgrade 0010 -> 0011, R1: seal secret-bearing SBOM scan targets at storage.
+INFO  [alembic.runtime.migration] Running upgrade 0011 -> 0012, Step 2a / P1: persistent typed relationship architecture + real records.
+INFO  [alembic.runtime.migration] Running upgrade 0012 -> 0013, Step 3: operator-action tables for the five new pages.
+INFO  [alembic.runtime.migration] Running upgrade 0013 -> 0014, Migration 0014: PostgreSQL destination allowlist.
+INFO  [alembic.runtime.migration] Running upgrade 0014 -> 0015, 0015: merge the Mac's 0008_incidents into the dev incidents table.
+INFO  [alembic.runtime.migration] Running upgrade 0015 -> 0016, 0016: database-level reassessment deduplication (Task 5B).
+INFO  [alembic.runtime.migration] Running upgrade 0016 -> 0017, 0017: widen telemetry_events.resource_id to 2048 characters (Task R03).
+INFO  [alembic.runtime.migration] Running upgrade 0017 -> 0018, 0018: backfill reassessment dedupe keys for legacy rows (Task R05).
+INFO  [alembic.runtime.migration] Running upgrade 0018 -> 0019, 0019: recovery executions (final-gaps worker A).
+INFO  [alembic.runtime.migration] Running upgrade 0019 -> 0020, 0020: notifications table for the final-gaps notification centre.
+INFO  [alembic.runtime.migration] Running upgrade 0020 -> 0021, 0021: job-retry linkage columns on the jobs table.
+INFO  [alembic.runtime.migration] Running upgrade 0021 -> 0022, 0022: indexes for the natural global-search columns (final-gaps item 5).
+/home/hatch/workspace/eri_data_collection/integrated/backend/tests/test_nf2_nf5_delete_inventory.py:229: AssertionError: {"detail":"If-Match header is required"}
+E   AssertionError: {"detail":"If-Match header is required"}
+    assert 400 == 200
+     +  where 400 = <Response [400 Bad Request]>.status_code
+---------------------------- Captured stderr setup -----------------------------
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial persistent application schema.
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Retain independently checked evidence freshness and drift reviews.
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Persist explicit evidence sources and durable local review schedules.
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, Add explicit read-only reviewer accounts; preserve existing writer access.
+INFO  [alembic.runtime.migration] Running upgrade 0004 -> 0005, Composite keyset indexes for bounded workspace browsing.
+INFO  [alembic.runtime.migration] Running upgrade 0005 -> 0006, Persist isolated local exercise evidence separately from cloud assessments.
+INFO  [alembic.runtime.migration] Running upgrade 0006 -> 0007, Persist data sources, collection history, telemetry and SBOM scans.
+INFO  [alembic.runtime.migration] Running upgrade 0007 -> 0008, Owner-approved filesystem roots for data collection.
+INFO  [alembic.runtime.migration] Running upgrade 0008 -> 0009, SBOM scan completion timestamp (D3: cancelled scans record finished_at).
+INFO  [alembic.runtime.migration] Running upgrade 0009 -> 0010, G2 requalification: correct stored OSV scans from the defective correlator.
+INFO  [alembic.runtime.migration] Running upgrade 0010 -> 0011, R1: seal secret-bearing SBOM scan targets at storage.
+INFO  [alembic.runtime.migration] Running upgrade 0011 -> 0012, Step 2a / P1: persistent typed relationship architecture + real records.
+INFO  [alembic.runtime.migration] Running upgrade 0012 -> 0013, Step 3: operator-action tables for the five new pages.
+INFO  [alembic.runtime.migration] Running upgrade 0013 -> 0014, Migration 0014: PostgreSQL destination allowlist.
+INFO  [alembic.runtime.migration] Running upgrade 0014 -> 0015, 0015: merge the Mac's 0008_incidents into the dev incidents table.
+INFO  [alembic.runtime.migration] Running upgrade 0015 -> 0016, 0016: database-level reassessment deduplication (Task 5B).
+INFO  [alembic.runtime.migration] Running upgrade 0016 -> 0017, 0017: widen telemetry_events.resource_id to 2048 characters (Task R03).
+INFO  [alembic.runtime.migration] Running upgrade 0017 -> 0018, 0018: backfill reassessment dedupe keys for legacy rows (Task R05).
+INFO  [alembic.runtime.migration] Running upgrade 0018 -> 0019, 0019: recovery executions (final-gaps worker A).
+INFO  [alembic.runtime.migration] Running upgrade 0019 -> 0020, 0020: notifications table for the final-gaps notification centre.
+INFO  [alembic.runtime.migration] Running upgrade 0020 -> 0021, 0021: job-retry linkage columns on the jobs table.
+INFO  [alembic.runtime.migration] Running upgrade 0021 -> 0022, 0022: indexes for the natural global-search columns (final-gaps item 5).
+/home/hatch/workspace/eri_data_collection/integrated/backend/tests/test_task6_inventory_delete_verification.py:220: AssertionError: {"detail":"If-Match header is required"}
+E   AssertionError: {"detail":"If-Match header is required"}
+    assert 400 == 200
+     +  where 400 = <Response [400 Bad Request]>.status_code
+---------------------------- Captured stderr setup -----------------------------
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial persistent application schema.
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Retain independently checked evidence freshness and drift reviews.
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Persist explicit evidence sources and durable local review schedules.
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, Add explicit read-only reviewer accounts; preserve existing writer access.
+INFO  [alembic.runtime.migration] Running upgrade 0004 -> 0005, Composite keyset indexes for bounded workspace browsing.
+INFO  [alembic.runtime.migration] Running upgrade 0005 -> 0006, Persist isolated local exercise evidence separately from cloud assessments.
+INFO  [alembic.runtime.migration] Running upgrade 0006 -> 0007, Persist data sources, collection history, telemetry and SBOM scans.
+INFO  [alembic.runtime.migration] Running upgrade 0007 -> 0008, Owner-approved filesystem roots for data collection.
+INFO  [alembic.runtime.migration] Running upgrade 0008 -> 0009, SBOM scan completion timestamp (D3: cancelled scans record finished_at).
+INFO  [alembic.runtime.migration] Running upgrade 0009 -> 0010, G2 requalification: correct stored OSV scans from the defective correlator.
+INFO  [alembic.runtime.migration] Running upgrade 0010 -> 0011, R1: seal secret-bearing SBOM scan targets at storage.
+INFO  [alembic.runtime.migration] Running upgrade 0011 -> 0012, Step 2a / P1: persistent typed relationship architecture + real records.
+INFO  [alembic.runtime.migration] Running upgrade 0012 -> 0013, Step 3: operator-action tables for the five new pages.
+INFO  [alembic.runtime.migration] Running upgrade 0013 -> 0014, Migration 0014: PostgreSQL destination allowlist.
+INFO  [alembic.runtime.migration] Running upgrade 0014 -> 0015, 0015: merge the Mac's 0008_incidents into the dev incidents table.
+INFO  [alembic.runtime.migration] Running upgrade 0015 -> 0016, 0016: database-level reassessment deduplication (Task 5B).
+INFO  [alembic.runtime.migration] Running upgrade 0016 -> 0017, 0017: widen telemetry_events.resource_id to 2048 characters (Task R03).
+INFO  [alembic.runtime.migration] Running upgrade 0017 -> 0018, 0018: backfill reassessment dedupe keys for legacy rows (Task R05).
+INFO  [alembic.runtime.migration] Running upgrade 0018 -> 0019, 0019: recovery executions (final-gaps worker A).
+INFO  [alembic.runtime.migration] Running upgrade 0019 -> 0020, 0020: notifications table for the final-gaps notification centre.
+INFO  [alembic.runtime.migration] Running upgrade 0020 -> 0021, 0021: job-retry linkage columns on the jobs table.
+INFO  [alembic.runtime.migration] Running upgrade 0021 -> 0022, 0022: indexes for the natural global-search columns (final-gaps item 5).
+/home/hatch/workspace/eri_data_collection/integrated/backend/tests/test_task6_inventory_delete_verification.py:292: AssertionError: {"detail":"If-Match header is required"}
+=========================== short test summary info ============================
+FAILED backend/tests/test_nf2_contract_denial_audit.py::test_nf2_no_denial_row_for_owner_success
+FAILED backend/tests/test_application.py::test_inventory_contract_queue_versions_cancellation_and_audit
+FAILED backend/tests/test_authz_denial_audit.py::test_4a_authorized_operations_unaffected
+FAILED backend/tests/test_authz_denial_audit.py::test_4a_no_sensitive_information_in_denial_rows
+FAILED backend/tests/test_gaps_recovery.py::test_r01_changed_contract_blocks_restore
+FAILED backend/tests/test_nf2_nf5_delete_inventory.py::test_nf2_owner_contract_put_delete_still_work
+FAILED backend/tests/test_nf2_nf5_delete_inventory.py::test_nf2_fresh_analysis_on_unweakened_contract_still_verifies
+FAILED backend/tests/test_task6_inventory_delete_verification.py::test_t6_analysis_reference_409_isolated_via_repoint
+FAILED backend/tests/test_task6_inventory_delete_verification.py::test_t6_queued_job_reference_409_isolated_and_lifts_on_cancel
+9 failed, 274 passed in 595.89s (0:09:55)

@@ -157,7 +157,7 @@ def test_d2_osv_query_is_sent_as_one_unbatched_payload(workspace, monkeypatch):
     with app.state.session_factory() as db:
         owner_id = db.scalar(select(User.id))
     _run_sbom_scan(app.state.session_factory, scan_id, owner_id, fetcher=recording_fetcher,
-                   offline=False, settings=settings)
+                   offline=False, settings=settings, secret=settings.secret)
     assert calls, "expected the stubbed OSV fetcher to be called"
     assert len(calls) >= 6, f"expected >=6 batched OSV calls for 600 components, got {len(calls)}"
     assert all(len(call["queries"]) <= 100 for call in calls), \

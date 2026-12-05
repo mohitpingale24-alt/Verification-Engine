@@ -1,0 +1,11 @@
+INFO:     Started server process [77209]
+INFO:     Waiting for application startup.
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8020 (Press CTRL+C to quit)
+INFO:     127.0.0.1:56544 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56545 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56546 - "GET /api/auth/session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56547 - "GET /assets/index-Bd8ePJg8.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56548 - "GET /assets/index-JP7oj6X9.css HTTP/1.1" 200 OK

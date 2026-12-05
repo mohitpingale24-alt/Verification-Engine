@@ -10,7 +10,7 @@ npm --prefix frontend run build
 .venv/bin/python scripts/start.py
 ```
 
-Open http://127.0.0.1:8020 and create the workspace owner account. Local mode supports collection, assessment, and recovery without an AWS account. PostgreSQL exercises require the PostgreSQL server and client programs on the worker's PATH. Set `CSX_LOCAL_POSTGRES_LAB=1` on both the API and worker before startup. Each such exercise creates a password-authenticated cluster in its own temporary directory on loopback.
+Open http://127.0.0.1:8020 and create the workspace owner account. Local mode supports collection, assessment, and recovery without an AWS account. PostgreSQL exercises require the PostgreSQL server and client programs on the worker's PATH. Set `CSX_LOCAL_POSTGRES_LAB=true` on both the API and worker before startup. Each such exercise creates a password-authenticated cluster in its own temporary directory on loopback.
 
 For the payments image exercise, provision the image identified by `docker_id` in `backend/app/lab/trust/payments-v1.json` on the local Docker engine. The worker runs this exact identifier with pulling disabled. Image admission also checks the pinned SBOM and Grype report hashes. A rebuild or advisory refresh requires review of a new manifest revision. The dashboard's owner-only approval applies to the active revision.
 

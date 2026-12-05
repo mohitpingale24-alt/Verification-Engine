@@ -1,0 +1,283 @@
+{
+  "checks": [
+    {
+      "name": "R1 collaborator sees the vulnerability list",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "R2 collaborator review persists in the DB",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": "('7ecc0377-cc90-4e93-a88a-1dd5c09e5bde',)"
+    },
+    {
+      "name": "R3 collaborator review writes a vulnerability.reviewed audit row",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "console.error",
+      "expected": "no error",
+      "observed": "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "status": "fail",
+      "detail": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    },
+    {
+      "name": "R4 collaborator rescan surfaces the owner-only 403 banner",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": "Only the workspace owner can perform this action"
+    },
+    {
+      "name": "R5 no new scan was queued by the collaborator rescan",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "R6 collaborator link-to-incident creates the incident with the finding_id",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": "('7ecc0377-cc90-4e93-a88a-1dd5c09e5bde',)"
+    },
+    {
+      "name": "R7 collaborator report-incident creates the incident",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "console.error",
+      "expected": "no error",
+      "observed": "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "status": "fail",
+      "detail": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    },
+    {
+      "name": "R8 collaborator status change surfaces the owner-only 403 banner",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": "Only the workspace owner can perform this action"
+    },
+    {
+      "name": "R9 operator incident status stays open after the denied change",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "console.error",
+      "expected": "no error",
+      "observed": "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "status": "fail",
+      "detail": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    },
+    {
+      "name": "R10 collaborator evidence attach surfaces the owner-only 403 banner",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": "Only the workspace owner can perform this action"
+    },
+    {
+      "name": "console.error",
+      "expected": "no error",
+      "observed": "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "status": "fail",
+      "detail": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    },
+    {
+      "name": "R11 collaborator recovery decision surfaces the owner-only 403 banner",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": "Only the workspace owner can perform this action"
+    },
+    {
+      "name": "console.error",
+      "expected": "no error",
+      "observed": "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "status": "fail",
+      "detail": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    },
+    {
+      "name": "R12 collaborator contract edit surfaces the owner-only 403 banner",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": "Only the workspace owner can perform this action"
+    },
+    {
+      "name": "R13 contract version unchanged after the denied collaborator edit",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "console.error",
+      "expected": "no error",
+      "observed": "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "status": "fail",
+      "detail": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    },
+    {
+      "name": "R14 collaborator contract create surfaces the owner-only 403 banner",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": "Only the workspace owner can perform this action"
+    },
+    {
+      "name": "R15 no collab contract was created",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "R16 reviewer sees the read-only banner",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "R17 reviewer Vulnerabilities list renders rows",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "R18 reviewer Rescan button is disabled",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "R19 reviewer review button is disabled",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "R20 reviewer Link to incident button is disabled",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "R21 reviewer read-only banner visible on Incidents",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "R22 reviewer Report incident button is disabled",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "R23 reviewer status select is disabled",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "R24 reviewer Attach evidence button is disabled",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "R25 reviewer Recovery decision button is disabled",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "R26 reviewer read-only banner visible on Contracts",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "R27 reviewer Contracts list renders rows",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "R28a reviewer Create contract button is enabled (no UI gating on Contracts)",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "R28b reviewer Edit contract button is enabled (no UI gating on Contracts)",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "console.error",
+      "expected": "no error",
+      "observed": "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "status": "fail",
+      "detail": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    },
+    {
+      "name": "R28c reviewer contract edit surfaces the read-only 403 banner",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": "Reviewer access is read-only"
+    },
+    {
+      "name": "R29 contract version unchanged after the denied reviewer edit",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "H2 no HTTP 500 responses during the roles legs",
+      "expected": true,
+      "observed": true,
+      "status": "pass",
+      "detail": "[]"
+    }
+  ],
+  "summary": {
+    "total": 39,
+    "passed": 32,
+    "failed": 7
+  },
+  "failed_requests": []
+}

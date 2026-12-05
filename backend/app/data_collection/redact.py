@@ -25,6 +25,22 @@ _REDACTED = "[redacted]"
 #     is tens to low hundreds of characters, and an unbounded `+` before
 #     a literal "." backtracks over the whole remainder for every "eyJ"
 #     occurrence in a hostile input.
+# F1: the bare 40-character token pattern is named so redact_text can
+# give it its own substitution function (_redact_bare40). The pattern
+# itself is unchanged — only how its matches are replaced. A bare
+# 40-char [A-Za-z0-9/+] run is an AWS-style secret access key, but the
+# same shape occurs inside macOS temp paths: /var/folders/sb/<31-char
+# hash>/T/pytest-of-<user>/... forms exactly hash + "/T/pytest" = 40
+# chars, and the old whole-match replacement mangled the path to
+# "[redacted]", which then sealed a useless target at scan creation.
+# The guard in _redact_bare40 keeps a run that touches "/" at either
+# edge (the run starts/ends with "/" or sits directly against one) and
+# still redacts every other 40-char run, including slash-containing
+# secrets in free text. D2: the guard is O(1) per match (a few
+# character comparisons); the pattern is untouched, so no new
+# backtracking.
+_BARE40_RE = re.compile(r"\b(?![0-9a-f]{40}\b)[A-Za-z0-9/+]{40}\b")
+
 _PATTERNS = [
     re.compile(r"(?i)(password|passwd|pwd|secret|token|api[_-]?key|access[_-]?key)\s*[:=]\s*['\"]?[^'\"\s,}]+"),
     re.compile(r"(?i)(authorization\s*:\s*(?:bearer|basic)\s+)[^\s'\"]+"),
@@ -50,7 +66,7 @@ _PATTERNS = [
     re.compile(r"rk_live_[A-Za-z0-9]{20,}"),
     re.compile(r"SG\.[A-Za-z0-9_\-]{20,}"),
     re.compile(r"eyJ[A-Za-z0-9_\-]{1,512}\.eyJ[A-Za-z0-9_\-]{1,512}(\.[A-Za-z0-9_\-]{1,512})?"),
-    re.compile(r"\b(?![0-9a-f]{40}\b)[A-Za-z0-9/+]{40}\b"),
+    _BARE40_RE,
     re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH |PGP |ENCRYPTED )?PRIVATE KEY-----.*?-----END (?:RSA |EC |OPENSSH |PGP |ENCRYPTED )?PRIVATE KEY-----", re.DOTALL),
     re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH |PGP |ENCRYPTED )?PRIVATE KEY-----"),
     # NOTE: the DSN pattern used to sit here. It is now _redact_dsns(),
@@ -295,7 +311,11 @@ def redact_text(value: str) -> str:
     for index, pattern in enumerate(_PATTERNS):
         if index == _DSN_POSITION:
             out = _redact_dsns(out)
-        out = pattern.sub(_redact_value, out)
+        # F1: the bare-40 pattern gets its own substitution function — a
+        # 40-char run that is a path segment must survive (see
+        # _redact_bare40). Every other pattern uses _redact_value.
+        sub = _redact_bare40 if pattern is _BARE40_RE else _redact_value
+        out = pattern.sub(sub, out)
     return _restore_hashes(out, saved)
 
 
@@ -311,6 +331,41 @@ def redact_prefix(value: str, limit: int) -> str:
     if not isinstance(value, str):
         return value
     return redact_text(value[:limit])
+
+
+def _redact_bare40(match):
+    """Substitution for the bare 40-char token pattern (F1).
+
+    A 40-char [A-Za-z0-9/+] run is redacted — unless it is a segment of
+    a filesystem path. A path segment is recognised by the run touching
+    a "/" at either edge: the run itself starts or ends with "/", or
+    the character directly before or after it is "/". The macOS temp
+    path /var/folders/sb/<31-char hash>/T/pytest-of-<user>/... forms
+    exactly hash + "/T/pytest" = 40 chars, preceded by "/" (after "sb/")
+    — and with a longer hash the 40-char window the regex finds starts
+    with the "/" before the hash. Both shapes touch "/" at an edge and
+    survive. A slash-containing 40-char secret in free text — bounded
+    by whitespace or quotes, not "/" — is still redacted, so real
+    secret detection keeps working (FAKE_AWS_SECRET in the redaction
+    tests is exactly this case). Trade-off, stated plainly: a genuine
+    secret that happens to touch "/" at an edge (e.g. as a URL path
+    segment) is now missed by this one pattern; keyword-anchored
+    patterns (secret=/password=/api_key=) still catch it when a label
+    is present.
+    """
+    text = match.group(0)
+    if "/" in text:
+        start, end = match.start(), match.end()
+        source = match.string
+        touches_slash = (
+            text.startswith("/")
+            or text.endswith("/")
+            or (start > 0 and source[start - 1] == "/")
+            or (end < len(source) and source[end] == "/")
+        )
+        if touches_slash:
+            return text
+    return _REDACTED
 
 
 def _redact_value(match):

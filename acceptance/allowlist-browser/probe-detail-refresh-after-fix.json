@@ -1,0 +1,388 @@
+{
+  "results": [
+    {
+      "step": "setup-approve-destination",
+      "pass": true,
+      "detail": {
+        "status": 201,
+        "json": {
+          "id": "1f3a3f29-637b-4e26-8b98-ad051ed4e0be",
+          "host": "127.0.0.1",
+          "port": 5432,
+          "kind": "localhost",
+          "resolved_addresses": [
+            "127.0.0.1"
+          ],
+          "resolved_address_count": 1,
+          "label": "Local lab",
+          "approved_by": "0128dcae-8444-40d1-9a7a-5c902ec7d555",
+          "approved_at": "2026-12-01T05:03:11.267415+00:00",
+          "revoked_at": null,
+          "revoked_by": null,
+          "notes": null,
+          "created_at": "2026-12-01T05:03:11.267770+00:00"
+        },
+        "text": "{\"id\":\"1f3a3f29-637b-4e26-8b98-ad051ed4e0be\",\"host\":\"127.0.0.1\",\"port\":5432,\"kind\":\"localhost\",\"resolved_addresses\":[\"127.0.0.1\"],\"resolved_address_count\":1,\"label\":\"Local lab\",\"approved_by\":\"0128dcae-8444-40d1-9a7a-5c902ec7d555\",\"approved_at\":\"2026-12-01T05:03:11.267415+00:00\",\"revoked_at\":null,\"revoked_by\":null,\"notes\":null,\"created_at\":\"2026-12-01T05:03:11.267770+00:00\"}"
+      }
+    },
+    {
+      "step": "setup-create-source",
+      "pass": true,
+      "detail": {
+        "status": 201,
+        "json": {
+          "id": "936d25c1-ef2d-4852-b74e-b022fbfdfdfe",
+          "kind": "postgres_db",
+          "name": "Refresh Probe PG",
+          "status": "never_synced",
+          "enabled": true,
+          "schedule_seconds": 0,
+          "last_success_at": null,
+          "last_error": null,
+          "coverage": {},
+          "config_summary": {
+            "scheme": "postgresql",
+            "host": "127.0.0.1",
+            "port": 5432,
+            "database": "postgres",
+            "username": "pguser"
+          },
+          "destination_revoked": false,
+          "created_at": "2026-12-01T05:03:11.311449+00:00",
+          "updated_at": "2026-12-01T05:03:11.311450+00:00"
+        },
+        "text": "{\"id\":\"936d25c1-ef2d-4852-b74e-b022fbfdfdfe\",\"kind\":\"postgres_db\",\"name\":\"Refresh Probe PG\",\"status\":\"never_synced\",\"enabled\":true,\"schedule_seconds\":0,\"last_success_at\":null,\"last_error\":null,\"coverage\":{},\"config_summary\":{\"scheme\":\"postgresql\",\"host\":\"127.0.0.1\",\"port\":5432,\"database\":\"postgres\",\"username\":\"pguser\"},\"destination_revoked\":false,\"created_at\":\"2026-12-01T05:03:11.311449+00:00\",\"updated_at\":\"2026-12-01T05:03:11.311450+00:00\"}"
+      }
+    },
+    {
+      "step": "setup-source-not-revoked",
+      "pass": true,
+      "detail": {
+        "id": "936d25c1-ef2d-4852-b74e-b022fbfdfdfe",
+        "kind": "postgres_db",
+        "name": "Refresh Probe PG",
+        "status": "never_synced",
+        "enabled": true,
+        "schedule_seconds": 0,
+        "last_success_at": null,
+        "last_error": null,
+        "coverage": {},
+        "config_summary": {
+          "scheme": "postgresql",
+          "host": "127.0.0.1",
+          "port": 5432,
+          "database": "postgres",
+          "username": "pguser"
+        },
+        "destination_revoked": false,
+        "created_at": "2026-12-01T05:03:11.311449+00:00",
+        "updated_at": "2026-12-01T05:03:11.311450+00:00"
+      }
+    },
+    {
+      "step": "detail-initially-clean",
+      "pass": true,
+      "detail": {
+        "banner": false,
+        "testDisabled": false,
+        "syncDisabled": false,
+        "tabText": "Runs0",
+        "scrollY": 0,
+        "revokedFlag": null
+      }
+    },
+    {
+      "step": "pre-revoke-tab-and-scroll",
+      "pass": true,
+      "detail": {
+        "banner": false,
+        "testDisabled": false,
+        "syncDisabled": false,
+        "tabText": "Resources0",
+        "scrollY": 235,
+        "revokedFlag": null
+      }
+    },
+    {
+      "step": "api-revoke",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "json": {
+          "id": "1f3a3f29-637b-4e26-8b98-ad051ed4e0be",
+          "host": "127.0.0.1",
+          "port": 5432,
+          "kind": "localhost",
+          "resolved_addresses": [
+            "127.0.0.1"
+          ],
+          "resolved_address_count": 1,
+          "label": "Local lab",
+          "approved_by": "0128dcae-8444-40d1-9a7a-5c902ec7d555",
+          "approved_at": "2026-12-01T05:03:11.267415+00:00",
+          "revoked_at": "2026-12-01T05:03:15.484801+00:00",
+          "revoked_by": "0128dcae-8444-40d1-9a7a-5c902ec7d555",
+          "notes": null,
+          "created_at": "2026-12-01T05:03:11.267770+00:00"
+        },
+        "text": "{\"id\":\"1f3a3f29-637b-4e26-8b98-ad051ed4e0be\",\"host\":\"127.0.0.1\",\"port\":5432,\"kind\":\"localhost\",\"resolved_addresses\":[\"127.0.0.1\"],\"resolved_address_count\":1,\"label\":\"Local lab\",\"approved_by\":\"0128dcae-8444-40d1-9a7a-5c902ec7d555\",\"approved_at\":\"2026-12-01T05:03:11.267415+00:00\",\"revoked_at\":\"2026-12-01T05:03:15.484801+00:00\",\"revoked_by\":\"0128dcae-8444-40d1-9a7a-5c902ec7d555\",\"notes\":null,\"created_at\":\"2026-12-01T05:03:11.267770+00:00\"}"
+      }
+    },
+    {
+      "step": "api-test-after-revoke-refused",
+      "pass": true,
+      "detail": {
+        "status": "failed",
+        "latency_ms": 0,
+        "detail": "PostgreSQL destination 127.0.0.1:5432 is not in the approved destination allowlist; non-public destinations require an explicit allowlist entry",
+        "discovered": null
+      }
+    },
+    {
+      "step": "api-flag-revoked",
+      "pass": true,
+      "detail": {
+        "id": "936d25c1-ef2d-4852-b74e-b022fbfdfdfe",
+        "kind": "postgres_db",
+        "name": "Refresh Probe PG",
+        "status": "never_synced",
+        "enabled": true,
+        "schedule_seconds": 0,
+        "last_success_at": null,
+        "last_error": null,
+        "coverage": {},
+        "config_summary": {
+          "scheme": "postgresql",
+          "host": "127.0.0.1",
+          "port": 5432,
+          "database": "postgres",
+          "username": "pguser"
+        },
+        "destination_revoked": true,
+        "created_at": "2026-12-01T05:03:11.311449+00:00",
+        "updated_at": "2026-12-01T05:03:11.311450+00:00"
+      }
+    },
+    {
+      "step": "stale-snapshot-immediately-after-revoke",
+      "pass": true,
+      "detail": {
+        "banner": false,
+        "testDisabled": false,
+        "note": "mounted snapshot is stale at t=0 by design; the fix must correct it without a reload"
+      }
+    },
+    {
+      "step": "phase-A-banner-and-disabled-without-reload",
+      "pass": true,
+      "detail": {
+        "latency_s": 1.02,
+        "poll_interval_s": 5,
+        "within_one_interval": true,
+        "state": {
+          "banner": true,
+          "testDisabled": true,
+          "syncDisabled": true,
+          "tabText": "Resources0",
+          "scrollY": 235,
+          "revokedFlag": null
+        }
+      }
+    },
+    {
+      "step": "phase-A-tab-preserved",
+      "pass": true,
+      "detail": {
+        "banner": true,
+        "testDisabled": true,
+        "syncDisabled": true,
+        "tabText": "Resources0",
+        "scrollY": 235,
+        "revokedFlag": null
+      }
+    },
+    {
+      "step": "phase-A-scroll-preserved",
+      "pass": true,
+      "detail": {
+        "before": 235,
+        "after": 235
+      }
+    },
+    {
+      "step": "api-reapprove",
+      "pass": true,
+      "detail": {
+        "status": 201,
+        "json": {
+          "id": "9a49647c-0916-4975-8818-c6afecd92362",
+          "host": "127.0.0.1",
+          "port": 5432,
+          "kind": "localhost",
+          "resolved_addresses": [
+            "127.0.0.1"
+          ],
+          "resolved_address_count": 1,
+          "label": "Local lab again",
+          "approved_by": "0128dcae-8444-40d1-9a7a-5c902ec7d555",
+          "approved_at": "2026-12-01T05:03:16.674602+00:00",
+          "revoked_at": null,
+          "revoked_by": null,
+          "notes": null,
+          "created_at": "2026-12-01T05:03:16.675016+00:00"
+        },
+        "text": "{\"id\":\"9a49647c-0916-4975-8818-c6afecd92362\",\"host\":\"127.0.0.1\",\"port\":5432,\"kind\":\"localhost\",\"resolved_addresses\":[\"127.0.0.1\"],\"resolved_address_count\":1,\"label\":\"Local lab again\",\"approved_by\":\"0128dcae-8444-40d1-9a7a-5c902ec7d555\",\"approved_at\":\"2026-12-01T05:03:16.674602+00:00\",\"revoked_at\":null,\"revoked_by\":null,\"notes\":null,\"created_at\":\"2026-12-01T05:03:16.675016+00:00\"}"
+      }
+    },
+    {
+      "step": "api-flag-cleared",
+      "pass": true,
+      "detail": {
+        "id": "936d25c1-ef2d-4852-b74e-b022fbfdfdfe",
+        "kind": "postgres_db",
+        "name": "Refresh Probe PG",
+        "status": "never_synced",
+        "enabled": true,
+        "schedule_seconds": 0,
+        "last_success_at": null,
+        "last_error": null,
+        "coverage": {},
+        "config_summary": {
+          "scheme": "postgresql",
+          "host": "127.0.0.1",
+          "port": 5432,
+          "database": "postgres",
+          "username": "pguser"
+        },
+        "destination_revoked": false,
+        "created_at": "2026-12-01T05:03:11.311449+00:00",
+        "updated_at": "2026-12-01T05:03:11.311450+00:00"
+      }
+    },
+    {
+      "step": "phase-B-precondition-banner-showing",
+      "pass": true,
+      "detail": "banner must be showing before the hashchange, or the clear check is vacuous"
+    },
+    {
+      "step": "phase-B-hashchange-clears-banner",
+      "pass": true,
+      "detail": {
+        "latency_s": 0.26,
+        "faster_than_poll_interval": true,
+        "state": {
+          "banner": false,
+          "testDisabled": false,
+          "syncDisabled": false,
+          "tabText": "Resources0",
+          "scrollY": 235,
+          "revokedFlag": null
+        }
+      }
+    },
+    {
+      "step": "phase-B-tab-preserved",
+      "pass": true,
+      "detail": {
+        "banner": false,
+        "testDisabled": false,
+        "syncDisabled": false,
+        "tabText": "Resources0",
+        "scrollY": 235,
+        "revokedFlag": null
+      }
+    },
+    {
+      "step": "api-revoke-again",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "json": {
+          "id": "9a49647c-0916-4975-8818-c6afecd92362",
+          "host": "127.0.0.1",
+          "port": 5432,
+          "kind": "localhost",
+          "resolved_addresses": [
+            "127.0.0.1"
+          ],
+          "resolved_address_count": 1,
+          "label": "Local lab again",
+          "approved_by": "0128dcae-8444-40d1-9a7a-5c902ec7d555",
+          "approved_at": "2026-12-01T05:03:16.674602+00:00",
+          "revoked_at": "2026-12-01T05:03:17.687763+00:00",
+          "revoked_by": "0128dcae-8444-40d1-9a7a-5c902ec7d555",
+          "notes": null,
+          "created_at": "2026-12-01T05:03:16.675016+00:00"
+        },
+        "text": "{\"id\":\"9a49647c-0916-4975-8818-c6afecd92362\",\"host\":\"127.0.0.1\",\"port\":5432,\"kind\":\"localhost\",\"resolved_addresses\":[\"127.0.0.1\"],\"resolved_address_count\":1,\"label\":\"Local lab again\",\"approved_by\":\"0128dcae-8444-40d1-9a7a-5c902ec7d555\",\"approved_at\":\"2026-12-01T05:03:16.674602+00:00\",\"revoked_at\":\"2026-12-01T05:03:17.687763+00:00\",\"revoked_by\":\"0128dcae-8444-40d1-9a7a-5c902ec7d555\",\"notes\":null,\"created_at\":\"2026-12-01T05:03:16.675016+00:00\"}"
+      }
+    },
+    {
+      "step": "api-flag-revoked-again",
+      "pass": true,
+      "detail": {
+        "id": "936d25c1-ef2d-4852-b74e-b022fbfdfdfe",
+        "kind": "postgres_db",
+        "name": "Refresh Probe PG",
+        "status": "never_synced",
+        "enabled": true,
+        "schedule_seconds": 0,
+        "last_success_at": null,
+        "last_error": null,
+        "coverage": {},
+        "config_summary": {
+          "scheme": "postgresql",
+          "host": "127.0.0.1",
+          "port": 5432,
+          "database": "postgres",
+          "username": "pguser"
+        },
+        "destination_revoked": true,
+        "created_at": "2026-12-01T05:03:11.311449+00:00",
+        "updated_at": "2026-12-01T05:03:11.311450+00:00"
+      }
+    },
+    {
+      "step": "phase-C-precondition-banner-hidden",
+      "pass": true,
+      "detail": "banner must still be hidden before the focus event, or the show check is vacuous"
+    },
+    {
+      "step": "phase-C-focus-shows-banner",
+      "pass": true,
+      "detail": {
+        "latency_s": 0.26,
+        "faster_than_poll_interval": true,
+        "state": {
+          "banner": true,
+          "testDisabled": true,
+          "syncDisabled": true,
+          "tabText": "Resources0",
+          "scrollY": 235,
+          "revokedFlag": null
+        }
+      }
+    },
+    {
+      "step": "phase-C-tab-preserved",
+      "pass": true,
+      "detail": {
+        "banner": true,
+        "testDisabled": true,
+        "syncDisabled": true,
+        "tabText": "Resources0",
+        "scrollY": 235,
+        "revokedFlag": null
+      }
+    },
+    {
+      "step": "browser-pageerrors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "browser_pageerrors": [],
+  "server": "http://127.0.0.1:8047",
+  "db": "/tmp/allowlist-browser/detail-refresh/data",
+  "note": "No full page reload was performed at any point after the detail mounted."
+}

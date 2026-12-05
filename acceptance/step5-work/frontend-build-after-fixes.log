@@ -1,0 +1,13 @@
+
+> cloudsentinel-workbench@1.0.0 build
+> tsc -b && vite build
+
+vite v6.4.4 building for production...
+transforming...
+✓ 1607 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.56 kB │ gzip:   0.34 kB
+dist/assets/index-CKca3Y1e.css   41.56 kB │ gzip:   8.15 kB
+dist/assets/index-DDRvH-2Q.js   477.26 kB │ gzip: 130.04 kB
+✓ built in 3.58s

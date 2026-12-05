@@ -1,0 +1,48 @@
+[PASS] SETUP :: cloud sync discovered 67 resources :: 67
+[PASS] SETUP :: live OSV SBOM scan produced findings :: scan_ok=True findings=2
+[PASS] SETUP :: empty-result analysis seeded for detail leg :: 8d744273-d6af-4d6b-91c2-b50835f167a9
+[FLAG] D3 :: desktop overview: small targets with spacing :: total=37 small=[{'tag': 'button', 'cls': 'nav-group-toggle', 'label': 'Operate', 'x0': 12, 'y0': 66, 'x1': 220, 'y1': 87, 'w': 208, 'h': 21, 'kind': 'self', 'nearestGap': 0}, {'tag': 'button', 'cls': 
+[FLAG] D3 :: desktop vulnerabilities: small targets with spacing :: total=42 small=[{'tag': 'button', 'cls': 'nav-group-toggle', 'label': 'Operate', 'x0': 12, 'y0': 66, 'x1': 220, 'y1': 87, 'w': 208, 'h': 21, 'kind': 'self', 'nearestGap': 0}, {'tag': 'button', 'cls': 
+[FLAG] D3 :: desktop incidents: small targets with spacing :: total=40 small=[{'tag': 'button', 'cls': 'nav-group-toggle', 'label': 'Operate', 'x0': 12, 'y0': 66, 'x1': 220, 'y1': 87, 'w': 208, 'h': 21, 'kind': 'self', 'nearestGap': 0}, {'tag': 'button', 'cls': 
+[FLAG] D3 :: desktop contracts: small targets with spacing :: total=36 small=[{'tag': 'button', 'cls': 'nav-group-toggle', 'label': 'Operate', 'x0': 12, 'y0': 66, 'x1': 220, 'y1': 87, 'w': 208, 'h': 21, 'kind': 'self', 'nearestGap': 0}, {'tag': 'button', 'cls': 
+[FLAG] D3 :: desktop assessments: small targets with spacing :: total=44 small=[{'tag': 'button', 'cls': 'nav-group-toggle', 'label': 'Operate', 'x0': 12, 'y0': 66, 'x1': 220, 'y1': 87, 'w': 208, 'h': 21, 'kind': 'self', 'nearestGap': 0}, {'tag': 'button', 'cls': 
+[FLAG] D3 :: desktop data-sources: small targets with spacing :: total=49 small=[{'tag': 'button', 'cls': 'nav-group-toggle', 'label': 'Operate', 'x0': 12, 'y0': 66, 'x1': 220, 'y1': 87, 'w': 208, 'h': 21, 'kind': 'self', 'nearestGap': 0}, {'tag': 'button', 'cls': 
+[PASS] D3 :: checkbox: tapping its label text toggles it (label is the effective target) :: before=False after=True
+[PASS] D3 :: mobile: exactly one 'Open navigation' button visible :: count=1 visible=True
+[PASS] D3 :: mobile: hamburger touch tap opens the drawer :: sidebar.open/nav-scrim=True
+[PASS] D3 :: mobile: drawer nav-item touch tap navigates to incidents :: url=http://127.0.0.1:8040/#/incidents
+[FLAG] D3 :: mobile: command palette reachable by touch (U07 O1 re-check, corrected) :: topbar-search display=none; the palette's only trigger is that input (App.tsx:258, focus/typing); no keyboard shortcut handler exists
+done
+Traceback (most recent call last):
+  File "/var/tmp/u10/probe_u10b.py", line 150, in <module>
+    main()
+  File "/var/tmp/u10/probe_u10b.py", line 127, in main
+    login_ui(page, srv.base, "collaborator@u10.test", "Collaborator passphrase 42")
+  File "/var/tmp/u10/probe_u10.py", line 489, in login_ui
+    page.wait_for_selector('input[type="password"]', timeout=15000)
+  File "/home/hatch/.local/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 21403, in wait_for_selector
+    self._sync(
+  File "/home/hatch/.local/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 124, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/home/hatch/.local/lib/python3.12/site-packages/playwright/_impl/page.py", line 464, in wait_for_selector
+    return await self._main_frame.wait_for_selector(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/.local/lib/python3.12/site-packages/playwright/_impl/frame.py", line 418, in wait_for_selector
+    result = await self._channel.waitForSelector(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/.local/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 398, in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+  File "/home/hatch/.local/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 387, in finish
+    raise e from None
+  File "/home/hatch/.local/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 352, in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/.local/lib/python3.12/site-packages/playwright/_impl/utils/zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+playwright._impl._errors.TimeoutError: Page.wait_for_selector: Timeout 15000ms exceeded.
+Call log:
+  - waiting for locator("input[type=\"password\"]") to be visible
+

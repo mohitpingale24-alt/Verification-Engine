@@ -1,0 +1,367 @@
+{
+  "results": [
+    {
+      "id": "0.1",
+      "flow": "setup",
+      "check": "owner signed in, session authenticated",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "id": "0.2",
+      "flow": "setup",
+      "check": "allowlist list initially empty",
+      "pass": true,
+      "evidence": "{'status': 200, 'json': {'items': []}, 'text': '{\"items\":[]}'}"
+    },
+    {
+      "id": "1.1",
+      "flow": "flow1",
+      "check": "Settings panel renders with empty state",
+      "pass": true,
+      "evidence": "PostgreSQL destinations\n\nOnly listed destinations are authorized; unlisted destinations are rejected.\n\nFilter destinations\n0 of 0 shown\nNo PostgreSQL destinations approved\n\nApprove a destination below"
+    },
+    {
+      "id": "1.2",
+      "flow": "flow1",
+      "check": "owner sees approve form",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "id": "1.3",
+      "flow": "flow1",
+      "check": "UI approve 127.0.0.1:5432 -> row appears Active",
+      "pass": true,
+      "evidence": "127.0.0.1:5432\nLocal lab\n\tlocalhost\t127.0.0.1\t\nActive\tDec 1, 2026, 4:49 AM\tAuditRevoke\nHost\nPort\nLabel (optional)\nApprove destination\nNotes (optional)\nYour acco"
+    },
+    {
+      "id": "1.4",
+      "flow": "flow1",
+      "check": "API confirms kind=localhost, resolved=[127.0.0.1]",
+      "pass": true,
+      "evidence": "{'items': [{'id': 'f6e8ba0a-d54c-4321-94c7-0aaa1ea95280', 'host': '127.0.0.1', 'port': 5432, 'kind': 'localhost', 'resolved_addresses': ['127.0.0.1'], 'resolved_address_count': 1, 'label': 'Local lab', 'approved_by': '8d703e49-3dbb-4ded-8201-adcc3e7e5dd0', 'approved_at': '2026-12-01T04:49:41.751426+00:00', 'revoked_at': None, 'revoked_by': None, 'notes': None, 'created_at': '2026-12-01T04:49:41.782795+00:00'}]}"
+    },
+    {
+      "id": "1.5",
+      "flow": "flow1",
+      "check": "duplicate approve via API -> 409",
+      "pass": true,
+      "evidence": "{'status': 409, 'json': {'detail': 'PostgreSQL destination 127.0.0.1:5432 is already approved'}, 'text': '{\"detail\":\"PostgreSQL destination 127.0.0.1:5432 is already approved\"}'}"
+    },
+    {
+      "id": "1.6",
+      "flow": "flow1",
+      "check": "duplicate approve via UI -> error surfaced",
+      "pass": true,
+      "evidence": true
+    },
+    {
+      "id": "1.7",
+      "flow": "flow1",
+      "check": "reviewer + collaborator accounts created",
+      "pass": true,
+      "evidence": "rev=201 col=201"
+    },
+    {
+      "id": "1.8-reviewer",
+      "flow": "flow1",
+      "check": "reviewer: list allowed (200), approve -> 403, revoke -> 403, audit -> 403",
+      "pass": true,
+      "evidence": "list=200 approve=403 revoke=403 audit=403"
+    },
+    {
+      "id": "1.9-reviewer",
+      "flow": "flow1",
+      "check": "reviewer: Settings shows owner-only note, approve form hidden",
+      "pass": true,
+      "evidence": "owner-note present"
+    },
+    {
+      "id": "1.8-collaborator",
+      "flow": "flow1",
+      "check": "collaborator: list allowed (200), approve -> 403, revoke -> 403, audit -> 403",
+      "pass": true,
+      "evidence": "list=200 approve=403 revoke=403 audit=403"
+    },
+    {
+      "id": "1.9-collaborator",
+      "flow": "flow1",
+      "check": "collaborator: Settings shows owner-only note, approve form hidden",
+      "pass": true,
+      "evidence": "owner-note present"
+    },
+    {
+      "id": "2.1",
+      "flow": "flow2",
+      "check": "revoke confirm dialog appears",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "id": "2.2",
+      "flow": "flow2",
+      "check": "row shows Revoked after UI revoke",
+      "pass": true,
+      "evidence": "127.0.0.1:5432\nLocal lab\n\tlocalhost\t127.0.0.1\t\nRevoked\tDec 1, 2026, 4:49 AM\tAudit\nHost\nPort\nLabel (optional)\nApprove des"
+    },
+    {
+      "id": "2.3",
+      "flow": "flow2",
+      "check": "audit dialog shows approve + revoke rows",
+      "pass": true,
+      "evidence": "api actions=['revoke', 'approve'] dialog_shown=True"
+    },
+    {
+      "id": "3.1",
+      "flow": "flow3",
+      "check": "UI create vs revoked dest -> 422 surfaced in dialog",
+      "pass": true,
+      "evidence": "allowlist message shown"
+    },
+    {
+      "id": "3.2",
+      "flow": "flow3",
+      "check": "0 data-source rows stored after rejected create",
+      "pass": true,
+      "evidence": "{'items': [], 'next_cursor': None, 'has_more': False, 'limit': 200}"
+    },
+    {
+      "id": "3.3",
+      "flow": "flow3",
+      "check": "denial audit row recorded for rejected create",
+      "pass": true,
+      "evidence": "actions=['deny', 'revoke', 'approve']"
+    },
+    {
+      "id": "3.4",
+      "flow": "flow3",
+      "check": "re-approve after revoke -> new Active row (old stays Revoked)",
+      "pass": true,
+      "evidence": "[('127.0.0.1', False), ('127.0.0.1', True)]"
+    },
+    {
+      "id": "3.5",
+      "flow": "flow3",
+      "check": "create succeeds after re-approval (1 row, not revoked)",
+      "pass": true,
+      "evidence": "[{'id': '002aae6d-0050-4ab7-a351-d3029d156634', 'kind': 'postgres_db', 'name': 'Local PG', 'status': 'never_synced', 'enabled': True, 'schedule_seconds': 0, 'last_success_at': None, 'last_error': None, 'coverage': {}, 'config_summary': {'scheme': 'postgresql', 'host': '127.0.0.1', 'port': 5432, 'database': 'postgres', 'username': 'pguser'}, 'destination_revoked': False, 'created_at': '2026-12-01T04:50:33.282368+00:00', 'updated_at': '2026-12-01T04:50:33.282368+00:00'}]"
+    },
+    {
+      "id": "3.6",
+      "flow": "flow3",
+      "check": "second revoke succeeds",
+      "pass": true,
+      "evidence": "{'status': 200, 'json': {'id': '9d70ec19-238f-4441-b96d-5a3053418fe2', 'host': '127.0.0.1', 'port': 5432, 'kind': 'localhost', 'resolved_addresses': ['127.0.0.1'], 'resolved_address_count': 1, 'label': 'Local lab again', 'approved_by': '8d703e49-3dbb-4ded-8201-adcc3e7e5dd0', 'approved_at': '2026-12-01T04:50:27.114462+00:00', 'revoked_at': '2026-12-01T04:50:36.247732+00:00', 'revoked_by': '8d703e49-3dbb-4ded-8201-adcc3e7e5dd0', 'notes': None, 'created_at': '2026-12-01T04:50:27.114817+00:00'}, 'text': '{\"id\":\"9d70ec19-238f-4441-b96d-5a3053418fe2\",\"host\":\"127.0.0.1\",\"port\":5432,\"kind\":\"localhost\",\"resolved_addresses\":[\"127.0.0.1\"],\"resolved_address_count\":1,\"label\":\"Local lab again\",\"approved_by\":\"8d703e49-3dbb-4ded-8201-adcc3e7e5dd0\",\"approved_at\":\"2026-12-01T04:50:27.114462+00:00\",\"revoked_at\":\"2026-12-01T04:50:36.247732+00:00\",\"revoked_by\":\"8d703e49-3dbb-4ded-8201-adcc3e7e5dd0\",\"notes\":null,\"created_at\":\"2026-12-01T04:50:27.114817+00:00\"}'}"
+    },
+    {
+      "id": "3.7",
+      "flow": "flow3",
+      "check": "test after revoke refused (200 + failed + allowlist detail)",
+      "pass": true,
+      "evidence": "{'status': 200, 'json': {'status': 'failed', 'latency_ms': 0, 'detail': 'PostgreSQL destination 127.0.0.1:5432 is not in the approved destination allowlist; non-public destinations require an explicit allowlist entry', 'discovered': None}, 'text': '{\"status\":\"failed\",\"latency_ms\":0,\"detail\":\"PostgreSQL destination 127.0.0.1:5432 is not in the approved destination allowlist; non-public destinations require an explicit allowlist entry\",\"discovered\":null}'}"
+    },
+    {
+      "id": "3.8",
+      "flow": "flow3",
+      "check": "sync after revoke refused (422)",
+      "pass": true,
+      "evidence": "{'status': 422, 'json': {'detail': 'PostgreSQL destination 127.0.0.1:5432 is not in the approved destination allowlist; non-public destinations require an explicit allowlist entry'}, 'text': '{\"detail\":\"PostgreSQL destination 127.0.0.1:5432 is not in the approved destination allowlist; non-public destinations require an explicit allowlist entry\"}'}"
+    },
+    {
+      "id": "3.9",
+      "flow": "flow3",
+      "check": "source flag destination_revoked=true after refused test/sync",
+      "pass": true,
+      "evidence": "{'id': '002aae6d-0050-4ab7-a351-d3029d156634', 'kind': 'postgres_db', 'name': 'Local PG', 'status': 'never_synced', 'enabled': True, 'schedule_seconds': 0, 'last_success_at': None, 'last_error': None, 'coverage': {}, 'config_summary': {'scheme': 'postgresql', 'host': '127.0.0.1', 'port': 5432, 'database': 'postgres', 'username': 'pguser'}, 'destination_revoked': True, 'created_at': '2026-12-01T04:50:33.282368+00:00', 'updated_at': '2026-12-01T04:50:33.282368+00:00'}"
+    },
+    {
+      "id": "3.10",
+      "flow": "flow3",
+      "check": "disable ok (200), re-enable refused (422)",
+      "pass": true,
+      "evidence": "disable=200 re-enable=422"
+    },
+    {
+      "id": "3.11",
+      "flow": "flow3",
+      "check": "detail page shows revoked banner after full reload",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "id": "3.12",
+      "flow": "flow3",
+      "check": "Test and Sync buttons disabled in UI",
+      "pass": true,
+      "evidence": "test_disabled=True sync_disabled=True"
+    },
+    {
+      "id": "3.13",
+      "flow": "flow3",
+      "check": "list page shows revoked state for the source",
+      "pass": true,
+      "evidence": "badge in list"
+    },
+    {
+      "id": "4.1",
+      "flow": "flow4",
+      "check": "unlisted public 8.8.8.8:5432 -> 422 allowlist",
+      "pass": true,
+      "evidence": "{'status': 422, 'json': {'detail': 'PostgreSQL destination 8.8.8.8:5432 is not in the approved destination allowlist'}, 'text': '{\"detail\":\"PostgreSQL destination 8.8.8.8:5432 is not in the approved destination allowlist\"}'}"
+    },
+    {
+      "id": "4.2",
+      "flow": "flow4",
+      "check": "duplicate-host DSN -> 422 duplicate 'host'",
+      "pass": true,
+      "evidence": "{'status': 422, 'json': {'detail': \"PostgreSQL connection string has duplicate 'host' keywords; libpq lets the last one win, so the effective destination is ambiguous and is treated as non-public\"}, 'text': '{\"detail\":\"PostgreSQL connection string has duplicate \\'host\\' keywords; libpq lets the last one win, so the effective destination is ambiguous and is treated as non-public\"}'}"
+    },
+    {
+      "id": "4.3",
+      "flow": "flow4",
+      "check": "hostaddr override to unlisted 10.1.2.3 -> 422 allowlist",
+      "pass": true,
+      "evidence": "{'status': 422, 'json': {'detail': 'PostgreSQL destination 10.1.2.3:5432 is not in the approved destination allowlist; non-public destinations require an explicit allowlist entry'}, 'text': '{\"detail\":\"PostgreSQL destination 10.1.2.3:5432 is not in the approved destination allowlist; non-public destinations require an explicit allowlist entry\"}'}"
+    },
+    {
+      "id": "4.4a",
+      "flow": "flow4",
+      "check": "approve 8.8.8.8:5432 (setup for ?host= test)",
+      "pass": true,
+      "evidence": "{'status': 201, 'json': {'id': '3222373f-5e6e-47e2-86a5-4d0d252742c1', 'host': '8.8.8.8', 'port': 5432, 'kind': 'public', 'resolved_addresses': ['8.8.8.8'], 'resolved_address_count': 1, 'label': None, 'approved_by': '8d703e49-3dbb-4ded-8201-adcc3e7e5dd0', 'approved_at': '2026-12-01T04:50:45.803262+00:00', 'revoked_at': None, 'revoked_by': None, 'notes': None, 'created_at': '2026-12-01T04:50:45.803582+00:00'}, 'text': '{\"id\":\"3222373f-5e6e-47e2-86a5-4d0d252742c1\",\"host\":\"8.8.8.8\",\"port\":5432,\"kind\":\"public\",\"resolved_addresses\":[\"8.8.8.8\"],\"resolved_address_count\":1,\"label\":null,\"approved_by\":\"8d703e49-3dbb-4ded-8201-adcc3e7e5dd0\",\"approved_at\":\"2026-12-01T04:50:45.803262+00:00\",\"revoked_at\":null,\"revoked_by\":null,\"notes\":null,\"created_at\":\"2026-12-01T04:50:45.803582+00:00\"}'}"
+    },
+    {
+      "id": "4.4",
+      "flow": "flow4",
+      "check": "URL ?host= override -> 422",
+      "pass": true,
+      "evidence": "{'status': 422, 'json': {'detail': \"PostgreSQL connection string must not use the 'host' option\"}, 'text': '{\"detail\":\"PostgreSQL connection string must not use the \\'host\\' option\"}'}"
+    },
+    {
+      "id": "4.5",
+      "flow": "flow4",
+      "check": "no rows stored by any negative create",
+      "pass": true,
+      "evidence": "before=1 after=1"
+    },
+    {
+      "id": "4.6",
+      "flow": "flow4",
+      "check": "fake DSN password appears nowhere in API responses",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "id": "5.1-dark",
+      "flow": "flow5",
+      "check": "Settings dark: no horizontal overflow at 1440",
+      "pass": true,
+      "evidence": "{'docScrollW': 1440, 'innerW': 1440, 'bodyScrollW': 1440, 'hOverflow': False}"
+    },
+    {
+      "id": "5.2-dark",
+      "flow": "flow5",
+      "check": "Data-source detail dark: no horizontal overflow at 1440",
+      "pass": true,
+      "evidence": "{'docScrollW': 1440, 'innerW': 1440, 'bodyScrollW': 1440, 'hOverflow': False}"
+    },
+    {
+      "id": "5.3-dark",
+      "flow": "flow5",
+      "check": "dark detail page: no placeholder text",
+      "pass": true,
+      "evidence": "[]"
+    },
+    {
+      "id": "5.4-dark",
+      "flow": "flow5",
+      "check": "dark contrast spot-check (body/muted >= 4.5)",
+      "pass": true,
+      "evidence": "{'body_text': 14.04, 'muted': 7.13}"
+    },
+    {
+      "id": "5.5-mobile",
+      "flow": "flow5",
+      "check": "Settings light: no doc horizontal overflow at mobile 390px",
+      "pass": true,
+      "evidence": "{'docScrollW': 390, 'innerW': 390, 'bodyScrollW': 390, 'hOverflow': False}"
+    },
+    {
+      "id": "5.6-mobile",
+      "flow": "flow5",
+      "check": "Data-source detail light: no doc horizontal overflow at mobile 390px",
+      "pass": true,
+      "evidence": "{'docScrollW': 390, 'innerW': 390, 'bodyScrollW': 390, 'hOverflow': False}"
+    },
+    {
+      "id": "5.5-tablet",
+      "flow": "flow5",
+      "check": "Settings light: no doc horizontal overflow at tablet 820px",
+      "pass": true,
+      "evidence": "{'docScrollW': 820, 'innerW': 820, 'bodyScrollW': 820, 'hOverflow': False}"
+    },
+    {
+      "id": "5.6-tablet",
+      "flow": "flow5",
+      "check": "Data-source detail light: no doc horizontal overflow at tablet 820px",
+      "pass": true,
+      "evidence": "{'docScrollW': 820, 'innerW': 820, 'bodyScrollW': 820, 'hOverflow': False}"
+    },
+    {
+      "id": "5.7-light",
+      "flow": "flow5",
+      "check": "light contrast spot-check (body/muted >= 4.5)",
+      "pass": true,
+      "evidence": "{'body_text': 13.31, 'muted': 5.06}"
+    },
+    {
+      "id": "5.8-light",
+      "flow": "flow5",
+      "check": "light detail page: no placeholder text",
+      "pass": true,
+      "evidence": "[]"
+    },
+    {
+      "id": "5.9-light",
+      "flow": "flow5",
+      "check": "light settings page: no placeholder text",
+      "pass": true,
+      "evidence": "[]"
+    }
+  ],
+  "browser_errors": [
+    "console.error: Failed to load resource: the server responded with a status of 409 (Conflict)",
+    "console.error: Failed to load resource: the server responded with a status of 409 (Conflict)",
+    "console.error: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console.error: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console.error: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console.error: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console.error: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console.error: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console.error: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console.error: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console.error: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console.error: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console.error: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console.error: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console.error: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console.error: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console.error: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console.error: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console.error: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console.error: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console.error: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console.error: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console.error: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console.error: Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)",
+    "console.error: Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)",
+    "console.error: Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)",
+    "console.error: Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)",
+    "console.error: Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)",
+    "console.error: Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)",
+    "console.error: Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)"
+  ],
+  "server": "http://127.0.0.1:8047",
+  "db": "/tmp/allowlist-browser/data"
+}

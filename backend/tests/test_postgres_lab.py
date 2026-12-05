@@ -140,7 +140,7 @@ def test_app_login_and_orders_after_restore_local():
         adapter.backup()
         adapter.discover()
         status, body = _http(adapter.app_url + "/login", method="POST",
-                             body={"username": "demo", "password": "demo-only"})
+                             body={"username": adapter.demo_user, "password": adapter.demo_password})
         assert status == 200
         assert body["token"] == adapter.demo_token
         status, _ = _http(adapter.app_url + "/login", method="POST",

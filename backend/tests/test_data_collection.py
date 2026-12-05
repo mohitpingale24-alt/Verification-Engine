@@ -25,6 +25,13 @@ from backend.app.main import create_app
 from backend.app.worker import Cancelled, Worker
 
 
+@pytest.fixture(autouse=True)
+def _pin_osv_branch(monkeypatch):
+    """F2: pin the OSV branch — a present grype/trivy/pip-audit must not
+    hijack stubbed OSV scans (detect_scanner prefers a real scanner)."""
+    monkeypatch.setattr(sbom_module, "detect_scanner", lambda: (None, None))
+
+
 @pytest.fixture
 def workspace(tmp_path):
     with auth._lock:
@@ -34,6 +41,27 @@ def workspace(tmp_path):
     app = create_app(settings, worker_enabled=False)
     with TestClient(app) as client:
         yield client, app, settings, tmp_path
+
+
+# F4 (b): same helper as F3's gate files (D10/combined_failures/D8).
+def _outside_root(name: str) -> Path:
+    """Fresh scratch directory usable as a collection root on any host.
+
+    On macOS every temp dir resolves under /private, and a collection root
+    under a denied prefix can never be approved (validate_collection_root
+    runs the full denied check) — so a root built on tempfile.mkdtemp()
+    registers 422 there. Fall back to the user home when the default temp
+    dir is denied; the app's own denied_reason() decides, so this tracks
+    the enforcement instead of hardcoding the prefix list.
+    """
+    from backend.app.data_collection.boundaries import denied_reason
+    candidate = Path(tempfile.mkdtemp(prefix=f"{name}-"))
+    if denied_reason(candidate.resolve()) is None:
+        return candidate
+    shutil.rmtree(candidate, ignore_errors=True)
+    base = Path.home() / ".cache" / "csx-gate-tests"
+    base.mkdir(parents=True, exist_ok=True)
+    return Path(tempfile.mkdtemp(prefix=f"{name}-", dir=str(base)))
 
 
 def sign_in(client):
@@ -263,7 +291,7 @@ def test_sbom_scan_with_stubbed_osv_records_real_findings(workspace):
     assert created.status_code == 201, created.text
     scan_id = created.json()["id"]
     _run_sbom_scan(app.state.session_factory, scan_id, "test-user", fetcher=stub_fetcher,
-                   settings=app.state.settings)
+                   settings=app.state.settings, secret=app.state.settings.secret)
     scan = client.get(f"/api/sbom-scans/{scan_id}").json()
     assert scan["status"] == "completed", scan
     assert scan["finding_count"] == 1
@@ -523,7 +551,7 @@ def test_collection_roots_api(workspace):
         {"path": str(tmp_path.resolve()), "label": "Application data"},
     ]
     assert roots["items"] == []
-    outside = Path(tempfile.mkdtemp())
+    outside = _outside_root("collection-roots")
     try:
         (outside / "notes.txt").write_text("hello\n")
         created = client.post("/api/collection-roots", json={"path": str(outside)})
@@ -598,6 +626,57 @@ def test_remove_source_deletes_owned_rows_preserves_inventory_and_audit(workspac
         assert removal[0].details["inventories_preserved"] == 2
         assert removal[0].details["removed"]["collection_runs"] == 2
         assert removal[0].details["removed"]["collected_resources"] >= 1
+
+
+def test_remove_source_with_reviewed_finding_and_linked_incidents(workspace):
+    """A1 (wave-2 item-6 fix): deleting a source whose scan has a reviewed
+    finding used to 500 (FK violation on the findings delete — the review
+    rows were never cleared). The delete must now succeed, the review
+    goes with its finding, and incidents that link the finding or the
+    source are kept with their nullable links cleared (they are
+    investigation records with their own lifecycle)."""
+    from backend.app.database import Incident, VulnerabilityFindingReview
+    client, app, settings, tmp_path = workspace
+    sign_in(client)
+    root = fixture_project(tmp_path)
+    source = make_source(client, "local_directory", "Removable", path=str(root), schedule_seconds=60)
+    with app.state.session_factory() as db:
+        record = db.get(DataSource, source["id"])
+        record.next_due_at = time.time() - 1
+        db.commit()
+    run = sync_and_drain(client, app, source["id"])
+    assert run["status"] == "succeeded", run
+    inventory_id = run["inventory_id"]
+    created = client.post("/api/sbom-scans", json={"source_id": source["id"], "target": str(root), "offline": False})
+    assert created.status_code == 201, created.text
+    scan_id = created.json()["id"]
+    drain(app)
+    vulns = client.get("/api/vulnerabilities?limit=100").json()["items"]
+    assert vulns, "no findings — the live OSV leg did not run"
+    finding_id = vulns[0]["id"]
+    reviewed = client.post(f"/api/vulnerabilities/{finding_id}/review", json={"note": "checked"})
+    assert reviewed.status_code == 200, reviewed.text
+    linked = client.post(f"/api/vulnerabilities/{finding_id}/incidents",
+                         json={"title": "finding incident", "severity": "high"})
+    assert linked.status_code == 201, linked.text
+    reported = client.post("/api/incidents", json={"kind": "report", "severity": "low",
+                                                   "title": "source incident", "source_id": source["id"]})
+    assert reported.status_code == 201, reported.text
+    deleted = client.delete(f"/api/data-sources/{source['id']}")
+    assert deleted.status_code == 204, deleted.text
+    assert client.get(f"/api/data-sources/{source['id']}").status_code == 404
+    assert client.get(f"/api/inventories/{inventory_id}").status_code == 200
+    with app.state.session_factory() as db:
+        assert db.scalar(select(func.count()).select_from(VulnerabilityFindingReview)) == 0
+        incidents = db.scalars(select(Incident)).all()
+        assert len(incidents) == 2
+        assert all(i.finding_id is None and i.source_id is None for i in incidents)
+        removal = db.scalars(select(Audit).where(
+            Audit.action == "data_source.deleted", Audit.target_id == source["id"])).all()
+        assert len(removal) == 1
+        assert removal[0].details["removed"]["vulnerability_finding_reviews"] == 1
+        assert removal[0].details["removed"]["incidents_unlinked"] == 2
+        assert removal[0].details["removed"]["vulnerability_findings"] >= 1
 
 
 def test_remove_source_cancels_queued_job_and_refuses_running_job(workspace):
@@ -744,7 +823,7 @@ def test_cancelled_sbom_scan_marks_scan_cancelled(workspace):
 
     with pytest.raises(Cancelled):
         _run_sbom_scan(app.state.session_factory, scan_id, owner_id, progress=cancelling_progress,
-                       offline=True, settings=settings)
+                       offline=True, settings=settings, secret=settings.secret)
     with app.state.session_factory() as db:
         scan = db.get(SbomScan, scan_id)
         assert scan.status == "cancelled"

@@ -1,0 +1,122 @@
+{
+  "summary": {
+    "total": 17,
+    "passed": 16,
+    "failed": 1
+  },
+  "checks": [
+    {
+      "name": "B1 unfiltered shows all 5 rows",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "B1 footer says 5 records shown",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "B2 search 'pump' shows only the pump row",
+      "passed": true,
+      "detail": "['U03D pump failure']"
+    },
+    {
+      "name": "B2 search fired a q=pump request",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "B3 search 'telemetry' (kind) shows only the sensor row",
+      "passed": true,
+      "detail": "['U03D sensor drift']"
+    },
+    {
+      "name": "B4 non-matching search shows 'No matching incidents'",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "B4 'No incidents recorded' is absent under the search",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "B4 no incident rows visible under the search",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "B5 clearing the search restores all 5 rows",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "B6 search by id prefix 'b4fa5bfd' shows only the backup row",
+      "passed": true,
+      "detail": "['U03D backup overdue']"
+    },
+    {
+      "name": "B7 status filter Resolved shows 'No matching incidents'",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "B8 search 'operational' + status open shows the 2 operational rows",
+      "passed": true,
+      "detail": "['U03D pump failure', 'U03D valve leak']"
+    },
+    {
+      "name": "B8 search 'telemetry' + status open shows 'No matching incidents'",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "H1 zero console errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "H2 zero page errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "H3 zero HTTP 500s",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "H4 zero failed requests",
+      "passed": false,
+      "detail": "['http://127.0.0.1:8036/api/incidents?limit=50', 'http://127.0.0.1:8036/api/incidents?status=open&limit=50', 'http://127.0.0.1:8036/api/incidents?status=open&limit=50']"
+    }
+  ],
+  "hygiene": {
+    "console_errors": [],
+    "page_errors": [],
+    "http_500s": [],
+    "failed_requests": [
+      "http://127.0.0.1:8036/api/incidents?limit=50",
+      "http://127.0.0.1:8036/api/incidents?status=open&limit=50",
+      "http://127.0.0.1:8036/api/incidents?status=open&limit=50"
+    ]
+  },
+  "browser": "Chromium 139.0.7258.5 (Playwright)",
+  "viewport": "1440x900",
+  "incident_requests": [
+    "http://127.0.0.1:8036/api/incidents?limit=50",
+    "http://127.0.0.1:8036/api/incidents?limit=50&q=pump",
+    "http://127.0.0.1:8036/api/incidents?limit=50&q=telemetry",
+    "http://127.0.0.1:8036/api/incidents?limit=50&q=zzz-no-such-incident",
+    "http://127.0.0.1:8036/api/incidents?limit=50",
+    "http://127.0.0.1:8036/api/incidents?limit=50&q=b4fa5bfd",
+    "http://127.0.0.1:8036/api/incidents?limit=50",
+    "http://127.0.0.1:8036/api/incidents?limit=50",
+    "http://127.0.0.1:8036/api/incidents?status=resolved&limit=50",
+    "http://127.0.0.1:8036/api/incidents?status=open&limit=50",
+    "http://127.0.0.1:8036/api/incidents?status=open&limit=50&q=operational",
+    "http://127.0.0.1:8036/api/incidents?status=open&limit=50&q=telemetry",
+    "http://127.0.0.1:8036/api/incidents?status=open&limit=50",
+    "http://127.0.0.1:8036/api/incidents?limit=50"
+  ]
+}

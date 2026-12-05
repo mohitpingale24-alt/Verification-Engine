@@ -1,0 +1,28 @@
+(i-pg) fresh install -> head: 0015 PASS
+No new upgrade operations detected.
+(i-pg) alembic check on head DB: CLEAN PASS
+(i-pg) fresh head 0015: autogenerate diff EMPTY PASS
+(i-pg) fresh head 0015: merged schema verified on Postgres PASS
+(iii-pg) downgrade 0015 -> 0014 PASS (event_id dropped, rows kept)
+(iii-pg) downgrade 0014 -> 0013 PASS
+(iii-pg) downgrades to 0011 PASS (L10: both archives hold rows)
+(iii-pg) re-upgrade to head 0015: merged schema verified on Postgres PASS
+(iii-pg) re-upgrade to head 0015 PASS (both rows restored)
+(ii-pg) fixture: Mac narrow table applied at version 0008, 2 rows PASS
+(ii-pg) narrow unique constraints seen by inspector: [{'column_names': ['event_id'], 'name': 'incidents_event_id_key', 'comment': None, 'dialect_options': {'postgresql_include': [], 'postgresql_nulls_not_distinct': False}}]
+(ii-pg) step upgrade -> 0009 PASS
+(ii-pg) step upgrade -> 0010 PASS
+(ii-pg) step upgrade -> 0011 PASS
+(ii-pg) step upgrade -> 0012 PASS
+(ii-pg) step upgrade -> 0013 PASS
+(ii-pg) step upgrade -> 0014 PASS
+(ii-pg) step upgrade -> 0015 PASS
+(ii-pg) head 0015 after narrow upgrade: merged schema verified on Postgres PASS
+(ii-pg) narrow rows preserved with event associations + status history PASS
+(ii-pg) marker view present after narrow transform PASS
+(ii-pg) downgrade 0015 -> 0014 PASS (narrow shape restored: 5 cols, event_id NOT NULL UNIQUE, created_by NOT NULL, open/resolved check, rows preserved)
+(ii-pg) re-upgrade to head 0015: merged schema verified on Postgres PASS
+No new upgrade operations detected.
+(ii-pg) re-upgraded head 0015: autogenerate diff EMPTY PASS
+(ii-pg) narrow-reverse downgrade + re-upgrade: ALL PASS
+ALL POSTGRES 0015 MATRIX CHECKS PASSED

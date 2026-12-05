@@ -1,0 +1,400 @@
+{
+ "summary": {
+  "total": 49,
+  "passed": 49,
+  "failed": 0
+ },
+ "checks": [
+  {
+   "name": "S1 setup owner",
+   "expected": 201,
+   "observed": 201,
+   "status": "pass",
+   "detail": "{\"authenticated\":true,\"setup_required\":false,\"user\":{\"id\":\"a0db44e1-7e31-4d4f-9200-3119a9417eac\",\"email\":\"owner@example.test\",\"name\":\"Owner\",\"role\":\"collaborator\"},\"csrf_token\":\"2df6061c059f8ce1fb7bff"
+  },
+  {
+   "name": "S2a create collaborator",
+   "expected": 201,
+   "observed": 201,
+   "status": "pass",
+   "detail": "{\"id\":\"9a30eee8-56c7-4378-bde5-7b156a81bfa7\",\"name\":\"Collab\",\"email\":\"collab@example.test\",\"role\":\"collaborator\",\"access\":\"active\",\"created_at\":\"2026-12-02T10:29:26.777633+00:00\"}"
+  },
+  {
+   "name": "S2b create reviewer",
+   "expected": 201,
+   "observed": 201,
+   "status": "pass",
+   "detail": "{\"id\":\"68559bc8-b7e6-4cc3-a802-896747431426\",\"name\":\"Review\",\"email\":\"review@example.test\",\"role\":\"reviewer\",\"access\":\"active\",\"created_at\":\"2026-12-02T10:29:27.720037+00:00\"}"
+  },
+  {
+   "name": "S3 approve collection root",
+   "expected": 201,
+   "observed": 201,
+   "status": "pass",
+   "detail": "{\"id\":\"8f95269f-7a73-4639-9f3c-81073dd51b87\",\"path\":\"/var/tmp/u03b/scan-target\",\"created_by\":\"a0db44e1-7e31-4d4f-9200-3119a9417eac\",\"created_at\":\"2026-12-02T10:29:27.753042+00:00\"}"
+  },
+  {
+   "name": "S4 create data source",
+   "expected": 201,
+   "observed": 201,
+   "status": "pass",
+   "detail": "{\"id\":\"da58ee98-ff7d-4132-aa44-a411bb25a48f\",\"kind\":\"local_directory\",\"name\":\"u03b target\",\"status\":\"never_synced\",\"enabled\":true,\"schedule_seconds\":0,\"last_success_at\":null,\"last_error\":null,\"coverag"
+  },
+  {
+   "name": "S5a create SBOM scan",
+   "expected": 201,
+   "observed": 201,
+   "status": "pass",
+   "detail": "{\"id\":\"9b8b63b2-bdb9-44e6-bab0-c99bf8f5cd66\",\"source_id\":\"da58ee98-ff7d-4132-aa44-a411bb25a48f\",\"target\":\"/var/tmp/u03b/scan-target\",\"tool\":\"pending\",\"tool_version\":null,\"status\":\"queued\",\"component_c"
+  },
+  {
+   "name": "S5b scan completed",
+   "expected": "completed",
+   "observed": "completed",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "name": "S5c exactly 2 findings in DB",
+   "expected": 2,
+   "observed": 2,
+   "status": "pass",
+   "detail": "[('GHSA-8q59-q68h-6hv4', 'pyyaml', '5.3.1', 'critical', '5.4'), ('PYSEC-2021-142', 'pyyaml', '5.3.1', 'unknown', '5.4')]"
+  },
+  {
+   "name": "S5d advisories are the genuine OSV pair",
+   "expected": [
+    "GHSA-8q59-q68h-6hv4",
+    "PYSEC-2021-142"
+   ],
+   "observed": [
+    "GHSA-8q59-q68h-6hv4",
+    "PYSEC-2021-142"
+   ],
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "name": "S5e stored severities lowercase",
+   "expected": [
+    "critical",
+    "unknown"
+   ],
+   "observed": [
+    "critical",
+    "unknown"
+   ],
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "name": "A severity=Critical status",
+   "expected": 200,
+   "observed": 200,
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "name": "A severity=Critical count",
+   "expected": 1,
+   "observed": 1,
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "name": "A severity=Critical advisory",
+   "expected": "GHSA-8q59-q68h-6hv4",
+   "observed": "GHSA-8q59-q68h-6hv4",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "name": "A severity=High status",
+   "expected": 200,
+   "observed": 200,
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "name": "A severity=High count",
+   "expected": 0,
+   "observed": 0,
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "name": "A severity=Medium status",
+   "expected": 200,
+   "observed": 200,
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "name": "A severity=Medium count",
+   "expected": 0,
+   "observed": 0,
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "name": "A severity=Low status",
+   "expected": 200,
+   "observed": 200,
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "name": "A severity=Low count",
+   "expected": 0,
+   "observed": 0,
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "name": "A severity=Negligible status",
+   "expected": 200,
+   "observed": 200,
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "name": "A severity=Negligible count",
+   "expected": 0,
+   "observed": 0,
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "name": "A severity=Unknown status",
+   "expected": 200,
+   "observed": 200,
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "name": "A severity=Unknown count",
+   "expected": 1,
+   "observed": 1,
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "name": "A severity=Unknown advisory",
+   "expected": "PYSEC-2021-142",
+   "observed": "PYSEC-2021-142",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "name": "A7 lowercase critical still works",
+   "expected": [
+    200,
+    1
+   ],
+   "observed": [
+    200,
+    1
+   ],
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "name": "A8 mixed-case cRiTiCaL",
+   "expected": [
+    200,
+    1
+   ],
+   "observed": [
+    200,
+    1
+   ],
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "name": "A9 whitespace-padded ' Critical '",
+   "expected": [
+    200,
+    1
+   ],
+   "observed": [
+    200,
+    1
+   ],
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "name": "A10 unknown value bogus",
+   "expected": [
+    200,
+    0
+   ],
+   "observed": [
+    200,
+    0
+   ],
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "name": "A11 all-caps CRITICAL",
+   "expected": [
+    200,
+    1
+   ],
+   "observed": [
+    200,
+    1
+   ],
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "name": "A12 unfiltered count",
+   "expected": 2,
+   "observed": 2,
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "name": "A13 unfiltered fields match DB",
+   "expected": 0,
+   "observed": 0,
+   "status": "pass",
+   "detail": "[]"
+  },
+  {
+   "name": "S6a import inventory",
+   "expected": 201,
+   "observed": 201,
+   "status": "pass",
+   "detail": "{\"id\":\"5b12c8e5-8c32-42e4-a40f-cc833dcf7f84\",\"name\":\"u03b snapshot\",\"account_id\":\"123456789012\",\"regions\":[\"us-east-1\"],\"source\":\"import\",\"created_at\":\"2026-12-02T10:29:29.890184+00:00\",\"resource_coun"
+  },
+  {
+   "name": "S6b create contract",
+   "expected": 201,
+   "observed": 201,
+   "status": "pass",
+   "detail": "{\"name\":\"Volume recovery\",\"snapshot_id\":\"5b12c8e5-8c32-42e4-a40f-cc833dcf7f84\",\"workload_id\":\"arn:aws:ec2:us-east-1:123456789012:volume/vol-001\",\"compromised_principal_arn\":\"arn:aws:iam::123456789012:"
+  },
+  {
+   "name": "S6c contract version 1",
+   "expected": 1,
+   "observed": 1,
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "name": "C1 PUT missing If-Match",
+   "expected": 400,
+   "observed": 400,
+   "status": "pass",
+   "detail": "{\"detail\":\"If-Match header is required\"}"
+  },
+  {
+   "name": "C1 detail names the header",
+   "expected": true,
+   "observed": true,
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "name": "C1 version unchanged after 400",
+   "expected": 1,
+   "observed": 1,
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "name": "C2 PUT non-digit If-Match",
+   "expected": 400,
+   "observed": 400,
+   "status": "pass",
+   "detail": "{\"detail\":\"If-Match must contain the contract version\"}"
+  },
+  {
+   "name": "C3 PUT correct If-Match",
+   "expected": 200,
+   "observed": 200,
+   "status": "pass",
+   "detail": "{\"name\":\"Volume recovery\",\"snapshot_id\":\"5b12c8e5-8c32-42e4-a40f-cc833dcf7f84\",\"workload_id\":\"arn:aws:ec2:us-east-1:123456789012:volume/vol-001\",\"compromised_principal_arn\":\"arn:aws:iam::123456789012:"
+  },
+  {
+   "name": "C3 version bumped to 2",
+   "expected": 2,
+   "observed": 2,
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "name": "C3 rpo persisted",
+   "expected": 30,
+   "observed": 30,
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "name": "C4 PUT stale If-Match",
+   "expected": 409,
+   "observed": 409,
+   "status": "pass",
+   "detail": "{\"detail\":\"This contract changed. Reload it before saving your edits.\"}"
+  },
+  {
+   "name": "C5 collaborator PUT (correct header)",
+   "expected": 403,
+   "observed": 403,
+   "status": "pass",
+   "detail": "{\"detail\":\"Only the workspace owner can perform this action\"}"
+  },
+  {
+   "name": "C6 missing contract PUT",
+   "expected": 404,
+   "observed": 404,
+   "status": "pass",
+   "detail": "{\"detail\":\"Recovery contract not found\"}"
+  },
+  {
+   "name": "C7 reviewer PUT",
+   "expected": 403,
+   "observed": 403,
+   "status": "pass",
+   "detail": "{\"detail\":\"Reviewer access is read-only\"}"
+  },
+  {
+   "name": "I1 operator incident create",
+   "expected": 201,
+   "observed": 201,
+   "status": "pass",
+   "detail": "{\"id\":\"2091bfaa-5af2-4a52-ba5d-a47cbb6943dd\",\"source_id\":null,\"kind\":\"manual\",\"severity\":\"high\",\"status\":\"open\",\"title\":\"U03B probe incident\",\"message\":\"created by the U03B fix probe\",\"resource_id\":nu"
+  },
+  {
+   "name": "I2 status=open finds it",
+   "expected": true,
+   "observed": true,
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "name": "I3 status=resolved empty",
+   "expected": 0,
+   "observed": 0,
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "name": "I4 status=Open (capitalised) returns 0 \u2014 exact-match filter fed lowercase by UI",
+   "expected": 0,
+   "observed": 0,
+   "status": "pass",
+   "detail": ""
+  }
+ ],
+ "ids": {
+  "scan_id": "9b8b63b2-bdb9-44e6-bab0-c99bf8f5cd66",
+  "contract_id": "d5fd3b54-7ccd-4c59-bde7-66ba5b05e281",
+  "incident_id": "2091bfaa-5af2-4a52-ba5d-a47cbb6943dd",
+  "snapshot_id": "5b12c8e5-8c32-42e4-a40f-cc833dcf7f84"
+ }
+}

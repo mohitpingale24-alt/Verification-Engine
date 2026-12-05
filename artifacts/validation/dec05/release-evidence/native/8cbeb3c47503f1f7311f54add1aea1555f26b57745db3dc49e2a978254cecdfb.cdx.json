@@ -1,0 +1,42 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:0ed1ba7d-1901-4994-98e8-2348f467f359",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-05T11:27:21+05:30",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "author": "anchore",
+          "name": "syft",
+          "version": "1.57.2"
+        }
+      ]
+    },
+    "component": {
+      "bom-ref": "8f1a7ac4dbc1fa83",
+      "type": "file",
+      "name": "payments-3.0",
+      "version": "8cbeb3c47503f1f7311f54add1aea1555f26b57745db3dc49e2a978254cecdfb"
+    }
+  },
+  "components": [
+    {
+      "type": "application",
+      "name": "cpython",
+      "version": "3.12.10",
+      "bom-ref": "runtime:cpython",
+      "cpe": "cpe:2.3:a:python:python:3.12.10:*:*:*:*:*:*:*"
+    },
+    {
+      "type": "library",
+      "name": "sqlite",
+      "version": "3.49.1",
+      "bom-ref": "runtime:sqlite",
+      "cpe": "cpe:2.3:a:sqlite:sqlite:3.49.1:*:*:*:*:*:*:*"
+    }
+  ]
+}

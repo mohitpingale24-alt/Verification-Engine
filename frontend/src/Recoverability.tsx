@@ -1,7 +1,9 @@
 import { useState, type FormEvent } from 'react';
 import { ArrowLeft, CheckCircle2, Download, Play, ShieldAlert, ShieldCheck } from 'lucide-react';
 import { send } from './api';
-import { AndOrTree, Badge, date, Empty, ErrorBanner, Field, JsonView, label, Modal, PageHeading, Panel, short, Spinner, Values } from './components';
+import { AndOrTree, Badge, date, Empty, ErrorBanner, Field, JsonView, label, Modal, PageHeading, Panel, short, Spinner, Tabs, Values } from './components';
+import { JobTable } from './Assessments';
+import { EvidenceReviews } from './EvidenceReviews';
 import type { Analysis, Contract, Job, Snapshot } from './types';
 
 export interface RecoverabilityAtom {
@@ -73,10 +75,19 @@ export function RecoverabilityDialog({ contracts, contractId, onClose, onCreated
 
 function verdictBadge(verdict: string) { return verdict === 'violation_found' ? 'violation' : verdict; }
 
-export function RecoverabilityDetail({ analysis, contracts, snapshots, onBack }: { analysis: Analysis; contracts: Contract[]; snapshots: Snapshot[]; onBack: () => void }) {
+// B1/B2 fix (wave-2 group 3): the 2.0 detail previously returned before any
+// tab rendered, so ?tab=jobs / ?tab=reviews were silently ignored. The detail
+// now has its own tab bar — results (default, the existing content), jobs
+// (jobs that produced or target this analysis), reviews (evidence reviews) —
+// honouring initialTab from the route. All new props are optional so existing
+// callers (incl. the recoverability test, which passes only the four base
+// props) keep rendering the results tab by default.
+export function RecoverabilityDetail({ analysis, contracts, snapshots, onBack, initialTab, jobs = [], onCancelJob = async () => {}, onJobResult = () => {} }: { analysis: Analysis; contracts: Contract[]; snapshots: Snapshot[]; onBack: () => void; initialTab?: string; jobs?: Job[]; onCancelJob?: (id: string) => Promise<void>; onJobResult?: (job: Job) => void }) {
   const result = analysis.result as unknown as RecoverabilityResultData;
   const contract = analysis.contract_snapshot ?? contracts.find(c => c.id === analysis.contract_id);
   const verdict = result.verdict;
+  const relatedJobs = jobs.filter(j => j.result_id === analysis.id || j.analysis_id === analysis.id);
+  const [tab, setTab] = useState<string>(initialTab === 'jobs' || initialTab === 'reviews' ? initialTab : 'results');
   return <><button className="back-button" onClick={onBack}><ArrowLeft size={16} />Assessments</button>
     <PageHeading title={contract?.name ?? 'Recoverability check'} description={`${snapshots.find(s => s.id === analysis.snapshot_id)?.name ?? analysis.snapshot_id} · Contract version ${analysis.contract_version ?? 'not recorded'} · ${date(analysis.created_at)}`} action={<a className="button" href={`/api/analyses/${analysis.id}/export`} download><Download size={16} />Download report</a>} />
     <div className={`result-banner ${verdict === 'holds_within_bounds' ? 'good' : verdict === 'violation_found' ? 'bad' : 'warn'}`}><div className="result-symbol">{verdict === 'holds_within_bounds' ? <CheckCircle2 size={27} /> : <ShieldAlert size={27} />}</div><div><Badge value={verdictBadge(verdict)} /><h2>{result.label}</h2><p>{result.claim_scope ?? 'Conditional finite-model result under the declared bounds.'}</p></div></div>
@@ -86,6 +97,8 @@ export function RecoverabilityDetail({ analysis, contracts, snapshots, onBack }:
       <div className="metric"><span>Attack states explored</span><strong>{result.exploration.attack_states}</strong></div>
       <div className="metric"><span>Mode A agreement</span><strong>{result.mode_a.agreement === null ? '—' : result.mode_a.agreement ? 'Yes' : 'No'}</strong>{result.mode_a.status && <p>Mode A: {label(result.mode_a.status)}</p>}</div>
     </div>
+    <Tabs tabs={[{ key: 'results', name: 'Results' }, { key: 'jobs', name: 'Jobs', count: relatedJobs.length }, { key: 'reviews', name: 'Evidence reviews' }]} active={tab} onChange={setTab} className="tabs assessment-tabs" />
+    {tab === 'jobs' ? <Panel className="assessment-panel"><div className="panel-padding"><JobTable jobs={relatedJobs} onCancel={onCancelJob} onResult={onJobResult} /></div></Panel> : tab === 'reviews' ? <Panel className="assessment-panel"><div className="panel-padding"><EvidenceReviews analysisId={analysis.id} /></div></Panel> : <>
     {result.unkillable_plan && result.verdict === 'holds_within_bounds' && <div className="notice"><ShieldCheck size={18} /><p>Plan <strong className="mono">{result.unkillable_plan}</strong> could not be defeated within the declared bound: at least one of its requirements is beyond the modeled attacker's reach.</p></div>}
     {result.unknown_reasons.length > 0 && <Panel title="Why the verdict is limited" subtitle="Evidence or bound limits behind an unknown outcome"><div className="panel-padding"><Values value={result.unknown_reasons} /></div></Panel>}
     <Panel title="Recovery plans" subtitle="Each plan is the conjunction of its requirements; alternatives are disjunctions">
@@ -115,5 +128,6 @@ export function RecoverabilityDetail({ analysis, contracts, snapshots, onBack }:
           : <><Badge value={result.hardening.status} /><p>{result.hardening.reason ?? 'Hardening did not produce a verified candidate.'}</p></>}
       </div></Panel>
     <Panel title="Full evidence" subtitle="Complete 2.0 result record"><div className="panel-padding"><JsonView value={result} title="View full 2.0 result" open /></div></Panel>
+    </>}
   </>;
 }

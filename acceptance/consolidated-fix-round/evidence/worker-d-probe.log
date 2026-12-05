@@ -1,0 +1,20 @@
+P1 columns: ['id', 'event_id', 'status', 'created_by', 'created_at']
+P1 unique: []
+P1 checks: [{'sqltext': "status IN ('open', 'resolved')", 'name': 'ck_incident_status'}]
+P1 indexes: [{'name': 'ix_incidents_created_id', 'column_names': ['created_at', 'id'], 'unique': 0, 'dialect_options': {}}]
+P1 fks: [{'name': None, 'constrained_columns': ['created_by'], 'referred_schema': None, 'referred_table': 'users', 'referred_columns': ['id'], 'options': {}}, {'name': None, 'constrained_columns': ['event_id'], 'referred_schema': None, 'referred_table': 'telemetry_events', 'referred_columns': ['id'], 'options': {}}]
+No new upgrade operations detected.
+P2 alembic check with marker view: CLEAN
+P2 autogenerate diff with marker view: []
+P3 0013 upgrade with incidents missing: FAILED as expected: NoSuchTableError incidents
+P4 0012 upgrade with narrow incidents present: FAILED as expected: OperationalError (sqlite3.OperationalError) table incidents already exists
+[SQL: 
+CREATE TABLE incidents (
+	id VARCHAR(36) NOT NULL, 
+	source_id VARCHAR(36), 
+	kind VARCHAR(32) NOT NULL, 
+	severity VARCHAR(20) DEFAULT 'medium' NOT NULL, 
+	status VARCHAR(20) DEFAULT 'open' NOT NULL, 
+	title VARCHAR(500) NOT NULL, 
+	m
+PROBES DONE

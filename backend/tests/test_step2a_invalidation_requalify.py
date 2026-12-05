@@ -7,15 +7,25 @@ import json
 import pytest
 from sqlalchemy import select
 
+from backend.app.data_collection import sbom as sbom_module
 from backend.app.data_collection.service import (_propagate_refreshed_findings, _run_sbom_scan,
                                                queue_reassessment, requalify_osv_scans)
 from backend.app.database import Analysis, Audit, Job, SbomScan
+from backend.app.lab.rebuild import tool_availability
 from backend.tests.gate_helpers import (drain, login_as, make_source,
                                         sign_in, sync_and_drain, workspace)
 from backend.tests.test_data_collection_g2_osv_correctness import (
     REQUESTS, detail_fetcher_factory, full_detail, minimal_batch)
 from backend.tests.test_data_collection_g3_reassessment import (
     create_contract, write_cloud_inventory)
+
+
+@pytest.fixture(autouse=True)
+def _pin_osv_branch(monkeypatch):
+    """F2: pin the OSV branch — a present grype/trivy/pip-audit must not
+    hijack stubbed OSV scans (detect_scanner prefers a real scanner)."""
+    monkeypatch.setattr(sbom_module, "detect_scanner", lambda: (None, None))
+
 
 DEVOPS = "arn:aws:iam::123456789012:role/DevOpsRole"
 RECOVERY = "arn:aws:iam::123456789012:role/RecoveryRole"
@@ -81,7 +91,7 @@ def _scan_with_finding(client, app, user_id, target):
     _run_sbom_scan(app.state.session_factory, scan_id, user_id,
                    fetcher=lambda payload: minimal_batch(["GHSA-9hjg-9r4m-mvj7"]),
                    detail_fetcher=detail_fetcher_factory(),
-                   settings=app.state.settings)
+                   settings=app.state.settings, secret=app.state.settings.secret)
     return scan_id
 
 
@@ -199,7 +209,7 @@ def test_b8_rescan_keeps_active_affects_edges_for_own_findings(workspace, tmp_pa
     scan1 = created.json()["id"]
     _run_sbom_scan(app.state.session_factory, scan1, user_id,
                    fetcher=fetcher, detail_fetcher=detail_fetcher,
-                   settings=settings)
+                   settings=settings, secret=settings.secret)
     scan1_row = client.get(f"/api/sbom-scans/{scan1}").json()
     assert scan1_row["status"] == "completed", scan1_row
     assert scan1_row["finding_count"] == 10, scan1_row
@@ -209,7 +219,7 @@ def test_b8_rescan_keeps_active_affects_edges_for_own_findings(workspace, tmp_pa
     scan2 = created2.json()["id"]
     _run_sbom_scan(app.state.session_factory, scan2, user_id,
                    fetcher=fetcher, detail_fetcher=detail_fetcher,
-                   settings=settings)
+                   settings=settings, secret=settings.secret)
     scan2_row = client.get(f"/api/sbom-scans/{scan2}").json()
     assert scan2_row["status"] == "completed", scan2_row
     assert scan2_row["finding_count"] == 10, scan2_row
@@ -260,7 +270,7 @@ def test_advisory_refresh_propagates_to_findings_and_reassessment(workspace, tmp
     created = client.post("/api/sbom-scans", json={"target": str(release_dir), "offline": True})
     scan_id = created.json()["id"]
     _run_sbom_scan(app.state.session_factory, scan_id, user_id, offline=True,
-                   settings=settings)
+                   settings=settings, secret=settings.secret)
     assert client.get(f"/api/sbom-scans/{scan_id}").json()["finding_count"] == 0
     # The refresh now returns a real finding for the known component.
     from backend.app.data_collection import sbom as sbom_module
@@ -315,7 +325,7 @@ def test_b7_advisory_refresh_queues_one_reassessment_per_analysis(workspace, tmp
     created = client.post("/api/sbom-scans", json={"target": str(release_dir), "offline": True})
     scan_id = created.json()["id"]
     _run_sbom_scan(app.state.session_factory, scan_id, user_id, offline=True,
-                   settings=settings)
+                   settings=settings, secret=settings.secret)
     assert client.get(f"/api/sbom-scans/{scan_id}").json()["finding_count"] == 0
     findings = _b7_findings(76)
     from backend.app.data_collection import sbom as sbom_module
@@ -378,7 +388,7 @@ def test_b7_propagate_respects_queue_cap_and_stays_pending(workspace, tmp_path):
                           for _ in range(2))
     created = client.post("/api/sbom-scans", json={"target": str(release_dir), "offline": True})
     scan_id = created.json()["id"]
-    _run_sbom_scan(factory, scan_id, user_id, offline=True, settings=settings)
+    _run_sbom_scan(factory, scan_id, user_id, offline=True, settings=settings, secret=settings.secret)
     # Top the queue up to exactly 49 queued/running jobs (whatever the
     # setup already queued — e.g. the sbom_scan job — counts toward it).
     with factory() as db:
@@ -488,6 +498,15 @@ def test_reassess_endpoint_queues_analysis_job(workspace, tmp_path):
 
 
 def test_release_rebuild_unsupported_and_approval_independent(workspace, tmp_path):
+    # F4: this test pins the no-Docker honesty path (status "unsupported",
+    # "Docker is not available"). Where Docker is installed the rebuild is
+    # attempted instead — its outcome then depends on the host's Docker
+    # daemon and Dockerfile build, which this test does not pin — so the
+    # test only applies where the app's own tool check reports Docker
+    # absent. Same skip as 4d3 (test_4d3_rebuild_authorization.py).
+    if tool_availability()["docker"]:
+        pytest.skip("Docker is installed on this host; the rebuild is "
+                    "attempted rather than reported unsupported.")
     client, app, settings, tmp_path = workspace
     sign_in(client)
     queued = client.post("/api/lab/releases/2.0/rebuild")

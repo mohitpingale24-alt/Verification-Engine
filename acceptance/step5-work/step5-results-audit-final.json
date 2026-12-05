@@ -1,0 +1,3782 @@
+{
+  "tests": [
+    {
+      "kind": "names",
+      "page": "overview",
+      "name": "desktop/light all 37 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "overview",
+      "name": "desktop/light single h1",
+      "status": "pass",
+      "detail": "H1:Overview"
+    },
+    {
+      "kind": "sr",
+      "page": "overview",
+      "name": "desktop/light heading order",
+      "status": "pass",
+      "detail": "4 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "overview",
+      "name": "desktop/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=1440 clientW=1440"
+    },
+    {
+      "kind": "sr",
+      "page": "app-shell",
+      "name": "live-region mechanisms exist (toast role=status, ErrorBanner role=alert, Spinner role=status, aria-live sections)",
+      "status": "pass",
+      "detail": "conditional render; live verification in interact run (incident submit -> success-banner role=status)"
+    },
+    {
+      "kind": "names",
+      "page": "inventories",
+      "name": "desktop/light all 41 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "inventories",
+      "name": "desktop/light single h1",
+      "status": "pass",
+      "detail": "H1:Cloud inventories"
+    },
+    {
+      "kind": "sr",
+      "page": "inventories",
+      "name": "desktop/light heading order",
+      "status": "pass",
+      "detail": "2 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "inventories",
+      "name": "desktop/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=1440 clientW=1440"
+    },
+    {
+      "kind": "names",
+      "page": "twin",
+      "name": "desktop/light all 50 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "twin",
+      "name": "desktop/light single h1",
+      "status": "pass",
+      "detail": "H1:Digital Twin"
+    },
+    {
+      "kind": "sr",
+      "page": "twin",
+      "name": "desktop/light heading order",
+      "status": "pass",
+      "detail": "3 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "twin",
+      "name": "desktop/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=1440 clientW=1440"
+    },
+    {
+      "kind": "names",
+      "page": "assessments",
+      "name": "desktop/light all 42 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "assessments",
+      "name": "desktop/light single h1",
+      "status": "pass",
+      "detail": "H1:Assessments"
+    },
+    {
+      "kind": "sr",
+      "page": "assessments",
+      "name": "desktop/light heading order",
+      "status": "pass",
+      "detail": "1 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "assessments",
+      "name": "desktop/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=1440 clientW=1440"
+    },
+    {
+      "kind": "names",
+      "page": "lab",
+      "name": "desktop/light all 45 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "lab",
+      "name": "desktop/light single h1",
+      "status": "pass",
+      "detail": "H1:Resilience Lab"
+    },
+    {
+      "kind": "sr",
+      "page": "lab",
+      "name": "desktop/light heading order",
+      "status": "pass",
+      "detail": "9 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "lab",
+      "name": "desktop/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=1440 clientW=1440"
+    },
+    {
+      "kind": "names",
+      "page": "data-sources",
+      "name": "desktop/light all 39 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "data-sources",
+      "name": "desktop/light single h1",
+      "status": "pass",
+      "detail": "H1:Data Sources"
+    },
+    {
+      "kind": "sr",
+      "page": "data-sources",
+      "name": "desktop/light heading order",
+      "status": "pass",
+      "detail": "6 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "data-sources",
+      "name": "desktop/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=1440 clientW=1440"
+    },
+    {
+      "kind": "names",
+      "page": "releases",
+      "name": "desktop/light all 47 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "releases",
+      "name": "desktop/light single h1",
+      "status": "pass",
+      "detail": "H1:Software Releases"
+    },
+    {
+      "kind": "sr",
+      "page": "releases",
+      "name": "desktop/light heading order",
+      "status": "pass",
+      "detail": "3 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "releases",
+      "name": "desktop/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=1440 clientW=1440"
+    },
+    {
+      "kind": "names",
+      "page": "dependencies",
+      "name": "desktop/light all 47 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "dependencies",
+      "name": "desktop/light single h1",
+      "status": "pass",
+      "detail": "H1:Dependencies"
+    },
+    {
+      "kind": "sr",
+      "page": "dependencies",
+      "name": "desktop/light heading order",
+      "status": "pass",
+      "detail": "2 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "dependencies",
+      "name": "desktop/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=1440 clientW=1440"
+    },
+    {
+      "kind": "names",
+      "page": "vulnerabilities",
+      "name": "desktop/light all 189 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "vulnerabilities",
+      "name": "desktop/light single h1",
+      "status": "pass",
+      "detail": "H1:Vulnerabilities"
+    },
+    {
+      "kind": "sr",
+      "page": "vulnerabilities",
+      "name": "desktop/light heading order",
+      "status": "pass",
+      "detail": "2 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "vulnerabilities",
+      "name": "desktop/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=1440 clientW=1440"
+    },
+    {
+      "kind": "names",
+      "page": "contracts",
+      "name": "desktop/light all 38 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "contracts",
+      "name": "desktop/light single h1",
+      "status": "pass",
+      "detail": "H1:Recovery contracts"
+    },
+    {
+      "kind": "sr",
+      "page": "contracts",
+      "name": "desktop/light heading order",
+      "status": "pass",
+      "detail": "1 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "contracts",
+      "name": "desktop/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=1440 clientW=1440"
+    },
+    {
+      "kind": "names",
+      "page": "recovery",
+      "name": "desktop/light all 36 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "recovery",
+      "name": "desktop/light single h1",
+      "status": "pass",
+      "detail": "H1:Recovery Selection"
+    },
+    {
+      "kind": "sr",
+      "page": "recovery",
+      "name": "desktop/light heading order",
+      "status": "pass",
+      "detail": "5 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "recovery",
+      "name": "desktop/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=1440 clientW=1440"
+    },
+    {
+      "kind": "names",
+      "page": "containment",
+      "name": "desktop/light all 35 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "containment",
+      "name": "desktop/light single h1",
+      "status": "pass",
+      "detail": "H1:Containment"
+    },
+    {
+      "kind": "sr",
+      "page": "containment",
+      "name": "desktop/light heading order",
+      "status": "pass",
+      "detail": "2 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "containment",
+      "name": "desktop/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=1440 clientW=1440"
+    },
+    {
+      "kind": "names",
+      "page": "hardening",
+      "name": "desktop/light all 35 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "hardening",
+      "name": "desktop/light single h1",
+      "status": "pass",
+      "detail": "H1:Hardening"
+    },
+    {
+      "kind": "sr",
+      "page": "hardening",
+      "name": "desktop/light heading order",
+      "status": "pass",
+      "detail": "2 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "hardening",
+      "name": "desktop/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=1440 clientW=1440"
+    },
+    {
+      "kind": "names",
+      "page": "monitoring",
+      "name": "desktop/light all 44 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "monitoring",
+      "name": "desktop/light single h1",
+      "status": "pass",
+      "detail": "H1:Monitoring"
+    },
+    {
+      "kind": "sr",
+      "page": "monitoring",
+      "name": "desktop/light heading order",
+      "status": "pass",
+      "detail": "9 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "monitoring",
+      "name": "desktop/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=1440 clientW=1440"
+    },
+    {
+      "kind": "names",
+      "page": "evidence",
+      "name": "desktop/light all 36 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "evidence",
+      "name": "desktop/light single h1",
+      "status": "pass",
+      "detail": "H1:Evidence"
+    },
+    {
+      "kind": "sr",
+      "page": "evidence",
+      "name": "desktop/light heading order",
+      "status": "pass",
+      "detail": "5 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "evidence",
+      "name": "desktop/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=1440 clientW=1440"
+    },
+    {
+      "kind": "names",
+      "page": "incidents",
+      "name": "desktop/light all 63 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "incidents",
+      "name": "desktop/light single h1",
+      "status": "pass",
+      "detail": "H1:Incidents"
+    },
+    {
+      "kind": "sr",
+      "page": "incidents",
+      "name": "desktop/light heading order",
+      "status": "pass",
+      "detail": "1 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "incidents",
+      "name": "desktop/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=1440 clientW=1440"
+    },
+    {
+      "kind": "names",
+      "page": "activity",
+      "name": "desktop/light all 35 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "activity",
+      "name": "desktop/light single h1",
+      "status": "pass",
+      "detail": "H1:Audit Logs"
+    },
+    {
+      "kind": "sr",
+      "page": "activity",
+      "name": "desktop/light heading order",
+      "status": "pass",
+      "detail": "1 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "activity",
+      "name": "desktop/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=1440 clientW=1440"
+    },
+    {
+      "kind": "names",
+      "page": "settings",
+      "name": "desktop/light all 41 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "settings",
+      "name": "desktop/light single h1",
+      "status": "pass",
+      "detail": "H1:Settings"
+    },
+    {
+      "kind": "sr",
+      "page": "settings",
+      "name": "desktop/light heading order",
+      "status": "pass",
+      "detail": "9 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "settings",
+      "name": "desktop/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=1440 clientW=1440"
+    },
+    {
+      "kind": "names",
+      "page": "inventory-detail",
+      "name": "desktop/light all 58 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "inventory-detail",
+      "name": "desktop/light single h1",
+      "status": "pass",
+      "detail": "H1:Demo import - payments environment with shared-key trap"
+    },
+    {
+      "kind": "sr",
+      "page": "inventory-detail",
+      "name": "desktop/light heading order",
+      "status": "pass",
+      "detail": "1 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "inventory-detail",
+      "name": "desktop/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=1440 clientW=1440"
+    },
+    {
+      "kind": "names",
+      "page": "assessment-detail",
+      "name": "desktop/light all 42 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "assessment-detail",
+      "name": "desktop/light single h1",
+      "status": "pass",
+      "detail": "H1:Payments recovery \u2014 shared-key trap demo"
+    },
+    {
+      "kind": "sr",
+      "page": "assessment-detail",
+      "name": "desktop/light heading order",
+      "status": "pass",
+      "detail": "55 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "assessment-detail",
+      "name": "desktop/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=1440 clientW=1440"
+    },
+    {
+      "kind": "names",
+      "page": "contract-detail",
+      "name": "desktop/light all 35 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "contract-detail",
+      "name": "desktop/light single h1",
+      "status": "pass",
+      "detail": "H1:Payments recovery \u2014 shared-key trap demo"
+    },
+    {
+      "kind": "sr",
+      "page": "contract-detail",
+      "name": "desktop/light heading order",
+      "status": "pass",
+      "detail": "9 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "contract-detail",
+      "name": "desktop/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=1440 clientW=1440"
+    },
+    {
+      "kind": "names",
+      "page": "overview",
+      "name": "tablet/light all 29 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "overview",
+      "name": "tablet/light single h1",
+      "status": "pass",
+      "detail": "H1:Overview"
+    },
+    {
+      "kind": "sr",
+      "page": "overview",
+      "name": "tablet/light heading order",
+      "status": "pass",
+      "detail": "4 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "overview",
+      "name": "tablet/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=820 clientW=820"
+    },
+    {
+      "kind": "names",
+      "page": "inventories",
+      "name": "tablet/light all 33 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "inventories",
+      "name": "tablet/light single h1",
+      "status": "pass",
+      "detail": "H1:Cloud inventories"
+    },
+    {
+      "kind": "sr",
+      "page": "inventories",
+      "name": "tablet/light heading order",
+      "status": "pass",
+      "detail": "2 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "inventories",
+      "name": "tablet/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=820 clientW=820"
+    },
+    {
+      "kind": "names",
+      "page": "twin",
+      "name": "tablet/light all 42 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "twin",
+      "name": "tablet/light single h1",
+      "status": "pass",
+      "detail": "H1:Digital Twin"
+    },
+    {
+      "kind": "sr",
+      "page": "twin",
+      "name": "tablet/light heading order",
+      "status": "pass",
+      "detail": "3 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "twin",
+      "name": "tablet/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=820 clientW=820"
+    },
+    {
+      "kind": "names",
+      "page": "assessments",
+      "name": "tablet/light all 34 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "assessments",
+      "name": "tablet/light single h1",
+      "status": "pass",
+      "detail": "H1:Assessments"
+    },
+    {
+      "kind": "sr",
+      "page": "assessments",
+      "name": "tablet/light heading order",
+      "status": "pass",
+      "detail": "1 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "assessments",
+      "name": "tablet/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=820 clientW=820"
+    },
+    {
+      "kind": "names",
+      "page": "lab",
+      "name": "tablet/light all 37 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "lab",
+      "name": "tablet/light single h1",
+      "status": "pass",
+      "detail": "H1:Resilience Lab"
+    },
+    {
+      "kind": "sr",
+      "page": "lab",
+      "name": "tablet/light heading order",
+      "status": "pass",
+      "detail": "9 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "lab",
+      "name": "tablet/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=820 clientW=820"
+    },
+    {
+      "kind": "names",
+      "page": "data-sources",
+      "name": "tablet/light all 31 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "data-sources",
+      "name": "tablet/light single h1",
+      "status": "pass",
+      "detail": "H1:Data Sources"
+    },
+    {
+      "kind": "sr",
+      "page": "data-sources",
+      "name": "tablet/light heading order",
+      "status": "pass",
+      "detail": "6 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "data-sources",
+      "name": "tablet/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=820 clientW=820"
+    },
+    {
+      "kind": "names",
+      "page": "releases",
+      "name": "tablet/light all 39 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "releases",
+      "name": "tablet/light single h1",
+      "status": "pass",
+      "detail": "H1:Software Releases"
+    },
+    {
+      "kind": "sr",
+      "page": "releases",
+      "name": "tablet/light heading order",
+      "status": "pass",
+      "detail": "3 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "releases",
+      "name": "tablet/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=820 clientW=820"
+    },
+    {
+      "kind": "names",
+      "page": "dependencies",
+      "name": "tablet/light all 39 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "dependencies",
+      "name": "tablet/light single h1",
+      "status": "pass",
+      "detail": "H1:Dependencies"
+    },
+    {
+      "kind": "sr",
+      "page": "dependencies",
+      "name": "tablet/light heading order",
+      "status": "pass",
+      "detail": "2 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "dependencies",
+      "name": "tablet/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=820 clientW=820"
+    },
+    {
+      "kind": "names",
+      "page": "vulnerabilities",
+      "name": "tablet/light all 181 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "vulnerabilities",
+      "name": "tablet/light single h1",
+      "status": "pass",
+      "detail": "H1:Vulnerabilities"
+    },
+    {
+      "kind": "sr",
+      "page": "vulnerabilities",
+      "name": "tablet/light heading order",
+      "status": "pass",
+      "detail": "2 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "vulnerabilities",
+      "name": "tablet/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=820 clientW=820"
+    },
+    {
+      "kind": "names",
+      "page": "contracts",
+      "name": "tablet/light all 30 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "contracts",
+      "name": "tablet/light single h1",
+      "status": "pass",
+      "detail": "H1:Recovery contracts"
+    },
+    {
+      "kind": "sr",
+      "page": "contracts",
+      "name": "tablet/light heading order",
+      "status": "pass",
+      "detail": "1 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "contracts",
+      "name": "tablet/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=820 clientW=820"
+    },
+    {
+      "kind": "names",
+      "page": "recovery",
+      "name": "tablet/light all 28 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "recovery",
+      "name": "tablet/light single h1",
+      "status": "pass",
+      "detail": "H1:Recovery Selection"
+    },
+    {
+      "kind": "sr",
+      "page": "recovery",
+      "name": "tablet/light heading order",
+      "status": "pass",
+      "detail": "5 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "recovery",
+      "name": "tablet/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=820 clientW=820"
+    },
+    {
+      "kind": "names",
+      "page": "containment",
+      "name": "tablet/light all 27 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "containment",
+      "name": "tablet/light single h1",
+      "status": "pass",
+      "detail": "H1:Containment"
+    },
+    {
+      "kind": "sr",
+      "page": "containment",
+      "name": "tablet/light heading order",
+      "status": "pass",
+      "detail": "2 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "containment",
+      "name": "tablet/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=820 clientW=820"
+    },
+    {
+      "kind": "names",
+      "page": "hardening",
+      "name": "tablet/light all 27 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "hardening",
+      "name": "tablet/light single h1",
+      "status": "pass",
+      "detail": "H1:Hardening"
+    },
+    {
+      "kind": "sr",
+      "page": "hardening",
+      "name": "tablet/light heading order",
+      "status": "pass",
+      "detail": "2 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "hardening",
+      "name": "tablet/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=820 clientW=820"
+    },
+    {
+      "kind": "names",
+      "page": "monitoring",
+      "name": "tablet/light all 36 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "monitoring",
+      "name": "tablet/light single h1",
+      "status": "pass",
+      "detail": "H1:Monitoring"
+    },
+    {
+      "kind": "sr",
+      "page": "monitoring",
+      "name": "tablet/light heading order",
+      "status": "pass",
+      "detail": "9 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "monitoring",
+      "name": "tablet/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=820 clientW=820"
+    },
+    {
+      "kind": "names",
+      "page": "evidence",
+      "name": "tablet/light all 28 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "evidence",
+      "name": "tablet/light single h1",
+      "status": "pass",
+      "detail": "H1:Evidence"
+    },
+    {
+      "kind": "sr",
+      "page": "evidence",
+      "name": "tablet/light heading order",
+      "status": "pass",
+      "detail": "5 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "evidence",
+      "name": "tablet/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=820 clientW=820"
+    },
+    {
+      "kind": "names",
+      "page": "incidents",
+      "name": "tablet/light all 55 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "incidents",
+      "name": "tablet/light single h1",
+      "status": "pass",
+      "detail": "H1:Incidents"
+    },
+    {
+      "kind": "sr",
+      "page": "incidents",
+      "name": "tablet/light heading order",
+      "status": "pass",
+      "detail": "1 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "incidents",
+      "name": "tablet/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=820 clientW=820"
+    },
+    {
+      "kind": "names",
+      "page": "activity",
+      "name": "tablet/light all 27 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "activity",
+      "name": "tablet/light single h1",
+      "status": "pass",
+      "detail": "H1:Audit Logs"
+    },
+    {
+      "kind": "sr",
+      "page": "activity",
+      "name": "tablet/light heading order",
+      "status": "pass",
+      "detail": "1 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "activity",
+      "name": "tablet/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=820 clientW=820"
+    },
+    {
+      "kind": "names",
+      "page": "settings",
+      "name": "tablet/light all 33 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "settings",
+      "name": "tablet/light single h1",
+      "status": "pass",
+      "detail": "H1:Settings"
+    },
+    {
+      "kind": "sr",
+      "page": "settings",
+      "name": "tablet/light heading order",
+      "status": "pass",
+      "detail": "9 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "settings",
+      "name": "tablet/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=820 clientW=820"
+    },
+    {
+      "kind": "names",
+      "page": "inventory-detail",
+      "name": "tablet/light all 50 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "inventory-detail",
+      "name": "tablet/light single h1",
+      "status": "pass",
+      "detail": "H1:Demo import - payments environment with shared-key trap"
+    },
+    {
+      "kind": "sr",
+      "page": "inventory-detail",
+      "name": "tablet/light heading order",
+      "status": "pass",
+      "detail": "1 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "inventory-detail",
+      "name": "tablet/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=820 clientW=820"
+    },
+    {
+      "kind": "names",
+      "page": "assessment-detail",
+      "name": "tablet/light all 34 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "assessment-detail",
+      "name": "tablet/light single h1",
+      "status": "pass",
+      "detail": "H1:Payments recovery \u2014 shared-key trap demo"
+    },
+    {
+      "kind": "sr",
+      "page": "assessment-detail",
+      "name": "tablet/light heading order",
+      "status": "pass",
+      "detail": "55 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "assessment-detail",
+      "name": "tablet/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=820 clientW=820"
+    },
+    {
+      "kind": "names",
+      "page": "contract-detail",
+      "name": "tablet/light all 27 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "contract-detail",
+      "name": "tablet/light single h1",
+      "status": "pass",
+      "detail": "H1:Payments recovery \u2014 shared-key trap demo"
+    },
+    {
+      "kind": "sr",
+      "page": "contract-detail",
+      "name": "tablet/light heading order",
+      "status": "pass",
+      "detail": "9 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "contract-detail",
+      "name": "tablet/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=820 clientW=820"
+    },
+    {
+      "kind": "names",
+      "page": "overview",
+      "name": "mobile/light all 12 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "overview",
+      "name": "mobile/light single h1",
+      "status": "pass",
+      "detail": "H1:Overview"
+    },
+    {
+      "kind": "sr",
+      "page": "overview",
+      "name": "mobile/light heading order",
+      "status": "pass",
+      "detail": "4 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "overview",
+      "name": "mobile/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=390 clientW=390"
+    },
+    {
+      "kind": "names",
+      "page": "inventories",
+      "name": "mobile/light all 16 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "inventories",
+      "name": "mobile/light single h1",
+      "status": "pass",
+      "detail": "H1:Cloud inventories"
+    },
+    {
+      "kind": "sr",
+      "page": "inventories",
+      "name": "mobile/light heading order",
+      "status": "pass",
+      "detail": "2 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "inventories",
+      "name": "mobile/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=390 clientW=390"
+    },
+    {
+      "kind": "names",
+      "page": "twin",
+      "name": "mobile/light all 25 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "twin",
+      "name": "mobile/light single h1",
+      "status": "pass",
+      "detail": "H1:Digital Twin"
+    },
+    {
+      "kind": "sr",
+      "page": "twin",
+      "name": "mobile/light heading order",
+      "status": "pass",
+      "detail": "3 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "twin",
+      "name": "mobile/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=390 clientW=390"
+    },
+    {
+      "kind": "names",
+      "page": "assessments",
+      "name": "mobile/light all 17 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "assessments",
+      "name": "mobile/light single h1",
+      "status": "pass",
+      "detail": "H1:Assessments"
+    },
+    {
+      "kind": "sr",
+      "page": "assessments",
+      "name": "mobile/light heading order",
+      "status": "pass",
+      "detail": "1 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "assessments",
+      "name": "mobile/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=390 clientW=390"
+    },
+    {
+      "kind": "names",
+      "page": "lab",
+      "name": "mobile/light all 20 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "lab",
+      "name": "mobile/light single h1",
+      "status": "pass",
+      "detail": "H1:Resilience Lab"
+    },
+    {
+      "kind": "sr",
+      "page": "lab",
+      "name": "mobile/light heading order",
+      "status": "pass",
+      "detail": "9 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "lab",
+      "name": "mobile/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=390 clientW=390"
+    },
+    {
+      "kind": "names",
+      "page": "data-sources",
+      "name": "mobile/light all 14 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "data-sources",
+      "name": "mobile/light single h1",
+      "status": "pass",
+      "detail": "H1:Data Sources"
+    },
+    {
+      "kind": "sr",
+      "page": "data-sources",
+      "name": "mobile/light heading order",
+      "status": "pass",
+      "detail": "6 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "data-sources",
+      "name": "mobile/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=390 clientW=390"
+    },
+    {
+      "kind": "names",
+      "page": "releases",
+      "name": "mobile/light all 22 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "releases",
+      "name": "mobile/light single h1",
+      "status": "pass",
+      "detail": "H1:Software Releases"
+    },
+    {
+      "kind": "sr",
+      "page": "releases",
+      "name": "mobile/light heading order",
+      "status": "pass",
+      "detail": "3 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "releases",
+      "name": "mobile/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=390 clientW=390"
+    },
+    {
+      "kind": "names",
+      "page": "dependencies",
+      "name": "mobile/light all 22 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "dependencies",
+      "name": "mobile/light single h1",
+      "status": "pass",
+      "detail": "H1:Dependencies"
+    },
+    {
+      "kind": "sr",
+      "page": "dependencies",
+      "name": "mobile/light heading order",
+      "status": "pass",
+      "detail": "2 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "dependencies",
+      "name": "mobile/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=390 clientW=390"
+    },
+    {
+      "kind": "names",
+      "page": "vulnerabilities",
+      "name": "mobile/light all 164 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "vulnerabilities",
+      "name": "mobile/light single h1",
+      "status": "pass",
+      "detail": "H1:Vulnerabilities"
+    },
+    {
+      "kind": "sr",
+      "page": "vulnerabilities",
+      "name": "mobile/light heading order",
+      "status": "pass",
+      "detail": "2 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "vulnerabilities",
+      "name": "mobile/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=390 clientW=390"
+    },
+    {
+      "kind": "names",
+      "page": "contracts",
+      "name": "mobile/light all 13 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "contracts",
+      "name": "mobile/light single h1",
+      "status": "pass",
+      "detail": "H1:Recovery contracts"
+    },
+    {
+      "kind": "sr",
+      "page": "contracts",
+      "name": "mobile/light heading order",
+      "status": "pass",
+      "detail": "1 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "contracts",
+      "name": "mobile/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=390 clientW=390"
+    },
+    {
+      "kind": "names",
+      "page": "recovery",
+      "name": "mobile/light all 11 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "recovery",
+      "name": "mobile/light single h1",
+      "status": "pass",
+      "detail": "H1:Recovery Selection"
+    },
+    {
+      "kind": "sr",
+      "page": "recovery",
+      "name": "mobile/light heading order",
+      "status": "pass",
+      "detail": "5 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "recovery",
+      "name": "mobile/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=390 clientW=390"
+    },
+    {
+      "kind": "names",
+      "page": "containment",
+      "name": "mobile/light all 10 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "containment",
+      "name": "mobile/light single h1",
+      "status": "pass",
+      "detail": "H1:Containment"
+    },
+    {
+      "kind": "sr",
+      "page": "containment",
+      "name": "mobile/light heading order",
+      "status": "pass",
+      "detail": "2 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "containment",
+      "name": "mobile/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=390 clientW=390"
+    },
+    {
+      "kind": "names",
+      "page": "hardening",
+      "name": "mobile/light all 10 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "hardening",
+      "name": "mobile/light single h1",
+      "status": "pass",
+      "detail": "H1:Hardening"
+    },
+    {
+      "kind": "sr",
+      "page": "hardening",
+      "name": "mobile/light heading order",
+      "status": "pass",
+      "detail": "2 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "hardening",
+      "name": "mobile/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=390 clientW=390"
+    },
+    {
+      "kind": "names",
+      "page": "monitoring",
+      "name": "mobile/light all 19 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "monitoring",
+      "name": "mobile/light single h1",
+      "status": "pass",
+      "detail": "H1:Monitoring"
+    },
+    {
+      "kind": "sr",
+      "page": "monitoring",
+      "name": "mobile/light heading order",
+      "status": "pass",
+      "detail": "9 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "monitoring",
+      "name": "mobile/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=390 clientW=390"
+    },
+    {
+      "kind": "names",
+      "page": "evidence",
+      "name": "mobile/light all 11 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "evidence",
+      "name": "mobile/light single h1",
+      "status": "pass",
+      "detail": "H1:Evidence"
+    },
+    {
+      "kind": "sr",
+      "page": "evidence",
+      "name": "mobile/light heading order",
+      "status": "pass",
+      "detail": "5 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "evidence",
+      "name": "mobile/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=390 clientW=390"
+    },
+    {
+      "kind": "names",
+      "page": "incidents",
+      "name": "mobile/light all 38 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "incidents",
+      "name": "mobile/light single h1",
+      "status": "pass",
+      "detail": "H1:Incidents"
+    },
+    {
+      "kind": "sr",
+      "page": "incidents",
+      "name": "mobile/light heading order",
+      "status": "pass",
+      "detail": "1 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "incidents",
+      "name": "mobile/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=390 clientW=390"
+    },
+    {
+      "kind": "names",
+      "page": "activity",
+      "name": "mobile/light all 10 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "activity",
+      "name": "mobile/light single h1",
+      "status": "pass",
+      "detail": "H1:Audit Logs"
+    },
+    {
+      "kind": "sr",
+      "page": "activity",
+      "name": "mobile/light heading order",
+      "status": "pass",
+      "detail": "1 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "activity",
+      "name": "mobile/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=390 clientW=390"
+    },
+    {
+      "kind": "names",
+      "page": "settings",
+      "name": "mobile/light all 16 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "settings",
+      "name": "mobile/light single h1",
+      "status": "pass",
+      "detail": "H1:Settings"
+    },
+    {
+      "kind": "sr",
+      "page": "settings",
+      "name": "mobile/light heading order",
+      "status": "pass",
+      "detail": "9 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "settings",
+      "name": "mobile/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=390 clientW=390"
+    },
+    {
+      "kind": "names",
+      "page": "inventory-detail",
+      "name": "mobile/light all 33 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "inventory-detail",
+      "name": "mobile/light single h1",
+      "status": "pass",
+      "detail": "H1:Demo import - payments environment with shared-key trap"
+    },
+    {
+      "kind": "sr",
+      "page": "inventory-detail",
+      "name": "mobile/light heading order",
+      "status": "pass",
+      "detail": "1 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "inventory-detail",
+      "name": "mobile/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=390 clientW=390"
+    },
+    {
+      "kind": "names",
+      "page": "assessment-detail",
+      "name": "mobile/light all 17 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "assessment-detail",
+      "name": "mobile/light single h1",
+      "status": "pass",
+      "detail": "H1:Payments recovery \u2014 shared-key trap demo"
+    },
+    {
+      "kind": "sr",
+      "page": "assessment-detail",
+      "name": "mobile/light heading order",
+      "status": "pass",
+      "detail": "55 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "assessment-detail",
+      "name": "mobile/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=390 clientW=390"
+    },
+    {
+      "kind": "names",
+      "page": "contract-detail",
+      "name": "mobile/light all 10 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "contract-detail",
+      "name": "mobile/light single h1",
+      "status": "pass",
+      "detail": "H1:Payments recovery \u2014 shared-key trap demo"
+    },
+    {
+      "kind": "sr",
+      "page": "contract-detail",
+      "name": "mobile/light heading order",
+      "status": "pass",
+      "detail": "9 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "contract-detail",
+      "name": "mobile/light no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=390 clientW=390"
+    },
+    {
+      "kind": "names",
+      "page": "overview",
+      "name": "desktop/dark all 37 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "overview",
+      "name": "desktop/dark single h1",
+      "status": "pass",
+      "detail": "H1:Overview"
+    },
+    {
+      "kind": "sr",
+      "page": "overview",
+      "name": "desktop/dark heading order",
+      "status": "pass",
+      "detail": "4 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "overview",
+      "name": "desktop/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=1440 clientW=1440"
+    },
+    {
+      "kind": "names",
+      "page": "inventories",
+      "name": "desktop/dark all 41 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "inventories",
+      "name": "desktop/dark single h1",
+      "status": "pass",
+      "detail": "H1:Cloud inventories"
+    },
+    {
+      "kind": "sr",
+      "page": "inventories",
+      "name": "desktop/dark heading order",
+      "status": "pass",
+      "detail": "2 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "inventories",
+      "name": "desktop/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=1440 clientW=1440"
+    },
+    {
+      "kind": "names",
+      "page": "twin",
+      "name": "desktop/dark all 50 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "twin",
+      "name": "desktop/dark single h1",
+      "status": "pass",
+      "detail": "H1:Digital Twin"
+    },
+    {
+      "kind": "sr",
+      "page": "twin",
+      "name": "desktop/dark heading order",
+      "status": "pass",
+      "detail": "3 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "twin",
+      "name": "desktop/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=1440 clientW=1440"
+    },
+    {
+      "kind": "names",
+      "page": "assessments",
+      "name": "desktop/dark all 42 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "assessments",
+      "name": "desktop/dark single h1",
+      "status": "pass",
+      "detail": "H1:Assessments"
+    },
+    {
+      "kind": "sr",
+      "page": "assessments",
+      "name": "desktop/dark heading order",
+      "status": "pass",
+      "detail": "1 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "assessments",
+      "name": "desktop/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=1440 clientW=1440"
+    },
+    {
+      "kind": "names",
+      "page": "lab",
+      "name": "desktop/dark all 45 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "lab",
+      "name": "desktop/dark single h1",
+      "status": "pass",
+      "detail": "H1:Resilience Lab"
+    },
+    {
+      "kind": "sr",
+      "page": "lab",
+      "name": "desktop/dark heading order",
+      "status": "pass",
+      "detail": "9 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "lab",
+      "name": "desktop/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=1440 clientW=1440"
+    },
+    {
+      "kind": "names",
+      "page": "data-sources",
+      "name": "desktop/dark all 39 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "data-sources",
+      "name": "desktop/dark single h1",
+      "status": "pass",
+      "detail": "H1:Data Sources"
+    },
+    {
+      "kind": "sr",
+      "page": "data-sources",
+      "name": "desktop/dark heading order",
+      "status": "pass",
+      "detail": "6 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "data-sources",
+      "name": "desktop/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=1440 clientW=1440"
+    },
+    {
+      "kind": "names",
+      "page": "releases",
+      "name": "desktop/dark all 47 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "releases",
+      "name": "desktop/dark single h1",
+      "status": "pass",
+      "detail": "H1:Software Releases"
+    },
+    {
+      "kind": "sr",
+      "page": "releases",
+      "name": "desktop/dark heading order",
+      "status": "pass",
+      "detail": "3 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "releases",
+      "name": "desktop/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=1440 clientW=1440"
+    },
+    {
+      "kind": "names",
+      "page": "dependencies",
+      "name": "desktop/dark all 47 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "dependencies",
+      "name": "desktop/dark single h1",
+      "status": "pass",
+      "detail": "H1:Dependencies"
+    },
+    {
+      "kind": "sr",
+      "page": "dependencies",
+      "name": "desktop/dark heading order",
+      "status": "pass",
+      "detail": "2 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "dependencies",
+      "name": "desktop/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=1440 clientW=1440"
+    },
+    {
+      "kind": "names",
+      "page": "vulnerabilities",
+      "name": "desktop/dark all 189 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "vulnerabilities",
+      "name": "desktop/dark single h1",
+      "status": "pass",
+      "detail": "H1:Vulnerabilities"
+    },
+    {
+      "kind": "sr",
+      "page": "vulnerabilities",
+      "name": "desktop/dark heading order",
+      "status": "pass",
+      "detail": "2 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "vulnerabilities",
+      "name": "desktop/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=1440 clientW=1440"
+    },
+    {
+      "kind": "names",
+      "page": "contracts",
+      "name": "desktop/dark all 38 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "contracts",
+      "name": "desktop/dark single h1",
+      "status": "pass",
+      "detail": "H1:Recovery contracts"
+    },
+    {
+      "kind": "sr",
+      "page": "contracts",
+      "name": "desktop/dark heading order",
+      "status": "pass",
+      "detail": "1 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "contracts",
+      "name": "desktop/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=1440 clientW=1440"
+    },
+    {
+      "kind": "names",
+      "page": "recovery",
+      "name": "desktop/dark all 36 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "recovery",
+      "name": "desktop/dark single h1",
+      "status": "pass",
+      "detail": "H1:Recovery Selection"
+    },
+    {
+      "kind": "sr",
+      "page": "recovery",
+      "name": "desktop/dark heading order",
+      "status": "pass",
+      "detail": "5 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "recovery",
+      "name": "desktop/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=1440 clientW=1440"
+    },
+    {
+      "kind": "names",
+      "page": "containment",
+      "name": "desktop/dark all 35 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "containment",
+      "name": "desktop/dark single h1",
+      "status": "pass",
+      "detail": "H1:Containment"
+    },
+    {
+      "kind": "sr",
+      "page": "containment",
+      "name": "desktop/dark heading order",
+      "status": "pass",
+      "detail": "2 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "containment",
+      "name": "desktop/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=1440 clientW=1440"
+    },
+    {
+      "kind": "names",
+      "page": "hardening",
+      "name": "desktop/dark all 35 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "hardening",
+      "name": "desktop/dark single h1",
+      "status": "pass",
+      "detail": "H1:Hardening"
+    },
+    {
+      "kind": "sr",
+      "page": "hardening",
+      "name": "desktop/dark heading order",
+      "status": "pass",
+      "detail": "2 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "hardening",
+      "name": "desktop/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=1440 clientW=1440"
+    },
+    {
+      "kind": "names",
+      "page": "monitoring",
+      "name": "desktop/dark all 44 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "monitoring",
+      "name": "desktop/dark single h1",
+      "status": "pass",
+      "detail": "H1:Monitoring"
+    },
+    {
+      "kind": "sr",
+      "page": "monitoring",
+      "name": "desktop/dark heading order",
+      "status": "pass",
+      "detail": "9 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "monitoring",
+      "name": "desktop/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=1440 clientW=1440"
+    },
+    {
+      "kind": "names",
+      "page": "evidence",
+      "name": "desktop/dark all 36 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "evidence",
+      "name": "desktop/dark single h1",
+      "status": "pass",
+      "detail": "H1:Evidence"
+    },
+    {
+      "kind": "sr",
+      "page": "evidence",
+      "name": "desktop/dark heading order",
+      "status": "pass",
+      "detail": "5 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "evidence",
+      "name": "desktop/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=1440 clientW=1440"
+    },
+    {
+      "kind": "names",
+      "page": "incidents",
+      "name": "desktop/dark all 63 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "incidents",
+      "name": "desktop/dark single h1",
+      "status": "pass",
+      "detail": "H1:Incidents"
+    },
+    {
+      "kind": "sr",
+      "page": "incidents",
+      "name": "desktop/dark heading order",
+      "status": "pass",
+      "detail": "1 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "incidents",
+      "name": "desktop/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=1440 clientW=1440"
+    },
+    {
+      "kind": "names",
+      "page": "activity",
+      "name": "desktop/dark all 35 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "activity",
+      "name": "desktop/dark single h1",
+      "status": "pass",
+      "detail": "H1:Audit Logs"
+    },
+    {
+      "kind": "sr",
+      "page": "activity",
+      "name": "desktop/dark heading order",
+      "status": "pass",
+      "detail": "1 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "activity",
+      "name": "desktop/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=1440 clientW=1440"
+    },
+    {
+      "kind": "names",
+      "page": "settings",
+      "name": "desktop/dark all 41 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "settings",
+      "name": "desktop/dark single h1",
+      "status": "pass",
+      "detail": "H1:Settings"
+    },
+    {
+      "kind": "sr",
+      "page": "settings",
+      "name": "desktop/dark heading order",
+      "status": "pass",
+      "detail": "9 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "settings",
+      "name": "desktop/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=1440 clientW=1440"
+    },
+    {
+      "kind": "names",
+      "page": "inventory-detail",
+      "name": "desktop/dark all 58 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "inventory-detail",
+      "name": "desktop/dark single h1",
+      "status": "pass",
+      "detail": "H1:Demo import - payments environment with shared-key trap"
+    },
+    {
+      "kind": "sr",
+      "page": "inventory-detail",
+      "name": "desktop/dark heading order",
+      "status": "pass",
+      "detail": "1 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "inventory-detail",
+      "name": "desktop/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=1440 clientW=1440"
+    },
+    {
+      "kind": "names",
+      "page": "assessment-detail",
+      "name": "desktop/dark all 42 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "assessment-detail",
+      "name": "desktop/dark single h1",
+      "status": "pass",
+      "detail": "H1:Payments recovery \u2014 shared-key trap demo"
+    },
+    {
+      "kind": "sr",
+      "page": "assessment-detail",
+      "name": "desktop/dark heading order",
+      "status": "pass",
+      "detail": "55 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "assessment-detail",
+      "name": "desktop/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=1440 clientW=1440"
+    },
+    {
+      "kind": "names",
+      "page": "contract-detail",
+      "name": "desktop/dark all 35 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "contract-detail",
+      "name": "desktop/dark single h1",
+      "status": "pass",
+      "detail": "H1:Payments recovery \u2014 shared-key trap demo"
+    },
+    {
+      "kind": "sr",
+      "page": "contract-detail",
+      "name": "desktop/dark heading order",
+      "status": "pass",
+      "detail": "9 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "contract-detail",
+      "name": "desktop/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=1440 clientW=1440"
+    },
+    {
+      "kind": "names",
+      "page": "overview",
+      "name": "tablet/dark all 29 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "overview",
+      "name": "tablet/dark single h1",
+      "status": "pass",
+      "detail": "H1:Overview"
+    },
+    {
+      "kind": "sr",
+      "page": "overview",
+      "name": "tablet/dark heading order",
+      "status": "pass",
+      "detail": "4 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "overview",
+      "name": "tablet/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=820 clientW=820"
+    },
+    {
+      "kind": "names",
+      "page": "inventories",
+      "name": "tablet/dark all 33 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "inventories",
+      "name": "tablet/dark single h1",
+      "status": "pass",
+      "detail": "H1:Cloud inventories"
+    },
+    {
+      "kind": "sr",
+      "page": "inventories",
+      "name": "tablet/dark heading order",
+      "status": "pass",
+      "detail": "2 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "inventories",
+      "name": "tablet/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=820 clientW=820"
+    },
+    {
+      "kind": "names",
+      "page": "twin",
+      "name": "tablet/dark all 42 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "twin",
+      "name": "tablet/dark single h1",
+      "status": "pass",
+      "detail": "H1:Digital Twin"
+    },
+    {
+      "kind": "sr",
+      "page": "twin",
+      "name": "tablet/dark heading order",
+      "status": "pass",
+      "detail": "3 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "twin",
+      "name": "tablet/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=820 clientW=820"
+    },
+    {
+      "kind": "names",
+      "page": "assessments",
+      "name": "tablet/dark all 34 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "assessments",
+      "name": "tablet/dark single h1",
+      "status": "pass",
+      "detail": "H1:Assessments"
+    },
+    {
+      "kind": "sr",
+      "page": "assessments",
+      "name": "tablet/dark heading order",
+      "status": "pass",
+      "detail": "1 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "assessments",
+      "name": "tablet/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=820 clientW=820"
+    },
+    {
+      "kind": "names",
+      "page": "lab",
+      "name": "tablet/dark all 37 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "lab",
+      "name": "tablet/dark single h1",
+      "status": "pass",
+      "detail": "H1:Resilience Lab"
+    },
+    {
+      "kind": "sr",
+      "page": "lab",
+      "name": "tablet/dark heading order",
+      "status": "pass",
+      "detail": "9 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "lab",
+      "name": "tablet/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=820 clientW=820"
+    },
+    {
+      "kind": "names",
+      "page": "data-sources",
+      "name": "tablet/dark all 31 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "data-sources",
+      "name": "tablet/dark single h1",
+      "status": "pass",
+      "detail": "H1:Data Sources"
+    },
+    {
+      "kind": "sr",
+      "page": "data-sources",
+      "name": "tablet/dark heading order",
+      "status": "pass",
+      "detail": "6 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "data-sources",
+      "name": "tablet/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=820 clientW=820"
+    },
+    {
+      "kind": "names",
+      "page": "releases",
+      "name": "tablet/dark all 39 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "releases",
+      "name": "tablet/dark single h1",
+      "status": "pass",
+      "detail": "H1:Software Releases"
+    },
+    {
+      "kind": "sr",
+      "page": "releases",
+      "name": "tablet/dark heading order",
+      "status": "pass",
+      "detail": "3 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "releases",
+      "name": "tablet/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=820 clientW=820"
+    },
+    {
+      "kind": "names",
+      "page": "dependencies",
+      "name": "tablet/dark all 39 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "dependencies",
+      "name": "tablet/dark single h1",
+      "status": "pass",
+      "detail": "H1:Dependencies"
+    },
+    {
+      "kind": "sr",
+      "page": "dependencies",
+      "name": "tablet/dark heading order",
+      "status": "pass",
+      "detail": "2 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "dependencies",
+      "name": "tablet/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=820 clientW=820"
+    },
+    {
+      "kind": "names",
+      "page": "vulnerabilities",
+      "name": "tablet/dark all 181 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "vulnerabilities",
+      "name": "tablet/dark single h1",
+      "status": "pass",
+      "detail": "H1:Vulnerabilities"
+    },
+    {
+      "kind": "sr",
+      "page": "vulnerabilities",
+      "name": "tablet/dark heading order",
+      "status": "pass",
+      "detail": "2 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "vulnerabilities",
+      "name": "tablet/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=820 clientW=820"
+    },
+    {
+      "kind": "names",
+      "page": "contracts",
+      "name": "tablet/dark all 30 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "contracts",
+      "name": "tablet/dark single h1",
+      "status": "pass",
+      "detail": "H1:Recovery contracts"
+    },
+    {
+      "kind": "sr",
+      "page": "contracts",
+      "name": "tablet/dark heading order",
+      "status": "pass",
+      "detail": "1 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "contracts",
+      "name": "tablet/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=820 clientW=820"
+    },
+    {
+      "kind": "names",
+      "page": "recovery",
+      "name": "tablet/dark all 28 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "recovery",
+      "name": "tablet/dark single h1",
+      "status": "pass",
+      "detail": "H1:Recovery Selection"
+    },
+    {
+      "kind": "sr",
+      "page": "recovery",
+      "name": "tablet/dark heading order",
+      "status": "pass",
+      "detail": "5 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "recovery",
+      "name": "tablet/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=820 clientW=820"
+    },
+    {
+      "kind": "names",
+      "page": "containment",
+      "name": "tablet/dark all 27 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "containment",
+      "name": "tablet/dark single h1",
+      "status": "pass",
+      "detail": "H1:Containment"
+    },
+    {
+      "kind": "sr",
+      "page": "containment",
+      "name": "tablet/dark heading order",
+      "status": "pass",
+      "detail": "2 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "containment",
+      "name": "tablet/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=820 clientW=820"
+    },
+    {
+      "kind": "names",
+      "page": "hardening",
+      "name": "tablet/dark all 27 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "hardening",
+      "name": "tablet/dark single h1",
+      "status": "pass",
+      "detail": "H1:Hardening"
+    },
+    {
+      "kind": "sr",
+      "page": "hardening",
+      "name": "tablet/dark heading order",
+      "status": "pass",
+      "detail": "2 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "hardening",
+      "name": "tablet/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=820 clientW=820"
+    },
+    {
+      "kind": "names",
+      "page": "monitoring",
+      "name": "tablet/dark all 36 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "monitoring",
+      "name": "tablet/dark single h1",
+      "status": "pass",
+      "detail": "H1:Monitoring"
+    },
+    {
+      "kind": "sr",
+      "page": "monitoring",
+      "name": "tablet/dark heading order",
+      "status": "pass",
+      "detail": "9 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "monitoring",
+      "name": "tablet/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=820 clientW=820"
+    },
+    {
+      "kind": "names",
+      "page": "evidence",
+      "name": "tablet/dark all 28 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "evidence",
+      "name": "tablet/dark single h1",
+      "status": "pass",
+      "detail": "H1:Evidence"
+    },
+    {
+      "kind": "sr",
+      "page": "evidence",
+      "name": "tablet/dark heading order",
+      "status": "pass",
+      "detail": "5 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "evidence",
+      "name": "tablet/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=820 clientW=820"
+    },
+    {
+      "kind": "names",
+      "page": "incidents",
+      "name": "tablet/dark all 55 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "incidents",
+      "name": "tablet/dark single h1",
+      "status": "pass",
+      "detail": "H1:Incidents"
+    },
+    {
+      "kind": "sr",
+      "page": "incidents",
+      "name": "tablet/dark heading order",
+      "status": "pass",
+      "detail": "1 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "incidents",
+      "name": "tablet/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=820 clientW=820"
+    },
+    {
+      "kind": "names",
+      "page": "activity",
+      "name": "tablet/dark all 27 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "activity",
+      "name": "tablet/dark single h1",
+      "status": "pass",
+      "detail": "H1:Audit Logs"
+    },
+    {
+      "kind": "sr",
+      "page": "activity",
+      "name": "tablet/dark heading order",
+      "status": "pass",
+      "detail": "1 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "activity",
+      "name": "tablet/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=820 clientW=820"
+    },
+    {
+      "kind": "names",
+      "page": "settings",
+      "name": "tablet/dark all 33 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "settings",
+      "name": "tablet/dark single h1",
+      "status": "pass",
+      "detail": "H1:Settings"
+    },
+    {
+      "kind": "sr",
+      "page": "settings",
+      "name": "tablet/dark heading order",
+      "status": "pass",
+      "detail": "9 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "settings",
+      "name": "tablet/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=820 clientW=820"
+    },
+    {
+      "kind": "names",
+      "page": "inventory-detail",
+      "name": "tablet/dark all 50 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "inventory-detail",
+      "name": "tablet/dark single h1",
+      "status": "pass",
+      "detail": "H1:Demo import - payments environment with shared-key trap"
+    },
+    {
+      "kind": "sr",
+      "page": "inventory-detail",
+      "name": "tablet/dark heading order",
+      "status": "pass",
+      "detail": "1 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "inventory-detail",
+      "name": "tablet/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=820 clientW=820"
+    },
+    {
+      "kind": "names",
+      "page": "assessment-detail",
+      "name": "tablet/dark all 34 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "assessment-detail",
+      "name": "tablet/dark single h1",
+      "status": "pass",
+      "detail": "H1:Payments recovery \u2014 shared-key trap demo"
+    },
+    {
+      "kind": "sr",
+      "page": "assessment-detail",
+      "name": "tablet/dark heading order",
+      "status": "pass",
+      "detail": "55 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "assessment-detail",
+      "name": "tablet/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=820 clientW=820"
+    },
+    {
+      "kind": "names",
+      "page": "contract-detail",
+      "name": "tablet/dark all 27 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "contract-detail",
+      "name": "tablet/dark single h1",
+      "status": "pass",
+      "detail": "H1:Payments recovery \u2014 shared-key trap demo"
+    },
+    {
+      "kind": "sr",
+      "page": "contract-detail",
+      "name": "tablet/dark heading order",
+      "status": "pass",
+      "detail": "9 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "contract-detail",
+      "name": "tablet/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=820 clientW=820"
+    },
+    {
+      "kind": "names",
+      "page": "overview",
+      "name": "mobile/dark all 12 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "overview",
+      "name": "mobile/dark single h1",
+      "status": "pass",
+      "detail": "H1:Overview"
+    },
+    {
+      "kind": "sr",
+      "page": "overview",
+      "name": "mobile/dark heading order",
+      "status": "pass",
+      "detail": "4 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "overview",
+      "name": "mobile/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=390 clientW=390"
+    },
+    {
+      "kind": "names",
+      "page": "inventories",
+      "name": "mobile/dark all 16 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "inventories",
+      "name": "mobile/dark single h1",
+      "status": "pass",
+      "detail": "H1:Cloud inventories"
+    },
+    {
+      "kind": "sr",
+      "page": "inventories",
+      "name": "mobile/dark heading order",
+      "status": "pass",
+      "detail": "2 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "inventories",
+      "name": "mobile/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=390 clientW=390"
+    },
+    {
+      "kind": "names",
+      "page": "twin",
+      "name": "mobile/dark all 25 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "twin",
+      "name": "mobile/dark single h1",
+      "status": "pass",
+      "detail": "H1:Digital Twin"
+    },
+    {
+      "kind": "sr",
+      "page": "twin",
+      "name": "mobile/dark heading order",
+      "status": "pass",
+      "detail": "3 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "twin",
+      "name": "mobile/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=390 clientW=390"
+    },
+    {
+      "kind": "names",
+      "page": "assessments",
+      "name": "mobile/dark all 17 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "assessments",
+      "name": "mobile/dark single h1",
+      "status": "pass",
+      "detail": "H1:Assessments"
+    },
+    {
+      "kind": "sr",
+      "page": "assessments",
+      "name": "mobile/dark heading order",
+      "status": "pass",
+      "detail": "1 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "assessments",
+      "name": "mobile/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=390 clientW=390"
+    },
+    {
+      "kind": "names",
+      "page": "lab",
+      "name": "mobile/dark all 20 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "lab",
+      "name": "mobile/dark single h1",
+      "status": "pass",
+      "detail": "H1:Resilience Lab"
+    },
+    {
+      "kind": "sr",
+      "page": "lab",
+      "name": "mobile/dark heading order",
+      "status": "pass",
+      "detail": "9 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "lab",
+      "name": "mobile/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=390 clientW=390"
+    },
+    {
+      "kind": "names",
+      "page": "data-sources",
+      "name": "mobile/dark all 14 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "data-sources",
+      "name": "mobile/dark single h1",
+      "status": "pass",
+      "detail": "H1:Data Sources"
+    },
+    {
+      "kind": "sr",
+      "page": "data-sources",
+      "name": "mobile/dark heading order",
+      "status": "pass",
+      "detail": "6 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "data-sources",
+      "name": "mobile/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=390 clientW=390"
+    },
+    {
+      "kind": "names",
+      "page": "releases",
+      "name": "mobile/dark all 22 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "releases",
+      "name": "mobile/dark single h1",
+      "status": "pass",
+      "detail": "H1:Software Releases"
+    },
+    {
+      "kind": "sr",
+      "page": "releases",
+      "name": "mobile/dark heading order",
+      "status": "pass",
+      "detail": "3 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "releases",
+      "name": "mobile/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=390 clientW=390"
+    },
+    {
+      "kind": "names",
+      "page": "dependencies",
+      "name": "mobile/dark all 22 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "dependencies",
+      "name": "mobile/dark single h1",
+      "status": "pass",
+      "detail": "H1:Dependencies"
+    },
+    {
+      "kind": "sr",
+      "page": "dependencies",
+      "name": "mobile/dark heading order",
+      "status": "pass",
+      "detail": "2 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "dependencies",
+      "name": "mobile/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=390 clientW=390"
+    },
+    {
+      "kind": "names",
+      "page": "vulnerabilities",
+      "name": "mobile/dark all 164 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "vulnerabilities",
+      "name": "mobile/dark single h1",
+      "status": "pass",
+      "detail": "H1:Vulnerabilities"
+    },
+    {
+      "kind": "sr",
+      "page": "vulnerabilities",
+      "name": "mobile/dark heading order",
+      "status": "pass",
+      "detail": "2 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "vulnerabilities",
+      "name": "mobile/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=390 clientW=390"
+    },
+    {
+      "kind": "names",
+      "page": "contracts",
+      "name": "mobile/dark all 13 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "contracts",
+      "name": "mobile/dark single h1",
+      "status": "pass",
+      "detail": "H1:Recovery contracts"
+    },
+    {
+      "kind": "sr",
+      "page": "contracts",
+      "name": "mobile/dark heading order",
+      "status": "pass",
+      "detail": "1 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "contracts",
+      "name": "mobile/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=390 clientW=390"
+    },
+    {
+      "kind": "names",
+      "page": "recovery",
+      "name": "mobile/dark all 11 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "recovery",
+      "name": "mobile/dark single h1",
+      "status": "pass",
+      "detail": "H1:Recovery Selection"
+    },
+    {
+      "kind": "sr",
+      "page": "recovery",
+      "name": "mobile/dark heading order",
+      "status": "pass",
+      "detail": "5 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "recovery",
+      "name": "mobile/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=390 clientW=390"
+    },
+    {
+      "kind": "names",
+      "page": "containment",
+      "name": "mobile/dark all 10 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "containment",
+      "name": "mobile/dark single h1",
+      "status": "pass",
+      "detail": "H1:Containment"
+    },
+    {
+      "kind": "sr",
+      "page": "containment",
+      "name": "mobile/dark heading order",
+      "status": "pass",
+      "detail": "2 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "containment",
+      "name": "mobile/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=390 clientW=390"
+    },
+    {
+      "kind": "names",
+      "page": "hardening",
+      "name": "mobile/dark all 10 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "hardening",
+      "name": "mobile/dark single h1",
+      "status": "pass",
+      "detail": "H1:Hardening"
+    },
+    {
+      "kind": "sr",
+      "page": "hardening",
+      "name": "mobile/dark heading order",
+      "status": "pass",
+      "detail": "2 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "hardening",
+      "name": "mobile/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=390 clientW=390"
+    },
+    {
+      "kind": "names",
+      "page": "monitoring",
+      "name": "mobile/dark all 19 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "monitoring",
+      "name": "mobile/dark single h1",
+      "status": "pass",
+      "detail": "H1:Monitoring"
+    },
+    {
+      "kind": "sr",
+      "page": "monitoring",
+      "name": "mobile/dark heading order",
+      "status": "pass",
+      "detail": "9 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "monitoring",
+      "name": "mobile/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=390 clientW=390"
+    },
+    {
+      "kind": "names",
+      "page": "evidence",
+      "name": "mobile/dark all 11 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "evidence",
+      "name": "mobile/dark single h1",
+      "status": "pass",
+      "detail": "H1:Evidence"
+    },
+    {
+      "kind": "sr",
+      "page": "evidence",
+      "name": "mobile/dark heading order",
+      "status": "pass",
+      "detail": "5 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "evidence",
+      "name": "mobile/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=390 clientW=390"
+    },
+    {
+      "kind": "names",
+      "page": "incidents",
+      "name": "mobile/dark all 38 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "incidents",
+      "name": "mobile/dark single h1",
+      "status": "pass",
+      "detail": "H1:Incidents"
+    },
+    {
+      "kind": "sr",
+      "page": "incidents",
+      "name": "mobile/dark heading order",
+      "status": "pass",
+      "detail": "1 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "incidents",
+      "name": "mobile/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=390 clientW=390"
+    },
+    {
+      "kind": "names",
+      "page": "activity",
+      "name": "mobile/dark all 10 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "activity",
+      "name": "mobile/dark single h1",
+      "status": "pass",
+      "detail": "H1:Audit Logs"
+    },
+    {
+      "kind": "sr",
+      "page": "activity",
+      "name": "mobile/dark heading order",
+      "status": "pass",
+      "detail": "1 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "activity",
+      "name": "mobile/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=390 clientW=390"
+    },
+    {
+      "kind": "names",
+      "page": "settings",
+      "name": "mobile/dark all 16 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "settings",
+      "name": "mobile/dark single h1",
+      "status": "pass",
+      "detail": "H1:Settings"
+    },
+    {
+      "kind": "sr",
+      "page": "settings",
+      "name": "mobile/dark heading order",
+      "status": "pass",
+      "detail": "9 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "settings",
+      "name": "mobile/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=390 clientW=390"
+    },
+    {
+      "kind": "names",
+      "page": "inventory-detail",
+      "name": "mobile/dark all 33 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "inventory-detail",
+      "name": "mobile/dark single h1",
+      "status": "pass",
+      "detail": "H1:Demo import - payments environment with shared-key trap"
+    },
+    {
+      "kind": "sr",
+      "page": "inventory-detail",
+      "name": "mobile/dark heading order",
+      "status": "pass",
+      "detail": "1 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "inventory-detail",
+      "name": "mobile/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=390 clientW=390"
+    },
+    {
+      "kind": "names",
+      "page": "assessment-detail",
+      "name": "mobile/dark all 17 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "assessment-detail",
+      "name": "mobile/dark single h1",
+      "status": "pass",
+      "detail": "H1:Payments recovery \u2014 shared-key trap demo"
+    },
+    {
+      "kind": "sr",
+      "page": "assessment-detail",
+      "name": "mobile/dark heading order",
+      "status": "pass",
+      "detail": "55 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "assessment-detail",
+      "name": "mobile/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=390 clientW=390"
+    },
+    {
+      "kind": "names",
+      "page": "contract-detail",
+      "name": "mobile/dark all 10 interactive elements named",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "sr",
+      "page": "contract-detail",
+      "name": "mobile/dark single h1",
+      "status": "pass",
+      "detail": "H1:Payments recovery \u2014 shared-key trap demo"
+    },
+    {
+      "kind": "sr",
+      "page": "contract-detail",
+      "name": "mobile/dark heading order",
+      "status": "pass",
+      "detail": "9 headings, no skips"
+    },
+    {
+      "kind": "layout",
+      "page": "contract-detail",
+      "name": "mobile/dark no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollW=390 clientW=390"
+    },
+    {
+      "kind": "ax-names",
+      "page": "overview",
+      "name": "desktop/light CDP AX tree: all interactive nodes named",
+      "status": "pass",
+      "detail": "37 interactive nodes"
+    },
+    {
+      "kind": "ax-names",
+      "page": "inventories",
+      "name": "desktop/light CDP AX tree: all interactive nodes named",
+      "status": "pass",
+      "detail": "41 interactive nodes"
+    },
+    {
+      "kind": "ax-names",
+      "page": "twin",
+      "name": "desktop/light CDP AX tree: all interactive nodes named",
+      "status": "pass",
+      "detail": "52 interactive nodes"
+    },
+    {
+      "kind": "ax-names",
+      "page": "assessments",
+      "name": "desktop/light CDP AX tree: all interactive nodes named",
+      "status": "pass",
+      "detail": "42 interactive nodes"
+    },
+    {
+      "kind": "ax-names",
+      "page": "lab",
+      "name": "desktop/light CDP AX tree: all interactive nodes named",
+      "status": "pass",
+      "detail": "56 interactive nodes"
+    },
+    {
+      "kind": "ax-names",
+      "page": "data-sources",
+      "name": "desktop/light CDP AX tree: all interactive nodes named",
+      "status": "pass",
+      "detail": "39 interactive nodes"
+    },
+    {
+      "kind": "ax-names",
+      "page": "releases",
+      "name": "desktop/light CDP AX tree: all interactive nodes named",
+      "status": "pass",
+      "detail": "44 interactive nodes"
+    },
+    {
+      "kind": "ax-names",
+      "page": "dependencies",
+      "name": "desktop/light CDP AX tree: all interactive nodes named",
+      "status": "pass",
+      "detail": "51 interactive nodes"
+    },
+    {
+      "kind": "ax-names",
+      "page": "vulnerabilities",
+      "name": "desktop/light CDP AX tree: all interactive nodes named",
+      "status": "pass",
+      "detail": "199 interactive nodes"
+    },
+    {
+      "kind": "ax-names",
+      "page": "contracts",
+      "name": "desktop/light CDP AX tree: all interactive nodes named",
+      "status": "pass",
+      "detail": "38 interactive nodes"
+    },
+    {
+      "kind": "ax-names",
+      "page": "recovery",
+      "name": "desktop/light CDP AX tree: all interactive nodes named",
+      "status": "pass",
+      "detail": "39 interactive nodes"
+    },
+    {
+      "kind": "ax-names",
+      "page": "containment",
+      "name": "desktop/light CDP AX tree: all interactive nodes named",
+      "status": "pass",
+      "detail": "34 interactive nodes"
+    },
+    {
+      "kind": "ax-names",
+      "page": "hardening",
+      "name": "desktop/light CDP AX tree: all interactive nodes named",
+      "status": "pass",
+      "detail": "34 interactive nodes"
+    },
+    {
+      "kind": "ax-names",
+      "page": "monitoring",
+      "name": "desktop/light CDP AX tree: all interactive nodes named",
+      "status": "pass",
+      "detail": "51 interactive nodes"
+    },
+    {
+      "kind": "ax-names",
+      "page": "evidence",
+      "name": "desktop/light CDP AX tree: all interactive nodes named",
+      "status": "pass",
+      "detail": "38 interactive nodes"
+    },
+    {
+      "kind": "ax-names",
+      "page": "incidents",
+      "name": "desktop/light CDP AX tree: all interactive nodes named",
+      "status": "pass",
+      "detail": "100 interactive nodes"
+    },
+    {
+      "kind": "ax-names",
+      "page": "activity",
+      "name": "desktop/light CDP AX tree: all interactive nodes named",
+      "status": "pass",
+      "detail": "35 interactive nodes"
+    },
+    {
+      "kind": "ax-names",
+      "page": "settings",
+      "name": "desktop/light CDP AX tree: all interactive nodes named",
+      "status": "pass",
+      "detail": "43 interactive nodes"
+    },
+    {
+      "kind": "ax-names",
+      "page": "inventory-detail",
+      "name": "desktop/light CDP AX tree: all interactive nodes named",
+      "status": "pass",
+      "detail": "64 interactive nodes"
+    },
+    {
+      "kind": "ax-names",
+      "page": "assessment-detail",
+      "name": "desktop/light CDP AX tree: all interactive nodes named",
+      "status": "pass",
+      "detail": "42 interactive nodes"
+    },
+    {
+      "kind": "ax-names",
+      "page": "contract-detail",
+      "name": "desktop/light CDP AX tree: all interactive nodes named",
+      "status": "pass",
+      "detail": "35 interactive nodes"
+    },
+    {
+      "kind": "ax-names",
+      "page": "overview",
+      "name": "tablet/820 icon-rail nav links named (CDP AX tree)",
+      "status": "pass",
+      "detail": "19 links, 0 unnamed; sample=['Skip to workspace', 'Overview', 'Inventory', 'Digital Twin', 'Assessments']"
+    },
+    {
+      "kind": "keyboard",
+      "page": "overview",
+      "name": "first Tab stop is skip link",
+      "status": "pass",
+      "detail": "a: Skip to workspace"
+    },
+    {
+      "kind": "keyboard",
+      "page": "overview",
+      "name": "skip link moves focus to workspace content",
+      "status": "pass",
+      "detail": "activeElement id=workspace-content"
+    },
+    {
+      "kind": "keyboard",
+      "page": "overview",
+      "name": "Tab order first 25 stops (no trap, logical)",
+      "status": "pass",
+      "detail": "button: Open inventories | button: View all | button: Demo import - payments environment, recovery survi | button: Demo import - payments environment with shared-key | button: View all | button: Payments recovery \u2014 shared-key trap demo Nov 30, 2 | (body) | a: Skip to workspace | button: OPERATE | a: Overview | a: Inventory | a: Digital Twin | a: Assessments | a: Resilience Lab | a: Data Sources | a: Software Releases | a: Dependencies | a: Vulnerabilities | button: RECOVERY | a: Recovery Contracts | a: Recovery Selection | button: CONTAINMENT | a: Containment | a: Hardening | button: ASSURANCE"
+    },
+    {
+      "kind": "keyboard",
+      "page": "overview",
+      "name": "visible focus indicator on keyboard focus",
+      "status": "pass",
+      "detail": "outline:solid 2px rgb(22, 104, 180) boxShadow:none"
+    },
+    {
+      "kind": "keyboard",
+      "page": "overview",
+      "name": "Enter activates theme toggle",
+      "status": "pass",
+      "detail": "theme=dark"
+    },
+    {
+      "kind": "keyboard",
+      "page": "overview",
+      "name": "Space activates theme toggle",
+      "status": "pass",
+      "detail": "theme=light"
+    },
+    {
+      "kind": "keyboard",
+      "page": "overview",
+      "name": "Enter opens account menu",
+      "status": "pass",
+      "detail": "expanded=true menu=True"
+    },
+    {
+      "kind": "keyboard",
+      "page": "overview",
+      "name": "Escape closes account menu",
+      "status": "pass",
+      "detail": "closed"
+    },
+    {
+      "kind": "keyboard",
+      "page": "overview",
+      "name": "palette Enter navigates to first result",
+      "status": "pass",
+      "detail": "url after Enter: http://127.0.0.1:8044/#/vulnerabilities"
+    },
+    {
+      "kind": "keyboard",
+      "page": "overview",
+      "name": "palette ArrowDown moves active option",
+      "status": "pass",
+      "detail": "before=['true', 'false', 'false', 'false', 'false'] after=['false', 'true', 'false', 'false', 'false']"
+    },
+    {
+      "kind": "keyboard",
+      "page": "overview-mobile",
+      "name": "mobile nav open moves focus to Close navigation",
+      "status": "pass",
+      "detail": "button: Close navigation"
+    },
+    {
+      "kind": "keyboard",
+      "page": "overview-mobile",
+      "name": "mobile nav Escape closes + focus returns to opener",
+      "status": "pass",
+      "detail": "nav_open=False focus=button: Open navigation"
+    }
+  ],
+  "started": "2026-11-30 23:55:13",
+  "browser_errors": [],
+  "summary": {
+    "pass": 539
+  }
+}

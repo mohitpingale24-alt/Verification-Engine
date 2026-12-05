@@ -1,0 +1,26 @@
+Collecting bandit==1.9.2
+  Using cached bandit-1.9.2-py3-none-any.whl.metadata (7.1 kB)
+Collecting PyYAML>=5.3.1 (from bandit==1.9.2)
+  Using cached pyyaml-6.0.4-cp312-cp312-macosx_11_0_arm64.whl.metadata (2.3 kB)
+Collecting stevedore>=1.20.0 (from bandit==1.9.2)
+  Using cached stevedore-5.10.0-py3-none-any.whl.metadata (2.3 kB)
+Collecting rich (from bandit==1.9.2)
+  Using cached rich-15.0.0-py3-none-any.whl.metadata (18 kB)
+Collecting markdown-it-py>=2.2.0 (from rich->bandit==1.9.2)
+  Using cached markdown_it_py-4.3.0-py3-none-any.whl.metadata (7.9 kB)
+Collecting pygments<3.0.0,>=2.13.0 (from rich->bandit==1.9.2)
+  Using cached pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich->bandit==1.9.2)
+  Using cached mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+Using cached bandit-1.9.2-py3-none-any.whl (134 kB)
+Using cached pyyaml-6.0.4-cp312-cp312-macosx_11_0_arm64.whl (179 kB)
+Using cached stevedore-5.10.0-py3-none-any.whl (56 kB)
+Using cached rich-15.0.0-py3-none-any.whl (310 kB)
+Using cached markdown_it_py-4.3.0-py3-none-any.whl (96 kB)
+Using cached pygments-2.21.0-py3-none-any.whl (1.3 MB)
+Using cached mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+Installing collected packages: stevedore, PyYAML, pygments, mdurl, markdown-it-py, rich, bandit
+Successfully installed PyYAML-6.0.4 bandit-1.9.2 markdown-it-py-4.3.0 mdurl-0.1.2 pygments-2.21.0 rich-15.0.0 stevedore-5.10.0
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: /Users/mohit/College/ERI/.venv/bin/python -m pip install --upgrade pip

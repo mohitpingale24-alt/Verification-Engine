@@ -1,0 +1,73 @@
+{
+  "manifest": {
+    "sha256": "30f5c971a9167928bd341c0195afdb9e01eeabfd0bffe074bfc9f36c7bae6eac"
+  },
+  "source": "701bbcde-decd-42bf-95c6-2ba9423806df",
+  "selection": "40fdef7c-9690-4f31-81a4-edf268e0515a",
+  "execution": "6e1382cb-2bf4-48d2-8c3b-476bed9d6c87",
+  "alternative": "2.0@backup",
+  "result": "succeeded",
+  "validation": {
+    "passed": true,
+    "bundle_check": {
+      "status": "verified",
+      "scope": "Independent replay of recorded local-model and business evidence; not authentication of execution"
+    },
+    "business_validation": {
+      "passed": true,
+      "checks": {
+        "database_integrity": true,
+        "expected_orders": true,
+        "settled_payments": true,
+        "revenue_cents": true,
+        "no_orphan_payments": true
+      },
+      "records": {
+        "orders": [
+          [
+            1,
+            "customer-a",
+            1250
+          ],
+          [
+            2,
+            "customer-b",
+            2750
+          ]
+        ],
+        "payments": [
+          [
+            1,
+            1250
+          ],
+          [
+            2,
+            2750
+          ]
+        ]
+      }
+    },
+    "validated_at": "2026-12-05T09:57:26.997968+00:00",
+    "scope": "Independent replay of the recorded lab bundle plus a fresh business-contract run over the recorded rows; the restored database was disposable and is gone, so the check replays its recorded evidence."
+  },
+  "status": {
+    "evaluate": 201,
+    "approve": 200,
+    "restore": 200,
+    "validate": 200
+  },
+  "measured_recovery_seconds": 0.2816167080309242,
+  "lost_order_ids": [],
+  "transaction": {
+    "created": true,
+    "after": {
+      "version": "2.0",
+      "count": 3,
+      "cents": 4125
+    },
+    "receipt": [
+      "qualification",
+      125
+    ]
+  }
+}

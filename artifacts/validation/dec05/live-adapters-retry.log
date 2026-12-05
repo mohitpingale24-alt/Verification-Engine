@@ -1,0 +1,71 @@
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial persistent application schema.
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Retain independently checked evidence freshness and drift reviews.
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Persist explicit evidence sources and durable local review schedules.
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, Add explicit read-only reviewer accounts; preserve existing writer access.
+INFO  [alembic.runtime.migration] Running upgrade 0004 -> 0005, Composite keyset indexes for bounded workspace browsing.
+INFO  [alembic.runtime.migration] Running upgrade 0005 -> 0006, Persist isolated local exercise evidence separately from cloud assessments.
+INFO  [alembic.runtime.migration] Running upgrade 0006 -> 0007, Persist data sources, collection history, telemetry and SBOM scans.
+INFO  [alembic.runtime.migration] Running upgrade 0007 -> 0008, Owner-approved filesystem roots for data collection.
+INFO  [alembic.runtime.migration] Running upgrade 0008 -> 0009, SBOM scan completion timestamp (D3: cancelled scans record finished_at).
+INFO  [alembic.runtime.migration] Running upgrade 0009 -> 0010, G2 requalification: correct stored OSV scans from the defective correlator.
+INFO  [alembic.runtime.migration] Running upgrade 0010 -> 0011, R1: seal secret-bearing SBOM scan targets at storage.
+INFO  [alembic.runtime.migration] Running upgrade 0011 -> 0012, Step 2a / P1: persistent typed relationship architecture + real records.
+INFO  [alembic.runtime.migration] Running upgrade 0012 -> 0013, Step 3: operator-action tables for the five new pages.
+INFO  [alembic.runtime.migration] Running upgrade 0013 -> 0014, Migration 0014: PostgreSQL destination allowlist.
+INFO  [alembic.runtime.migration] Running upgrade 0014 -> 0015, 0015: merge the Mac's 0008_incidents into the dev incidents table.
+INFO  [alembic.runtime.migration] Running upgrade 0015 -> 0016, 0016: database-level reassessment deduplication (Task 5B).
+INFO  [alembic.runtime.migration] Running upgrade 0016 -> 0017, 0017: widen telemetry_events.resource_id to 2048 characters (Task R03).
+INFO  [alembic.runtime.migration] Running upgrade 0017 -> 0018, 0018: backfill reassessment dedupe keys for legacy rows (Task R05).
+INFO  [alembic.runtime.migration] Running upgrade 0018 -> 0019, 0019: recovery executions (final-gaps worker A).
+INFO  [alembic.runtime.migration] Running upgrade 0019 -> 0020, 0020: notifications table for the final-gaps notification centre.
+INFO  [alembic.runtime.migration] Running upgrade 0020 -> 0021, 0021: job-retry linkage columns on the jobs table.
+INFO  [alembic.runtime.migration] Running upgrade 0021 -> 0022, 0022: indexes for the natural global-search columns (final-gaps item 5).
+ERROR [cloudsentinel.worker] Job 9e2cd791-723b-4e33-bbce-24298bc89351 failed with RuntimeError
+F
+=================================== FAILURES ===================================
+______________ test_authenticated_postgresql_and_docker_discovery ______________
+
+workspace = (<starlette.testclient.TestClient object at 0x10d8bae40>, <fastapi.applications.FastAPI object at 0x10d7ee810>, Settin...'/private/var/folders/sb/cz5ldr3d4rb8qw2c0p1czwc00000gn/T/pytest-of-mohit/pytest-123/test_authenticated_postgresql_0'))
+
+    def test_authenticated_postgresql_and_docker_discovery(workspace):
+        client, app, _, _ = workspace
+        secret = Path(os.environ["ERI_QA_PG_PASSWORD_FILE"]).read_text().strip()
+        port = int(os.environ["ERI_QA_PG_PORT"])
+        dsn = f"postgresql://eri_probe:{secret}@127.0.0.1:{port}/postgres"
+        with psycopg.connect(dsn) as connection:
+            assert connection.execute("SELECT current_user").fetchone()[0] == "eri_probe"
+            connection.execute("CREATE TABLE IF NOT EXISTS observed_payment (id integer PRIMARY KEY)")
+        sign_in(client)
+        destination = approve_pg_destination(client, "127.0.0.1", port)
+        source = make_source(client, "postgres_db", "Disposable Mac PostgreSQL", dsn=dsn)
+        tested = client.post(f"/api/data-sources/{source['id']}/test")
+        assert tested.status_code == 200
+        assert tested.json()["status"] == "ok"
+        run = sync_and_drain(client, app, source["id"])
+        assert run["status"] == "succeeded"
+        resources = client.get(f"/api/data-sources/{source['id']}/resources").json()["items"]
+        assert any(r["details"].get("table") == "observed_payment" or r["name"] == "observed_payment" for r in resources)
+        assert secret not in json.dumps(resources)
+        container = make_source(client, "container_env", "Mac Docker")
+        docker = sync_and_drain(client, app, container["id"])
+>       assert docker["status"] == "succeeded" and docker["discovered"] > 0, docker
+E       AssertionError: {'id': 'd4c8ec98-1446-4a43-8b62-d25c2558e1bf', 'source_id': 'f4096309-5d41-4757-a826-6f518e35e32f', 'status': 'failed', 'started_at': '2026-12-05T06:09:07.880989+00:00', ...}
+E       assert ('failed' == 'succeeded'
+E         
+E         - succeeded
+E         + failed)
+
+artifacts/validation/dec05/test_live_adapters.py:32: AssertionError
+------------------------------ Captured log call -------------------------------
+ERROR    cloudsentinel.worker:worker.py:644 Job 9e2cd791-723b-4e33-bbce-24298bc89351 failed with RuntimeError
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/mohit/College/ERI/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED artifacts/validation/dec05/test_live_adapters.py::test_authenticated_postgresql_and_docker_discovery
+1 failed, 1 warning in 1.78s

@@ -1,0 +1,59 @@
+{
+ "summary": {
+  "total": 8,
+  "passed": 8,
+  "failed": 0
+ },
+ "checks": [
+  {
+   "name": "E1 loading spinner shows while findings load",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "E2 empty DB shows 'No vulnerability findings recorded'",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "E3 empty DB does NOT show 'No matching findings'",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "E4 empty DB shows 'No incidents recorded'",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "E5 empty DB shows 'Report your first incident' action",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "E6 empty DB does NOT show 'No matching incidents'",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "E7 no snapshots: contracts empty state names inventory import",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "E8 Create contract button disabled with no snapshots",
+   "passed": true,
+   "detail": ""
+  }
+ ],
+ "hygiene": {
+  "console_errors": [],
+  "page_errors": [],
+  "http_500s": [],
+  "failed_requests": []
+ },
+ "browser": {
+  "version": "Chromium 139.0.7258.5 (Playwright)",
+  "viewport": "1440x900"
+ }
+}

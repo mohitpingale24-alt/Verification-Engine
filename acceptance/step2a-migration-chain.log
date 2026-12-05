@@ -1,0 +1,11 @@
+tmpdir: /home/hatch/workspace/eri_data_collection/integrated/.tmp-test/step2a-migchain-kcsxlhhv
+1. fresh install: head=0022, 5 new tables present, autogenerate diff empty: PASS
+2a. seeded at 0009: defective OSV scan + clean grype scan: PASS
+2b. 0009 -> 0010: defective scan requalified (unknown + notice, history kept), grype scan untouched, 1 audit event: PASS
+2c. 0010 -> 0011: target_sealed column present: PASS
+2d. 0011 sealed-target via app: secret-bearing target stored redacted, real path sealed: PASS
+2e. 0011 -> 0012 -> 0022: head=0022, no backfill audit row (exact preservation): PASS
+3a. 0012 -> 0011: domain_relationships dropped, target_sealed kept: PASS
+3b. 0011 -> 0010: target_sealed dropped, correction_notice kept: PASS
+3c. re-upgrade to head: 0022: PASS
+ALL MIGRATION CHAIN CHECKS PASSED

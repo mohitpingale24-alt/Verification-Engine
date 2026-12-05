@@ -624,7 +624,7 @@ def test_no_string_matching_prefix_has_scan(workspace, tmp_path):
     # in test_step2a_invalidation_requalify.py): without it the scan fails
     # as "outside the approved collection roots" — verdict §4 root cause.
     service_module._run_sbom_scan(app.state.session_factory, scan_id, user_id, offline=True,
-                                  settings=settings)
+                                  settings=settings, secret=settings.secret)
     scan = client.get(f"/api/sbom-scans/{scan_id}").json()
     assert scan["status"] in ("completed", "unknown"), scan
     has_scan = client.get("/api/relationships", params={"rel_type": "HAS_SCAN"}).json()["items"]

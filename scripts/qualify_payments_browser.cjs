@@ -34,7 +34,7 @@ async function run(profile) {
     const port=probe.address().port;
     await new Promise(resolve=>probe.close(resolve));
     backend = spawn(path.join(root,'.venv/bin/python'), ['-m','uvicorn','backend.app.main:app','--host','127.0.0.1','--port',String(port)], {
-      cwd:root,env:{...process.env,CSX_COLLECTION_ROOTS:path.resolve(store),CSX_LOCAL_POSTGRES_LAB:'1',CSX_DATABASE_URL:'sqlite:///'+path.join(owned,'workspace.db'),CSX_DATA_DIR:owned,
+      cwd:root,env:{...process.env,CSX_COLLECTION_ROOTS:path.resolve(store),CSX_LOCAL_POSTGRES_LAB:'true',CSX_DATABASE_URL:'sqlite:///'+path.join(owned,'workspace.db'),CSX_DATA_DIR:owned,
         CSX_PAYMENTS_IMAGE_EVIDENCE:profile==='image'?(process.env.CSX_PAYMENTS_IMAGE_EVIDENCE || inputs):'',CSX_LAB_QUALIFICATION_CONTROLS:['real','image'].includes(profile)?'0':'1',CSX_ALLOWED_ORIGINS:'http://127.0.0.1:'+port,CSX_APPROVED_ADVISORY_DIR:store,CSX_CLOUD_ACCESS_ENABLED:'false',CSX_FRONTEND_DIST:path.join(root,'frontend/dist')},
       stdio:['ignore','ignore','pipe']});
     let address;
@@ -85,11 +85,12 @@ async function run(profile) {
     await fs.writeFile(path.join(output,'payments-browser-'+profile+'.json'),JSON.stringify(evidence,null,2));
     console.log(profile,selection.status,selection.service_validation?.passed);
     if(profile==='image'){
-      await page.goto(address+'/#/recovery-selection');
-      await page.getByRole('columnheader',{name:'Current policy on recorded backup'}).first().waitFor();
-      const current=page.locator('tbody tr td:nth-child(4)').filter({hasText:/^eligible$/i});
-      await current.first().waitFor();
-      await page.screenshot({path:path.join(output,'current-policy.png')});
+      await page.goto(address+'/#/recovery');
+      await page.getByRole('heading',{name:'Recovery Selection',exact:true}).waitFor();
+      await page.getByLabel('Lab exercise').locator('option[value]:not([value=""])').first().waitFor({state:'attached'});
+      await page.getByLabel('Lab exercise').selectOption({index:1});
+      await page.getByRole('button',{name:'Select',exact:true}).first().waitFor();
+      await page.screenshot({path:path.join(output,'recorded-selection.png')});
       const failures=[];
       page.on('pageerror',error=>failures.push(error.message));
       const links=await page.locator('.sidebar nav a').evaluateAll(items=>items.map(item=>item.getAttribute('href')));

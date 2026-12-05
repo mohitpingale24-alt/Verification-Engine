@@ -1,0 +1,22 @@
+{
+  "runtime": {
+    "runtime/cloudsentinel.db": {
+      "migration": "0022",
+      "integrity": "ok",
+      "foreign_key_violations": 0
+    },
+    "runtime/backups/dec05-preservation/workspace/cloudsentinel.db": {
+      "migration": "0022",
+      "integrity": "ok",
+      "foreign_key_violations": 0
+    }
+  },
+  "malformed": {
+    "status": 422,
+    "deny_rows_added": 1
+  },
+  "outside_allowlist": {
+    "status": 422,
+    "deny_rows_added": 1
+  }
+}

@@ -25,6 +25,7 @@ matrix. This file is M02's own chain pin, nothing more.
 import sys
 from pathlib import Path
 
+import pytest
 from alembic import command
 from alembic.autogenerate import compare_metadata
 from alembic.config import Config
@@ -38,6 +39,19 @@ sys.path.insert(0, str(ROOT))
 ERI = ROOT.parent  # .../eri_data_collection
 APP_GAPS = ERI / "app-gaps"
 DEV = ERI / "dev"
+
+# The two tests below compare this chain against the dev/ and app-gaps/
+# source trees. Those trees exist only in the VM workspace; on the Mac the
+# ported tree stands alone, so the comparison cannot run there. Skip them
+# when either tree is absent instead of failing on a missing path; the
+# other three tests use only this tree and still run.
+_MISSING_TREES = [name for name, tree in (("dev", DEV), ("app-gaps", APP_GAPS))
+                  if not tree.is_dir()]
+_REQUIRES_TREES = pytest.mark.skipif(
+    bool(_MISSING_TREES),
+    reason="missing source tree(s) next to this copy: "
+           + ", ".join(_MISSING_TREES) +
+           " (Mac layout — the merged-chain comparison cannot run here)")
 
 # md5s from the M01 inventory table (verified from the files, not
 # taken as given): dev/'s 0012/0013/0015.
@@ -126,6 +140,7 @@ def test_m02_chain_head_0022(tmp_path):
     assert all(len(v) <= 1 for v in parents.values())
 
 
+@_REQUIRES_TREES
 def test_m02_shared_revisions_take_dev_files():
     import hashlib
     versions = ROOT / "backend/migrations/versions"
@@ -138,6 +153,7 @@ def test_m02_shared_revisions_take_dev_files():
             APP_GAPS / "backend/migrations/versions" / name).read_bytes()
 
 
+@_REQUIRES_TREES
 def test_m02_renumbered_operations_intact():
     """Only the docstring first line, the provisional note and the
     revision/down_revision assignments changed. Everything from

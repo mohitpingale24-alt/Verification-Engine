@@ -1,0 +1,379 @@
+{
+  "tests": [
+    {
+      "kind": "interaction",
+      "page": "inventories",
+      "name": "dialog opens: Import inventory",
+      "status": "pass",
+      "detail": "Import inventory"
+    },
+    {
+      "kind": "keyboard",
+      "page": "inventories",
+      "name": "focus enters dialog (Import inventory)",
+      "status": "pass",
+      "detail": "div: Import a cloud inventory"
+    },
+    {
+      "kind": "keyboard",
+      "page": "inventories",
+      "name": "focus trapped in dialog (Import inventory)",
+      "status": "pass",
+      "detail": "12 Tabs stayed inside"
+    },
+    {
+      "kind": "keyboard",
+      "page": "inventories",
+      "name": "Escape closes dialog + focus returns (Import inventory)",
+      "status": "pass",
+      "detail": "closed=True focus=button: Import inventory"
+    },
+    {
+      "kind": "interaction",
+      "page": "inventories",
+      "name": "import submit disabled on empty draft",
+      "status": "pass",
+      "detail": "disabled=True"
+    },
+    {
+      "kind": "interaction",
+      "page": "inventories",
+      "name": "invalid JSON validation shows honest errors",
+      "status": "pass",
+      "detail": " to see its record counts and any input issues. Validation does not save an inventory.\n\nCancel\nValidate inventory\nImport inventory\nCloudSentinel-X\nLocal workspa",
+      "evidence": "pass-import-validation.png"
+    },
+    {
+      "kind": "interaction",
+      "page": "incidents",
+      "name": "dialog opens: Report incident",
+      "status": "pass",
+      "detail": "Report incident"
+    },
+    {
+      "kind": "keyboard",
+      "page": "incidents",
+      "name": "focus enters dialog (Report incident)",
+      "status": "pass",
+      "detail": "div: Report an incident"
+    },
+    {
+      "kind": "keyboard",
+      "page": "incidents",
+      "name": "focus trapped in dialog (Report incident)",
+      "status": "pass",
+      "detail": "12 Tabs stayed inside"
+    },
+    {
+      "kind": "keyboard",
+      "page": "incidents",
+      "name": "Escape closes dialog + focus returns (Report incident)",
+      "status": "pass",
+      "detail": "closed=True focus=button: Report incident"
+    },
+    {
+      "kind": "interaction",
+      "page": "incidents",
+      "name": "empty incident submit blocked by validation",
+      "status": "pass",
+      "detail": "dialog stayed open"
+    },
+    {
+      "kind": "interaction",
+      "page": "incidents",
+      "name": "valid incident submit succeeds + appears in list",
+      "status": "pass",
+      "detail": "closed=True listed=True",
+      "evidence": "pass-incident-submit.png"
+    },
+    {
+      "kind": "sr",
+      "page": "incidents",
+      "name": "submit announces via role=status live region",
+      "status": "pass",
+      "detail": "Incident reported."
+    },
+    {
+      "kind": "interaction",
+      "page": "assessments",
+      "name": "dialog opens: Run assessment",
+      "status": "pass",
+      "detail": "Run assessment"
+    },
+    {
+      "kind": "keyboard",
+      "page": "assessments",
+      "name": "focus enters dialog (Run assessment)",
+      "status": "pass",
+      "detail": "div: Run a recovery assessment"
+    },
+    {
+      "kind": "keyboard",
+      "page": "assessments",
+      "name": "focus trapped in dialog (Run assessment)",
+      "status": "pass",
+      "detail": "12 Tabs stayed inside"
+    },
+    {
+      "kind": "keyboard",
+      "page": "assessments",
+      "name": "Escape closes dialog + focus returns (Run assessment)",
+      "status": "pass",
+      "detail": "closed=True focus=button: Run assessment"
+    },
+    {
+      "kind": "interaction",
+      "page": "assessments",
+      "name": "dialog opens: 2.0 recoverability",
+      "status": "pass",
+      "detail": "2.0 recoverability"
+    },
+    {
+      "kind": "keyboard",
+      "page": "assessments",
+      "name": "focus enters dialog (2.0 recoverability)",
+      "status": "pass",
+      "detail": "div: Recoverability check (2.0)"
+    },
+    {
+      "kind": "keyboard",
+      "page": "assessments",
+      "name": "focus trapped in dialog (2.0 recoverability)",
+      "status": "pass",
+      "detail": "12 Tabs stayed inside"
+    },
+    {
+      "kind": "keyboard",
+      "page": "assessments",
+      "name": "Escape closes dialog + focus returns (2.0 recoverability)",
+      "status": "pass",
+      "detail": "closed=True focus=button: 2.0 recoverability"
+    },
+    {
+      "kind": "interaction",
+      "page": "contracts/5068b136-035b-4fbc-9ad1-cbb7fa377654",
+      "name": "dialog opens: Delete contract",
+      "status": "pass",
+      "detail": "Delete this recovery contract?"
+    },
+    {
+      "kind": "keyboard",
+      "page": "contracts/5068b136-035b-4fbc-9ad1-cbb7fa377654",
+      "name": "focus enters dialog (Delete contract)",
+      "status": "pass",
+      "detail": "div: Delete this recovery contract?"
+    },
+    {
+      "kind": "keyboard",
+      "page": "contracts/5068b136-035b-4fbc-9ad1-cbb7fa377654",
+      "name": "focus trapped in dialog (Delete contract)",
+      "status": "pass",
+      "detail": "12 Tabs stayed inside"
+    },
+    {
+      "kind": "keyboard",
+      "page": "contracts/5068b136-035b-4fbc-9ad1-cbb7fa377654",
+      "name": "Escape closes dialog + focus returns (Delete contract)",
+      "status": "pass",
+      "detail": "closed=True focus=button: Delete contract"
+    },
+    {
+      "kind": "interaction",
+      "page": "releases",
+      "name": "dialog opens: Reject",
+      "status": "pass",
+      "detail": "Reject rebuilt artifact"
+    },
+    {
+      "kind": "keyboard",
+      "page": "releases",
+      "name": "focus enters dialog (Reject)",
+      "status": "pass",
+      "detail": "div: Reject rebuilt artifact 1.0?"
+    },
+    {
+      "kind": "keyboard",
+      "page": "releases",
+      "name": "focus trapped in dialog (Reject)",
+      "status": "pass",
+      "detail": "12 Tabs stayed inside"
+    },
+    {
+      "kind": "keyboard",
+      "page": "releases",
+      "name": "Escape closes dialog + focus returns (Reject)",
+      "status": "pass",
+      "detail": "closed=True focus=button: Reject"
+    },
+    {
+      "kind": "interaction",
+      "page": "recovery",
+      "name": "dialog opens: Select",
+      "status": "pass",
+      "detail": "Select"
+    },
+    {
+      "kind": "keyboard",
+      "page": "recovery",
+      "name": "focus enters dialog (Select)",
+      "status": "pass",
+      "detail": "div: Select rp-a?"
+    },
+    {
+      "kind": "keyboard",
+      "page": "recovery",
+      "name": "focus trapped in dialog (Select)",
+      "status": "pass",
+      "detail": "12 Tabs stayed inside"
+    },
+    {
+      "kind": "keyboard",
+      "page": "recovery",
+      "name": "Escape closes dialog + focus returns (Select)",
+      "status": "pass",
+      "detail": "closed=True focus=button: Select"
+    },
+    {
+      "kind": "interaction",
+      "page": "twin",
+      "name": "graph Zoom in changes zoom %",
+      "status": "pass",
+      "detail": "100% -> 120%"
+    },
+    {
+      "kind": "interaction",
+      "page": "twin",
+      "name": "graph Reset view restores zoom",
+      "status": "pass",
+      "detail": "reset=100% baseline=100%"
+    },
+    {
+      "kind": "interaction",
+      "page": "twin",
+      "name": "graph node keyboard select shows inspector",
+      "status": "pass",
+      "detail": "inspector present",
+      "evidence": "pass-graph-select.png"
+    },
+    {
+      "kind": "interaction",
+      "page": "twin",
+      "name": "graph node list button selects node",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "interaction",
+      "page": "vulnerabilities",
+      "name": "search narrows results",
+      "status": "pass",
+      "detail": "django not in filtered body"
+    },
+    {
+      "kind": "interaction",
+      "page": "vulnerabilities",
+      "name": "no-match search shows empty state",
+      "status": "pass",
+      "detail": "Skip to workspace\nCloudSentinel-X\nLOCAL WORKSPACE\nOPERATE\nOverview\nInventory\nDigital Twin\nAssessments\nResilience Lab\nData Sources\nSoftware Releases\nDependencies\nVulnerabilities\nRECOVERY\nRecovery Contracts\nRecovery Selection\nCONTAINMENT\nContainment\nHardening\nASSURANCE\nMonitoring\nEvidence\nIncidents\nAu"
+    },
+    {
+      "kind": "interaction",
+      "page": "vulnerabilities",
+      "name": "pagination Next advances rows",
+      "status": "pass",
+      "detail": "row before=PYSEC-2026-4177\n/home/hatch/workspace/eri_data_coll\u2026\n\t\nUnkno after=PYSEC-2022-191\n/home/hatch/workspace/eri_data_coll\u2026\n\t\nUnknow"
+    },
+    {
+      "kind": "interaction",
+      "page": "vulnerabilities",
+      "name": "pagination Previous returns",
+      "status": "pass",
+      "detail": "back=PYSEC-2026-4177\n/home/hatch/workspace/eri_data_coll\u2026\n\t\nUnkno"
+    },
+    {
+      "kind": "interaction",
+      "page": "vulnerabilities",
+      "name": "severity filter changes rows",
+      "status": "pass",
+      "detail": "rows 50 -> 0 (option=Critical)"
+    },
+    {
+      "kind": "interaction",
+      "page": "dependencies",
+      "name": "search narrows components",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "interaction",
+      "page": "dependencies",
+      "name": "sortable column header reorders rows",
+      "status": "pass",
+      "detail": "before=urllib3\npkg:pypi/urllib3@1.26.5\n\t1.26.5\tPyPI\t20\t\nS after=django\npkg:pypi/django@3.2.0\n\t3.2.0\tPyPI\t66\t\nCurre"
+    },
+    {
+      "kind": "keyboard",
+      "page": "assessments",
+      "name": "ArrowRight moves focus + activates next tab (ARIA tablist)",
+      "status": "pass",
+      "detail": "selected=Jobs focus=button: Jobs"
+    },
+    {
+      "kind": "keyboard",
+      "page": "assessments",
+      "name": "Home key returns to first tab",
+      "status": "pass",
+      "detail": "selected=Saved results"
+    },
+    {
+      "kind": "interaction",
+      "page": "assessments",
+      "name": "Jobs tab shows jobs table",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "keyboard",
+      "page": "containment",
+      "name": "Space on clickable table row navigates",
+      "status": "pass",
+      "detail": "url=http://127.0.0.1:8044/#/assessments/338b5fb2-5cd2-4593-9540-aef2c4c0c4df?tab=strategy"
+    },
+    {
+      "kind": "interaction",
+      "page": "vulnerabilities",
+      "name": "API failure shows honest error UI (not blank/silent)",
+      "status": "pass",
+      "detail": "Skip to workspace\nCloudSentinel-X\nLOCAL WORKSPACE\nOPERATE\nOverview\nInventory\nDigital Twin\nAssessments\nResilience Lab\nData Sources\nSoftware Releases\nDependencies\nVulnerabilities\nRECOVERY\nRecovery Contracts\nRecovery Selection\nCONTAINMENT\nContainment\nHardening\nASSURANCE\nMonitoring\nEvidence\nIncidents\nAu",
+      "evidence": "pass-api-error-ui.png"
+    },
+    {
+      "kind": "interaction",
+      "page": "vulnerabilities",
+      "name": "page recovers after API failure ends",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "kind": "interaction",
+      "page": "inventories",
+      "name": "no-match search shows empty state",
+      "status": "pass",
+      "detail": "Skip to workspace\nCloudSentinel-X\nLOCAL WORKSPACE\nOPERATE\nOverview\nInventory\nDigital Twin\nAssessments\nResilience Lab\nData Sources\nSoftware Releases\nDependencies\nVulnerabilities\nRECOVERY\nRecovery Contracts\nRecovery Selection\nCONTAINMENT\nContainment\nHardening\nASSURANCE\nMonitoring\nEvidence\nIncidents\nAu"
+    },
+    {
+      "kind": "interaction",
+      "page": "settings",
+      "name": "empty password change blocked by native validation",
+      "status": "pass",
+      "detail": "invalid password inputs=2 still_on_settings=True url=http://127.0.0.1:8044/#/settings"
+    }
+  ],
+  "started": "2026-12-01 00:01:37",
+  "browser_errors": [
+    "console.error: Failed to load resource: net::ERR_FAILED"
+  ],
+  "summary": {
+    "pass": 52
+  }
+}

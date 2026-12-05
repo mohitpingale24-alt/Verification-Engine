@@ -1,0 +1,179 @@
+{
+ "summary": {
+  "total": 21,
+  "passed": 21,
+  "failed": 0
+ },
+ "checks": [
+  {
+   "name": "S1 setup owner",
+   "expected": true,
+   "observed": true,
+   "status": "pass",
+   "detail": "status=409 {\"detail\":\"Workspace already configured; sign in\"}"
+  },
+  {
+   "name": "S2a create collaborator",
+   "expected": 201,
+   "observed": 201,
+   "status": "pass",
+   "detail": "{\"id\":\"6577fd18-f70d-4296-a952-4dbbd8549987\",\"name\":\"Collab\",\"email\":\"collab@example.test\",\"role\":\"collaborator\",\"access\":\"active\",\"created_at\":\"2026-12-02T12:05:20.103621+00:00\"}"
+  },
+  {
+   "name": "S2b create reviewer",
+   "expected": 201,
+   "observed": 201,
+   "status": "pass",
+   "detail": "{\"id\":\"593656e4-ac6a-4546-9ebf-da0b64c09b51\",\"name\":\"Review\",\"email\":\"review@example.test\",\"role\":\"reviewer\",\"access\":\"active\",\"created_at\":\"2026-12-02T12:05:21.094284+00:00\"}"
+  },
+  {
+   "name": "S3 approve collection root",
+   "expected": 201,
+   "observed": 201,
+   "status": "pass",
+   "detail": "{\"id\":\"9d9a0ff4-212f-4801-8bc8-8c277c0938ff\",\"path\":\"/var/tmp/u03rerun/scan-target\",\"created_by\":\"e93805f4-78cb-461b-9f53-f2a15e5c69bf\",\"created_at\":\"2026-12-02T12:05:21.105116+00:00\"}"
+  },
+  {
+   "name": "S4 create data source",
+   "expected": 201,
+   "observed": 201,
+   "status": "pass",
+   "detail": "{\"id\":\"a03f2ef4-066b-48f7-9b45-0c6211b7cab4\",\"kind\":\"local_directory\",\"name\":\"u03rerun target\",\"status\":\"never_synced\",\"enabled\":true,\"schedule_seconds\":0,\"last_success_at\":null,\"last_error\":null,\"cov"
+  },
+  {
+   "name": "S5a create SBOM scan",
+   "expected": 201,
+   "observed": 201,
+   "status": "pass",
+   "detail": "{\"id\":\"ecc9f729-ce23-4ddc-9351-8c31becd734d\",\"source_id\":\"a03f2ef4-066b-48f7-9b45-0c6211b7cab4\",\"target\":\"/var/tmp/u03rerun/scan-target\",\"tool\":\"pending\",\"tool_version\":null,\"status\":\"queued\",\"compone"
+  },
+  {
+   "name": "S5b scan completed",
+   "expected": "completed",
+   "observed": "completed",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "name": "S5c exactly 2 findings in DB",
+   "expected": 2,
+   "observed": 2,
+   "status": "pass",
+   "detail": "[('GHSA-8q59-q68h-6hv4', 'pyyaml', '5.3.1', 'critical', '5.4'), ('PYSEC-2021-142', 'pyyaml', '5.3.1', 'unknown', '5.4')]"
+  },
+  {
+   "name": "S5d advisories are the genuine OSV pair",
+   "expected": [
+    "GHSA-8q59-q68h-6hv4",
+    "PYSEC-2021-142"
+   ],
+   "observed": [
+    "GHSA-8q59-q68h-6hv4",
+    "PYSEC-2021-142"
+   ],
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "name": "S6a import inventory",
+   "expected": 201,
+   "observed": 201,
+   "status": "pass",
+   "detail": "{\"id\":\"126aaf17-e746-452a-ae22-423df72dc699\",\"name\":\"u03rerun snapshot\",\"account_id\":\"123456789012\",\"regions\":[\"us-east-1\"],\"source\":\"import\",\"created_at\":\"2026-12-02T12:05:25.211111+00:00\",\"resource_"
+  },
+  {
+   "name": "S6b create contract",
+   "expected": 201,
+   "observed": 201,
+   "status": "pass",
+   "detail": "{\"name\":\"Volume recovery\",\"snapshot_id\":\"126aaf17-e746-452a-ae22-423df72dc699\",\"workload_id\":\"arn:aws:ec2:us-east-1:123456789012:volume/vol-001\",\"compromised_principal_arn\":\"arn:aws:iam::123456789012:"
+  },
+  {
+   "name": "S6c contract version 1",
+   "expected": 1,
+   "observed": 1,
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "name": "S7a operator incident",
+   "expected": 201,
+   "observed": 201,
+   "status": "pass",
+   "detail": "{\"id\":\"2c2d64ea-e2e2-4cbe-8ea7-e2a652276381\",\"source_id\":null,\"kind\":\"operational\",\"severity\":\"high\",\"status\":\"open\",\"title\":\"U03 rerun pump failure\",\"message\":\"operator report for the re-run\",\"resour"
+  },
+  {
+   "name": "S7b finding-linked incident",
+   "expected": 201,
+   "observed": 201,
+   "status": "pass",
+   "detail": "{\"id\":\"818af2ad-be61-49dc-aded-6f2582ce04e4\",\"source_id\":null,\"kind\":\"vulnerability\",\"severity\":\"critical\",\"status\":\"open\",\"title\":\"U03 rerun finding incident\",\"message\":\"linked from the GHSA finding\""
+  },
+  {
+   "name": "S7c finding_id persisted",
+   "expected": "36dd2502-a9d7-4c70-861f-07df5fe4a6c0",
+   "observed": "36dd2502-a9d7-4c70-861f-07df5fe4a6c0",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "name": "S7d failing scan created",
+   "expected": 201,
+   "observed": 201,
+   "status": "pass",
+   "detail": "{\"id\":\"f24f5657-eb26-45ea-9639-1297e1aeea2b\",\"source_id\":\"a03f2ef4-066b-48f7-9b45-0c6211b7cab4\",\"target\":\"/var/tmp/u03rerun/scan-target/does-not-exist\",\"tool\":\"pending\",\"tool_version\":null,\"status\":\"q"
+  },
+  {
+   "name": "S7e scan-failure incident auto-created",
+   "expected": true,
+   "observed": true,
+   "status": "pass",
+   "detail": "['SBOM scan failed for /var/tmp/u03rerun/scan-target/does-not-exist']"
+  },
+  {
+   "name": "S8a run a real assessment via the API",
+   "expected": 202,
+   "observed": 202,
+   "status": "pass",
+   "detail": "{\"id\":\"f44e4422-b41d-4c43-92fe-5a6117cc952c\",\"kind\":\"analysis\",\"status\":\"queued\",\"progress\":0,\"message\":\"Waiting for worker\",\"created_at\":\"2026-12-02T12:05:27.301980+00:00\",\"started_at\":null,\"finished"
+  },
+  {
+   "name": "S8a-b real assessment produced an analysis row",
+   "expected": true,
+   "observed": true,
+   "status": "pass",
+   "detail": "3bff01de-8f92-453c-b9c0-87767b310665 status=violation"
+  },
+  {
+   "name": "S8b selection created via API",
+   "expected": 201,
+   "observed": 201,
+   "status": "pass",
+   "detail": "{\"id\":\"1af311a9-6255-4f91-be10-ed16bc65765d\",\"source\":\"analysis\",\"analysis_id\":\"3bff01de-8f92-453c-b9c0-87767b310665\",\"lab_run_id\":null,\"contract_id\":\"c2ae8a21-01a7-451c-9251-c0891adc30c2\",\"alternativ"
+  },
+  {
+   "name": "S8c readiness-probe contract created via API",
+   "expected": 201,
+   "observed": 201,
+   "status": "pass",
+   "detail": "{\"name\":\"U03 rerun readiness probe\",\"snapshot_id\":\"126aaf17-e746-452a-ae22-423df72dc699\",\"workload_id\":\"arn:aws:ec2:us-east-1:123456789012:volume/vol-001\",\"compromised_principal_arn\":\"arn:aws:iam::123"
+  }
+ ],
+ "ids": {
+  "scan_id": "ecc9f729-ce23-4ddc-9351-8c31becd734d",
+  "finding_id": "36dd2502-a9d7-4c70-861f-07df5fe4a6c0",
+  "contract_id": "c2ae8a21-01a7-451c-9251-c0891adc30c2",
+  "snapshot_id": "126aaf17-e746-452a-ae22-423df72dc699",
+  "source_id": "a03f2ef4-066b-48f7-9b45-0c6211b7cab4",
+  "inc_operator": "2c2d64ea-e2e2-4cbe-8ea7-e2a652276381",
+  "inc_finding": "818af2ad-be61-49dc-aded-6f2582ce04e4",
+  "inc_fail": "1a2c8f2b-5b5b-4c19-bed4-ba578fe7319c",
+  "fail_scan_id": "f24f5657-eb26-45ea-9639-1297e1aeea2b",
+  "seed_contract_id": "984e0492-c4d6-47c5-a732-0d533fadee54",
+  "seed_analysis_id": "3bff01de-8f92-453c-b9c0-87767b310665",
+  "real_analysis_id": "3bff01de-8f92-453c-b9c0-87767b310665",
+  "selection_id": "1af311a9-6255-4f91-be10-ed16bc65765d",
+  "alternative_id": "recovery-point::arn:aws:ec2:us-east-1::123456789012:snapshot/snap-001",
+  "owner_id": "e93805f4-78cb-461b-9f53-f2a15e5c69bf"
+ }
+}

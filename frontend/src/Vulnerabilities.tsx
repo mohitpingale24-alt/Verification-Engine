@@ -66,7 +66,8 @@ export default function Vulnerabilities({ readOnly = false, onOpenIncidents }: {
         <label className="inline-select"><span>Review</span><select aria-label="Filter review state" value={reviewed} onChange={e => setReviewed(e.target.value)}><option value="">All findings</option><option value="true">Reviewed</option><option value="false">Unreviewed</option></select></label>
       </div></div>
       {page.loading ? <div className="panel-padding"><Spinner text="Loading findings" /></div> : !page.items.length && !query && !severity && !reviewed ? <Empty title="No vulnerability findings recorded" description="Run an SBOM scan with advisory lookup to record findings. A scan with unavailable advisory data is not reported as clean." icon={<Bug size={28} />} /> : !page.items.length ? <Empty title="No matching findings" description="Try a different search or filter." /> : <DataTable<VulnerabilityRow> columns={[
-        { key: 'advisory', header: 'Advisory', render: f => <><strong>{f.advisory_id}</strong><small className="mono" title={f.scan_target ?? ''}>{short(f.scan_target ?? '', 36)}</small></>, sortValue: f => f.advisory_id },
+        { key: 'advisory', header: 'Advisory', render: f => <strong>{f.advisory_id}</strong>, sortValue: f => f.advisory_id },
+        { key: 'scan', header: 'Scan', render: f => <><span className="mono" title={f.scan_id}>{short(f.scan_id, 12)}</span><small className="mono" title={f.scan_target ?? ''}>{short(f.scan_target ?? '', 36)}</small><small>{f.scan_status ?? '—'}</small></> },
         { key: 'severity', header: 'Severity', render: f => <Badge value={f.severity} /> },
         { key: 'component', header: 'Component', render: f => <>{f.component_name} <small>{f.component_version}</small></> },
         { key: 'fixed', header: 'Reported fix', render: f => f.fixed_version ?? 'Unknown' },
