@@ -628,14 +628,14 @@ def test_remove_source_deletes_owned_rows_preserves_inventory_and_audit(workspac
         assert removal[0].details["removed"]["collected_resources"] >= 1
 
 
-def test_remove_source_with_reviewed_finding_and_linked_incidents(workspace):
+def test_remove_source_with_reviewed_finding_and_linked_incidents(workspace, monkeypatch):
     """A1 (wave-2 item-6 fix): deleting a source whose scan has a reviewed
     finding used to 500 (FK violation on the findings delete — the review
     rows were never cleared). The delete must now succeed, the review
     goes with its finding, and incidents that link the finding or the
     source are kept with their nullable links cleared (they are
     investigation records with their own lifecycle)."""
-    from backend.app.database import Incident, VulnerabilityFindingReview
+    from backend.app.database import Incident, VulnerabilityFinding, VulnerabilityFindingReview
     client, app, settings, tmp_path = workspace
     sign_in(client)
     root = fixture_project(tmp_path)
@@ -647,13 +647,51 @@ def test_remove_source_with_reviewed_finding_and_linked_incidents(workspace):
     run = sync_and_drain(client, app, source["id"])
     assert run["status"] == "succeeded", run
     inventory_id = run["inventory_id"]
+
+    def stub_fetcher(payload):
+        assert payload["queries"]
+        advisory = {
+            "id": "GHSA-2c2m-59x9-fr3g",
+            "summary": "Stubbed advisory for test only",
+            "severity": [{"type": "CVSS_V3", "score": "7.5"}],
+            "affected": [{
+                "package": {"name": "requests", "ecosystem": "PyPI"},
+                "ranges": [{"type": "ECOSYSTEM",
+                            "events": [{"introduced": "0"}, {"fixed": "2.32.0"}]}],
+            }],
+        }
+        return {"results": [
+            {"vulns": [advisory] if query["package"]["name"] == "requests" else []}
+            for query in payload["queries"]
+        ]}
+
+    def scan_with_stub(factory, scan_id, user_id, **kwargs):
+        assert kwargs["settings"] is settings
+        assert kwargs["secret"] == settings.secret
+        return _run_sbom_scan(factory, scan_id, user_id, **{**kwargs, "fetcher": stub_fetcher})
+
+    # Run the API-queued job through the worker and substitute only the OSV response.
+    monkeypatch.setattr(service_module, "_run_sbom_scan", scan_with_stub)
     created = client.post("/api/sbom-scans", json={"source_id": source["id"], "target": str(root), "offline": False})
     assert created.status_code == 201, created.text
     scan_id = created.json()["id"]
     drain(app)
+    scan = client.get(f"/api/sbom-scans/{scan_id}").json()
+    assert scan["status"] == "completed", scan
+    assert scan["finding_count"] == 1
     vulns = client.get("/api/vulnerabilities?limit=100").json()["items"]
-    assert vulns, "no findings — the live OSV leg did not run"
+    assert vulns, "no findings published by the completed OSV scan"
     finding_id = vulns[0]["id"]
+    with app.state.session_factory() as db:
+        scan_job = db.scalars(select(Job).where(Job.kind == "sbom_scan")).one()
+        assert scan_job.status == "succeeded"
+        assert scan_job.result_id == scan_id
+        finding = db.scalars(select(VulnerabilityFinding).where(VulnerabilityFinding.scan_id == scan_id)).one()
+        assert finding.id == finding_id
+        assert finding.advisory_id == "GHSA-2c2m-59x9-fr3g"
+        assert finding.component_name == "requests"
+        assert db.scalar(text("PRAGMA foreign_keys")) == 1
+        assert db.execute(text("PRAGMA foreign_key_check")).all() == []
     reviewed = client.post(f"/api/vulnerabilities/{finding_id}/review", json={"note": "checked"})
     assert reviewed.status_code == 200, reviewed.text
     linked = client.post(f"/api/vulnerabilities/{finding_id}/incidents",
@@ -677,6 +715,8 @@ def test_remove_source_with_reviewed_finding_and_linked_incidents(workspace):
         assert removal[0].details["removed"]["vulnerability_finding_reviews"] == 1
         assert removal[0].details["removed"]["incidents_unlinked"] == 2
         assert removal[0].details["removed"]["vulnerability_findings"] >= 1
+        assert db.get(VulnerabilityFinding, finding_id) is None
+        assert db.execute(text("PRAGMA foreign_key_check")).all() == []
 
 
 def test_remove_source_cancels_queued_job_and_refuses_running_job(workspace):
