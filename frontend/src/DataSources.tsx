@@ -13,6 +13,7 @@ export const DATA_SOURCE_KIND_LABELS: Record<string, string> = {
   cloud_import: 'Cloud inventory import', vuln_intel: 'Vulnerability intelligence',
   mac_listeners: 'Mac application listeners',
   mac_process_identity: 'Mac collector identity',
+  mac_docker_network: 'Mac Docker network',
 };
 const PATH_KINDS = new Set(['local_directory', 'git_repo', 'sqlite_db', 'app_logs', 'release_artifacts', 'backup_repo', 'sbom_import', 'cloud_import']);
 const MAX_SCHEDULE_SECONDS = 31536000;
@@ -224,6 +225,7 @@ export default function DataSources({ id, notify, readOnly = false }: { id?: str
 function AddSourceDialog({ onClose, onCreated }: { onClose: () => void; onCreated: (source: DataSource | null) => void }) {
   const [kind, setKind] = useState('local_directory'), [name, setName] = useState('');
   const [path, setPath] = useState(''), [dsn, setDsn] = useState('');
+  const [networkId, setNetworkId] = useState('');
   const [schedule, setSchedule] = useState(''), [enabled, setEnabled] = useState(true);
   const [busy, setBusy] = useState(false), [error, setError] = useState('');
   async function submit(e: FormEvent) {
@@ -239,6 +241,7 @@ function AddSourceDialog({ onClose, onCreated }: { onClose: () => void; onCreate
         kind, name: name.trim(),
         ...(needsPath(kind) ? { path: path.trim() } : {}),
         ...(kind === 'postgres_db' ? { dsn: dsn.trim() } : {}),
+        ...(kind === 'mac_docker_network' ? { docker_network_id: networkId.trim() } : {}),
         ...(scheduleSeconds !== undefined ? { schedule_seconds: scheduleSeconds } : {}),
         enabled,
       });
@@ -247,10 +250,11 @@ function AddSourceDialog({ onClose, onCreated }: { onClose: () => void; onCreate
   }
   return <Modal title="Add data source" subtitle="Discovery is read-only. Credentials are stored encrypted and never displayed." onClose={onClose}>
     <form onSubmit={submit} className="modal-body"><ErrorBanner message={error} />
-      <Field label="Kind"><select value={kind} onChange={e => { setKind(e.target.value); setPath(''); setDsn(''); }}>{Object.entries(DATA_SOURCE_KIND_LABELS).map(([value, text]) => <option key={value} value={value}>{text}</option>)}</select></Field>
+      <Field label="Kind"><select value={kind} onChange={e => { setKind(e.target.value); setPath(''); setDsn(''); setNetworkId(''); }}>{Object.entries(DATA_SOURCE_KIND_LABELS).map(([value, text]) => <option key={value} value={value}>{text}</option>)}</select></Field>
       <Field label="Name"><input value={name} required maxLength={200} placeholder="A name for this source" onChange={e => setName(e.target.value)} /></Field>
       {needsPath(kind) && <Field label="Path" hint="Path must be under an approved collection root (see Approved collection roots below)."><input value={path} required maxLength={1000} placeholder="/path/to/source" onChange={e => setPath(e.target.value)} /></Field>}
       {kind === 'postgres_db' && <Field label="Connection string" hint="PostgreSQL connection string. Credentials are stored encrypted and never displayed."><input value={dsn} required maxLength={1000} placeholder="postgresql://…" onChange={e => setDsn(e.target.value)} /></Field>}
+      {kind === 'mac_docker_network' && <Field label="Docker network ID" hint="Full ID of an internal bridge network you own."><input value={networkId} required pattern="[0-9a-f]{64}" maxLength={64} onChange={e => setNetworkId(e.target.value)} /></Field>}
       {kind === 'mac_process_identity' && <p className="muted small">Observes the collection process’s user and group IDs.</p>}
       {kind === 'mac_listeners' && <p className="muted small">Observes TCP listening sockets in the collection process.</p>}
       {(kind === 'vuln_intel' || kind === 'container_env') && <p className="muted small">This kind needs no path or connection string.</p>}

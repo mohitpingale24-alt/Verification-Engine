@@ -25,7 +25,7 @@ Owner for the initial implementation is the 4.0 worktree author. Shared changes 
 | --- | --- |
 | P0 baseline and architecture | Baseline pinned and backed up. Existing engines and graph audited. |
 | P1 unified security graph | Initial inventory projection and authenticated API implemented. Cross-domain node types, immutable evidence revisions and non-inventory projections remain open. |
-| P2 identity and network collection | Mac listener and process identity evidence integrated with the worker and saved graph. Broader identity relationships and Docker topology remain open. |
+| P2 identity and network collection | Mac listener, process identity and selected Docker bridge attachments integrated with the worker and saved graph. Broader identity and network relationships remain open. |
 | P3 exposure, paths and blast radius | Open. Derived impact requires explicit model assumptions and provenance. |
 | P4 formal model checking | Open. General temporal fragments and transition evidence remain to be implemented and independently cross-checked. |
 | P5 recovery-aware policy synthesis | Open. Reuse existing authorization, recovery checks and certificate replay where their semantics apply. |
@@ -68,3 +68,13 @@ Add **Mac collector identity** as an owner. The source uses local OS calls to re
 - Backend: 62 passed, 1 Docker-absent test skipped on this host. Full frontend suite: 124 passed. Production build passed with the existing Vite chunk-size warning.
 - The built application started via `scripts/start.py` on disposable loopback port 63991 with isolated SQLite storage. An owner created, tested and synced the new source through the running API. The returned inventory matched the OS identity and the graph contained its evidence node.
 - GPT 2 independently passed 4 tests covering real identity observations, unsupported platforms, input boundaries and owner-only source operations. No blocking finding.
+
+
+## P2 Mac Docker network
+
+An owner can add **Mac Docker network** with the full ID of one internal bridge network they own. The collector uses the Mac OS account's Docker Desktop CLI and local Unix socket. It promotes the bridge and up to 64 attached endpoints with observed CIDRs and a persisted network-to-endpoint relationship. Missing Docker or invalid metadata fails the collection. An oversized attachment set fails as a whole. The collector makes no connections to endpoints. The registered network ID expresses owner selection and does not establish network ownership or reachability. This increment uses the existing collection and graph storage at migration head 0022.
+
+- Docker Desktop 29.6.2 was started locally. Qualification created two disposable bridges and a restricted container using the already cached Python image. It verified the selected internal bridge and actual attachment address and graph relationship. A separate non-internal bridge was rejected without producing inventory. The test container and both test networks were removed.
+- Backend: 65 passed, 1 Docker-absent test skipped on this host. Full frontend suite: 124 passed. Production build passed with the existing Vite chunk-size warning.
+- A fresh `scripts/start.py` instance on disposable port 64084 passed source creation, Test and embedded-worker Sync. The real bridge was persisted in the graph.
+- GPT 2 independently passed both non-live tests and reviewed daemon selection, owner gates, bounded output, and evidence scope. No blocking finding.

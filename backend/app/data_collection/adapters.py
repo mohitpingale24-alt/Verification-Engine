@@ -578,7 +578,7 @@ def discover(kind: str, config: dict, probe: bool = False, settings=None, factor
                "release_artifacts": _release_artifacts, "backup_repo": _backup_repo,
                "sbom_import": _sbom_import, "cloud_import": _cloud_import,
                "vuln_intel": _vuln_intel, "mac_listeners": _mac_listeners,
-               "mac_process_identity": _mac_process_identity}.get(kind)
+               "mac_process_identity": _mac_process_identity, "mac_docker_network": _mac_docker_network}.get(kind)
     if handler is None:
         return _result("unsupported", f"Unsupported data source kind: {kind}")
     path = config.get("path") if isinstance(config, dict) else None
@@ -981,6 +981,30 @@ def _postgres_query(dsn, queries, allowlist=None, resolver=None):
     if not out_rows or not out_rows[0] or out_rows[0][0][0].strip() != "1":
         return None, "PostgreSQL probe did not return the expected result"
     return out_rows, ""
+
+
+def _mac_docker_network(config, probe, settings=None, factory=None, on_cancel=None):
+    from .mac_docker_network import DockerNetworkError, inspect_internal_network
+
+    if sys.platform != "darwin":
+        return _result("unsupported", "Mac Docker network collection requires macOS")
+    try:
+        network, endpoints = inspect_internal_network(config.get("docker_network_id"), on_cancel=on_cancel)
+    except DockerNetworkError as exc:
+        return _result("failed", str(exc))
+    network_id = network["id"]
+    resources = [_resource("docker_network", network_id, network["name"],
+                           {"driver": "bridge", "internal": True, "scope": "local_docker_desktop",
+                            "evidence_source": "docker_network_inspect"})]
+    for endpoint in endpoints:
+        resources.append(_resource(
+            "docker_endpoint", f"{network_id}/{endpoint['container_id']}", endpoint["name"],
+            {"network_id": network_id, "container_id": endpoint["container_id"],
+             "ipv4": endpoint["ipv4"], "ipv6": endpoint["ipv6"],
+             "evidence_source": "docker_network_inspect"},
+            [{"kind": "contains", "target_kind": "docker_network", "target_external_id": network_id}],
+        ))
+    return _result("ok", "Observed one internal Docker network and its recorded attachments", resources)
 
 
 def _mac_process_identity(config, probe, settings=None, factory=None, on_cancel=None):

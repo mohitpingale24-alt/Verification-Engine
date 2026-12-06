@@ -34,7 +34,7 @@ from .limits import MAX_TELEMETRY_EVENTS_PER_RUN
 from .redact import redact_dsn, redact_obj, redact_text
 
 KINDS = {"local_directory", "git_repo", "sqlite_db", "postgres_db", "container_env", "app_logs", "mac_listeners",
-         "mac_process_identity",
+         "mac_process_identity", "mac_docker_network",
          "release_artifacts", "backup_repo", "sbom_import", "cloud_import", "vuln_intel"}
 ADVISORY_MAX_AGE_SECONDS = sbom_module.ADVISORY_MAX_AGE_SECONDS
 
@@ -166,6 +166,8 @@ def create_data_source(factory, body, user_id: str, secret: str, settings=None) 
             raise
         config = redact_dsn(body.dsn or "")
         sealed = seal(body.dsn or "", secret)
+    elif body.kind == "mac_docker_network":
+        config = {"docker_network_id": body.docker_network_id}
     elif path:
         validate_filesystem_path(path, settings=settings, factory=factory)
         # F5: follow the DSN precedent — if the path carries a detectable

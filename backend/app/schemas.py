@@ -72,7 +72,7 @@ class Resource(Strict):
     type: Literal["ec2_instance", "ebs_volume", "recovery_point", "backup_vault", "kms_key", "iam_role", "ebs_snapshot",
                   "local_directory", "local_file", "git_repository", "sqlite_database", "sqlite_table",
                   "postgres_database", "postgres_table", "container", "container_image", "log_file",
-                  "release_artifact", "backup_file", "sbom_component", "service", "local_process_identity"]
+                  "release_artifact", "backup_file", "sbom_component", "service", "local_process_identity", "docker_network", "docker_endpoint"]
     account_id: str
     region: str
     name: str
@@ -386,7 +386,7 @@ class LocalLabJob(Strict):
 
 DataSourceKind = Literal["local_directory", "git_repo", "sqlite_db", "postgres_db", "container_env",
                          "app_logs", "release_artifacts", "backup_repo", "sbom_import",
-                         "cloud_import", "vuln_intel", "mac_listeners", "mac_process_identity"]
+                         "cloud_import", "vuln_intel", "mac_listeners", "mac_process_identity", "mac_docker_network"]
 
 
 class DataSourceCreate(Strict):
@@ -394,6 +394,7 @@ class DataSourceCreate(Strict):
     name: str = Field(min_length=1, max_length=160)
     path: str | None = Field(default=None, max_length=4096)
     dsn: str | None = Field(default=None, max_length=4096)
+    docker_network_id: str | None = Field(default=None, min_length=64, max_length=64, pattern=r"^[a-f0-9]{64}$")
     schedule_seconds: int = Field(default=0, ge=0, le=31536000)
     enabled: bool = Field(default=True, strict=True)
 
@@ -405,7 +406,10 @@ class DataSourceCreate(Strict):
             raise ValueError("A path is required for this data source kind")
         if self.kind == "postgres_db" and not self.dsn:
             raise ValueError("A connection string is required for a PostgreSQL data source")
-        if self.kind in ("container_env", "vuln_intel", "mac_listeners", "mac_process_identity") and (self.path or self.dsn):
+        if (self.kind == "mac_docker_network") != (self.docker_network_id is not None):
+            raise ValueError("Supply a full network ID only for a Mac Docker network source")
+        pathless = {"container_env", "vuln_intel", "mac_listeners", "mac_process_identity", "mac_docker_network"}
+        if self.kind in pathless and (self.path or self.dsn):
             raise ValueError("This data source kind takes no path or connection string")
         if self.schedule_seconds != 0 and self.schedule_seconds < 60:
             raise ValueError("Scheduled synchronization needs at least 60 seconds between runs")
