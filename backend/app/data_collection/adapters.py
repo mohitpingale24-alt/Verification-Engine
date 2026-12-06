@@ -4,10 +4,12 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import shutil
 import sqlite3
 import subprocess
+import sys
 import time
 from pathlib import Path
 from urllib.parse import parse_qsl, urlparse
@@ -575,7 +577,7 @@ def discover(kind: str, config: dict, probe: bool = False, settings=None, factor
                "postgres_db": _postgres_db, "container_env": _container_env, "app_logs": _app_logs,
                "release_artifacts": _release_artifacts, "backup_repo": _backup_repo,
                "sbom_import": _sbom_import, "cloud_import": _cloud_import,
-               "vuln_intel": _vuln_intel}.get(kind)
+               "vuln_intel": _vuln_intel, "mac_listeners": _mac_listeners}.get(kind)
     if handler is None:
         return _result("unsupported", f"Unsupported data source kind: {kind}")
     path = config.get("path") if isinstance(config, dict) else None
@@ -978,6 +980,31 @@ def _postgres_query(dsn, queries, allowlist=None, resolver=None):
     if not out_rows or not out_rows[0] or out_rows[0][0][0].strip() != "1":
         return None, "PostgreSQL probe did not return the expected result"
     return out_rows, ""
+
+
+def _mac_listeners(config, probe, settings=None, factory=None, on_cancel=None):
+    from .mac_listeners import ListenerCollectionError, collect_mac_listeners
+
+    if sys.platform != "darwin":
+        return _result("unsupported", "Mac application listeners require macOS")
+    try:
+        observation = collect_mac_listeners([os.getpid()], on_cancel=on_cancel)
+    except ListenerCollectionError as exc:
+        return _result("failed", str(exc))
+    if not observation["listeners"]:
+        return _result("failed", "Could not establish listener evidence for the collection process")
+    resources = []
+    for listener in observation["listeners"]:
+        address = listener["address"]
+        port = listener["port"]
+        endpoint = f"[{address}]:{port}" if ":" in address else f"{address}:{port}"
+        resources.append(_resource(
+            "service", f"mac-collector/tcp/{endpoint}", f"TCP listener {endpoint}",
+            {"address": address, "port": port, "protocol": "tcp",
+             "binding": listener["binding"], "scope": "collection_process",
+             "evidence_source": observation["source"]},
+        ))
+    return _result("ok", "Observed TCP listeners in the collection process", resources)
 
 
 def _container_env(config, probe, settings=None, factory=None, on_cancel=None):

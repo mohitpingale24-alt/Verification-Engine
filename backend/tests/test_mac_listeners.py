@@ -5,6 +5,8 @@ import sys
 import pytest
 
 from backend.app.data_collection import mac_listeners as collection
+from backend.tests.gate_helpers import (add_collaborator, login_as, make_source, sign_in,
+                                        sync_and_drain, workspace)
 
 
 def test_listener_parser_distinguishes_binding_scope():
@@ -48,3 +50,46 @@ def test_collects_real_loopback_listener_for_selected_process():
     assert observed["pids_without_observed_listeners"] == []
     assert {"pid": os.getpid(), "address": "127.0.0.1", "port": port,
             "protocol": "tcp", "binding": "loopback"} in observed["listeners"]
+
+
+def test_mac_listener_source_rejects_targets_and_requires_owner(workspace):
+    client, _, _, _ = workspace
+    sign_in(client)
+    body = {"kind": "mac_listeners", "name": "Mac application"}
+    for target in ({"path": "/tmp"}, {"dsn": "postgresql://localhost/test"}, {"pid": 1}):
+        assert client.post("/api/data-sources", json={**body, **target}).status_code == 422
+    source = make_source(client, **body)
+    add_collaborator(client)
+    login_as(client, "collab@example.test", "Colleague passphrase 42")
+    assert client.post("/api/data-sources", json=body).status_code == 403
+    for action in ("test", "sync"):
+        assert client.post(f"/api/data-sources/{source['id']}/{action}").status_code == 403
+
+
+@pytest.mark.skipif(sys.platform != "darwin", reason="requires the macOS system lsof")
+def test_real_mac_listener_reaches_inventory_and_security_graph(workspace):
+    client, app, _, _ = workspace
+    sign_in(client)
+    source = make_source(client, "mac_listeners", "Mac application")
+    with socket.socket() as server:
+        server.bind(("127.0.0.1", 0))
+        server.listen(1)
+        port = server.getsockname()[1]
+        probe = client.post(f"/api/data-sources/{source['id']}/test")
+        assert probe.status_code == 200, probe.text
+        assert probe.json()["status"] == "ok", probe.text
+        run = sync_and_drain(client, app, source["id"])
+    assert run["status"] == "succeeded", run
+    response = client.get(f"/api/inventories/{run['inventory_id']}")
+    assert response.status_code == 200, response.text
+    resource_id = f"local://service/mac-collector/tcp/127.0.0.1:{port}"
+    resource = next(resource for resource in response.json()["payload"]["resources"]
+                    if resource["id"] == resource_id)
+    assert resource["properties"] == {
+        "address": "127.0.0.1", "port": port, "protocol": "tcp", "binding": "loopback",
+        "scope": "collection_process", "evidence_source": "system_lsof",
+    }
+    graph = client.get(f"/api/v4/inventories/{run['inventory_id']}/security-graph")
+    assert graph.status_code == 200, graph.text
+    assert any(node["id"] == resource_id and node["kind"] == "service"
+               for node in graph.json()["nodes"])

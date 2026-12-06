@@ -386,7 +386,7 @@ class LocalLabJob(Strict):
 
 DataSourceKind = Literal["local_directory", "git_repo", "sqlite_db", "postgres_db", "container_env",
                          "app_logs", "release_artifacts", "backup_repo", "sbom_import",
-                         "cloud_import", "vuln_intel"]
+                         "cloud_import", "vuln_intel", "mac_listeners"]
 
 
 class DataSourceCreate(Strict):
@@ -405,7 +405,7 @@ class DataSourceCreate(Strict):
             raise ValueError("A path is required for this data source kind")
         if self.kind == "postgres_db" and not self.dsn:
             raise ValueError("A connection string is required for a PostgreSQL data source")
-        if self.kind in ("container_env", "vuln_intel") and (self.path or self.dsn):
+        if self.kind in ("container_env", "vuln_intel", "mac_listeners") and (self.path or self.dsn):
             raise ValueError("This data source kind takes no path or connection string")
         if self.schedule_seconds != 0 and self.schedule_seconds < 60:
             raise ValueError("Scheduled synchronization needs at least 60 seconds between runs")

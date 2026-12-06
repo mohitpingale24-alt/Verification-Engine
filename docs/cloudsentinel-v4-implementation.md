@@ -25,7 +25,7 @@ Owner for the initial implementation is the 4.0 worktree author. Shared changes 
 | --- | --- |
 | P0 baseline and architecture | Baseline pinned and backed up. Existing engines and graph audited. |
 | P1 unified security graph | Initial inventory projection and authenticated API implemented. Cross-domain node types, immutable evidence revisions and non-inventory projections remain open. |
-| P2 identity and network collection | Open. Sources require explicit owner authorization and scoped read-only observations. |
+| P2 identity and network collection | Mac process-local listener collection integrated with the worker and saved graph. Local identity and Docker topology remain open. |
 | P3 exposure, paths and blast radius | Open. Derived impact requires explicit model assumptions and provenance. |
 | P4 formal model checking | Open. General temporal fragments and transition evidence remain to be implemented and independently cross-checked. |
 | P5 recovery-aware policy synthesis | Open. Reuse existing authorization, recovery checks and certificate replay where their semantics apply. |
@@ -44,3 +44,18 @@ The 389-file baseline SHA-256 manifest is retained with the local qualification 
 - All 124 frontend tests passed. The production build succeeded with Vite's existing bundle-size warning. The isolated test runner used dependencies installed from the existing lockfile and the Mac Python environment.
 - GPT 2 independently passed both new graph tests. The initial audit found an unsupported imported-ID exception and ambiguities in the coverage counters. The revised API excludes unsupported IDs, separates coverage categories and applies the response size limit after serialization. The independent verdict covers the inventory projection.
 - The graph integration tests run the existing local-directory collector and worker in a disposable workspace. They verify authentication, promotion, provenance, historical state, both cardinality limits and the response byte limit. The direct-import case exercises genuine API validation of imported declarations.
+
+
+## Primary takeover and ownership
+
+- The permanent Mac worktree and private development branch matched `be07ea143a017e6f0d45e834b9f4ba50772dfd20` at takeover. Private main matched the r6 baseline. The pre-existing untracked local check database was left in place.
+- The earlier record assigns Mocktail the P1 F1–F6 corrections and seven-increment continuation plan, Sun Burn the P4 semantic audit, Red Panda security review, and GPT 2 independent qualification. The primary development agent now owns integration and the Mac P2 slice while MUSE supplies prior work and review. No MUSE commit or full review was available on a connected ref, pull request or Actions artifact during this check. VM records cited in the earlier chat include `~/workspace/v4-work/p1-security-review.md` and `~/workspace/v4-work/p4-semantic-audit.md`. P1 and P4 source reconciliation remains open.
+- This increment owns the listener adapter dispatch, source schema and registry, Data Sources selector, and listener integration tests. The existing data source and inventory storage accept it at migration head 0022. No migration was allocated.
+
+## P2 Mac application listeners
+
+Add the **Mac application listeners** source as an owner. **Test** observes the API process, and **Sync** observes the collection worker. The embedded Mac worker shares the API process. Separate workers can observe different sockets, and a successful probe in the API process does not qualify a separate worker. The source cannot select a PID, path or network target. It reads bounded operating-system socket metadata and records the observed TCP address, port and binding scope as a service. A missing observation is reported as a failed collection. Evidence does not establish remote reachability or service absence.
+
+- Backend: 59 passed, 1 existing Docker-absent test skipped because Docker is present. Both real Mac loopback tests ran. Frontend: 18 Data Sources tests passed. Production build passed with the existing Vite chunk-size warning.
+- A fresh `scripts/start.py` instance returned HTTP 200 on disposable loopback port 63939 and a separate SQLite database. The owner created the source, successfully tested it, queued a sync and observed that exact TCP listener as a persisted service node in the inventory graph.
+- GPT 2 independently reviewed the scope, collection bounds, owner gates and provenance. Its independent run passed 8 tests and deselected the 2 live loopback tests. The reviewer confirmed the split-worker probe limitation.
