@@ -577,7 +577,8 @@ def discover(kind: str, config: dict, probe: bool = False, settings=None, factor
                "postgres_db": _postgres_db, "container_env": _container_env, "app_logs": _app_logs,
                "release_artifacts": _release_artifacts, "backup_repo": _backup_repo,
                "sbom_import": _sbom_import, "cloud_import": _cloud_import,
-               "vuln_intel": _vuln_intel, "mac_listeners": _mac_listeners}.get(kind)
+               "vuln_intel": _vuln_intel, "mac_listeners": _mac_listeners,
+               "mac_process_identity": _mac_process_identity}.get(kind)
     if handler is None:
         return _result("unsupported", f"Unsupported data source kind: {kind}")
     path = config.get("path") if isinstance(config, dict) else None
@@ -980,6 +981,21 @@ def _postgres_query(dsn, queries, allowlist=None, resolver=None):
     if not out_rows or not out_rows[0] or out_rows[0][0][0].strip() != "1":
         return None, "PostgreSQL probe did not return the expected result"
     return out_rows, ""
+
+
+def _mac_process_identity(config, probe, settings=None, factory=None, on_cancel=None):
+    if sys.platform != "darwin":
+        return _result("unsupported", "Mac process identity collection requires macOS")
+    _check_cancel(on_cancel)
+    resource = _resource("local_process_identity", "mac-collector/credentials", "Mac collector identity", {
+        "real_uid": os.getuid(),
+        "effective_uid": os.geteuid(),
+        "real_gid": os.getgid(),
+        "effective_gid": os.getegid(),
+        "scope": "collection_process",
+        "evidence_source": "posix_process_credentials",
+    })
+    return _result("ok", "Observed real and effective collector user and group IDs", [resource])
 
 
 def _mac_listeners(config, probe, settings=None, factory=None, on_cancel=None):

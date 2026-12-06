@@ -25,7 +25,7 @@ Owner for the initial implementation is the 4.0 worktree author. Shared changes 
 | --- | --- |
 | P0 baseline and architecture | Baseline pinned and backed up. Existing engines and graph audited. |
 | P1 unified security graph | Initial inventory projection and authenticated API implemented. Cross-domain node types, immutable evidence revisions and non-inventory projections remain open. |
-| P2 identity and network collection | Mac process-local listener collection integrated with the worker and saved graph. Local identity and Docker topology remain open. |
+| P2 identity and network collection | Mac listener and process identity evidence integrated with the worker and saved graph. Broader identity relationships and Docker topology remain open. |
 | P3 exposure, paths and blast radius | Open. Derived impact requires explicit model assumptions and provenance. |
 | P4 formal model checking | Open. General temporal fragments and transition evidence remain to be implemented and independently cross-checked. |
 | P5 recovery-aware policy synthesis | Open. Reuse existing authorization, recovery checks and certificate replay where their semantics apply. |
@@ -59,3 +59,12 @@ Add the **Mac application listeners** source as an owner. **Test** observes the 
 - Backend: 59 passed, 1 existing Docker-absent test skipped because Docker is present. Both real Mac loopback tests ran. Frontend: 18 Data Sources tests passed. Production build passed with the existing Vite chunk-size warning.
 - A fresh `scripts/start.py` instance returned HTTP 200 on disposable loopback port 63939 and a separate SQLite database. The owner created the source, successfully tested it, queued a sync and observed that exact TCP listener as a persisted service node in the inventory graph.
 - GPT 2 independently reviewed the scope, collection bounds, owner gates and provenance. Its independent run passed 8 tests and deselected the 2 live loopback tests. The reviewer confirmed the split-worker probe limitation.
+
+
+## P2 Mac collector identity
+
+Add **Mac collector identity** as an owner. The source uses local OS calls to record the collection process's real and effective numeric user and group IDs. It does not inspect the user database, request a process ID, infer permissions or validate group membership. Inventory preserves the four observations and their scope. The graph has a collector-scoped identity evidence node. A split worker can run under different credentials from the API process. This source uses the existing source and inventory storage at head 0022.
+
+- Backend: 62 passed, 1 Docker-absent test skipped on this host. Full frontend suite: 124 passed. Production build passed with the existing Vite chunk-size warning.
+- The built application started via `scripts/start.py` on disposable loopback port 63991 with isolated SQLite storage. An owner created, tested and synced the new source through the running API. The returned inventory matched the OS identity and the graph contained its evidence node.
+- GPT 2 independently passed 4 tests covering real identity observations, unsupported platforms, input boundaries and owner-only source operations. No blocking finding.

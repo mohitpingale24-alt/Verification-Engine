@@ -12,6 +12,7 @@ export const DATA_SOURCE_KIND_LABELS: Record<string, string> = {
   release_artifacts: 'Release artifacts', backup_repo: 'Backup repository', sbom_import: 'SBOM import',
   cloud_import: 'Cloud inventory import', vuln_intel: 'Vulnerability intelligence',
   mac_listeners: 'Mac application listeners',
+  mac_process_identity: 'Mac collector identity',
 };
 const PATH_KINDS = new Set(['local_directory', 'git_repo', 'sqlite_db', 'app_logs', 'release_artifacts', 'backup_repo', 'sbom_import', 'cloud_import']);
 const MAX_SCHEDULE_SECONDS = 31536000;
@@ -250,6 +251,7 @@ function AddSourceDialog({ onClose, onCreated }: { onClose: () => void; onCreate
       <Field label="Name"><input value={name} required maxLength={200} placeholder="A name for this source" onChange={e => setName(e.target.value)} /></Field>
       {needsPath(kind) && <Field label="Path" hint="Path must be under an approved collection root (see Approved collection roots below)."><input value={path} required maxLength={1000} placeholder="/path/to/source" onChange={e => setPath(e.target.value)} /></Field>}
       {kind === 'postgres_db' && <Field label="Connection string" hint="PostgreSQL connection string. Credentials are stored encrypted and never displayed."><input value={dsn} required maxLength={1000} placeholder="postgresql://…" onChange={e => setDsn(e.target.value)} /></Field>}
+      {kind === 'mac_process_identity' && <p className="muted small">Observes the collection process’s user and group IDs.</p>}
       {kind === 'mac_listeners' && <p className="muted small">Observes TCP listening sockets in the collection process.</p>}
       {(kind === 'vuln_intel' || kind === 'container_env') && <p className="muted small">This kind needs no path or connection string.</p>}
       <Field label="Schedule (seconds)" hint="0 means manual only; otherwise 60 to 31536000 seconds."><input type="number" min={0} max={MAX_SCHEDULE_SECONDS} value={schedule} placeholder="0 for manual only" onChange={e => setSchedule(e.target.value)} /></Field>

@@ -52,10 +52,11 @@ def test_collects_real_loopback_listener_for_selected_process():
             "protocol": "tcp", "binding": "loopback"} in observed["listeners"]
 
 
-def test_mac_listener_source_rejects_targets_and_requires_owner(workspace):
+@pytest.mark.parametrize("kind", ["mac_listeners", "mac_process_identity"])
+def test_mac_sources_reject_targets_and_require_owner(workspace, kind):
     client, _, _, _ = workspace
     sign_in(client)
-    body = {"kind": "mac_listeners", "name": "Mac application"}
+    body = {"kind": kind, "name": "Mac application"}
     for target in ({"path": "/tmp"}, {"dsn": "postgresql://localhost/test"}, {"pid": 1}):
         assert client.post("/api/data-sources", json={**body, **target}).status_code == 422
     source = make_source(client, **body)

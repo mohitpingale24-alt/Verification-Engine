@@ -72,7 +72,7 @@ class Resource(Strict):
     type: Literal["ec2_instance", "ebs_volume", "recovery_point", "backup_vault", "kms_key", "iam_role", "ebs_snapshot",
                   "local_directory", "local_file", "git_repository", "sqlite_database", "sqlite_table",
                   "postgres_database", "postgres_table", "container", "container_image", "log_file",
-                  "release_artifact", "backup_file", "sbom_component", "service"]
+                  "release_artifact", "backup_file", "sbom_component", "service", "local_process_identity"]
     account_id: str
     region: str
     name: str
@@ -386,7 +386,7 @@ class LocalLabJob(Strict):
 
 DataSourceKind = Literal["local_directory", "git_repo", "sqlite_db", "postgres_db", "container_env",
                          "app_logs", "release_artifacts", "backup_repo", "sbom_import",
-                         "cloud_import", "vuln_intel", "mac_listeners"]
+                         "cloud_import", "vuln_intel", "mac_listeners", "mac_process_identity"]
 
 
 class DataSourceCreate(Strict):
@@ -405,7 +405,7 @@ class DataSourceCreate(Strict):
             raise ValueError("A path is required for this data source kind")
         if self.kind == "postgres_db" and not self.dsn:
             raise ValueError("A connection string is required for a PostgreSQL data source")
-        if self.kind in ("container_env", "vuln_intel", "mac_listeners") and (self.path or self.dsn):
+        if self.kind in ("container_env", "vuln_intel", "mac_listeners", "mac_process_identity") and (self.path or self.dsn):
             raise ValueError("This data source kind takes no path or connection string")
         if self.schedule_seconds != 0 and self.schedule_seconds < 60:
             raise ValueError("Scheduled synchronization needs at least 60 seconds between runs")
