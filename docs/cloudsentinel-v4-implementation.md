@@ -24,7 +24,7 @@ Owner for the initial implementation is the 4.0 worktree author. Shared changes 
 | Phase | State |
 | --- | --- |
 | P0 baseline and architecture | Baseline pinned and backed up. Existing engines and graph audited. |
-| P1 unified security graph | Initial inventory projection and authenticated API implemented. Cross-domain node types, immutable evidence revisions and non-inventory projections remain open. |
+| P1 unified security graph | MUSE increments 0–2 integrated. Schema v4 adds the F1–F6 corrections, nine node types and evidence provenance. Workspace and entity projections and immutable revisions remain open. |
 | P2 identity and network collection | Mac listener, process identity and selected Docker bridge attachments integrated with the worker and saved graph. Broader identity and network relationships remain open. |
 | P3 exposure, paths and blast radius | Open. Derived impact requires explicit model assumptions and provenance. |
 | P4 formal model checking | Open. General temporal fragments and transition evidence remain to be implemented and independently cross-checked. |
@@ -49,7 +49,7 @@ The 389-file baseline SHA-256 manifest is retained with the local qualification 
 ## Primary takeover and ownership
 
 - The permanent Mac worktree and private development branch matched `be07ea143a017e6f0d45e834b9f4ba50772dfd20` at takeover. Private main matched the r6 baseline. The pre-existing untracked local check database was left in place.
-- The earlier record assigns Mocktail the P1 F1–F6 corrections and seven-increment continuation plan, Sun Burn the P4 semantic audit, Red Panda security review, and GPT 2 independent qualification. The primary development agent now owns integration and the Mac P2 slice while MUSE supplies prior work and review. No MUSE commit or full review was available on a connected ref, pull request or Actions artifact during this check. VM records cited in the earlier chat include `~/workspace/v4-work/p1-security-review.md` and `~/workspace/v4-work/p4-semantic-audit.md`. P1 and P4 source reconciliation remains open.
+- The earlier record assigns Mocktail the P1 F1–F6 corrections and seven-increment continuation plan, Sun Burn the P4 semantic audit, Red Panda security review, and GPT 2 independent qualification. The primary development agent now owns integration and the Mac P2 slice while MUSE supplies prior work and review. No MUSE commit or full review was available on a connected ref, pull request or Actions artifact during this check. VM records cited in the earlier chat include `~/workspace/v4-work/p1-security-review.md` and `~/workspace/v4-work/p4-semantic-audit.md`. The next entry records the subsequent recovered handoff.
 - This increment owns the listener adapter dispatch, source schema and registry, Data Sources selector, and listener integration tests. The existing data source and inventory storage accept it at migration head 0022. No migration was allocated.
 
 ## P2 Mac application listeners
@@ -78,3 +78,20 @@ An owner can add **Mac Docker network** with the full ID of one internal bridge 
 - Backend: 65 passed, 1 Docker-absent test skipped on this host. Full frontend suite: 124 passed. Production build passed with the existing Vite chunk-size warning.
 - A fresh `scripts/start.py` instance on disposable port 64084 passed source creation, Test and embedded-worker Sync. The real bridge was persisted in the graph.
 - GPT 2 independently passed both non-live tests and reviewed daemon selection, owner gates, bounded output, and evidence scope. No blocking finding.
+
+
+## MUSE handoff and Mac port of P1 increments 0–2
+
+The user provided the VM handoff in `muse-handoff-20261206/`. Mac and sibling copies matched. The handoff's base `78f723a84b6138e27bfcf87b9e874c270bd33075` is an ancestor of this branch. Both original graph files and the unchanged API route matched that base. All six transferred source and test patches were independently reconstructed and compared byte for byte at each boundary.
+
+| Integrated file | SHA-256 |
+| --- | --- |
+| `backend/app/security_graph.py` | `4692b8e34e22047bd6a795c74abbd6da3d140d8c9334a29424797f7074e0c0af` |
+| `backend/tests/test_v4_security_graph.py` | `94b553c4968923a0b7334eec172fc5e0dde45f68b22598bd83cc109174d73199` |
+
+The P1 review, seven-increment plan and P4 semantic audit are available in the local handoff. The Mac register is authoritative. MUSE and the former implementation workers supply supporting review, with no concurrent assignments outstanding according to the handoff. The port left `main.py` and migration head 0022 unchanged. P1 increments 3–6 are assigned to the primary agent. Migration 0023 is reserved for the EvidenceSource step. The P4 audit assigns R1 solver deadlines, R2 refinement obligations and R3 temporal claims for implementation.
+
+- The first Mac run reproduced the old identity test's exact node-set mismatch under schema v4. The identity and Docker tests now require the inventory and collection-run nodes in addition to their real observed resources. Docker also asserts observed provenance.
+- The corrected combined run passed 587 tests, 1 Docker-absent test skipped because Docker was present. This includes the 21 handoff graph tests, actual disposable Docker attachment and rejection, all Mac source regressions, relationship and recoverability checks, and the pinned engine 1.3.1 joint-cache comparison. GPT 2 independently verified the transfer and passed all 21 graph tests.
+- The prior full backend attempt stopped at 39 passed and 1 skipped when this port superseded its source revision. That run does not qualify the integrated revision. The browser source selection and identity sync passed on the preceding revision, and frontend source is byte-identical in this port.
+- Independent review flagged backing-record cardinality before projection and possible collisions among displayed redacted IDs. These remain open before casewide graph evidence supports formal verification. The original handoff stays intact locally and the runtime check database stays outside source control.

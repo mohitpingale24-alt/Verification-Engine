@@ -60,9 +60,13 @@ def test_mac_docker_network_persists_real_attachment(workspace):
     assert resources[endpoint_ref]["properties"]["ipv4"] == os.environ["CSX_TEST_DOCKER_IPV4"]
     graph = client.get(f"/api/v4/inventories/{inventory_id}/security-graph")
     assert graph.status_code == 200, graph.text
-    assert {node["id"] for node in graph.json()["nodes"]} == {network_ref, endpoint_ref}
-    assert any(edge["type"] == "CONTAINS" and edge["source"]["id"] == network_ref
-               and edge["target"]["id"] == endpoint_ref for edge in graph.json()["edges"])
+    nodes = {(node["type"], node["id"]) for node in graph.json()["nodes"]}
+    assert nodes == {("RESOURCE", network_ref), ("RESOURCE", endpoint_ref),
+                     ("INVENTORY", inventory_id), ("COLLECTION_RUN", run["id"])}
+    attachment = next(edge for edge in graph.json()["edges"]
+                      if edge["type"] == "CONTAINS" and edge["source"]["id"] == network_ref
+                      and edge["target"]["id"] == endpoint_ref)
+    assert attachment["provenance"]["classification"] == "observed"
 
     external = make_source(client, "mac_docker_network", "Rejected bridge",
                            docker_network_id=os.environ["CSX_TEST_DOCKER_EXTERNAL_ID"])
