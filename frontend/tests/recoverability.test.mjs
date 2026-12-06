@@ -45,7 +45,9 @@ test('actual engine output renders requirements, state count and verified witnes
   assert.match(html, /Attack states explored/);
   assert.ok(html.includes(`<strong>${result.exploration.attack_states}</strong>`));
   assert.match(html, /Replay verified: yes/);
-  assert.match(html, /not a minimum executable attack cost/);
+  assert.match(html, /Estimated killing-set cost/);
+  assert.match(html, /Sum of individual falsification costs/);
+  assert.match(html, /Composed witness replay-verified: yes/);
   assert.match(html, /Recovery point rp-a/);
 });
 

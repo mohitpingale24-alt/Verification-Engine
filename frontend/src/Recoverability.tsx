@@ -113,7 +113,7 @@ export function RecoverabilityDetail({ analysis, contracts, snapshots, onBack, i
     </Panel>
     {verdict === 'violation_found' && <Panel title="Killing sets" subtitle="Minimal requirement sets whose defeat eliminates every recovery plan">
       <div className="panel-padding stack">
-        {result.minimum_killing_set && <div className="notice"><ShieldAlert size={18} /><div><h4>Lowest estimated killing-set cost</h4><p>Sum of individual falsification costs (not a minimum executable attack cost): {result.minimum_killing_set.estimated_cost} step(s). Composed witness replay-verified: {result.minimum_killing_set.composed_witness_verified ? 'yes' : 'no'}.</p><div className="resource-chips">{result.minimum_killing_set.atoms.map(a => <span className="mono" key={a}>{a}</span>)}</div></div></div>}
+        {result.minimum_killing_set && <div className="notice"><ShieldAlert size={18} /><div><h4>{result.minimum_killing_set.method === 'bounded_enumeration' ? 'Killing-set candidate cost' : 'Estimated killing-set cost'}</h4><p>Sum of individual falsification costs: {result.minimum_killing_set.estimated_cost} step(s). Composed witness replay-verified: {result.minimum_killing_set.composed_witness_verified ? 'yes' : 'no'}.</p><div className="resource-chips">{result.minimum_killing_set.atoms.map(a => <span className="mono" key={a}>{a}</span>)}</div></div></div>}
         {result.killing_sets.map((set, i) => <div className="coverage-item" key={i}><div><strong>Set {i + 1}</strong><div className="resource-chips">{set.map(a => <span className="mono" key={a}>{a}</span>)}</div></div></div>)}
       </div></Panel>}
     {result.witness && <Panel title="Defeating modeled sequence" subtitle="Replay-verified against the modeled transition system">

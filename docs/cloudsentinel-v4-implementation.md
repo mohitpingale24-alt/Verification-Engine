@@ -27,7 +27,7 @@ Owner for the initial implementation is the 4.0 worktree author. Shared changes 
 | P1 unified security graph | MUSE increments 0–2 integrated. Schema v4 adds the F1–F6 corrections, nine node types and evidence provenance. Workspace and entity projections and immutable revisions remain open. |
 | P2 identity and network collection | Mac listener, process identity and selected Docker bridge attachments integrated with the worker and saved graph. Broader identity and network relationships remain open. |
 | P3 exposure, paths and blast radius | Open. Derived impact requires explicit model assumptions and provenance. |
-| P4 formal model checking | Open. General temporal fragments and transition evidence remain to be implemented and independently cross-checked. |
+| P4 formal model checking | R1 solver deadline corrected. Refinement obligations, temporal fragments and independent reference verification remain open. |
 | P5 recovery-aware policy synthesis | Open. Reuse existing authorization, recovery checks and certificate replay where their semantics apply. |
 | P6 threat intelligence and posture | Open. Existing advisory data remains available through the r6 pipeline. |
 | P7 enterprise interface | Open. The existing 18 pages remain in place. |
@@ -95,3 +95,12 @@ The P1 review, seven-increment plan and P4 semantic audit are available in the l
 - The corrected combined run passed 587 tests, 1 Docker-absent test skipped because Docker was present. This includes the 21 handoff graph tests, actual disposable Docker attachment and rejection, all Mac source regressions, relationship and recoverability checks, and the pinned engine 1.3.1 joint-cache comparison. GPT 2 independently verified the transfer and passed all 21 graph tests.
 - The prior full backend attempt stopped at 39 passed and 1 skipped when this port superseded its source revision. That run does not qualify the integrated revision. The browser source selection and identity sync passed on the preceding revision, and frontend source is byte-identical in this port.
 - Independent review flagged backing-record cardinality before projection and possible collisions among displayed redacted IDs. These remain open before casewide graph evidence supports formal verification. The original handoff stays intact locally and the runtime check database stays outside source control.
+
+
+## P4 R1 recoverability optimizer deadline
+
+The killing-set enumeration and the Z3 objective use the existing 2.0 model deadline. Z3 receives the remaining budget in milliseconds and the result claims an optimum only when the objective's lower and upper bounds agree. An inconclusive or exhausted optimizer returns an enumerated candidate when available. The UI labels that cost as a candidate and continues to show the replay status of the composed sequence.
+
+- Backend: 504 passed, including the three demo verdict checks, solver budget cases, MUSE graph tests and pinned comparison cases. GPT 2 independently passed the 4 recoverability tests and reviewed the deadline and witness semantics.
+- Full frontend suite: 124 passed. The production build passed with its existing Vite chunk-size warning. A fresh isolated Mac instance served the built frontend through `scripts/start.py`.
+- This closes the reported unbounded optimizer call. Mode A agreement and optional hardening still take their own budgets. Refinement obligation enforcement, temporal liveness and the wider verification gate remain open.

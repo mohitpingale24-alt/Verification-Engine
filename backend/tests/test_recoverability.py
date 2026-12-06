@@ -206,3 +206,48 @@ def test_composed_witness_cannot_exceed_attack_bound():
         make_contract(['key-x', 'key-c'], [KEY_X, KEY_C]), {**BOUNDS, 'attack_depth': 0})
     step = {'actor': DEVOPS, 'action': 'kms:DisableKey', 'resource_id': 'key-x'}
     assert _compose_witness(model, frozenset({'key:key-x'}), {'key:key-x': [step]}) == (None, None)
+
+
+def test_killing_set_optimizer_respects_deadline_and_proves_optimum(monkeypatch):
+    from time import monotonic
+
+    import pytest
+    from app.engine import recoverability
+
+    solver = pytest.importorskip("z3")
+    options = [{"a", "b"}, {"b", "c"}]
+    costs = {"a": 1, "b": 3, "c": 1}
+    fallback = [frozenset({"b"})]
+    actual = recoverability._minimum_cost_killing_set
+
+    assert actual(options, costs, fallback, deadline=monotonic() + 1) == (
+        frozenset({"a", "c"}), "z3_optimal",
+    )
+
+    real_optimizer = solver.Optimize
+    optimizer_budgets = []
+
+    class InconclusiveOptimizer:
+        def __init__(self):
+            self.optimizer = real_optimizer()
+
+        def __getattr__(self, name):
+            return getattr(self.optimizer, name)
+
+        def set(self, *, timeout):
+            optimizer_budgets.append(timeout)
+            self.optimizer.set(timeout=timeout)
+
+        def check(self):
+            return solver.unknown
+
+    monkeypatch.setattr(solver, "Optimize", InconclusiveOptimizer)
+    assert actual(options, costs, fallback, deadline=monotonic() + 1) == (
+        frozenset({"b"}), "bounded_enumeration",
+    )
+    assert len(optimizer_budgets) == 1
+    assert 0 < optimizer_budgets[0] <= 1000
+    assert actual(options, costs, fallback, deadline=monotonic() - 1) == (
+        frozenset({"b"}), "bounded_enumeration",
+    )
+    assert len(optimizer_budgets) == 1
