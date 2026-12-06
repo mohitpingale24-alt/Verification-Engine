@@ -1,0 +1,46 @@
+# CloudSentinel-X 4.0 implementation register
+
+## P0 baseline
+
+Private GitHub main and the Mac checkout matched `b7bc1161c6933312e70fb49121873ea563649b75` before development. That commit contains the independently verified A1 test-only change on top of r6. Alembic reports `0022` as the sole head. Past backend and frontend acceptance counts belong to the r6 evidence. No 4.0 regression is inferred from them.
+
+The development worktree uses the branch `codex/cloudsentinel-v4`. The private local backup contains a SQLite online backup, workspace encryption key, Git bundle, working diff and untracked files. The backup manifests protect sensitive workspace material and stay outside source control. Python 3.12.10, Node 24.18.0, FastAPI 0.143.0, SQLAlchemy 2.0.54, Alembic 1.20.0 and z3-solver 5.1.0.0 were observed on this Mac. The source lockfiles remain the dependency inputs. VoiceOver and r6 exact release/backup image qualification remain open in the existing Mac acceptance record.
+
+## Existing verification semantics
+
+- The existing analysis engine models explicit state changes and authority decisions. Its authorization model includes indeterminate decisions for missing evidence. It serves the existing application paths.
+- Recoverability 2.0 explores bounded attacker transitions. Recovery requirements have AND semantics within a plan and OR semantics across alternatives. A counterexample is a replayed modeled transition sequence. A killing-set estimate aggregates individual falsification costs and can differ from a composed executable witness.
+- Timed containment models finite deadlines, delayed effects and projected observations. Its policy certificates have a standalone replay path. Existence of a recovery path and a strategy that guarantees recovery under the modeled choices are distinct properties.
+- The relationship store persists canonical typed endpoints and evidence provenance under migration 0012. Provenance can refresh when a relationship is reverified. A historical inventory can therefore lose its current edge attribution. The new graph reports evidence currently attributed to the inventory and remains separate from immutable witness inputs.
+
+## P1 implemented slice
+
+`GET /api/v4/inventories/{id}/security-graph` uses the existing authenticated inventory permission and reads saved resources, principals and inventory-attributed edges. Node references pair entity type with canonical identity. The graph exposes snapshot origin, recorded collection time, reported coverage gaps, relationship producers and freshness at a single evaluation instant. It reports unresolved endpoints and duplicate node records. Oversized projections return 422 without publishing a partial graph. Limits are 2,000 source node records, 4,000 persisted edges and a 2 MiB encoded response. Oversized identifiers and unsupported legacy ID schemes count as unprojectable. Long labels are omitted and ordinary labels pass through the existing redactor. Stored JSON still loads as a whole and inherits the application's existing inventory limits. Import declarations, out-of-scope edges and unresolved edges are counted separately.
+
+The API projects recorded evidence. It contains no inferred attack reachability, live compromise claims or network execution. It selects only the relationship columns needed for provenance and omits raw inventory properties, identity policy documents and relationship detail payloads. Existing persistence, collection jobs, migrations and pages retain their entry points.
+
+Owner for the initial implementation is the 4.0 worktree author. Shared changes are limited to the API route in `backend/app/main.py`. The graph projection and its integration test live in new files. GPT 2 reviews the phase separately.
+
+| Phase | State |
+| --- | --- |
+| P0 baseline and architecture | Baseline pinned and backed up. Existing engines and graph audited. |
+| P1 unified security graph | Initial inventory projection and authenticated API implemented. Cross-domain node types, immutable evidence revisions and non-inventory projections remain open. |
+| P2 identity and network collection | Open. Sources require explicit owner authorization and scoped read-only observations. |
+| P3 exposure, paths and blast radius | Open. Derived impact requires explicit model assumptions and provenance. |
+| P4 formal model checking | Open. General temporal fragments and transition evidence remain to be implemented and independently cross-checked. |
+| P5 recovery-aware policy synthesis | Open. Reuse existing authorization, recovery checks and certificate replay where their semantics apply. |
+| P6 threat intelligence and posture | Open. Existing advisory data remains available through the r6 pipeline. |
+| P7 enterprise interface | Open. The existing 18 pages remain in place. |
+| P8 continuous monitoring and evidence | Open. Existing job, relationship and monitoring paths supply integration points. |
+| P9 operational laboratory | Open. Prior disposable r6 qualification applies to its tested inputs. |
+| P10 research evaluation | Open. No originality, performance or patentability claim is made in this increment. |
+| P11 final qualification and delivery | Open. Private main remains the r6 baseline. |
+
+## Increment verification
+
+The 389-file baseline SHA-256 manifest is retained with the local qualification evidence. Its digest over the canonical file map is `4c3375c267326e6e54859a55e2a13a54b27b2f19f365cf51b460513595c385ee`. It covers backend, frontend, scripts and the listed root build and dependency inputs. The source commit identifies the full tracked tree. The backup database passed integrity and foreign-key checks at 0022.
+
+- Targeted backend regression for the new API, persisted relationships and recoverability passed 26 tests with the existing Starlette test-client warning.
+- All 124 frontend tests passed. The production build succeeded with Vite's existing bundle-size warning. The isolated test runner used dependencies installed from the existing lockfile and the Mac Python environment.
+- GPT 2 independently passed both new graph tests. The initial audit found an unsupported imported-ID exception and ambiguities in the coverage counters. The revised API excludes unsupported IDs, separates coverage categories and applies the response size limit after serialization. The independent verdict covers the inventory projection.
+- The graph integration tests run the existing local-directory collector and worker in a disposable workspace. They verify authentication, promotion, provenance, historical state, both cardinality limits and the response byte limit. The direct-import case exercises genuine API validation of imported declarations.

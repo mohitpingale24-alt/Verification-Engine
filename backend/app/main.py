@@ -1995,6 +1995,24 @@ def create_app(settings: Settings | None = None, *, worker_enabled: bool | None 
             except RelationshipError as exc:
                 raise HTTPException(422, str(exc)) from None
 
+    @app.get("/api/v4/inventories/{record_id}/security-graph")
+    def inventory_graph(record_id: str, user=Depends(auth.require_user)):
+        from .security_graph import MAX_RESPONSE_BYTES, GraphLimitError, inventory_security_graph
+
+        with factory() as db:
+            inventory = db.get(Inventory, record_id)
+            if inventory is None:
+                raise HTTPException(404, "Inventory not found")
+            try:
+                graph = inventory_security_graph(db, inventory, now=time.time())
+            except GraphLimitError as exc:
+                raise HTTPException(422, str(exc)) from None
+
+            response = JSONResponse(graph)
+            if len(response.body) > MAX_RESPONSE_BYTES:
+                raise HTTPException(422, "Security graph exceeds the response size limit")
+            return response
+
     @app.get("/api/inventories/{record_id}/twin")
     def inventory_twin(record_id: str, user=Depends(auth.require_user)):
         """Digital Twin data from stored relationships (Step 2a follow-up).
