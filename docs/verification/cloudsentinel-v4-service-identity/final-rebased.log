@@ -1,0 +1,8 @@
+....................................s................................... [ 41%]
+............................................s.............s............. [ 83%]
+............................                                             [100%]
+=========================== short test summary info ============================
+SKIPPED [1] backend/tests/test_v4_service_identity_migration.py:20: Set CSX_SERVICE_IDENTITY_PG_URL to a dedicated empty PostgreSQL database
+SKIPPED [1] backend/tests/test_exposure.py:446: P7 verify graph not present: /private/tmp/p7-exposure-page/verify/graph-response.json
+SKIPPED [1] backend/tests/test_exposure.py:800: P7 verify graph not present: /private/tmp/p7-exposure-page/verify/graph-response.json
+169 passed, 3 skipped in 34.61s

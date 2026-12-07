@@ -54,6 +54,7 @@ class Inventory(Base):
     account_id: Mapped[str] = mapped_column(String(32), index=True)
     regions: Mapped[list] = mapped_column(JSON)
     source: Mapped[str] = mapped_column(String(32))
+    collector_kind: Mapped[str | None] = mapped_column(String(32), nullable=True)
     payload: Mapped[dict] = mapped_column(JSON, deferred=True)
     resource_count: Mapped[int] = mapped_column(Integer, default=0)
     gap_count: Mapped[int] = mapped_column(Integer, default=0)
@@ -586,12 +587,12 @@ class DomainRelationship(Base):
         CheckConstraint(
             "source_type IN ('RESOURCE', 'PRINCIPAL', 'COMPONENT', 'ADVISORY', 'CONTRACT', "
             "'ANALYSIS', 'INVENTORY', 'SBOM_SCAN', 'DATA_SOURCE', 'COLLECTION_RUN', "
-            "'EVIDENCE_REVIEW', 'EVIDENCE_MONITOR', 'EVIDENCE_SOURCE')",
+            "'EVIDENCE_REVIEW', 'EVIDENCE_MONITOR', 'EVIDENCE_SOURCE', 'SERVICE_IDENTITY')",
             name="ck_domain_relationship_source_type"),
         CheckConstraint(
             "target_type IN ('RESOURCE', 'PRINCIPAL', 'COMPONENT', 'ADVISORY', 'CONTRACT', "
             "'ANALYSIS', 'INVENTORY', 'SBOM_SCAN', 'DATA_SOURCE', 'COLLECTION_RUN', "
-            "'EVIDENCE_REVIEW', 'EVIDENCE_MONITOR', 'EVIDENCE_SOURCE')",
+            "'EVIDENCE_REVIEW', 'EVIDENCE_MONITOR', 'EVIDENCE_SOURCE', 'SERVICE_IDENTITY')",
             name="ck_domain_relationship_target_type"),
         CheckConstraint(
             "rel_type IN ('CONTAINS', 'DEPENDS_ON', 'ENCRYPTED_BY', 'STORED_IN', 'BACKS_UP', "

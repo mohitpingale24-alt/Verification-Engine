@@ -98,7 +98,7 @@ def _edge(edge_id, rel_type, source, target, status="active", freshness="fresh",
 
 def _graph(nodes, edges, inventory_id="inv-0001"):
     return {
-        "schema_version": 6,
+        "schema_version": 7,
         "scope": "saved_inventory_evidence",
         "inventory": {"id": inventory_id, "origin": "import",
                       "collected_at": "2026-12-03T11:43:00Z", "reported_gap_count": 0},
@@ -142,14 +142,14 @@ def test_fixture_follows_the_projection_contract():
         assert (edge["target"]["type"], edge["target"]["id"]) in by_key
         assert edge["provenance"]["classification"] in {
             "observed", "imported_declaration", "derived_fact", "assumption", "unknown"}
-    assert graph["schema_version"] == 6
+    assert graph["schema_version"] == 7
     assert graph["scope"] == "saved_inventory_evidence"
 
 
 def test_single_chain_finding():
     nodes, edges = _pyyaml_chain()
     result = correlate_exposure(_graph(nodes, edges))
-    assert result["schema_version"] == 6
+    assert result["schema_version"] == 7
     assert result["scope"] == "vulnerability_exposure"
     assert result["inventory"]["id"] == "inv-0001"
     assert len(result["findings"]) == 1
@@ -445,7 +445,7 @@ def test_p7_real_graph_returns_two_findings():
     if not _P7_GRAPH.exists():
         pytest.skip(f"P7 verify graph not present: {_P7_GRAPH}")
     graph = _json.loads(_P7_GRAPH.read_text())
-    assert graph["schema_version"] == 6
+    assert graph["schema_version"] == 7
     assert graph["scope"] == "saved_inventory_evidence"
     result = correlate_exposure(graph)
     assert len(result["findings"]) == 2

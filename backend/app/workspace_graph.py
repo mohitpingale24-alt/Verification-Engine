@@ -3,7 +3,7 @@
 from collections import Counter, defaultdict
 from types import SimpleNamespace
 
-from sqlalchemy import Text, and_, cast, func, or_, select, tuple_
+from sqlalchemy import Text, and_, case, cast, func, or_, select, tuple_
 
 from . import security_graph as graph
 from .database import (
@@ -13,7 +13,7 @@ from .database import (
 )
 from .relationships import (
     ENTITY_TYPES, _AFFECTED_BUCKETS, _EVIDENCE_MODELS, _IMPLIED_NEIGHBOURS,
-    RelationshipError, _bucket_for, canonical_id, canonical_resource_id,
+    RelationshipError, _bucket_for, canonical_id, canonical_resource_id, is_service_identity,
 )
 
 MAX_SNAPSHOT_CHARS = 4 * 1024 * 1024
@@ -105,9 +105,9 @@ def _snapshot_nodes(db, ids, wanted):
     if sum(row.size or 0 for row in metadata) > MAX_SNAPSHOT_CHARS:
         raise graph.GraphLimitError("Security graph exceeds the inventory evidence read limit")
     nodes = {}
-    payloads = select(Inventory.payload).where(Inventory.id.in_([row.id for row in metadata])).order_by(
+    payloads = select(Inventory.payload, Inventory.collector_kind).where(Inventory.id.in_([row.id for row in metadata])).order_by(
         Inventory.created_at.asc(), Inventory.id.asc())
-    for payload in db.scalars(payloads).yield_per(1):
+    for payload, collector_kind in db.execute(payloads).yield_per(1):
         if not isinstance(payload, dict):
             continue
         resources = payload.get("resources")
@@ -119,9 +119,14 @@ def _snapshot_nodes(db, ids, wanted):
                 identity = canonical_resource_id(resource)
             except RelationshipError:
                 continue
-            key = ("RESOURCE", identity)
+            observed_service = is_service_identity(identity, collector_kind)
+            key = ("SERVICE_IDENTITY" if observed_service else "RESOURCE", identity)
             if key in wanted and isinstance(resource.get("id"), str) and isinstance(resource.get("type"), str):
-                nodes[key] = _node(key, resource["type"], resource.get("name"), resource["id"])
+                if observed_service:
+                    nodes[key] = graph.service_identity_node(identity, resource.get("name"),
+                                                             resource.get("properties"))
+                else:
+                    nodes[key] = _node(key, resource["type"], resource.get("name"), resource["id"])
         for principal in principals if isinstance(principals, list) else ():
             if isinstance(principal, dict) and isinstance(principal.get("arn"), str):
                 key = ("PRINCIPAL", principal["arn"])
@@ -135,9 +140,9 @@ def _node(key, kind, label, record_id):
             "label": graph._label(label), "source_record_id": graph._redacted_id(record_id)}
 
 
-def _collected_nodes(db, resource_ids):
+def _collected_nodes(db, keys):
     pairs = set()
-    for identity in resource_ids:
+    for _, identity in keys:
         kind, separator, external = identity.removeprefix("local://").partition("/")
         if separator and external:
             pairs.update(((kind, external), (kind, identity)))
@@ -146,13 +151,20 @@ def _collected_nodes(db, resource_ids):
         return nodes
     for row in graph._backing_rows(db, select(
             CollectedResource.id, CollectedResource.kind, CollectedResource.external_id,
-            CollectedResource.name).where(CollectedResource.last_change != "removed",
+            CollectedResource.name, DataSource.kind.label("collector_kind"),
+            case((and_(DataSource.kind == "mac_service_identity",
+                       func.length(cast(CollectedResource.details, Text)) <= 4_096),
+                  CollectedResource.details)).label("service_details")
+            ).join(DataSource, CollectedResource.source_id == DataSource.id)
+            .where(CollectedResource.last_change != "removed",
             tuple_(CollectedResource.kind, CollectedResource.external_id).in_(sorted(pairs)))
             .order_by(CollectedResource.last_seen_at.desc(), CollectedResource.id.desc())):
         identity = canonical_resource_id(row.kind, row.external_id)
-        key = ("RESOURCE", identity)
-        if identity in resource_ids:
-            nodes.setdefault(key, _node(key, row.kind, row.name, row.external_id))
+        observed_service = is_service_identity(identity, row.collector_kind)
+        key = ("SERVICE_IDENTITY" if observed_service else "RESOURCE", identity)
+        if key in keys and key not in nodes:
+            nodes[key] = (graph.service_identity_node(identity, row.name, row.service_details)
+                          if observed_service else _node(key, row.kind, row.name, row.external_id))
     return nodes
 
 
@@ -172,9 +184,11 @@ def _load_node_evidence(db, keys, evidence, rows):
         matching_snapshots.update(record.snapshot_id for record in records.values())
     matching_snapshots.update(record.inventory_id for record in backing.get("COLLECTION_RUN", {}).values()
                               if record.inventory_id)
-    wanted = {key for key in keys if key[0] in ("RESOURCE", "PRINCIPAL")}
+    wanted = {key for key in keys if key[0] in ("RESOURCE", "PRINCIPAL", "SERVICE_IDENTITY")}
     saved = _snapshot_nodes(db, matching_snapshots, wanted)
-    saved.update(_collected_nodes(db, {key[1] for key in wanted - saved.keys() if key[0] == "RESOURCE"}))
+    saved.update(_collected_nodes(db, {
+        key for key in wanted - saved.keys() if key[0] in ("RESOURCE", "SERVICE_IDENTITY")
+    }))
     for scan in backing.get("SBOM_SCAN", {}).values():
         if not scan.target:
             continue

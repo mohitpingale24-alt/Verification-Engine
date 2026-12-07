@@ -295,6 +295,32 @@ def test_real_system_services_flow_through_collection_and_graph(workspace):
         assert "arguments" not in service["properties"]
     graph = client.get(f"/api/v4/inventories/{run['inventory_id']}/security-graph")
     assert graph.status_code == 200
-    nodes = [node for node in graph.json()["nodes"] if node["kind"] == "service"]
+    assert graph.json()["schema_version"] == 7
+    nodes = [node for node in graph.json()["nodes"] if node["type"] == "SERVICE_IDENTITY"]
     assert nodes
     assert {node["id"] for node in nodes} == {service["id"] for service in services}
+    assert all(node["kind"] == "service_identity" for node in nodes)
+    node = nodes[0]
+    entity_url = f"/api/v4/graph/SERVICE_IDENTITY/{node['id']}"
+    entity = client.get(entity_url)
+    assert entity.status_code == 200, entity.text
+    assert any(edge["type"] == "COLLECTED_FROM" for edge in entity.json()["edges"])
+    workspace_graph = client.get("/api/v4/security-graph").json()
+    assert any(item["type"] == "SERVICE_IDENTITY" for item in workspace_graph["nodes"])
+    assert client.get("/api/v4/graph/SERVICE_IDENTITY/not-launchd").status_code == 422
+
+    imported = client.post("/api/inventories/import", json={
+        "name": "Imported service-shaped records", "payload": inventory.json()["payload"],
+    })
+    assert imported.status_code == 201, imported.text
+    imported_graph = client.get(f"/api/v4/inventories/{imported.json()['id']}/security-graph").json()
+    assert any(item["id"] == node["id"] and item["type"] == "RESOURCE"
+               for item in imported_graph["nodes"])
+    assert all(item["type"] != "SERVICE_IDENTITY" for item in imported_graph["nodes"])
+
+    deleted = client.delete(f"/api/data-sources/{source['id']}")
+    assert deleted.status_code == 204, deleted.text
+    historical = client.get(f"/api/v4/inventories/{run['inventory_id']}/security-graph")
+    assert historical.status_code == 200, historical.text
+    assert any(item["type"] == "SERVICE_IDENTITY" for item in historical.json()["nodes"])
+    assert client.get(entity_url).json()["edges"] == []

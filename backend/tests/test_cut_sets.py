@@ -61,7 +61,7 @@ def _edge(edge_id, rel_type, source, target, **kwargs):
 
 
 def _graph(nodes, edges):
-    return {"schema_version": 6, "scope": "saved_inventory_evidence",
+    return {"schema_version": 7, "scope": "saved_inventory_evidence",
             "inventory": {"id": "inv-0001",
                           "collected_at": "2026-12-07T00:00:00Z"},
             "as_of": "2026-12-07T00:00:00Z",

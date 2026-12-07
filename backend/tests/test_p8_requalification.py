@@ -84,7 +84,7 @@ def test_m4_ti_drift_re_runs_but_never_withdraws_existence():
     assert plan["affected"] == ["finding-1"]
     assert plan["reruns"][0]["action"] == "recorrelate"
     assert plan["reruns"][0]["triggers"] == ["M4"]
-    graph = {"schema_version": 6, "scope": "saved_inventory_evidence",
+    graph = {"schema_version": 7, "scope": "saved_inventory_evidence",
              "nodes": [
                  {"id": "GHSA-1", "type": "ADVISORY",
                   "attributes": {"severity": "high", "fixed_version": "2.0"}},

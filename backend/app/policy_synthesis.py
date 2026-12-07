@@ -119,9 +119,9 @@ MAX_FALLBACK_SUBSETS = 65_536
 # reported as not_attempted with reason "deadline".
 STAGE2_RESERVE_SECONDS = 1.0
 
-SUPPORTED_GRAPH_SCHEMA_VERSION = 6
+SUPPORTED_GRAPH_SCHEMA_VERSION = 7
 SUPPORTED_GRAPH_SCOPE = "saved_inventory_evidence"
-SUPPORTED_EXPOSURE_SCHEMA_VERSION = 6
+SUPPORTED_EXPOSURE_SCHEMA_VERSION = 7
 SUPPORTED_EXPOSURE_SCOPE = "vulnerability_exposure"
 
 # Repair / required actions of the engine's atom evaluation. A cut that

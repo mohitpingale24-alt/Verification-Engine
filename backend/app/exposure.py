@@ -105,7 +105,7 @@ from __future__ import annotations
 
 import hashlib
 
-SUPPORTED_SCHEMA_VERSION = 6
+SUPPORTED_SCHEMA_VERSION = 7
 SUPPORTED_SCOPE = "saved_inventory_evidence"
 
 # The projection's own caps (security_graph.MAX_NODES / MAX_EDGES). A

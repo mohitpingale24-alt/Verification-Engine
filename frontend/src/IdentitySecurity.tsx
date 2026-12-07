@@ -14,12 +14,8 @@
  *   contract", never presented as a direct edge from the principal).
  *
  * What this page does NOT do (no P3 attack-path engine exists yet):
- * - No SERVICE_IDENTITY nodes. The graph projection builds PRINCIPAL
- *   nodes only (from the inventory payload's principals). The P2
- *   mac_service_identity collector is a data-source collector — its
- *   records live in the Data Sources / collection layer, not in the
- *   graph. The page lists what the graph actually contains and says
- *   so; it does not invent a service-identity view.
+ * Mac service identities are projected from verified collector records.
+ * The Services tab shows available accounts and supporting collection edges.
  * - No permissions. A PRINCIPAL node carries only the ARN (id) and the
  *   name (label) — no identity_policies, permissions_boundary,
  *   trust_policy or session_policies. The page shows WHO the identity
@@ -326,6 +322,24 @@ const IMPACT_BUCKETS: { key: string; label: string }[] = [
   { key: 'analyses', label: 'Assessments' },
 ];
 
+export function serviceIdentityEvidence(graph: SecurityGraph | null) {
+  const serviceNodes = graph?.nodes.filter(node => node?.type === 'SERVICE_IDENTITY' && typeof node.id === 'string') ?? [];
+  const sourceLabels = new Map(graph?.nodes
+    .filter(node => node?.type === 'DATA_SOURCE')
+    .map(node => [node.id, safeText(node.label, node.id)]));
+  const serviceSources = new Map<string, string[]>();
+  for (const edge of graph?.edges ?? []) {
+    if (edge?.type !== 'COLLECTED_FROM' || edge.source?.type !== 'SERVICE_IDENTITY'
+        || edge.target?.type !== 'DATA_SOURCE' || edge.provenance?.evidence_kind !== 'collection_run') continue;
+    const source = sourceLabels.get(edge.target.id);
+    if (!source) continue;
+    const sources = serviceSources.get(edge.source.id) ?? [];
+    sources.push(`${source} · ${safeLabel(edge.freshness)}`);
+    serviceSources.set(edge.source.id, sources);
+  }
+  return { serviceNodes, serviceSources };
+}
+
 export default function IdentitySecurity({ id, notify }: {
   id?: string; notify: (message: string) => void;
 }) {
@@ -476,6 +490,7 @@ export default function IdentitySecurity({ id, notify }: {
     setSearch(''); setFreshnessFilter(''); setProvenanceFilter('');
   }
   const selectedInventory = inventories.find(s => s.id === selectedId);
+  const { serviceNodes, serviceSources } = serviceIdentityEvidence(graph);
   const hasFilters = Boolean(search || freshnessFilter || provenanceFilter);
 
   if (invLoading) return <div className="page-loading"><Spinner text="Loading inventories" /></div>;
@@ -510,6 +525,7 @@ export default function IdentitySecurity({ id, notify }: {
       <Panel>
         <Tabs tabs={[
           { key: 'principals', name: 'Principals', count: filtered.length },
+          { key: 'services', name: 'Services', count: serviceNodes.length },
           { key: 'graph', name: 'Identity graph', count: subgraph.nodes.length },
           { key: 'coverage', name: 'Coverage & assumptions' },
         ]} active={tab} onChange={setTab} />
@@ -535,6 +551,15 @@ export default function IdentitySecurity({ id, notify }: {
           </Panel>
           <IdentityInspector finding={selectedFinding} inventoryId={selectedId} impact={impact} impactLoading={impactLoading} impactError={impactError} onClose={() => selectFinding(null)} />
         </>}
+        {tab === 'services' && <DataTable<GraphNode> columns={[
+          { key: 'service', header: 'Service', render: node => safeText(node.label, node.id), sortValue: node => node.label ?? node.id },
+          { key: 'program', header: 'Program', render: node => <span className="mono break-word">{safeText(node.attributes?.program)}</span> },
+          { key: 'account', header: 'Account', render: node => safeText(node.attributes?.username, 'Unknown'), sortValue: node => safeText(node.attributes?.username, '') },
+          { key: 'group', header: 'Group', render: node => safeText(node.attributes?.group, 'Unknown') },
+          { key: 'state', header: 'Observed state', render: node => safeText(node.attributes?.state, 'Unknown'), sortValue: node => safeText(node.attributes?.state, '') },
+          { key: 'source', header: 'Source', render: node => serviceSources.get(node.id)?.join(', ') ?? 'Evidence unavailable' },
+          { key: 'collected', header: 'Inventory collected', render: () => graph.inventory.collected_at ? date(graph.inventory.collected_at) : '—' },
+        ]} rows={serviceNodes} emptyTitle="No service identities in this inventory" />}
         {tab === 'graph' && <Panel title="Identity graph" subtitle="Principals, the recovery contracts that run through them, and the resources those contracts protect — real nodes and edges from this graph only. Select a node to inspect its principal.">
           <div className="panel-padding">
             {!subgraph.nodes.length
@@ -563,8 +588,7 @@ export default function IdentitySecurity({ id, notify }: {
             <p className="muted small">{safeText(graph.coverage_notes)}</p>
             <h3 className="section-title">Provenance notes</h3>
             <p className="muted small">{safeText(graph.provenance_notes)}</p>
-            <h3 className="section-title">What this graph does not cover</h3>
-            <p className="muted small">There are no SERVICE_IDENTITY nodes: the projection builds PRINCIPAL nodes only, from the inventory payload's principals. The mac collectors' identity evidence (mac_service_identity, mac_process_identity and the other Mac collector kinds) lives in the Data Sources / collection layer and is not projected as graph nodes. COLLECTED_FROM and DATA_SOURCE legs need collection-run evidence and are not projected yet. Evidence-review legs need their own evidence kind and are not projected yet. A PRINCIPAL node carries only the ARN and the name — no identity policies, permissions boundary, trust policy or session policies — so this page shows what a principal can reach through recovery contracts, never what it is allowed to do. The “assumption” provenance class is unpopulated — no edge in the store carries it, and it is never backfilled by guessing. Multi-hop reach does not exist yet (P3); the impact panel on a principal is single-hop only.</p>
+            <p className="muted small">Service accounts are recorded when reported by launchd. Effective permissions and principal links require separate evidence.</p>
           </div>
         </Panel>}
       </Panel>

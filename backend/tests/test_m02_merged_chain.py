@@ -118,21 +118,21 @@ def _diff(engine):
             Base.metadata)
 
 
-def test_m02_chain_head_0025(tmp_path):
+def test_m02_chain_head_0026(tmp_path):
     url = f"sqlite:///{tmp_path / 'chain.db'}"
     script = ScriptDirectory.from_config(_cfg_for(url))
-    assert script.get_current_head() == "0025"
-    assert list(script.get_heads()) == ["0025"]
+    assert script.get_current_head() == "0026"
+    assert list(script.get_heads()) == ["0026"]
     walk = []
-    rev = "0025"
+    rev = "0026"
     while rev is not None:
         walk.append(rev)
         rev = script.get_revision(rev).down_revision
-    assert walk == [f"{i:04d}" for i in range(25, 0, -1)]
+    assert walk == [f"{i:04d}" for i in range(26, 0, -1)]
     versions = [f for f in
                 (ROOT / "backend/migrations/versions").iterdir()
                 if f.suffix == ".py"]
-    assert len(versions) == 25
+    assert len(versions) == 26
     parents = {}
     for rev_id in walk:
         for child in script.get_revision(rev_id).nextrev:
@@ -172,11 +172,11 @@ def test_m02_renumbered_operations_intact():
         assert "PROVISIONAL" not in new and "Provisional number" not in new
 
 
-def test_m02_fresh_install_head_0025(tmp_path):
+def test_m02_fresh_install_head_0026(tmp_path):
     url = f"sqlite:///{tmp_path / 'fresh.db'}"
     command.upgrade(_cfg_for(url), "head")
     engine = create_engine(url)
-    assert _version(engine) == "0025"
+    assert _version(engine) == "0026"
     command.check(_cfg_for(url))
     _empty_diff(engine)
     # dev/ 0016: dedupe column + partial unique index.
@@ -210,24 +210,27 @@ def test_m02_head_downgrade_reupgrade_cycle(tmp_path):
     cfg = _cfg_for(url)
     command.upgrade(cfg, "head")
     engine = create_engine(url)
-    assert _version(engine) == "0025"
+    assert _version(engine) == "0026"
     assert set(SEARCH_INDEXES) <= _indexes(engine)
     command.downgrade(cfg, "0021")
     assert _version(engine) == "0021"
     assert not (set(SEARCH_INDEXES) & _indexes(engine))
-    # The current model also declares the threat and monitoring tables and indexes.
+    # The current model also declares the threat and monitoring tables and collector provenance.
     diffs = _diff(engine)
     p8_indexes = {"ix_p8_requalification_runs_" + name for name in (
         "trigger", "result_id", "result_kind", "job_id", "created_at",
     )}
-    assert len(diffs) == len(SEARCH_INDEXES) + len(p8_indexes) + 3, diffs
+    assert len(diffs) == len(SEARCH_INDEXES) + len(p8_indexes) + 4, diffs
     assert {d[1].name for d in diffs if d[0] == "add_index"} == {
         *SEARCH_INDEXES, *p8_indexes, "ix_threat_intel_cache_fetched_at",
     }, diffs
     assert {d[1].name for d in diffs if d[0] == "add_table"} == {
         "threat_intel_cache", "p8_requalification_runs",
     }, diffs
+    assert [(d[2], d[3].name) for d in diffs if d[0] == "add_column"] == [
+        ("inventories", "collector_kind"),
+    ], diffs
     command.upgrade(cfg, "head")
-    assert _version(engine) == "0025"
+    assert _version(engine) == "0026"
     assert set(SEARCH_INDEXES) <= _indexes(engine)
     _empty_diff(engine)

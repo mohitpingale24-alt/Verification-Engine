@@ -1024,7 +1024,7 @@ def test_migration_head_is_0019_upgrade_downgrade_reupgrade(tmp_path):
     assert version_num() == "0018"
     assert not has_table()
     command.upgrade(cfg, "head")
-    assert version_num() == "0025"
+    assert version_num() == "0026"
     assert has_table()
     with create_engine(url).connect() as connection:
         diffs = compare_metadata(

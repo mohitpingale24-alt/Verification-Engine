@@ -193,10 +193,10 @@ def test_verified_proposal_on_seeded_chain(workspace, tmp_path, monkeypatch):
     assert len(analysis["result"]["plans"]) == 3, analysis["result"]["plans"]
 
     graph = _graph(client, seed["inventory_id"])
-    assert graph["schema_version"] == 6, graph
+    assert graph["schema_version"] == 7, graph
     assert graph["scope"] == "saved_inventory_evidence"
     findings_output = correlate_exposure(graph)
-    assert findings_output["schema_version"] == 6
+    assert findings_output["schema_version"] == 7
     # The correlator names the affected resource by its canonical
     # graph id (local://release_artifact/<dir>), not the raw dir
     # path the seed used, so match on level + kind, and check the

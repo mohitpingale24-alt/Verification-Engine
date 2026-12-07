@@ -216,7 +216,7 @@ export function severityOf(node: GraphNode | null | undefined): string {
  * dedupe actually uses.
  */
 
-export const SUPPORTED_SCHEMA_VERSION = 6;
+export const SUPPORTED_SCHEMA_VERSION = 7;
 export const SUPPORTED_SCOPE = 'saved_inventory_evidence';
 export const MAX_FINDINGS = 500;
 const MAX_ALTERNATE_PATHS = 10;

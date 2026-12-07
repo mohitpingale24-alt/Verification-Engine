@@ -40,7 +40,7 @@ ADVISORY = "GHSA-9hjg-9r4m-mvj7"
 
 def make_graph():
     return {
-        "schema_version": 6,
+        "schema_version": 7,
         "scope": "saved_inventory_evidence",
         "as_of": "2026-12-07T00:00:00Z",
         "inventory": {"id": "inv-1"},
@@ -63,7 +63,7 @@ def make_graph():
 
 def make_findings():
     return {
-        "schema_version": 6,
+        "schema_version": 7,
         "scope": "vulnerability_exposure",
         "findings": [
             {

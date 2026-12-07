@@ -16,6 +16,7 @@ export const DATA_SOURCE_KIND_LABELS: Record<string, string> = {
   mac_docker_network: 'Mac Docker network',
   mac_interfaces: 'Mac network interfaces',
   mac_local_directory: 'Mac local users and groups',
+  mac_service_identity: 'Mac service identities',
 };
 const PATH_KINDS = new Set(['local_directory', 'git_repo', 'sqlite_db', 'app_logs', 'release_artifacts', 'backup_repo', 'sbom_import', 'cloud_import']);
 const MAX_SCHEDULE_SECONDS = 31536000;
@@ -258,6 +259,7 @@ function AddSourceDialog({ onClose, onCreated }: { onClose: () => void; onCreate
       {kind === 'postgres_db' && <Field label="Connection string" hint="PostgreSQL connection string. Credentials are stored encrypted and never displayed."><input value={dsn} required maxLength={1000} placeholder="postgresql://…" onChange={e => setDsn(e.target.value)} /></Field>}
       {kind === 'mac_docker_network' && <Field label="Docker network ID" hint="Full ID of an internal bridge network you own."><input value={networkId} required pattern="[0-9a-f]{64}" maxLength={64} onChange={e => setNetworkId(e.target.value)} /></Field>}
       {kind === 'mac_local_directory' && <p className="muted small">Reads local user and group records and direct memberships.</p>}
+      {kind === 'mac_service_identity' && <p className="muted small">Reads launchd service records in the system domain: label, program, and the user and group each service runs as.</p>}
       {kind === 'mac_interfaces' && <p className="muted small">Reads local interface addresses and prefix lengths.</p>}
       {kind === 'mac_process_identity' && <p className="muted small">Observes the collection process’s user and group IDs.</p>}
       {kind === 'mac_listeners' && <p className="muted small">Observes TCP listening sockets in the collection process.</p>}

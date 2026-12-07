@@ -84,7 +84,7 @@ def test_real_finding_manifest_round_trips():
     # node's id IS the advisory id; the component node's id is its
     # component id.
     graph = {
-        "schema_version": 6,
+        "schema_version": 7,
         "scope": "saved_inventory_evidence",
         "nodes": [
             {"id": "GHSA-8q59-q68h-6hv4", "type": "ADVISORY",

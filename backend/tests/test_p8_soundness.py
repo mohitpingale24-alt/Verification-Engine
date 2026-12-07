@@ -23,7 +23,7 @@ from backend.validation import manifests
 
 def _graph(fixed_version="5.4", affects_status="active"):
     return {
-        "schema_version": 6, "scope": "saved_inventory_evidence",
+        "schema_version": 7, "scope": "saved_inventory_evidence",
         "nodes": [
             {"id": "GHSA-8q59-q68h-6hv4", "type": "ADVISORY",
              "attributes": {"severity": "critical",

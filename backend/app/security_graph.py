@@ -28,9 +28,10 @@ from .relationships import (
     canonical_component_id,
     canonical_resource_id,
     edge_freshness,
+    is_service_identity,
 )
 
-SCHEMA_VERSION = 6
+SCHEMA_VERSION = 7
 MAX_NODES = 2_000
 MAX_EDGES = 4_000
 MAX_BACKING_ROWS = 4_000
@@ -71,7 +72,7 @@ COVERAGE_NOTES = (
     "contract, evidence_monitor, sbom_scan, collection_run and "
     "evidence_review evidence (evidence ids derived from this "
     "inventory's foreign keys, its promoting run, its reviews' "
-    "comparison link, and payload release ids). All 13 node types "
+    "comparison link, and payload release ids). All 14 node types "
     "project in this scope."
 )
 
@@ -198,6 +199,21 @@ def _label(value: str | None) -> str | None:
     return redact_text(value) if isinstance(value, str) and len(value) <= MAX_LABEL_LENGTH else None
 
 
+def service_identity_node(identity, name, properties):
+    properties = properties if isinstance(properties, dict) else {}
+    attributes = {
+        field: _label(properties[field])
+        for field in ("program", "state", "type", "path", "domain", "username", "group")
+        if field in properties
+    }
+    if isinstance(properties.get("program_inferred"), bool):
+        attributes["program_inferred"] = properties["program_inferred"]
+    public = _redacted_id(identity)
+    return {"type": "SERVICE_IDENTITY", "id": public, "kind": "service_identity",
+            "label": _label(properties.get("label") or name),
+            "source_record_id": public, "attributes": attributes}
+
+
 def _redacted_id(value: str) -> str:
     """F2: every id the projection returns goes through redact_text —
     node ids, edge endpoint ids, principal ARNs, source_record_id.
@@ -229,7 +245,7 @@ def _item_bytes(item: dict) -> int:
 _NODE_TYPES = frozenset({
     "RESOURCE", "PRINCIPAL", "COMPONENT", "ADVISORY", "CONTRACT",
     "ANALYSIS", "INVENTORY", "SBOM_SCAN", "COLLECTION_RUN",
-    "DATA_SOURCE", "EVIDENCE_MONITOR", "EVIDENCE_SOURCE", "EVIDENCE_REVIEW",
+    "DATA_SOURCE", "EVIDENCE_MONITOR", "EVIDENCE_SOURCE", "EVIDENCE_REVIEW", "SERVICE_IDENTITY",
 })
 
 
@@ -484,7 +500,8 @@ def inventory_security_graph(db, inventory, *, now: float) -> dict:
             if len(identity) > MAX_ID_LENGTH:
                 unprojectable += 1
                 continue
-            key = ("RESOURCE", identity)
+            observed_service = is_service_identity(identity, inventory.collector_kind)
+            key = ("SERVICE_IDENTITY" if observed_service else "RESOURCE", identity)
             # F6: duplicates are counted independently, when the
             # canonical id is already present — not derived afterwards
             # from a residual formula.
@@ -498,6 +515,8 @@ def inventory_security_graph(db, inventory, *, now: float) -> dict:
                 # collapse is deterministic). Redacted like every id.
                 "source_record_id": _redacted_id(str(resource["id"])),
             }
+            if observed_service:
+                node = service_identity_node(identity, resource["name"], resource.get("properties"))
         except (RelationshipError, KeyError, TypeError, AttributeError):
             # F3: one malformed record is skipped and counted, never a
             # 500 for the whole graph. GraphLimitError is a ValueError
@@ -608,7 +627,7 @@ def inventory_security_graph(db, inventory, *, now: float) -> dict:
         if key in nodes:
             return nodes[key]
         entity_type, entity_id = key
-        if entity_type in ("RESOURCE", "PRINCIPAL"):
+        if entity_type in ("RESOURCE", "PRINCIPAL", "SERVICE_IDENTITY"):
             return None
         node = _cross_domain_node(backing, key)
         if node is None:

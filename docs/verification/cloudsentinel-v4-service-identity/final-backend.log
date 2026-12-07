@@ -1,0 +1,11 @@
+........................................................................ [ 32%]
+......................s.............s........s.......................... [ 64%]
+........................................................................ [ 97%]
+..ss..                                                                   [100%]
+=========================== short test summary info ============================
+SKIPPED [1] backend/tests/test_exposure.py:446: P7 verify graph not present: /private/tmp/p7-exposure-page/verify/graph-response.json
+SKIPPED [1] backend/tests/test_exposure.py:800: P7 verify graph not present: /private/tmp/p7-exposure-page/verify/graph-response.json
+SKIPPED [1] backend/tests/test_blast_radius.py:258: P7 verify graph not present: /private/tmp/p7-exposure-page/verify/graph-response.json
+SKIPPED [1] backend/tests/test_m02_merged_chain.py:143: missing source tree(s) next to this copy: dev, app-gaps (Mac layout — the merged-chain comparison cannot run here)
+SKIPPED [1] backend/tests/test_m02_merged_chain.py:156: missing source tree(s) next to this copy: dev, app-gaps (Mac layout — the merged-chain comparison cannot run here)
+217 passed, 5 skipped in 56.39s

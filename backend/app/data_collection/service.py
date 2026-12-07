@@ -21,7 +21,7 @@ from ..database import (AdvisoryCache, Analysis, CollectedResource, CollectionRu
                         VulnerabilityFindingReview, Workspace, audit, iso)
 from ..job_admission import reserve_job_admission
 from ..gaps_notify import notify
-from ..relationships import (canonical_component_id, canonical_resource_id as _canonical_resource_id,
+from ..relationships import (canonical_component_id, is_service_identity, canonical_resource_id as _canonical_resource_id,
                              impact_for as _impact_for)
 from ..relationships import (invalidate_edges_by_evidence, restore_invalidated_edges,
                              supersede_edges_for_resource, write_relationships)
@@ -34,7 +34,7 @@ from .limits import MAX_TELEMETRY_EVENTS_PER_RUN
 from .redact import redact_dsn, redact_obj, redact_text
 
 KINDS = {"local_directory", "git_repo", "sqlite_db", "postgres_db", "container_env", "app_logs", "mac_listeners",
-         "mac_process_identity", "mac_docker_network", "mac_interfaces", "mac_local_directory",
+         "mac_process_identity", "mac_docker_network", "mac_interfaces", "mac_local_directory", "mac_service_identity",
          "release_artifacts", "backup_repo", "sbom_import", "cloud_import", "vuln_intel"}
 ADVISORY_MAX_AGE_SECONDS = sbom_module.ADVISORY_MAX_AGE_SECONDS
 
@@ -427,7 +427,7 @@ def _promote_inventory(factory, source_id, run_id, result, user_id, db=None):
         raise ValueError("Data source was removed")
     record = Inventory(name=f"{source.name} · {datetime.now(timezone.utc).date().isoformat()}",
                        account_id=payload["account_id"], regions=payload["regions"], source="collection",
-                       payload=payload, resource_count=len(payload["resources"]),
+                       collector_kind=source.kind, payload=payload, resource_count=len(payload["resources"]),
                        gap_count=len(payload["gaps"]), created_by=user_id)
     db.add(record)
     db.flush()
@@ -758,7 +758,8 @@ def run_collection(factory, source_id: str, user_id: str, secret: str, progress=
             # edges for every observed resource and for the run itself,
             # in the same transaction as the persistence loop.
             collected_edges = [
-                {"source_type": "RESOURCE", "source_id": cid, "rel_type": "COLLECTED_FROM",
+                {"source_type": "SERVICE_IDENTITY" if is_service_identity(cid, source.kind) else "RESOURCE",
+                 "source_id": cid, "rel_type": "COLLECTED_FROM",
                  "target_type": "DATA_SOURCE", "target_id": source_id}
                 for cid in sorted(known_resource_ids)]
             collected_edges.append({"source_type": "COLLECTION_RUN", "source_id": run_id,
@@ -771,7 +772,9 @@ def run_collection(factory, source_id: str, user_id: str, secret: str, progress=
                                     known_resource_ids=known_resource_ids, actor=user_id)
             # Removed resources: their active edges end by supersession.
             for removed_id in sorted(removed_resource_ids):
-                supersede_edges_for_resource(db, removed_id, reason="resource_removed")
+                service_source = source_id if is_service_identity(removed_id, source.kind) else None
+                supersede_edges_for_resource(db, removed_id, reason="resource_removed",
+                                             service_source_id=service_source)
             run.discovered = len(result["resources"])
             run.new_count = new_count
             run.changed_count = changed_count
