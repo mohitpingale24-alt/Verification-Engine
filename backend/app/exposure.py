@@ -38,6 +38,42 @@ hop, exactly the CONTAINS type, from the scanned resource to a
 release_artifact. No other edge types, no second hop, no workload hop —
 the release -> workload leg stays unknown.
 
+Slice 2 (Mohit's directive; Addendum 322's multi-hop ruling stands):
+BOTH instance-level and release-level exposure, over the same chains.
+A finding has a ``level``:
+
+* ``"release"`` — the vulnerability is attributed to a release
+  artifact. Attribution needs deployment evidence: a direct HAS_SCAN
+  edge from the release itself, or one followed CONTAINS hop from a
+  scanned resource to the release. A scan on an instance that merely
+  sits near a release — no edge to it — is NOT release attribution.
+* ``"instance"`` — the vulnerability is exposed on the scanned
+  resource itself (whatever its kind). An instance finding is emitted
+  exactly when release attribution cannot be established for that
+  scanned resource's leg: the release leg is missing (``unknown``) or
+  ambiguous (``ambiguous``). It stands on its own; it is never dropped
+  because the release leg is missing. When attribution IS established,
+  the finding is the release-level one — the same exposure is not
+  reported twice at two levels for one leg.
+
+Release attribution is recorded on every finding in
+``release_attribution`` (status ``attributed`` / ``unknown`` /
+``ambiguous``, the attributed releases, the candidates when ambiguous,
+and the reason plus what would be needed). Ambiguity is fail-closed:
+when the deployment evidence disagrees — two or more scanned resources
+for one scan yield different release sets, or two or more releases
+claim the same scan directly — no release is guessed; the instance
+findings are preserved with the ambiguity stated, and the ambiguity is
+also listed response-wide in ``ambiguous_attributions``.
+
+Dedupe: the same (advisory, component, scan, affected) reached by two
+paths is ONE finding — a direct path wins over a followed one, and any
+further path is recorded in ``alternate_paths`` so the merge is
+auditable. Ordering is deterministic (chain edges sorted by id).
+
+Every finding is a DETECTED EXPOSURE over stored evidence — it is NOT
+a verified modeled attack path, and it says so in its statement.
+
 Chain rules (all decided here, none guessed):
 
 * Only edges with status ``"active"`` form a chain. A superseded or
@@ -93,10 +129,11 @@ _PROVENANCE_CLASSES = frozenset({
 })
 
 MODELED_STATEMENT = (
-    "Modeled correlation over stored evidence — not an observed compromise. "
-    "The vulnerable component version is present in the scanned release "
-    "artifact; this finding does not state that the vulnerability was "
-    "reached, exploited, or that any workload is compromised."
+    "Detected exposure over stored evidence — not an observed compromise "
+    "and not a verified modeled attack path. The vulnerable component "
+    "version is present in the scanned release artifact; this finding "
+    "does not state that the vulnerability was reached, exploited, or "
+    "that any workload is compromised."
 )
 
 ASSUMPTIONS = (
@@ -105,8 +142,8 @@ ASSUMPTIONS = (
     "Exposure means presence in the scanned artifact, not reachability "
     "or exploitability of the vulnerability in any running workload.",
     "No workload is named: no stored edge links a release to a workload.",
-    "A finding is a modeled correlation over stored evidence, not an "
-    "observed compromise.",
+    "A finding is a detected exposure over stored evidence, not an "
+    "observed compromise and not a verified modeled attack path.",
 )
 
 # Slice 1b: appended to a followed finding's assumptions only, naming
@@ -174,6 +211,18 @@ def _evidence_id(edge: dict):
     if isinstance(provenance, dict):
         return provenance.get("evidence_id")
     return None
+
+
+def _edge_sort_key(edge: dict) -> str:
+    """Deterministic chain order, independent of response order."""
+    value = edge.get("id")
+    return value if isinstance(value, str) else ""
+
+
+def _release_attribution(status, releases, *, candidates=None, reason=None, would_need=None):
+    return {"status": status, "releases": sorted(releases),
+            "candidates": sorted(candidates or []),
+            "reason": reason, "would_need": would_need}
 
 
 def correlate_exposure(graph: dict) -> dict:
@@ -385,10 +434,83 @@ def correlate_exposure(graph: dict) -> dict:
                               "followed onto a release.",
                 })
 
-    def _build_finding(chain, advisory_key, component_key, scan_key, release_key,
-                       advisory_node, component_node, release_node, followed_hop):
-        """One finding from a complete chain. ``followed_hop`` is None
-        for a direct finding, else the slice-1b hop record."""
+    # Slice 2 — per-scan deployment ambiguity (computed once per scan,
+    # before any finding is built). A scan's direct attribution is
+    # ambiguous when two or more releases claim it directly (one scan
+    # has one target). Its followed attribution is ambiguous when the
+    # non-release scanned resources yield different release sets (the
+    # deployment disagrees). Identical sets — including all-empty — are
+    # not ambiguous. Direct and followed ambiguity are independent: a
+    # direct finding stands on its own edge even when the followed leg
+    # is ambiguous, and vice versa.
+    direct_releases_by_scan: dict[tuple, set] = {}
+    for edge in has_scan:
+        source_key, scan_key = _edge_endpoints(edge)
+        direct_releases_by_scan.setdefault(scan_key, set()).add(source_key)
+    followed_sets_by_scan: dict[tuple, dict] = {}
+    for (scan_key, resource_key), hops in followed_hops.items():
+        followed_sets_by_scan.setdefault(scan_key, {})[resource_key] = {
+            release_key for _, release_key in hops}
+    _NO_AMBIGUITY = {"direct_ambiguous": False, "direct_candidates": [],
+                     "followed_ambiguous": False, "followed_candidates": []}
+    scan_ambiguity: dict[tuple, dict] = {}
+    for scan_key in set(direct_releases_by_scan) | set(followed_sets_by_scan):
+        direct = direct_releases_by_scan.get(scan_key, set())
+        sets = followed_sets_by_scan.get(scan_key, {})
+        distinct = {frozenset(releases) for releases in sets.values()}
+        scan_ambiguity[scan_key] = {
+            "direct_ambiguous": len(direct) >= 2,
+            "direct_candidates": sorted(key[1] for key in direct),
+            "followed_ambiguous": len(distinct) > 1,
+            "followed_candidates": sorted(
+                {key[1] for releases in sets.values() for key in releases}),
+        }
+
+    MAX_ALTERNATE_PATHS = 10
+    paths_by_key: dict[tuple, dict] = {}
+    duplicate_paths_merged = 0
+    ambiguous_attributions: list[dict] = []
+    _seen_ambiguity: set = set()
+
+    def _record_alternate(finding, current_record, new_record):
+        nonlocal duplicate_paths_merged
+        duplicate_paths_merged += 1
+        edge_ids = tuple(new_record["edge_ids"])
+        seen = {tuple(current_record["edge_ids"])}
+        seen.update(tuple(item["edge_ids"]) for item in finding["alternate_paths"])
+        if edge_ids in seen:
+            return
+        if len(finding["alternate_paths"]) >= MAX_ALTERNATE_PATHS:
+            finding["alternate_paths_truncated"] = True
+            return
+        finding["alternate_paths"].append(new_record)
+
+    def _place_finding(chain_key, finding, path_record):
+        """Dedupe by (advisory, component, scan, affected): the same
+        tuple reached by two paths is ONE finding. A direct path wins
+        over a followed one for the same tuple; any further path is
+        recorded in alternate_paths so the merge is auditable."""
+        existing = findings_by_key.get(chain_key)
+        if existing is None:
+            findings_by_key[chain_key] = finding
+            paths_by_key[chain_key] = path_record
+            return
+        if path_record["followed_hop"] is None and existing["followed_hop"] is not None:
+            _record_alternate(finding, path_record, paths_by_key[chain_key])
+            findings_by_key[chain_key] = finding
+            paths_by_key[chain_key] = path_record
+            return
+        _record_alternate(existing, paths_by_key[chain_key], path_record)
+
+    def _build_finding(chain, advisory_key, component_key, scan_key, affected_key, scanned_key,
+                       advisory_node, component_node, affected_node, *,
+                       level, followed_hop, release_attribution):
+        """One finding from a complete chain. ``level`` is "release"
+        (the affected resource is the attributed release) or "instance"
+        (the affected resource is the scanned resource; release
+        attribution is unknown or ambiguous). ``followed_hop`` is None
+        for a direct finding or an instance finding, else the slice-1b
+        hop record."""
         freshness = "stale" if any(
             edge.get("freshness") == "stale" for edge in chain) else "fresh"
         advisory_attrs = advisory_node.get("attributes") or {}
@@ -401,15 +523,16 @@ def correlate_exposure(graph: dict) -> dict:
         if followed_hop is not None:
             assumptions.append(_FOLLOWED_HOP_ASSUMPTION.format(
                 intermediate_id=followed_hop["intermediate_resource"]["id"],
-                release_id=release_key[1],
+                release_id=affected_key[1],
                 edge_id=followed_hop["edge_id"]))
         return {
-            "id": _finding_id(advisory_key[1], component_key[1], scan_key[1], release_key[1]),
+            "id": _finding_id(advisory_key[1], component_key[1], scan_key[1], affected_key[1]),
+            "level": level,
             "affected_resource": {
                 "type": "RESOURCE",
-                "id": release_key[1],
-                "kind": release_node.get("kind"),
-                "label": release_node.get("label"),
+                "id": affected_key[1],
+                "kind": affected_node.get("kind"),
+                "label": affected_node.get("label"),
             },
             "vulnerability": {
                 "advisory_id": advisory_key[1],
@@ -429,7 +552,8 @@ def correlate_exposure(graph: dict) -> dict:
                 "scan_id": scan_key[1],
                 "advisory_node_id": advisory_key[1],
                 "component_node_id": component_key[1],
-                "release_node_id": release_key[1],
+                "scanned_resource_id": scanned_key[1],
+                "release_node_id": affected_key[1] if level == "release" else None,
             },
             "freshness": freshness,
             "edge_freshness": {role: edge.get("freshness") for role, edge in zip(
@@ -437,12 +561,15 @@ def correlate_exposure(graph: dict) -> dict:
             "provenance": {role: _provenance_classification(edge) for role, edge in zip(
                 ("affects", "contains", "has_scan", "followed_contains")[:len(chain)], chain)},
             "followed_hop": followed_hop,
+            "release_attribution": release_attribution,
             "assumptions": assumptions,
             "unknown": [dict(_WORKLOAD_UNKNOWN)],
             "statement": MODELED_STATEMENT,
+            "alternate_paths": [],
+            "alternate_paths_truncated": False,
         }
 
-    for affects_edge in affects:
+    for affects_edge in sorted(affects, key=_edge_sort_key):
         (advisory_key, component_key) = _edge_endpoints(affects_edge)
         advisory_node = nodes.get(advisory_key)
         component_node = nodes.get(component_key)
@@ -454,33 +581,60 @@ def correlate_exposure(graph: dict) -> dict:
             _unresolved(affects_edge, "affects",
                         "Component node absent from the response; the edge cannot be correlated.")
             continue
-        for contains_edge in scans_for_component.get(component_key, []):
+        for contains_edge in sorted(scans_for_component.get(component_key, []), key=_edge_sort_key):
             (scan_key, _) = _edge_endpoints(contains_edge)
             scan_node = nodes.get(scan_key)
             if not isinstance(scan_node, dict):
                 _unresolved(contains_edge, "contains",
                             "Scan node absent from the response; the edge cannot be correlated.")
                 continue
-            # Direct findings first: a direct finding for the same
-            # (advisory, component, scan, release) wins over a followed
-            # one — the same tuple is one finding, not two.
-            for has_scan_edge in releases_for_scan.get(scan_key, []):
-                (release_key, _) = _edge_endpoints(has_scan_edge)
-                release_node = nodes.get(release_key)
-                if not isinstance(release_node, dict):
-                    _unresolved(has_scan_edge, "has_scan",
-                                "Release node absent from the response; the edge cannot be correlated.")
-                    continue
-                chain_key = (advisory_key[1], component_key[1], scan_key[1], release_key[1])
-                if chain_key in findings_by_key:
-                    continue
-                findings_by_key[chain_key] = _build_finding(
-                    (affects_edge, contains_edge, has_scan_edge),
-                    advisory_key, component_key, scan_key, release_key,
-                    advisory_node, component_node, release_node, None)
-            # Slice 1b: followed findings, one per CONTAINS hop from the
-            # scanned resource to a release artifact.
-            for scanned_edge in scanned_for_scan.get(scan_key, []):
+            ambiguity = scan_ambiguity.get(scan_key, _NO_AMBIGUITY)
+            # Record the ambiguity once per (advisory, component, scan).
+            if ambiguity["direct_ambiguous"] or ambiguity["followed_ambiguous"]:
+                amb_key = (advisory_key[1], component_key[1], scan_key[1])
+                if amb_key not in _seen_ambiguity:
+                    _seen_ambiguity.add(amb_key)
+                    kind = ("both" if ambiguity["direct_ambiguous"]
+                            and ambiguity["followed_ambiguous"]
+                            else "direct" if ambiguity["direct_ambiguous"] else "followed")
+                    candidates = sorted(set(ambiguity["direct_candidates"])
+                                        | set(ambiguity["followed_candidates"]))
+                    ambiguous_attributions.append({
+                        "advisory_id": advisory_key[1],
+                        "component_id": component_key[1],
+                        "scan_id": scan_key[1],
+                        "kind": kind,
+                        "candidates": candidates,
+                        "reason": "The deployment evidence disagrees about which "
+                                  "release this scan was of; no release is guessed.",
+                    })
+            # Direct release findings first: a direct finding for the
+            # same (advisory, component, scan, release) wins over a
+            # followed one. Suppressed whole when the direct attribution
+            # itself is ambiguous.
+            if not ambiguity["direct_ambiguous"]:
+                for has_scan_edge in sorted(releases_for_scan.get(scan_key, []), key=_edge_sort_key):
+                    (release_key, _) = _edge_endpoints(has_scan_edge)
+                    release_node = nodes.get(release_key)
+                    if not isinstance(release_node, dict):
+                        _unresolved(has_scan_edge, "has_scan",
+                                    "Release node absent from the response; the edge cannot be correlated.")
+                        continue
+                    chain_key = (advisory_key[1], component_key[1], scan_key[1], release_key[1])
+                    finding = _build_finding(
+                        (affects_edge, contains_edge, has_scan_edge),
+                        advisory_key, component_key, scan_key, release_key, release_key,
+                        advisory_node, component_node, release_node,
+                        level="release", followed_hop=None,
+                        release_attribution=_release_attribution(
+                            "attributed", [release_key[1]],
+                            reason="Direct HAS_SCAN edge from the release to the scan."))
+                    _place_finding(chain_key, finding, {
+                        "edge_ids": finding["evidence"]["edge_ids"], "followed_hop": None})
+            # Slice 2: one finding per scanned non-release resource —
+            # a release finding when its leg attributes a release, an
+            # instance finding when it cannot (unknown or ambiguous).
+            for scanned_edge in sorted(scanned_for_scan.get(scan_key, []), key=_edge_sort_key):
                 (resource_key, _) = _edge_endpoints(scanned_edge)
                 resource_node = nodes.get(resource_key)
                 if not isinstance(resource_node, dict):
@@ -488,27 +642,68 @@ def correlate_exposure(graph: dict) -> dict:
                                 "Scanned resource node absent from the response; "
                                 "the edge cannot be correlated.")
                     continue
-                for contains_edge_hop, release_key in followed_hops.get((scan_key, resource_key), []):
-                    release_node = nodes.get(release_key)
-                    if not isinstance(release_node, dict):
-                        continue
-                    chain_key = (advisory_key[1], component_key[1], scan_key[1], release_key[1])
-                    if chain_key in findings_by_key:
-                        continue
-                    followed_hop = {
-                        "intermediate_resource": {
-                            "type": "RESOURCE",
-                            "id": resource_key[1],
-                            "kind": resource_node.get("kind"),
-                            "label": resource_node.get("label"),
-                        },
-                        "edge_id": contains_edge_hop.get("id"),
-                        "rel_type": "CONTAINS",
-                    }
-                    findings_by_key[chain_key] = _build_finding(
-                        (affects_edge, contains_edge, scanned_edge, contains_edge_hop),
-                        advisory_key, component_key, scan_key, release_key,
-                        advisory_node, component_node, release_node, followed_hop)
+                hops = followed_hops.get((scan_key, resource_key), [])
+                if ambiguity["followed_ambiguous"]:
+                    chain_key = (advisory_key[1], component_key[1], scan_key[1], resource_key[1])
+                    finding = _build_finding(
+                        (affects_edge, contains_edge, scanned_edge),
+                        advisory_key, component_key, scan_key, resource_key, resource_key,
+                        advisory_node, component_node, resource_node,
+                        level="instance", followed_hop=None,
+                        release_attribution=_release_attribution(
+                            "ambiguous", [],
+                            candidates=ambiguity["followed_candidates"],
+                            reason="Two or more scanned resources for this scan yield "
+                                   "different release sets; the scan's deployment cannot "
+                                   "be determined from stored evidence.",
+                            would_need="A single deployment link that identifies which "
+                                       "release the scan was of."))
+                    _place_finding(chain_key, finding, {
+                        "edge_ids": finding["evidence"]["edge_ids"], "followed_hop": None})
+                elif hops:
+                    for contains_edge_hop, release_key in sorted(
+                            hops, key=lambda hop: _edge_sort_key(hop[0])):
+                        release_node = nodes.get(release_key)
+                        if not isinstance(release_node, dict):
+                            continue
+                        chain_key = (advisory_key[1], component_key[1], scan_key[1], release_key[1])
+                        followed_hop = {
+                            "intermediate_resource": {
+                                "type": "RESOURCE",
+                                "id": resource_key[1],
+                                "kind": resource_node.get("kind"),
+                                "label": resource_node.get("label"),
+                            },
+                            "edge_id": contains_edge_hop.get("id"),
+                            "rel_type": "CONTAINS",
+                        }
+                        finding = _build_finding(
+                            (affects_edge, contains_edge, scanned_edge, contains_edge_hop),
+                            advisory_key, component_key, scan_key, release_key, resource_key,
+                            advisory_node, component_node, release_node,
+                            level="release", followed_hop=followed_hop,
+                            release_attribution=_release_attribution(
+                                "attributed", [release_key[1]],
+                                reason="One stored CONTAINS edge from the scanned resource "
+                                       f"{resource_key[1]} to the release."))
+                        _place_finding(chain_key, finding, {
+                            "edge_ids": finding["evidence"]["edge_ids"],
+                            "followed_hop": followed_hop})
+                else:
+                    chain_key = (advisory_key[1], component_key[1], scan_key[1], resource_key[1])
+                    finding = _build_finding(
+                        (affects_edge, contains_edge, scanned_edge),
+                        advisory_key, component_key, scan_key, resource_key, resource_key,
+                        advisory_node, component_node, resource_node,
+                        level="instance", followed_hop=None,
+                        release_attribution=_release_attribution(
+                            "unknown", [],
+                            reason="The scanned resource has no active CONTAINS edge to a "
+                                   "release artifact; the scan cannot be followed onto a release.",
+                            would_need=f"CONTAINS edge from {resource_key[1]} to a "
+                                      "release_artifact."))
+                    _place_finding(chain_key, finding, {
+                        "edge_ids": finding["evidence"]["edge_ids"], "followed_hop": None})
 
     if len(findings_by_key) > MAX_FINDINGS:
         raise ExposureLimitError(
@@ -537,6 +732,10 @@ def correlate_exposure(graph: dict) -> dict:
             "contains_edges": len(contains),
             "has_scan_edges": len(has_scan),
             "findings": len(findings),
+            "instance_findings": sum(
+                1 for finding in findings if finding["level"] == "instance"),
+            "release_findings": sum(
+                1 for finding in findings if finding["level"] == "release"),
             "findings_via_followed_hop": sum(
                 1 for finding in findings if finding["followed_hop"] is not None),
             "followed_hop_edges": len(
@@ -547,7 +746,12 @@ def correlate_exposure(graph: dict) -> dict:
             "releases_with_unknown_workload": len(
                 {finding["affected_resource"]["id"] for finding in findings}),
             "excluded_chain_links": len(excluded),
-            "non_release_has_scan_edges": non_release_has_scan,
+            # Slice 2 rename (register quirk, 2026-12-07): the old key
+            # non_release_has_scan_edges counted hop-producing edges
+            # too, so the name lied. Same count, honest name.
+            "has_scan_from_non_release": non_release_has_scan,
+            "ambiguous_attributions": len(ambiguous_attributions),
+            "duplicate_paths_merged": duplicate_paths_merged,
             "unresolved_chain_links": len(unresolved),
             "unparsable_items": unparsable,
             "duplicate_node_records": duplicates,
@@ -559,6 +763,8 @@ def correlate_exposure(graph: dict) -> dict:
         "scanned_resources_without_release": scanned_without_release[:MAX_LISTED_LINKS],
         "scanned_resources_without_release_truncated": (
             len(scanned_without_release) > MAX_LISTED_LINKS),
+        "ambiguous_attributions": ambiguous_attributions[:MAX_LISTED_LINKS],
+        "ambiguous_attributions_truncated": len(ambiguous_attributions) > MAX_LISTED_LINKS,
         "assumptions": list(ASSUMPTIONS),
         "verification_scope": {
             "checked": [
@@ -568,11 +774,17 @@ def correlate_exposure(graph: dict) -> dict:
                 "Slice 1b followed hop: when the HAS_SCAN resource is not a "
                 "release artifact, exactly one stored CONTAINS edge from that "
                 "resource to a release artifact, labelled in followed_hop.",
+                "Slice 2 levels: a release finding only when a direct "
+                "HAS_SCAN edge or one followed CONTAINS hop attributes the "
+                "release; otherwise an instance finding on the scanned "
+                "resource with the release leg UNKNOWN or AMBIGUOUS.",
                 "Active edges only; a stale edge forms a finding labelled stale (B6).",
             ],
             "not_checked": [
                 "Reachability of the vulnerable component in any running workload.",
                 "Exploitability of the advisory.",
+                "Verified modeled attack paths — a finding is a detected "
+                "exposure over stored evidence, not a verified attack path.",
                 "Workload exposure — no stored release -> workload edge exists.",
                 "Live AWS state; no live collection was performed.",
                 "Engine verdicts (recoverability, hardening, certificates) — not recomputed.",
