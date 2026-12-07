@@ -1,0 +1,14 @@
+{
+  "app_fingerprint": null,
+  "dependencies": {
+    "p4-extend/extended_recovery_models.py": "4bcafcbe740de8be643b3b81be0a4e934e2a4e696e4dd6fa7096024e66ffb7e4",
+    "p4-extend/validate_extended_recovery_models.py": "e5b4449e67fb4e37880cd986ae237fe31add5a17ef812891e41af1989a66d24d",
+    "resume-243bd37/next-increments/formal/recovery_properties.py": "c11579234163f1ef698ae6f09cadbb5c3f08361b410d3f0440462e7fdadd9fad"
+  },
+  "engine_commit": "17524095ef3b580ab51f20e5f93dc3dedcdbf242",
+  "engine_fingerprint": "761418ac0d0f622fa389dd0ef51084ab458cfbc800bc36d52c132bda4a45e685",
+  "extended_fingerprint": "c2365767c4abd5ef08f102ea757d6648bb513ce6c97af823d9486474ad328077",
+  "note": "Base dir for dependency paths: the v4-work root. The record itself already pins checker_sha256/models_sha256; this manifest adds the engine commit and both fingerprints.",
+  "record": "extended-crosscheck.json",
+  "state": "current"
+}
