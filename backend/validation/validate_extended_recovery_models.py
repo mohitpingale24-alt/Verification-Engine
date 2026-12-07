@@ -20,19 +20,15 @@ this record stale rather than silently still-valid.
 import hashlib
 import json
 import os
-import sys
 from argparse import ArgumentParser
 from time import monotonic
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__),
-                                "..", "resume-243bd37", "next-increments", "formal"))
-
-from extended_recovery_models import ALL_CASES
-from recovery_properties import (
+from backend.validation import recovery_properties
+from backend.validation.extended_recovery_models import ALL_CASES
+from backend.validation.recovery_properties import (
     bounded_failure_check, check_recovery_properties,
     replay_failure, replay_liveness_counterexample,
 )
-import recovery_properties
 
 
 def _sha256(path):

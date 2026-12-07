@@ -24,6 +24,7 @@ from sqlalchemy.orm.exc import StaleDataError
 
 from . import __version__
 from . import auth
+from .formal_verification import router as formal_verification_router
 from . import gaps_recovery
 from .threat_intel import routes as threat_intel_routes
 from .config import Settings
@@ -329,6 +330,7 @@ def create_app(settings: Settings | None = None, *, worker_enabled: bool | None 
     app.include_router(gaps_recovery.router)
     # P6 threat-intel wiring (migration 0024): read route + refresh trigger.
     app.include_router(threat_intel_routes.router)
+    app.include_router(formal_verification_router)
     app.add_middleware(CORSMiddleware, allow_origins=list(settings.allowed_origins), allow_credentials=True,
                        allow_methods=["GET", "POST", "PUT", "DELETE"],
                        allow_headers=["Content-Type", "X-CSRF-Token", "If-Match"])

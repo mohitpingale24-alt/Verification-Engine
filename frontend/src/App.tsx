@@ -15,6 +15,7 @@ import Dependencies from './Dependencies';
 import Vulnerabilities from './Vulnerabilities';
 import ExposureManagement from './ExposureManagement';
 import IdentitySecurity from './IdentitySecurity';
+import FormalVerification from './FormalVerification';
 import ThreatIntelligence from './ThreatIntelligence';
 import Incidents from './Incidents';
 import RecoverySelection from './RecoverySelection';
@@ -51,6 +52,7 @@ export const NAV_GROUPS: { name: string; items: NavItem[] }[] = [
   ] },
   { name: 'Assurance', items: [
     { key: 'monitoring', name: 'Monitoring', icon: Activity },
+    { key: 'formal-verification', name: 'Formal Verification', icon: FileCheck2 },
     { key: 'evidence', name: 'Evidence', icon: FileText },
     { key: 'incidents', name: 'Incidents', icon: AlertTriangle },
     { key: 'activity', name: 'Audit Logs', icon: ScrollText },
@@ -292,6 +294,7 @@ export default function App() {
       {route.page === 'dependencies' && <Dependencies readOnly={user?.role === 'reviewer'} />}
       {route.page === 'vulnerabilities' && <Vulnerabilities readOnly={user?.role === 'reviewer'} onOpenIncidents={() => navigate('incidents')} />}
       {route.page === 'exposure' && <ExposureManagement id={route.id} notify={notify} />}
+      {route.page === 'formal-verification' && <FormalVerification readOnly={user?.role === 'reviewer'} />}
       {route.page === 'threat-intel' && <ThreatIntelligence id={route.id} notify={notify} readOnly={user?.role === 'reviewer'} />}
       {route.page === 'identity' && <IdentitySecurity id={route.id} notify={notify} />}
       {route.page === 'incidents' && <Incidents readOnly={user?.role === 'reviewer'} />}
