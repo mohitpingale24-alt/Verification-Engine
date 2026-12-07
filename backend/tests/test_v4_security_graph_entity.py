@@ -5,8 +5,17 @@ from sqlalchemy import select
 
 from backend.app import security_graph
 from backend.app.database import DomainRelationship
-from backend.tests.gate_helpers import make_source, sign_in, sync_and_drain, workspace
-from backend.tests.test_v4_security_graph import _cloud_import, _cloud_payload, _pin_osv_branch, _run_scan
+from backend.tests.gate_helpers import (
+    add_collaborator,
+    login_as,
+    make_source,
+    sign_in,
+    sync_and_drain,
+    workspace,
+)
+from backend.tests.test_v4_security_graph import (
+    _cloud_import, _cloud_payload, _import, _pin_osv_branch, _res, _run_scan,
+)
 
 
 def _entity_url(kind, identity):
@@ -95,6 +104,24 @@ def test_entity_projection_auth_input_bounds_and_deleted_endpoint(workspace, mon
     assert after.json()["entity"]["state"] == "unknown"
     assert after.json()["coverage"]["missing_evidence_relationships"] > 0
     assert after.json()["edges"] == []
+
+
+def test_entity_roles_reviewer_and_collaborator_can_read(workspace):
+    """F-H: reviewer and collaborator both read the entity route 200,
+    mirroring test_roles_reviewer_and_collaborator_can_read for the
+    inventory route."""
+    client, app, _, _ = workspace
+    sign_in(client)
+    _import(client, [_res("i-1")])
+    add_collaborator(client, "collab@example.test")
+    member = client.post("/api/team", json={"name": "Reviewer", "email": "rev@example.test",
+                                            "password": "Reviewer passphrase 42", "role": "reviewer"})
+    assert member.status_code == 201, member.text
+    url = _entity_url("RESOURCE", "local://ec2_instance/i-1")
+    login_as(client, "collab@example.test", "Colleague passphrase 42")
+    assert client.get(url).status_code == 200
+    login_as(client, "rev@example.test", "Reviewer passphrase 42")
+    assert client.get(url).status_code == 200
 
 
 def test_release_workload_leg_requires_typed_fresh_incoming_evidence(workspace, tmp_path):

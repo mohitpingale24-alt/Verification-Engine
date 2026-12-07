@@ -1,7 +1,14 @@
 from backend.app import security_graph, workspace_graph
-from backend.tests.gate_helpers import make_source, sign_in, sync_and_drain, workspace
+from backend.tests.gate_helpers import (
+    add_collaborator,
+    login_as,
+    make_source,
+    sign_in,
+    sync_and_drain,
+    workspace,
+)
 from backend.tests.test_v4_security_graph import (
-    _cloud_import, _make_contract, _pin_osv_branch, _run_analysis, _run_scan,
+    _cloud_import, _graph, _import, _make_contract, _pin_osv_branch, _res, _run_analysis, _run_scan,
 )
 
 ENDPOINT = "/api/v4/security-graph"
@@ -89,6 +96,64 @@ def test_workspace_graph_retains_unknown_counts_after_source_removal(workspace):
     assert coverage["stored_relationships"] == (
         coverage["projected_relationships"] + coverage["missing_evidence_relationships"] +
         coverage["unresolved_relationships"])
+
+
+def test_provenance_agrees_across_scopes_after_source_deletion(workspace):
+    """F-B: after the promoting run/source is deleted, the surviving
+    promotion edges classify "unknown" in BOTH scopes. Before deletion
+    they classify observed in both (the run link is present); after
+    deletion the run link is gone and neither scope may claim the fact
+    was an import declaration — the inventory scope used to, the
+    workspace scope never did."""
+    client, app, _, root = workspace
+    sign_in(client)
+    observed = root / "observed"
+    observed.mkdir()
+    (observed / "resource.txt").write_text("observed")
+    source = make_source(client, "local_directory", "Directory", path=str(observed))
+    inventory = sync_and_drain(client, app, source["id"])["inventory_id"]
+
+    def _promotion_edges(graph):
+        return [e for e in graph["edges"]
+                if e["provenance"]["evidence_kind"] == "inventory"
+                and e["provenance"]["producer"] == "cloud_import"]
+
+    inv_before = _graph(client, inventory)
+    ws_before = client.get(ENDPOINT, params={"status": "all"}).json()
+    assert _promotion_edges(inv_before), inv_before["edges"]
+    assert _promotion_edges(ws_before), ws_before["edges"]
+    assert {e["provenance"]["classification"] for e in _promotion_edges(inv_before)} == {"observed"}
+    assert {e["provenance"]["classification"] for e in _promotion_edges(ws_before)} == {"observed"}
+
+    deleted = client.delete(f"/api/data-sources/{source['id']}")
+    assert deleted.status_code in (200, 204), deleted.text
+    inv_after = _graph(client, inventory)
+    ws_after = client.get(ENDPOINT, params={"status": "all"}).json()
+    inv_edges = _promotion_edges(inv_after)
+    ws_edges = _promotion_edges(ws_after)
+    assert inv_edges, inv_after["edges"]
+    assert ws_edges, ws_after["edges"]
+    assert {e["provenance"]["classification"] for e in inv_edges} == {"unknown"}
+    assert {e["provenance"]["classification"] for e in ws_edges} == {"unknown"}
+    # The same surviving edges, classified the same way, in both scopes.
+    assert {e["id"] for e in inv_edges} == {e["id"] for e in ws_edges}
+
+
+def test_workspace_roles_reviewer_and_collaborator_can_read(workspace):
+    """F-H: reviewer and collaborator both read the workspace route 200,
+    mirroring test_roles_reviewer_and_collaborator_can_read for the
+    inventory route."""
+    client, app, _, _ = workspace
+    sign_in(client)
+    _import(client, [_res("i-1")])
+    add_collaborator(client, "collab@example.test")
+    member = client.post("/api/team", json={"name": "Reviewer", "email": "rev@example.test",
+                                            "password": "Reviewer passphrase 42", "role": "reviewer"})
+    assert member.status_code == 201, member.text
+    login_as(client, "collab@example.test", "Colleague passphrase 42")
+    assert client.get(ENDPOINT).status_code == 200
+    login_as(client, "rev@example.test", "Reviewer passphrase 42")
+    assert client.get(ENDPOINT).status_code == 200
 
 
 def test_file_based_sbom_provenance_matches_in_both_scopes(workspace):

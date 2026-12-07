@@ -13,6 +13,7 @@ from .database import (
     DataSource,
     DomainRelationship,
     EvidenceMonitor,
+    EvidenceReview,
     EvidenceSource,
     Inventory,
     RecoveryContract,
@@ -67,11 +68,11 @@ COVERAGE_NOTES = (
     "DomainRelationship rows; unpromoted_relationships is the declared "
     "relationships never stored as rows (declared minus promoted-declared rows). "
     "Increment 1 scope: edges are attributed from inventory, analysis, "
-    "contract and sbom_scan evidence (evidence ids derived from this "
-    "inventory's foreign keys and payload release ids). COLLECTED_FROM / "
-    "DATA_SOURCE legs need collection_run evidence and are not projected "
-    "yet; evidence-review and evidence-monitor legs need their own "
-    "evidence kinds and are not projected yet."
+    "contract, evidence_monitor, sbom_scan, collection_run and "
+    "evidence_review evidence (evidence ids derived from this "
+    "inventory's foreign keys, its promoting run, its reviews' "
+    "comparison link, and payload release ids). All 13 node types "
+    "project in this scope."
 )
 
 
@@ -85,8 +86,14 @@ _DERIVED_PRODUCERS = frozenset({
 # Increment 2: the closed domain of provenance classes (plan §2.3).
 # "assumption" is in the domain but no producer maps to it today — no
 # edge in the store carries it and no producer writes it; it must never
-# be backfilled by guessing. "unknown" is a query-time answer only and
-# is never written onto an edge.
+# be backfilled by guessing. "unknown" is a query-time answer only —
+# computed at read time, never stored as the edge's class — returned
+# when the promoting run/source link is gone and the fact cannot be
+# classified as observed or imported_declaration (see
+# classify_provenance). It is returned on the edge's
+# provenance.classification in the response, which is what "query-time
+# answer" means; the plan §2.3 sentence "never written onto an edge"
+# means never persisted, and is amended accordingly in the fixes note.
 FILE_IMPORT_KINDS = frozenset({"cloud_import", "sbom_import"})
 
 PROVENANCE_CLASSES = frozenset({
@@ -107,29 +114,33 @@ PROVENANCE_NOTES = (
     "writer uses producer cloud_import for every promotion, so the "
     "producer alone cannot distinguish a live observation from a file "
     "declaration. assumption is unpopulated today and never returned; "
-    "unknown is a query-time answer only and is never written onto an edge."
+    "unknown is a query-time answer only — computed at read time, never "
+    "stored — returned when the promoting run/source link is gone and "
+    "the fact cannot be classified as observed or imported_declaration."
 )
 
 
 def classify_provenance(row, inventory, *, run_source_kind=None) -> str:
-    """Increment 2: the §2.3 mapping, with ONE corrected branch — see
-    the deviation note below. Computed at read time from the row's
-    producer, the inventory's source, and the promoting run's data
-    source kind. Pure: no DB access, no guessing from edge shape.
+    """Increment 2: the §2.3 mapping, with TWO corrected branches — see
+    the deviation notes below. Computed at read time from the row's
+    producer and the promoting run's data source kind. Pure: no DB
+    access, no guessing from edge shape.
 
     - derived_fact: the producer computed the fact from stored evidence.
-    - imported_declaration: producer cloud_import on a file import, or
-      discovery_promotion on an import inventory.
-    - observed: a live collector saw the fact — discovery_promotion or
-      collection_persistence on a collection inventory, or cloud_import
-      on a live-collector run (see deviation).
-    - observed / imported_declaration (fallback): any other producer
-      (today only the enum-only "requalification", which no call site
-      writes) — the row cannot distinguish observed from declared, so
-      the class follows the inventory source alone: imported_declaration
-      only when the source is "import", else observed.
-    "assumption" is never returned (no producer maps to it); "unknown"
-    is never written onto an edge.
+    - observed: a live collector saw the fact — the promoting run's data
+      source kind is a live collector kind.
+    - imported_declaration: the fact was supplied by file import — the
+      promoting run's data source kind is a file-import kind.
+    - unknown: the promoting run/source link is gone (run_source_kind
+      is None), so the fact cannot be classified as observed or
+      imported_declaration. This is a query-time answer only: computed
+      at read time, never stored as the edge's class. It is the honest
+      value for a promotion edge whose promoting run or source was
+      deleted after promotion — the workspace scope already returns it
+      for the same edge, and returning imported_declaration here would
+      mislabel a genuinely observed collection fact as an import
+      declaration (F-B).
+    "assumption" is never returned (no producer maps to it).
 
     DEVIATION from the brief's §2.3 table (flagged for GPT 2's ruling):
     the table maps producer cloud_import -> imported_declaration, on the
@@ -148,17 +159,35 @@ def classify_provenance(row, inventory, *, run_source_kind=None) -> str:
     a live collector kind means the fact was observed; kind
     "cloud_import" means the payload came from a file. The caller
     resolves it once per graph call (one exact-equality lookup) and
-    passes it in; None (no promoting run — e.g. a direct import, which
-    has no edges to classify) falls back to imported_declaration,
-    fail-closed toward not claiming an observation."""
+    passes it in.
+
+    SECOND DEVIATION (F-B, close-out fix): the plan §2.3 table as
+    corrected by Addendum 316 reads 'kind "cloud_import" (or no
+    promoting run) -> imported_declaration'. The "or no promoting run"
+    half is wrong for a promoted inventory whose run/source was
+    deleted after promotion: the edge exists, its origin evidence is
+    gone, and falling back to imported_declaration asserts a file
+    import with no evidence behind it. The workspace classifier
+    already returns "unknown" for exactly this case, and the two
+    scopes must agree on the same edge. So: no run link -> "unknown".
+    The same rule now covers every non-derived producer uniformly —
+    cloud_import, discovery_promotion, collection_persistence and the
+    never-written requalification all classify from run_source_kind
+    alone, which also keeps COLLECTED_FROM edges (producer
+    collection_persistence, evidence collection_run) consistent across
+    scopes: a file-import run's COLLECTED_FROM legs classify
+    imported_declaration in both scopes, a live run's observed in
+    both, and a deleted run's unknown in both. Inventory.source is
+    no longer read here at all: it is "collection" for every promoted
+    inventory and cannot distinguish anything."""
     producer = row.producer
     if producer in _DERIVED_PRODUCERS:
         return "derived_fact"
-    if producer == "cloud_import":
-        if run_source_kind is not None and run_source_kind not in FILE_IMPORT_KINDS:
-            return "observed"
+    if run_source_kind is None:
+        return "unknown"
+    if run_source_kind in FILE_IMPORT_KINDS:
         return "imported_declaration"
-    return "imported_declaration" if getattr(inventory, "source", None) == "import" else "observed"
+    return "observed"
 
 
 class GraphLimitError(ValueError):
@@ -191,15 +220,16 @@ def _item_bytes(item: dict) -> int:
     return len(json.dumps(item, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
 
 
-# Increment 1: node types this projection builds. DATA_SOURCE,
-# EVIDENCE_REVIEW and EVIDENCE_MONITOR have no builder yet — their only
-# legs need collection_run / evidence_review / evidence_monitor evidence,
-# which this increment does not query (see COVERAGE_NOTES); an endpoint
-# of one of those types would fall to out_of_scope, never to a guess.
+# Increment 1: node types this projection builds — all 13 store types.
+# DATA_SOURCE and EVIDENCE_REVIEW joined with the F-A close-out fix
+# (backing queries below; their legs need collection_run /
+# evidence_review evidence, now queried — see _attributed_evidence);
+# EVIDENCE_MONITOR has projected since Increment 5. An endpoint of a
+# type outside this set would fall to out_of_scope, never to a guess.
 _NODE_TYPES = frozenset({
     "RESOURCE", "PRINCIPAL", "COMPONENT", "ADVISORY", "CONTRACT",
     "ANALYSIS", "INVENTORY", "SBOM_SCAN", "COLLECTION_RUN",
-    "EVIDENCE_MONITOR", "EVIDENCE_SOURCE",
+    "DATA_SOURCE", "EVIDENCE_MONITOR", "EVIDENCE_SOURCE", "EVIDENCE_REVIEW",
 })
 
 
@@ -214,6 +244,15 @@ def _attributed_evidence(inventory, resources):
         "contract": select(RecoveryContract.id).where(RecoveryContract.snapshot_id == inventory.id),
         "evidence_monitor": select(EvidenceMonitor.id).join(Analysis).where(Analysis.snapshot_id == inventory.id),
         "sbom_scan": select(SbomScan.id).where(SbomScan.target.in_(sorted(release_ids))),
+        # F-A: collection_run evidence is the promoting run(s) of this
+        # inventory (CollectionRun.inventory_id, set at promotion);
+        # evidence_review evidence is the reviews whose comparison
+        # snapshot is this inventory (EvidenceReview
+        # .comparison_snapshot_id, set at review creation). Both are
+        # fixed FK lookups, as Increment 1 did for the other kinds.
+        "collection_run": select(CollectionRun.id).where(CollectionRun.inventory_id == inventory.id),
+        "evidence_review": select(EvidenceReview.id).where(
+            EvidenceReview.comparison_snapshot_id == inventory.id),
     }
 
 
@@ -396,7 +435,8 @@ def inventory_security_graph(db, inventory, *, now: float) -> dict:
         raise GraphLimitError(f"Security graph exceeds the {MAX_NODES}-node limit")
 
     # Increment 1: edges attributed to this inventory — the promotion
-    # edges (evidence_kind inventory) plus analysis / contract / sbom_scan
+    # edges (evidence_kind inventory) plus analysis / contract /
+    # evidence_monitor / sbom_scan / collection_run / evidence_review
     # edges whose evidence row references this inventory (see
     # _attributed_evidence). One fixed evidence-id set, exact
     # equality only; the MAX_EDGES cap applies before rows are materialized.
@@ -539,9 +579,21 @@ def inventory_security_graph(db, inventory, *, now: float) -> dict:
     evidence_sources = {row.id: row for row in _backing_rows(db, select(
         EvidenceSource.id, EvidenceSource.name, EvidenceSource.latest_sequence).where(
         EvidenceSource.id.in_(_endpoint_ids(rows, "EVIDENCE_SOURCE"))))}
+    # F-A: DATA_SOURCE and EVIDENCE_REVIEW backing rows, endpoint-only
+    # like COLLECTION_RUN / INVENTORY / EVIDENCE_SOURCE (no second
+    # filter — the edge's endpoint IS the row; see F-I for why the
+    # double-filtered types differ).
+    data_sources = {row.id: row for row in _backing_rows(db, select(
+        DataSource.id, DataSource.kind, DataSource.name, DataSource.status,
+        DataSource.enabled).where(
+        DataSource.id.in_(_endpoint_ids(rows, "DATA_SOURCE"))))}
+    reviews = {row.id: row for row in _backing_rows(db, select(
+        EvidenceReview.id, EvidenceReview.contract_version).where(
+        EvidenceReview.id.in_(_endpoint_ids(rows, "EVIDENCE_REVIEW"))))}
     backing = {"CONTRACT": contracts, "ANALYSIS": analyses, "INVENTORY": inventories,
                "SBOM_SCAN": scans, "COMPONENT": components, "ADVISORY": findings, "COLLECTION_RUN": runs,
-               "EVIDENCE_MONITOR": monitors, "EVIDENCE_SOURCE": evidence_sources}
+               "EVIDENCE_MONITOR": monitors, "EVIDENCE_SOURCE": evidence_sources,
+               "DATA_SOURCE": data_sources, "EVIDENCE_REVIEW": reviews}
 
     def _ensure_node(key):
         """Increment 1: build the node for a cross-domain endpoint from

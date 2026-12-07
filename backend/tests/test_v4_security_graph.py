@@ -96,11 +96,22 @@ def test_security_graph_projects_genuine_collection_evidence(workspace, monkeypa
     assert {item["kind"] for item in graph["nodes"]} == {
         "local_directory", "local_file", "inventory", "collection_run"}
     assert graph["edges"]
+    # F-A: the graph now also carries the COLLECTED_FROM legs (evidence
+    # collection_run, evidence_id = the promoting run), so the
+    # inventory-evidence assertion below is scoped to inventory-evidence
+    # edges instead of every edge.
+    run_node = next(n for n in graph["nodes"] if n["type"] == "COLLECTION_RUN")
+    collected = [e for e in graph["edges"] if e["type"] == "COLLECTED_FROM"]
+    assert collected, graph["edges"]
+    assert all(e["provenance"]["evidence_kind"] == "collection_run" for e in collected)
+    assert all(e["provenance"]["evidence_id"] == run_node["id"] for e in collected)
+    assert {e["target"]["type"] for e in collected} == {"DATA_SOURCE"}
     for edge in graph["edges"]:
         for endpoint_name in ("source", "target"):
             ref = edge[endpoint_name]
             assert (ref["type"], ref["id"]) in nodes
-        assert edge["provenance"]["evidence_id"] == inventory_id
+        if edge["provenance"]["evidence_kind"] == "inventory":
+            assert edge["provenance"]["evidence_id"] == inventory_id
         # Increment 2: this is a genuine collection inventory (source
         # "collection") and every edge here comes from the promotion call
         # with producer cloud_import — the writer uses it for every
@@ -350,6 +361,39 @@ def test_f5_principals_gate_trips_with_zero_resources(workspace):
     assert "node limit" in result.json()["detail"]
 
 
+def test_principal_arn_format_validated_at_import(workspace):
+    """F-J: writer-side Principal.arn format validation — a malformed
+    ARN is rejected at import with 422 before any row is written, and
+    the IAM principal shapes the collectors and contracts store
+    (role / user / root / assumed-role) import cleanly."""
+    client, _, _, _ = workspace
+    sign_in(client)
+    valid = _import(client, [_res("i-1")], principals=[
+        _princ("arn:aws:iam::123456789012:user/devops", name="DevOps"),
+        _princ("arn:aws:iam::123456789012:role/service-role/Recovery", name="Recovery"),
+        _princ("arn:aws:sts::123456789012:assumed-role/RecoveryRole/session-1", name="Session"),
+        _princ("arn:aws:iam::123456789012:root", name="Root"),
+    ])
+    assert client.get(f"/api/v4/inventories/{valid}/security-graph").status_code == 200
+    for bad_arn in (
+        "not-an-arn",
+        "arn:aws:iam::12345678901:role/short-account",
+        "arn:aws:s3:::my-bucket",
+        "arn:aws:iam::123456789012:bucket/not-a-principal",
+    ):
+        response = client.post("/api/inventories/import", json={
+            "name": "Bad principal",
+            "payload": {
+                "source": "import", "account_id": "123456789012", "regions": ["us-east-1"],
+                "collected_at": "2026-12-06T00:00:00Z",
+                "resources": [_res("i-1")],
+                "principals": [_princ(bad_arn)],
+                "relationships": [],
+            },
+        })
+        assert response.status_code == 422, (bad_arn, response.status_code, response.text[:300])
+
+
 def test_f6_duplicate_collapse_names_surviving_record(workspace):
     client, _, _, _ = workspace
     sign_in(client)
@@ -491,10 +535,16 @@ def test_cross_domain_chain_projects_all_types(workspace, tmp_path):
     graph = _graph(client, inv_id)
     # Version 6 adds the fingerprint and explicit current-attribution scope.
     assert graph["schema_version"] == 6, graph
+    # F-A: the inventory scope now also projects the COLLECTED_FROM legs
+    # (evidence collection_run) and the DATA_SOURCE node they target, so
+    # the chain carries one more node type and five more edges than the
+    # Increment 1 version of this test asserted (4 persisted resources
+    # + the run itself, each with a COLLECTED_FROM leg to the source).
     assert {n["type"] for n in graph["nodes"]} == {
         "RESOURCE", "PRINCIPAL", "CONTRACT", "ANALYSIS", "INVENTORY",
-        "SBOM_SCAN", "COMPONENT", "ADVISORY", "COLLECTION_RUN"}, graph["nodes"]
-    assert len(graph["nodes"]) == 13, graph["nodes"]
+        "SBOM_SCAN", "COMPONENT", "ADVISORY", "COLLECTION_RUN",
+        "DATA_SOURCE"}, graph["nodes"]
+    assert len(graph["nodes"]) == 14, graph["nodes"]
     nodes = {(n["type"], n["id"]) for n in graph["nodes"]}
     for edge in graph["edges"]:
         assert (edge["source"]["type"], edge["source"]["id"]) in nodes, edge
@@ -503,10 +553,10 @@ def test_cross_domain_chain_projects_all_types(workspace, tmp_path):
     assert Counter(e["type"] for e in graph["edges"]) == Counter({
         "ENCRYPTED_BY": 1, "DERIVED_FROM": 1, "PROTECTS": 1, "BACKS_UP": 1,
         "RECOVERS_VIA": 1, "ASSESSES": 1, "EVIDENCES": 1, "HAS_SCAN": 1,
-        "CONTAINS": 1, "AFFECTS": 1}), graph["edges"]
+        "CONTAINS": 1, "AFFECTS": 1, "COLLECTED_FROM": 5}), graph["edges"]
     cov = graph["coverage"]
     assert cov["declared_relationships"] == 2, cov
-    assert cov["projected_relationships"] == 10, cov
+    assert cov["projected_relationships"] == 15, cov
     assert cov["out_of_scope_relationships"] == 0, cov
     assert cov["unresolved_relationships"] == 0, cov
     assert cov["unprojectable_nodes"] == 0, cov
@@ -545,6 +595,73 @@ def test_cross_domain_chain_projects_all_types(workspace, tmp_path):
     run_node = _node_by_type(graph, "COLLECTION_RUN")[0]
     assert run_node["attributes"]["status"] == "succeeded"
     assert run_node["attributes"]["discovered"] == 4
+    # F-A: the DATA_SOURCE node the COLLECTED_FROM legs target.
+    source_node = _node_by_type(graph, "DATA_SOURCE")[0]
+    assert source_node["kind"] == "cloud_import"
+    assert source_node["label"] == "Cloud"
+
+
+def test_inventory_scope_projects_data_source_and_evidence_review(workspace, tmp_path):
+    """F-A: the inventory scope projects both previously-missing legs —
+    COLLECTED_FROM to the DATA_SOURCE node (evidence collection_run)
+    and INVENTORY—EVIDENCES→EVIDENCE_REVIEW (evidence evidence_review).
+    The COLLECTED_FROM legs come from the import run itself; the review
+    leg is written by the evidence-review writer (producer
+    evidence_review_creation) over a review whose comparison snapshot
+    is this inventory — the same writer the review route uses."""
+    client, app, settings, directory = workspace
+    sign_in(client)
+    release_dir = tmp_path / "release"
+    release_dir.mkdir()
+    (release_dir / "requirements.txt").write_text("requests==2.28.0\n")
+    inv_id = _cloud_import(client, app, tmp_path, str(release_dir))
+    contract = _make_contract(client, inv_id)
+    analysis_id = _run_analysis(client, app, settings, contract["id"])
+
+    from backend.app.database import EvidenceReview
+    from backend.app.relationships import write_relationships
+    with app.state.session_factory() as db:
+        review = EvidenceReview(analysis_id=analysis_id, comparison_snapshot_id=inv_id,
+                                contract_version=1, status="passed", report={},
+                                created_by=_user_id(app))
+        db.add(review)
+        db.flush()
+        write_relationships(
+            db, producer="evidence_review_creation", producer_ref=review.id,
+            evidence_id=review.id, evidence_kind="evidence_review", edges=[{
+                "source_type": "INVENTORY", "source_id": inv_id, "rel_type": "EVIDENCES",
+                "target_type": "EVIDENCE_REVIEW", "target_id": review.id,
+            }],
+        )
+        review_id = review.id
+        db.commit()
+
+    graph = _graph(client, inv_id)
+    assert graph["schema_version"] == 6, graph
+    nodes = {(n["type"], n["id"]) for n in graph["nodes"]}
+    for edge in graph["edges"]:
+        assert (edge["source"]["type"], edge["source"]["id"]) in nodes, edge
+        assert (edge["target"]["type"], edge["target"]["id"]) in nodes, edge
+    source_nodes = _node_by_type(graph, "DATA_SOURCE")
+    assert len(source_nodes) == 1, graph["nodes"]
+    assert source_nodes[0]["kind"] == "cloud_import"
+    assert source_nodes[0]["label"] == "Cloud"
+    review_nodes = _node_by_type(graph, "EVIDENCE_REVIEW")
+    assert len(review_nodes) == 1, graph["nodes"]
+    assert review_nodes[0]["id"] == review_id
+    assert review_nodes[0]["attributes"]["contract_version"] == 1
+    collected = [e for e in graph["edges"] if e["type"] == "COLLECTED_FROM"]
+    assert collected, graph["edges"]
+    assert all(e["provenance"]["evidence_kind"] == "collection_run" for e in collected)
+    assert {e["target"]["type"] for e in collected} == {"DATA_SOURCE"}
+    assert {e["target"]["id"] for e in collected} == {source_nodes[0]["id"]}
+    evidences = [e for e in graph["edges"] if e["type"] == "EVIDENCES"
+                 and e["target"]["type"] == "EVIDENCE_REVIEW"]
+    assert len(evidences) == 1, graph["edges"]
+    assert evidences[0]["source"]["id"] == inv_id
+    assert evidences[0]["target"]["id"] == review_id
+    assert evidences[0]["provenance"]["evidence_kind"] == "evidence_review"
+    assert evidences[0]["provenance"]["classification"] == "derived_fact"
 
 
 def test_scan_with_non_payload_target_not_projected(workspace, tmp_path):

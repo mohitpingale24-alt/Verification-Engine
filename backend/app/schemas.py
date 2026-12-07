@@ -82,7 +82,18 @@ class Resource(Strict):
 
 
 class Principal(Strict):
-    arn: str
+    # F-J (P1 close-out): writer-side Principal.arn format validation.
+    # The projection redacts ARNs, but nothing at the writer rejected a
+    # malformed one — Principal.arn was a bare str. The accepted family
+    # is the IAM principal family the collectors and contracts actually
+    # store: iam user / role / group / federated-user, iam root, and
+    # sts assumed-role sessions, on the aws / aws-us-gov / aws-cn
+    # partitions, with a 12-digit account. Anything else (another
+    # service, a short account, a bare string) is rejected at import
+    # with 422, before any row is written. This mirrors Scan.role_valid
+    # (which validates the different role_arn field) and uses the same
+    # character class for path segments.
+    arn: str = Field(max_length=2048)
     account_id: str
     name: str
     identity_policies: list[dict] = Field(default_factory=list)
@@ -90,6 +101,18 @@ class Principal(Strict):
     trust_policy: dict | None = None
     session_policies: list[dict] = Field(default_factory=list)
     coverage: dict[str, Any] = Field(default_factory=dict)
+
+    @field_validator("arn")
+    @classmethod
+    def arn_valid(cls, arn):
+        if not re.fullmatch(
+            r"arn:(?:aws|aws-us-gov|aws-cn):"
+            r"(?:iam::\d{12}:(?:root|user/[\w+=,.@/-]+|role/[\w+=,.@/-]+|group/[\w+=,.@/-]+|federated-user/[\w+=,.@/-]+)"
+            r"|sts::\d{12}:assumed-role/[\w+=,.@/-]+/[\w+=,.@/-]+)",
+            arn,
+        ):
+            raise ValueError("Use a valid IAM principal ARN")
+        return arn
 
 
 class Relationship(Strict):
@@ -386,7 +409,7 @@ class LocalLabJob(Strict):
 
 DataSourceKind = Literal["local_directory", "git_repo", "sqlite_db", "postgres_db", "container_env",
                          "app_logs", "release_artifacts", "backup_repo", "sbom_import",
-                         "cloud_import", "vuln_intel", "mac_listeners", "mac_process_identity", "mac_docker_network", "mac_interfaces", "mac_local_directory"]
+                         "cloud_import", "vuln_intel", "mac_listeners", "mac_process_identity", "mac_docker_network", "mac_interfaces", "mac_local_directory", "mac_service_identity"]
 
 
 class DataSourceCreate(Strict):
@@ -408,7 +431,7 @@ class DataSourceCreate(Strict):
             raise ValueError("A connection string is required for a PostgreSQL data source")
         if (self.kind == "mac_docker_network") != (self.docker_network_id is not None):
             raise ValueError("Supply a full network ID only for a Mac Docker network source")
-        pathless = {"container_env", "vuln_intel", "mac_listeners", "mac_process_identity", "mac_docker_network", "mac_interfaces", "mac_local_directory"}
+        pathless = {"container_env", "vuln_intel", "mac_listeners", "mac_process_identity", "mac_docker_network", "mac_interfaces", "mac_local_directory", "mac_service_identity"}
         if self.kind in pathless and (self.path or self.dsn):
             raise ValueError("This data source kind takes no path or connection string")
         if self.schedule_seconds != 0 and self.schedule_seconds < 60:
