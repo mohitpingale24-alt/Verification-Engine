@@ -810,3 +810,44 @@ def test_finding_is_detected_exposure_not_attack_path():
             assert any("detected exposure" in a for a in finding["assumptions"])
             assert any("not a verified modeled attack path" in a
                        for a in finding["assumptions"])
+
+
+def test_instance_finding_statement_names_scanned_resource():
+    """Slice 3 fix (register wording defect): an instance finding's
+    scanned resource is not a release artifact, so its statement and
+    assumptions must not say "scanned release artifact"."""
+    nodes, edges = _followed_chain()
+    edges = [edge for edge in edges if edge["id"] != "e-follow"]
+    result = correlate_exposure(_graph(nodes, edges))
+    assert len(result["findings"]) == 1
+    finding = result["findings"][0]
+    assert finding["level"] == "instance"
+    assert "scanned resource" in finding["statement"]
+    assert "scanned release artifact" not in finding["statement"]
+    assert "Detected exposure" in finding["statement"]
+    assert "not a verified modeled attack path" in finding["statement"]
+    assert finding["assumptions"][0] == (
+        "The component version recorded in the scan is the version "
+        "present in the scanned resource.")
+    assert not any("scanned release artifact" in a
+                   for a in finding["assumptions"])
+    # The envelope is response-wide, so it names the scanned resource
+    # too and never presents the release as the only case.
+    assert result["assumptions"][0].startswith(
+        "The component version recorded in the scan is the version "
+        "present in the scanned resource")
+
+
+def test_release_finding_statement_names_release_artifact():
+    """A release finding (direct or followed) keeps the release
+    wording — the component version IS present in the scanned release
+    artifact (directly, or through the followed hop)."""
+    nodes, edges = _followed_chain()
+    result = correlate_exposure(_graph(nodes, edges))
+    assert len(result["findings"]) == 1
+    finding = result["findings"][0]
+    assert finding["level"] == "release"
+    assert "scanned release artifact" in finding["statement"]
+    assert finding["assumptions"][0] == (
+        "The component version recorded in the scan is the version "
+        "present in the scanned release artifact.")

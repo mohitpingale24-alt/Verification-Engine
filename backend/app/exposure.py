@@ -146,6 +146,46 @@ ASSUMPTIONS = (
     "observed compromise and not a verified modeled attack path.",
 )
 
+# Instance-level wording (slice 3 fix — register: "instance findings
+# say 'scanned release artifact'"). An instance finding's scanned
+# resource is NOT a release artifact (it may be an EC2 instance), so
+# the release wording would be a false claim. The instance variants
+# name the scanned resource instead; the release variants above are
+# unchanged and still apply to release-level findings.
+MODELED_STATEMENT_INSTANCE = (
+    "Detected exposure over stored evidence — not an observed compromise "
+    "and not a verified modeled attack path. The vulnerable component "
+    "version is present in the scanned resource; this finding does not "
+    "state that the vulnerability was reached, exploited, or that any "
+    "workload is compromised."
+)
+
+ASSUMPTIONS_INSTANCE = (
+    "The component version recorded in the scan is the version present "
+    "in the scanned resource.",
+    "Exposure means presence in the scanned resource, not reachability "
+    "or exploitability of the vulnerability in any running workload.",
+    "No workload is named: no stored edge links a release to a workload.",
+    "A finding is a detected exposure over stored evidence, not an "
+    "observed compromise and not a verified modeled attack path.",
+)
+
+# Envelope-level wording: the envelope is response-wide (it may carry
+# findings of both levels), so it names the scanned resource and states
+# the release attribution as the release-level case, never as the only
+# case.
+ASSUMPTIONS_ENVELOPE = (
+    "The component version recorded in the scan is the version present "
+    "in the scanned resource (for a release-level finding, in the "
+    "attributed release artifact).",
+    "Exposure means presence in the scanned resource or the attributed "
+    "release, not reachability or exploitability of the vulnerability "
+    "in any running workload.",
+    "No workload is named: no stored edge links a release to a workload.",
+    "A finding is a detected exposure over stored evidence, not an "
+    "observed compromise and not a verified modeled attack path.",
+)
+
 # Slice 1b: appended to a followed finding's assumptions only, naming
 # the hop so the finding is never read as a direct scan of the release.
 _FOLLOWED_HOP_ASSUMPTION = (
@@ -519,7 +559,12 @@ def correlate_exposure(graph: dict) -> dict:
             advisory_attrs = {}
         if not isinstance(component_attrs, dict):
             component_attrs = {}
-        assumptions = list(ASSUMPTIONS)
+        # Level-aware wording (slice 3 fix): an instance finding's
+        # scanned resource is not a release artifact.
+        assumptions = list(ASSUMPTIONS if level == "release"
+                           else ASSUMPTIONS_INSTANCE)
+        statement = (MODELED_STATEMENT if level == "release"
+                     else MODELED_STATEMENT_INSTANCE)
         if followed_hop is not None:
             assumptions.append(_FOLLOWED_HOP_ASSUMPTION.format(
                 intermediate_id=followed_hop["intermediate_resource"]["id"],
@@ -564,7 +609,7 @@ def correlate_exposure(graph: dict) -> dict:
             "release_attribution": release_attribution,
             "assumptions": assumptions,
             "unknown": [dict(_WORKLOAD_UNKNOWN)],
-            "statement": MODELED_STATEMENT,
+            "statement": statement,
             "alternate_paths": [],
             "alternate_paths_truncated": False,
         }
@@ -765,7 +810,7 @@ def correlate_exposure(graph: dict) -> dict:
             len(scanned_without_release) > MAX_LISTED_LINKS),
         "ambiguous_attributions": ambiguous_attributions[:MAX_LISTED_LINKS],
         "ambiguous_attributions_truncated": len(ambiguous_attributions) > MAX_LISTED_LINKS,
-        "assumptions": list(ASSUMPTIONS),
+        "assumptions": list(ASSUMPTIONS_ENVELOPE),
         "verification_scope": {
             "checked": [
                 "Stored edges in this inventory graph response only.",
