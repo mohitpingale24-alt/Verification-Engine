@@ -111,3 +111,12 @@ Inventory evidence attribution now uses SQL subqueries. Typed backing reads retu
 
 - Mac targeted run passed 51 tests on inventory graph, persisted relationships, process identity and recoverability.
 - GPT 2 independently passed 26 graph and Mac identity tests, including collision and backing-record caps. Live PostgreSQL equivalence is still owed.
+
+## P1 increment 3 workspace graph
+
+`GET /api/v4/security-graph` projects saved relationships across inventories. Signed-in users can filter by evidence kind or active, superseded, invalidated or all statuses. The response accounts for stored, projected, missing-evidence and unresolved relationships. Nodes use evidence-backed records. A removed source or run can leave historical relationships whose evidence or endpoint is unavailable. File imports retain imported provenance in both graph scopes. Advisory values come from selected scan evidence and are withheld when it conflicts.
+
+The workspace projection limits returned edges, typed endpoints, backing queries, serialized response bytes and the aggregate inventory document scan. The last limit is 4 Mi characters across the selected evidence snapshots. It rejects an oversized projection rather than returning partial data. Unlinked inventory assets are available from inventory scope.
+
+- 51 Mac SQLite regression tests passed. Independent review re-ran four workspace tests after the provenance corrections and passed all four.
+- A disposable PostgreSQL 16 run migrated to 0022 and passed inventory and workspace graph reads over two collected inventories, real analysis, persisted scan processing with a test-only OSV response, and source deletion. The first harness could not spawn its child from stdin. The successful harness used an on-disk entry point and a private Unix socket. Session log: `/private/tmp/csx-v4-graph-pg.3MrmF1/postgresql.log`.

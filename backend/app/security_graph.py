@@ -83,6 +83,8 @@ _DERIVED_PRODUCERS = frozenset({
 # edge in the store carries it and no producer writes it; it must never
 # be backfilled by guessing. "unknown" is a query-time answer only and
 # is never written onto an edge.
+FILE_IMPORT_KINDS = frozenset({"cloud_import", "sbom_import"})
+
 PROVENANCE_CLASSES = frozenset({
     "observed", "imported_declaration", "derived_fact", "assumption", "unknown",
 })
@@ -149,7 +151,7 @@ def classify_provenance(row, inventory, *, run_source_kind=None) -> str:
     if producer in _DERIVED_PRODUCERS:
         return "derived_fact"
     if producer == "cloud_import":
-        if run_source_kind is not None and run_source_kind != "cloud_import":
+        if run_source_kind is not None and run_source_kind not in FILE_IMPORT_KINDS:
             return "observed"
         return "imported_declaration"
     return "imported_declaration" if getattr(inventory, "source", None) == "import" else "observed"
@@ -221,6 +223,123 @@ def _backing_rows(db, statement):
     return rows
 
 
+def _read_edges(db, *conditions):
+    rows = db.scalars(
+        select(DomainRelationship).where(
+            DomainRelationship.workspace_id == WORKSPACE_ID,
+            *conditions,
+        ).options(load_only(
+            DomainRelationship.id, DomainRelationship.source_type, DomainRelationship.source_id,
+            DomainRelationship.target_type, DomainRelationship.target_id, DomainRelationship.rel_type,
+            DomainRelationship.status, DomainRelationship.producer, DomainRelationship.producer_ref,
+            DomainRelationship.evidence_kind, DomainRelationship.evidence_id,
+            DomainRelationship.last_verified_at, DomainRelationship.stale_after_seconds,
+        )).order_by(DomainRelationship.id).limit(MAX_EDGES + 1)
+    ).all()
+    if len(rows) > MAX_EDGES:
+        raise GraphLimitError(f"Security graph exceeds the {MAX_EDGES}-edge limit")
+    return rows
+
+
+def _cross_domain_node(backing, key):
+    entity_type, entity_id = key
+    node = None
+    try:
+        if entity_type == "CONTRACT":
+            row = backing.get("CONTRACT", {}).get(entity_id)
+            if row is not None:
+                node = {"type": "CONTRACT", "id": _redacted_id(entity_id),
+                        "kind": "contract", "label": _label(row.name),
+                        "source_record_id": _redacted_id(entity_id),
+                        "attributes": {"version": row.version}}
+        elif entity_type == "ANALYSIS":
+            row = backing.get("ANALYSIS", {}).get(entity_id)
+            if row is not None:
+                node = {"type": "ANALYSIS", "id": _redacted_id(entity_id),
+                        "kind": "analysis", "label": _label(row.label) or _label(row.status),
+                        "source_record_id": _redacted_id(entity_id),
+                        "attributes": {"status": row.status}}
+        elif entity_type == "INVENTORY":
+            row = backing.get("INVENTORY", {}).get(entity_id)
+            if row is not None:
+                node = {"type": "INVENTORY", "id": _redacted_id(entity_id),
+                        "kind": "inventory", "label": _label(row.name),
+                        "source_record_id": _redacted_id(entity_id),
+                        "attributes": {"source": row.source, "collected_at": _label(row.collected_at)}}
+        elif entity_type == "SBOM_SCAN":
+            row = backing.get("SBOM_SCAN", {}).get(entity_id)
+            if row is not None:
+                node = {"type": "SBOM_SCAN", "id": _redacted_id(entity_id),
+                        "kind": "sbom_scan", "label": _label(row.target),
+                        "source_record_id": _redacted_id(entity_id),
+                        "attributes": {"tool": row.tool, "status": row.status,
+                                       "correction_notice": row.corrected}}
+        elif entity_type == "COMPONENT":
+            comp = backing.get("COMPONENT", {}).get(entity_id)
+            if comp is not None:
+                node = {"type": "COMPONENT", "id": _redacted_id(entity_id),
+                        "kind": _label(comp.ecosystem), "label": _label(comp.name),
+                        "source_record_id": _redacted_id(entity_id),
+                        "attributes": {"name": _label(comp.name), "version": _label(comp.version),
+                                       "ecosystem": _label(comp.ecosystem), "purl": _label(comp.purl)}}
+        elif entity_type == "ADVISORY":
+            finding = backing.get("ADVISORY", {}).get(entity_id)
+            if finding is not None:
+                node = {"type": "ADVISORY", "id": _redacted_id(entity_id),
+                        "kind": entity_id.split("-", 1)[0], "label": _label(entity_id),
+                        "source_record_id": _redacted_id(entity_id),
+                        "attributes": {"severity": finding.severity,
+                                       "fixed_version": _label(finding.fixed_version)}}
+        elif entity_type == "COLLECTION_RUN":
+            row = backing.get("COLLECTION_RUN", {}).get(entity_id)
+            if row is not None:
+                node = {"type": "COLLECTION_RUN", "id": _redacted_id(entity_id),
+                        "kind": "collection_run", "label": _label(row.status),
+                        "source_record_id": _redacted_id(entity_id),
+                        "attributes": {"status": row.status, "discovered": row.discovered,
+                                       "new": row.new_count, "changed": row.changed_count,
+                                       "removed": row.removed_count}}
+        elif entity_type == "DATA_SOURCE":
+            row = backing.get(entity_type, {}).get(entity_id)
+            if row is not None:
+                node = {"type": entity_type, "id": _redacted_id(entity_id), "kind": _label(row.kind),
+                        "label": _label(row.name), "source_record_id": _redacted_id(entity_id),
+                        "attributes": {"status": _label(row.status), "enabled": row.enabled}}
+        elif entity_type in ("EVIDENCE_REVIEW", "EVIDENCE_MONITOR"):
+            row = backing.get(entity_type, {}).get(entity_id)
+            if row is not None:
+                node = {"type": entity_type, "id": _redacted_id(entity_id), "kind": entity_type.lower(),
+                        "label": None, "source_record_id": _redacted_id(entity_id),
+                        "attributes": dict(row._mapping)}
+                node["attributes"].pop("id")
+    except (KeyError, TypeError, AttributeError):
+        # F3, same rule as the payload loops: a malformed backing row
+        # is skipped and the edge that needs it counts unresolved.
+        return None
+    return node
+
+
+def _edge_record(row, classification, now):
+    source = (row.source_type, row.source_id)
+    target = (row.target_type, row.target_id)
+    edge = {
+        "id": row.id, "type": row.rel_type,
+        "source": {"type": source[0], "id": _redacted_id(source[1])},
+        "target": {"type": target[0], "id": _redacted_id(target[1])},
+        "status": row.status,
+        "freshness": edge_freshness(row, now),
+        "provenance": {
+            "classification": classification,
+            "producer": row.producer,
+            "producer_ref": _redacted_id(row.producer_ref),
+            "evidence_kind": row.evidence_kind,
+            "evidence_id": _redacted_id(row.evidence_id),
+            "last_verified_at": iso(row.last_verified_at),
+        },
+    }
+    return edge
+
+
 def inventory_security_graph(db, inventory, *, now: float) -> dict:
     if inventory.resource_count > MAX_NODES:
         raise GraphLimitError(f"Security graph exceeds the {MAX_NODES}-node limit")
@@ -247,20 +366,7 @@ def inventory_security_graph(db, inventory, *, now: float) -> dict:
     clauses = [and_(DomainRelationship.evidence_kind == kind,
                     DomainRelationship.evidence_id.in_(ids))
                for kind, ids in evidence_ids.items()]
-    rows = db.scalars(
-        select(DomainRelationship).where(
-            DomainRelationship.workspace_id == WORKSPACE_ID,
-            or_(*clauses),
-        ).options(load_only(
-            DomainRelationship.id, DomainRelationship.source_type, DomainRelationship.source_id,
-            DomainRelationship.target_type, DomainRelationship.target_id, DomainRelationship.rel_type,
-            DomainRelationship.status, DomainRelationship.producer, DomainRelationship.producer_ref,
-            DomainRelationship.evidence_kind, DomainRelationship.evidence_id,
-            DomainRelationship.last_verified_at, DomainRelationship.stale_after_seconds,
-        )).order_by(DomainRelationship.id).limit(MAX_EDGES + 1)
-    ).all()
-    if len(rows) > MAX_EDGES:
-        raise GraphLimitError(f"Security graph exceeds the {MAX_EDGES}-edge limit")
+    rows = _read_edges(db, or_(*clauses))
 
     # F1: build-time byte budget. The estimate starts at the envelope
     # allowance and grows by each item's exact serialized bytes plus the
@@ -388,6 +494,9 @@ def inventory_security_graph(db, inventory, *, now: float) -> dict:
         CollectionRun.changed_count, CollectionRun.removed_count).where(
         CollectionRun.id.in_(_endpoint_ids(rows, "COLLECTION_RUN"))))}
 
+    backing = {"CONTRACT": contracts, "ANALYSIS": analyses, "INVENTORY": inventories,
+               "SBOM_SCAN": scans, "COMPONENT": components, "ADVISORY": findings, "COLLECTION_RUN": runs}
+
     def _ensure_node(key):
         """Increment 1: build the node for a cross-domain endpoint from
         its backing row (plan §2.1 label sources), charged to the F1
@@ -403,66 +512,7 @@ def inventory_security_graph(db, inventory, *, now: float) -> dict:
         entity_type, entity_id = key
         if entity_type in ("RESOURCE", "PRINCIPAL"):
             return None
-        node = None
-        try:
-            if entity_type == "CONTRACT":
-                row = contracts.get(entity_id)
-                if row is not None:
-                    node = {"type": "CONTRACT", "id": _redacted_id(entity_id),
-                            "kind": "contract", "label": _label(row.name),
-                            "source_record_id": _redacted_id(entity_id),
-                            "attributes": {"version": row.version}}
-            elif entity_type == "ANALYSIS":
-                row = analyses.get(entity_id)
-                if row is not None:
-                    node = {"type": "ANALYSIS", "id": _redacted_id(entity_id),
-                            "kind": "analysis", "label": _label(row.label) or _label(row.status),
-                            "source_record_id": _redacted_id(entity_id),
-                            "attributes": {"status": row.status}}
-            elif entity_type == "INVENTORY":
-                row = inventories.get(entity_id)
-                if row is not None:
-                    node = {"type": "INVENTORY", "id": _redacted_id(entity_id),
-                            "kind": "inventory", "label": _label(row.name),
-                            "source_record_id": _redacted_id(entity_id),
-                            "attributes": {"source": row.source, "collected_at": _label(row.collected_at)}}
-            elif entity_type == "SBOM_SCAN":
-                row = scans.get(entity_id)
-                if row is not None:
-                    node = {"type": "SBOM_SCAN", "id": _redacted_id(entity_id),
-                            "kind": "sbom_scan", "label": _label(row.target),
-                            "source_record_id": _redacted_id(entity_id),
-                            "attributes": {"tool": row.tool, "status": row.status,
-                                           "correction_notice": row.corrected}}
-            elif entity_type == "COMPONENT":
-                comp = components.get(entity_id)
-                if comp is not None:
-                    node = {"type": "COMPONENT", "id": _redacted_id(entity_id),
-                            "kind": _label(comp.ecosystem), "label": _label(comp.name),
-                            "source_record_id": _redacted_id(entity_id),
-                            "attributes": {"name": _label(comp.name), "version": _label(comp.version),
-                                           "ecosystem": _label(comp.ecosystem), "purl": _label(comp.purl)}}
-            elif entity_type == "ADVISORY":
-                finding = findings.get(entity_id)
-                if finding is not None:
-                    node = {"type": "ADVISORY", "id": _redacted_id(entity_id),
-                            "kind": entity_id.split("-", 1)[0], "label": _label(entity_id),
-                            "source_record_id": _redacted_id(entity_id),
-                            "attributes": {"severity": finding.severity,
-                                           "fixed_version": _label(finding.fixed_version)}}
-            elif entity_type == "COLLECTION_RUN":
-                row = runs.get(entity_id)
-                if row is not None:
-                    node = {"type": "COLLECTION_RUN", "id": _redacted_id(entity_id),
-                            "kind": "collection_run", "label": _label(row.status),
-                            "source_record_id": _redacted_id(entity_id),
-                            "attributes": {"status": row.status, "discovered": row.discovered,
-                                           "new": row.new_count, "changed": row.changed_count,
-                                           "removed": row.removed_count}}
-        except (KeyError, TypeError, AttributeError):
-            # F3, same rule as the payload loops: a malformed backing row
-            # is skipped and the edge that needs it counts unresolved.
-            return None
+        node = _cross_domain_node(backing, key)
         if node is None:
             return None
         _add_node(key, node)
@@ -494,21 +544,8 @@ def inventory_security_graph(db, inventory, *, now: float) -> dict:
         if source not in nodes or target not in nodes:
             unresolved += 1
             continue
-        edge = {
-            "id": row.id, "type": row.rel_type,
-            "source": {"type": source[0], "id": _redacted_id(source[1])},
-            "target": {"type": target[0], "id": _redacted_id(target[1])},
-            "status": row.status,
-            "freshness": edge_freshness(row, now),
-            "provenance": {
-                "classification": classify_provenance(row, inventory, run_source_kind=run_source_kind),
-                "producer": row.producer,
-                "producer_ref": _redacted_id(row.producer_ref),
-                "evidence_kind": row.evidence_kind,
-                "evidence_id": _redacted_id(row.evidence_id),
-                "last_verified_at": iso(row.last_verified_at),
-            },
-        }
+        edge = _edge_record(row, classify_provenance(
+            row, inventory, run_source_kind=run_source_kind), now)
         edges.append(edge)
         _charge(edge)
 

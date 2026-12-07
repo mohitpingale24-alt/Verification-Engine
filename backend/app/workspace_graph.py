@@ -1,0 +1,282 @@
+"""Read-only graph projections over stored workspace relationships."""
+
+from collections import Counter, defaultdict
+from types import SimpleNamespace
+
+from sqlalchemy import Text, cast, func, select, tuple_
+
+from . import security_graph as graph
+from .database import (
+    AdvisoryCache, Analysis, CollectedResource, CollectionRun, DataSource,
+    DomainRelationship as Edge, EvidenceMonitor, EvidenceReview, Inventory,
+    RecoveryContract, SbomComponent, SbomScan, VulnerabilityFinding, iso,
+)
+from .relationships import _EVIDENCE_MODELS, RelationshipError, canonical_resource_id
+
+MAX_SNAPSHOT_CHARS = 4 * 1024 * 1024
+
+# Project scalar fields only. Large bodies, secrets, logs and configuration
+# remain deferred throughout the relationship and backing-record reads.
+_NODE_QUERIES = {
+    "INVENTORY": select(Inventory.id, Inventory.name, Inventory.source,
+                        Inventory.payload["collected_at"].as_string().label("collected_at")),
+    "CONTRACT": select(RecoveryContract.id, RecoveryContract.name, RecoveryContract.version,
+                       RecoveryContract.snapshot_id),
+    "ANALYSIS": select(Analysis.id, Analysis.status, Analysis.snapshot_id,
+                       Analysis.summary["label"].as_string().label("label")),
+    "SBOM_SCAN": select(SbomScan.id, SbomScan.target, SbomScan.tool, SbomScan.status,
+                        SbomScan.correction_notice.is_not(None).label("corrected")),
+    "COLLECTION_RUN": select(CollectionRun.id, CollectionRun.status, CollectionRun.discovered,
+                             CollectionRun.new_count, CollectionRun.changed_count,
+                             CollectionRun.removed_count, CollectionRun.inventory_id,
+                             CollectionRun.source_id),
+    "DATA_SOURCE": select(DataSource.id, DataSource.kind, DataSource.name, DataSource.status,
+                          DataSource.enabled),
+    "EVIDENCE_MONITOR": select(EvidenceMonitor.id, EvidenceMonitor.enabled, EvidenceMonitor.revision),
+    "EVIDENCE_REVIEW": select(EvidenceReview.id, EvidenceReview.contract_version),
+}
+
+
+def _valid_evidence(db, rows):
+    groups = defaultdict(set)
+    for row in rows:
+        groups[row.evidence_kind].add(row.evidence_id)
+    existing = set()
+    for kind, ids in groups.items():
+        model = _EVIDENCE_MODELS.get(kind)
+        if model is not None:
+            rows = graph._backing_rows(db, select(model.id).where(model.id.in_(sorted(ids))))
+            existing.update((kind, row.id) for row in rows)
+    return existing
+
+
+def _component_records(db, keys):
+    if not keys:
+        return {}
+    component_id = func.coalesce(
+        func.nullif(func.trim(SbomComponent.purl), ""),
+        "pkg:" + func.lower(func.trim(SbomComponent.ecosystem)) + "/" +
+        SbomComponent.name + "@" + SbomComponent.version,
+    )
+    records = {}
+    for row in graph._backing_rows(db, select(
+            component_id.label("canonical_id"), SbomComponent.name, SbomComponent.ecosystem,
+            SbomComponent.version, SbomComponent.purl).where(component_id.in_(sorted(keys)))
+            .order_by(SbomComponent.created_at.desc(), SbomComponent.id.desc())):
+        records.setdefault(row.canonical_id, row)
+    return records
+
+
+def _advisory_records(db, keys, rows):
+    if not keys:
+        return {}
+    pairs = {(row.evidence_id, row.source_id) for row in rows
+             if row.evidence_kind == "sbom_scan" and row.source_type == "ADVISORY"}
+    values = defaultdict(set)
+    if pairs:
+        for row in graph._backing_rows(db, select(
+                VulnerabilityFinding.advisory_id, VulnerabilityFinding.severity,
+                VulnerabilityFinding.fixed_version).where(tuple_(
+                VulnerabilityFinding.scan_id, VulnerabilityFinding.advisory_id).in_(sorted(pairs)))):
+            values[row.advisory_id].add((row.severity, row.fixed_version))
+    known = set(values)
+    for model in (AdvisoryCache, VulnerabilityFinding):
+        known.update(row.advisory_id for row in graph._backing_rows(
+            db, select(model.advisory_id).distinct().where(model.advisory_id.in_(sorted(keys - known)))))
+    result = {}
+    for identity in known:
+        observed = values.get(identity, set())
+        severity, fixed = next(iter(observed)) if len(observed) == 1 else (None, None)
+        result[identity] = SimpleNamespace(severity=severity, fixed_version=fixed)
+    return result
+
+
+def _snapshot_nodes(db, ids, wanted):
+    if not ids or not wanted:
+        return {}
+    metadata = graph._backing_rows(db, select(
+        Inventory.id, func.length(cast(Inventory.payload, Text)).label("size")).where(
+        Inventory.id.in_(sorted(ids))).order_by(Inventory.created_at.asc(), Inventory.id.asc()))
+    if sum(row.size or 0 for row in metadata) > MAX_SNAPSHOT_CHARS:
+        raise graph.GraphLimitError("Security graph exceeds the inventory evidence read limit")
+    nodes = {}
+    payloads = select(Inventory.payload).where(Inventory.id.in_([row.id for row in metadata])).order_by(
+        Inventory.created_at.asc(), Inventory.id.asc())
+    for payload in db.scalars(payloads).yield_per(1):
+        if not isinstance(payload, dict):
+            continue
+        resources = payload.get("resources")
+        principals = payload.get("principals")
+        for resource in resources if isinstance(resources, list) else ():
+            if not isinstance(resource, dict):
+                continue
+            try:
+                identity = canonical_resource_id(resource)
+            except RelationshipError:
+                continue
+            key = ("RESOURCE", identity)
+            if key in wanted and isinstance(resource.get("id"), str) and isinstance(resource.get("type"), str):
+                nodes[key] = _node(key, resource["type"], resource.get("name"), resource["id"])
+        for principal in principals if isinstance(principals, list) else ():
+            if isinstance(principal, dict) and isinstance(principal.get("arn"), str):
+                key = ("PRINCIPAL", principal["arn"])
+                if key in wanted:
+                    nodes[key] = _node(key, "principal", principal.get("name"), key[1])
+    return nodes
+
+
+def _node(key, kind, label, record_id):
+    return {"type": key[0], "id": graph._redacted_id(key[1]), "kind": graph._label(kind),
+            "label": graph._label(label), "source_record_id": graph._redacted_id(record_id)}
+
+
+def _collected_nodes(db, resource_ids):
+    pairs = set()
+    for identity in resource_ids:
+        kind, separator, external = identity.removeprefix("local://").partition("/")
+        if separator and external:
+            pairs.update(((kind, external), (kind, identity)))
+    nodes = {}
+    if not pairs:
+        return nodes
+    for row in graph._backing_rows(db, select(
+            CollectedResource.id, CollectedResource.kind, CollectedResource.external_id,
+            CollectedResource.name).where(CollectedResource.last_change != "removed",
+            tuple_(CollectedResource.kind, CollectedResource.external_id).in_(sorted(pairs)))
+            .order_by(CollectedResource.last_seen_at.desc(), CollectedResource.id.desc())):
+        identity = canonical_resource_id(row.kind, row.external_id)
+        key = ("RESOURCE", identity)
+        if identity in resource_ids:
+            nodes.setdefault(key, _node(key, row.kind, row.name, row.external_id))
+    return nodes
+
+
+def _load_node_evidence(db, keys, evidence, rows):
+    ids = defaultdict(set)
+    for kind, identity in keys:
+        ids[kind].add(identity)
+
+    backing = {kind: {row.id: row for row in graph._backing_rows(
+        db, statement.where(statement.selected_columns.id.in_(sorted(ids[kind]))))}
+        for kind, statement in _NODE_QUERIES.items() if ids[kind]}
+    backing["COMPONENT"] = _component_records(db, ids["COMPONENT"])
+    backing["ADVISORY"] = _advisory_records(db, ids["ADVISORY"], rows)
+    matching_snapshots = {identity for kind, identity in evidence if kind == "inventory"} | ids["INVENTORY"]
+    for kind in ("ANALYSIS", "CONTRACT"):
+        records = backing.get(kind, {})
+        matching_snapshots.update(record.snapshot_id for record in records.values())
+    matching_snapshots.update(record.inventory_id for record in backing.get("COLLECTION_RUN", {}).values()
+                              if record.inventory_id)
+    wanted = {key for key in keys if key[0] in ("RESOURCE", "PRINCIPAL")}
+    saved = _snapshot_nodes(db, matching_snapshots, wanted)
+    saved.update(_collected_nodes(db, {key[1] for key in wanted - saved.keys() if key[0] == "RESOURCE"}))
+    for scan in backing.get("SBOM_SCAN", {}).values():
+        if not scan.target:
+            continue
+        try:
+            key = ("RESOURCE", canonical_resource_id("release_artifact", scan.target))
+        except RelationshipError:
+            continue
+        if key in wanted and key not in saved:
+            saved[key] = _node(key, "release_artifact", scan.target, scan.target)
+            saved[key]["attributes"] = {"evidence": "scan_target"}
+    return backing, saved
+
+
+def _classifications(db, rows):
+    inventory_ids = {row.evidence_id for row in rows if row.evidence_kind == "inventory"}
+    kinds = {}
+    if inventory_ids:
+        links = select(CollectionRun.inventory_id, DataSource.kind).join(
+            DataSource, DataSource.id == CollectionRun.source_id).where(
+            CollectionRun.inventory_id.in_(sorted(inventory_ids))).order_by(
+            CollectionRun.created_at.desc(), CollectionRun.id.desc())
+        for link in graph._backing_rows(db, links):
+            kinds.setdefault(link.inventory_id, link.kind)
+    run_ids = {row.evidence_id for row in rows if row.evidence_kind == "collection_run"}
+    run_kinds = {row.id: row.kind for row in graph._backing_rows(db, select(
+        CollectionRun.id, DataSource.kind).join(DataSource, DataSource.id == CollectionRun.source_id)
+        .where(CollectionRun.id.in_(sorted(run_ids))))} if run_ids else {}
+    result = {}
+    for row in rows:
+        if row.producer in graph._DERIVED_PRODUCERS:
+            classification = "derived_fact"
+        elif row.evidence_kind == "inventory" and row.evidence_id in kinds:
+            classification = ("imported_declaration" if kinds[row.evidence_id] in graph.FILE_IMPORT_KINDS
+                              else "observed")
+        elif row.producer == "collection_persistence" and row.evidence_id in run_kinds:
+            classification = ("imported_declaration" if run_kinds[row.evidence_id] in graph.FILE_IMPORT_KINDS
+                              else "observed")
+        else:
+            classification = "unknown"
+        result[row.id] = classification
+    return result
+
+
+def project(db, rows, *, now, root=None):
+    """Project relationship endpoints with available evidence and account for missing rows."""
+    evidence = _valid_evidence(db, rows)
+    valid = [row for row in rows if (row.evidence_kind, row.evidence_id) in evidence]
+    keys = {(kind, identity) for row in valid for kind, identity in (
+        (row.source_type, row.source_id), (row.target_type, row.target_id))}
+    if root:
+        keys.add(root)
+    if len(keys) > graph.MAX_NODES:
+        raise graph.GraphLimitError(f"Security graph exceeds the {graph.MAX_NODES}-node limit")
+    backing, saved = _load_node_evidence(db, keys, evidence, valid)
+    classifications = _classifications(db, valid)
+    budget = graph._ENVELOPE_OVERHEAD_BYTES
+
+    def charge(record):
+        nonlocal budget
+        budget += graph._item_bytes(record) + graph._ITEM_OVERHEAD_BYTES
+        if budget > graph.MAX_RESPONSE_BYTES:
+            raise graph.GraphLimitError("Security graph exceeds the response size limit")
+
+    nodes = {}
+    public = set()
+    for key in sorted(keys):
+        node = saved.get(key) or graph._cross_domain_node(backing, key)
+        if node is None:
+            continue
+        public_key = (key[0], node["id"])
+        if public_key in public:
+            raise graph.GraphLimitError("Security graph contains ambiguous redacted identifiers")
+        charge(node)
+        public.add(public_key)
+        nodes[key] = node
+
+    edges = []
+    unresolved = 0
+    for row in valid:
+        if (row.source_type, row.source_id) not in nodes or (row.target_type, row.target_id) not in nodes:
+            unresolved += 1
+            continue
+        edge = graph._edge_record(row, classifications[row.id], now)
+        if root:
+            edge["direction"] = "outgoing" if (row.source_type, row.source_id) == root else "incoming"
+        charge(edge)
+        edges.append(edge)
+    return {
+        "schema_version": 4, "as_of": iso(now), "nodes": list(nodes.values()), "edges": edges,
+        "coverage": {
+            "stored_relationships": len(rows), "projected_relationships": len(edges),
+            "missing_evidence_relationships": len(rows) - len(valid),
+            "unresolved_relationships": unresolved,
+            "unknown_provenance_relationships": sum(
+                item["provenance"]["classification"] == "unknown" for item in edges),
+            "stored_by_evidence_kind": dict(sorted(Counter(row.evidence_kind for row in rows).items())),
+            "nodes_by_type": dict(sorted(Counter(key[0] for key in nodes).items())),
+        },
+    }
+
+
+def workspace_security_graph(db, *, now, status, evidence_kind):
+    filters = []
+    if status != "all":
+        filters.append(Edge.status == status)
+    if evidence_kind is not None:
+        filters.append(Edge.evidence_kind == evidence_kind)
+    return {**project(db, graph._read_edges(db, *filters), now=now),
+            "scope": "workspace_relationship_evidence",
+            "filters": {"status": status, "evidence_kind": evidence_kind}}

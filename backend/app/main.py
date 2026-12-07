@@ -11,7 +11,7 @@ import json
 import logging
 import time
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 from fastapi import Body, Depends, FastAPI, HTTPException, Query, Request, Response
 from fastapi.exceptions import RequestValidationError
@@ -2012,6 +2012,27 @@ def create_app(settings: Settings | None = None, *, worker_enabled: bool | None 
             if len(response.body) > MAX_RESPONSE_BYTES:
                 raise HTTPException(422, "Security graph exceeds the response size limit")
             return response
+
+    @app.get("/api/v4/security-graph")
+    def workspace_graph(
+        status: Literal["active", "superseded", "invalidated", "all"] = "active",
+        evidence_kind: Literal["collection_run", "sbom_scan", "inventory", "contract", "analysis",
+                               "evidence_review", "advisory_cache", "evidence_monitor"] | None = None,
+        user=Depends(auth.require_user),
+    ):
+        from .security_graph import MAX_RESPONSE_BYTES, GraphLimitError
+        from .workspace_graph import workspace_security_graph
+
+        with factory() as db:
+            try:
+                result = workspace_security_graph(db, now=time.time(), status=status,
+                                                  evidence_kind=evidence_kind)
+            except GraphLimitError as exc:
+                raise HTTPException(422, str(exc)) from None
+        response = JSONResponse(result)
+        if len(response.body) > MAX_RESPONSE_BYTES:
+            raise HTTPException(422, "Security graph exceeds the response size limit")
+        return response
 
     @app.get("/api/inventories/{record_id}/twin")
     def inventory_twin(record_id: str, user=Depends(auth.require_user)):

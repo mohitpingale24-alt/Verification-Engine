@@ -1,0 +1,111 @@
+from backend.app import security_graph, workspace_graph
+from backend.tests.gate_helpers import make_source, sign_in, sync_and_drain, workspace
+from backend.tests.test_v4_security_graph import (
+    _cloud_import, _make_contract, _pin_osv_branch, _run_analysis, _run_scan,
+)
+
+ENDPOINT = "/api/v4/security-graph"
+
+
+def test_workspace_graph_retains_cross_inventory_evidence_and_filters(workspace, tmp_path):
+    client, app, settings, _ = workspace
+    sign_in(client)
+    release = tmp_path / "release"
+    release.mkdir()
+    (release / "requirements.txt").write_text("requests==2.28.0\n")
+    inventory = _cloud_import(client, app, tmp_path, str(release))
+    collection = make_source(client, "local_directory", "Independent evidence", path=str(release))
+    second = sync_and_drain(client, app, collection["id"])["inventory_id"]
+    contract = _make_contract(client, inventory)
+    _run_analysis(client, app, settings, contract["id"])
+    _run_scan(client, app, settings, str(release))
+
+    response = client.get(ENDPOINT)
+    assert response.status_code == 200, response.text
+    result = response.json()
+    assert result["scope"] == "workspace_relationship_evidence"
+    nodes = {(node["type"], node["id"]) for node in result["nodes"]}
+    assert {("INVENTORY", inventory), ("INVENTORY", second)} <= nodes
+    assert {kind for kind, _ in nodes} == {
+        "RESOURCE", "PRINCIPAL", "CONTRACT", "ANALYSIS", "INVENTORY",
+        "SBOM_SCAN", "COMPONENT", "ADVISORY", "COLLECTION_RUN", "DATA_SOURCE",
+    }
+    for edge in result["edges"]:
+        assert all((edge[side]["type"], edge[side]["id"]) in nodes for side in ("source", "target"))
+    coverage = result["coverage"]
+    assert coverage["stored_relationships"] == coverage["projected_relationships"]
+    assert coverage["missing_evidence_relationships"] == coverage["unresolved_relationships"] == 0
+    classified = {(edge["type"], edge["provenance"]["classification"]) for edge in result["edges"]}
+    assert {("ENCRYPTED_BY", "imported_declaration"), ("CONTAINS", "observed"),
+            ("AFFECTS", "derived_fact")} <= classified
+
+    filtered = client.get(ENDPOINT, params={"evidence_kind": "sbom_scan"})
+    assert filtered.status_code == 200, filtered.text
+    assert {edge["type"] for edge in filtered.json()["edges"]} == {"HAS_SCAN", "AFFECTS", "CONTAINS"}
+    assert {edge["provenance"]["evidence_kind"] for edge in filtered.json()["edges"]} == {"sbom_scan"}
+
+
+def test_workspace_graph_authorized_empty_and_bounded(workspace, monkeypatch):
+    client, app, _, root = workspace
+    assert client.get(ENDPOINT).status_code == 401
+    sign_in(client)
+    empty = client.get(ENDPOINT)
+    assert empty.status_code == 200
+    assert empty.json()["nodes"] == empty.json()["edges"] == []
+    assert empty.json()["coverage"]["stored_relationships"] == 0
+    assert client.get(ENDPOINT, params={"status": "other"}).status_code == 422
+    assert client.get(ENDPOINT, params={"evidence_kind": "other"}).status_code == 422
+    (root / "observed.txt").write_text("observed")
+    source = make_source(client, "local_directory", "Directory", path=str(root))
+    sync_and_drain(client, app, source["id"])
+    with monkeypatch.context() as limits:
+        limits.setattr(workspace_graph, "MAX_SNAPSHOT_CHARS", 1)
+        result = client.get(ENDPOINT)
+        assert result.status_code == 422 and "inventory evidence read limit" in result.text
+    monkeypatch.setattr(security_graph, "MAX_EDGES", 0)
+    limited = client.get(ENDPOINT)
+    assert limited.status_code == 422
+    assert limited.json() == {"detail": "Security graph exceeds the 0-edge limit"}
+
+
+def test_workspace_graph_retains_unknown_counts_after_source_removal(workspace):
+    client, app, _, root = workspace
+    sign_in(client)
+    observed = root / "observed"
+    observed.mkdir()
+    (observed / "resource.txt").write_text("observed")
+    source = make_source(client, "local_directory", "Directory", path=str(observed))
+    inventory = sync_and_drain(client, app, source["id"])["inventory_id"]
+    deleted = client.delete(f"/api/data-sources/{source['id']}")
+    assert deleted.status_code in (200, 204), deleted.text
+    assert client.get(f"/api/inventories/{inventory}").status_code == 200
+    graph = client.get(ENDPOINT, params={"status": "all"})
+    assert graph.status_code == 200, graph.text
+    result = graph.json()
+    assert all(node["id"] != source["id"] for node in result["nodes"])
+    coverage = result["coverage"]
+    assert coverage["missing_evidence_relationships"] > 0
+    assert coverage["unresolved_relationships"] > 0
+    assert coverage["stored_relationships"] == (
+        coverage["projected_relationships"] + coverage["missing_evidence_relationships"] +
+        coverage["unresolved_relationships"])
+
+
+def test_file_based_sbom_provenance_matches_in_both_scopes(workspace):
+    client, app, _, root = workspace
+    sign_in(client)
+    path = root / "sbom.json"
+    path.write_text(
+        '{"bomFormat":"CycloneDX","components":[{"name":"fixture","version":"1.0",'
+        '"purl":"pkg:pypi/fixture@1.0"}]}'
+    )
+    source = make_source(client, "sbom_import", "File evidence", path=str(path))
+    run = sync_and_drain(client, app, source["id"])
+    assert run["status"] == "succeeded", run
+    for url in (ENDPOINT, f"/api/v4/inventories/{run['inventory_id']}/security-graph"):
+        response = client.get(url)
+        assert response.status_code == 200, response.text
+        assert response.json()["edges"]
+        assert {edge["provenance"]["classification"] for edge in response.json()["edges"]} == {
+            "imported_declaration",
+        }
