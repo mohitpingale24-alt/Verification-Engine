@@ -109,3 +109,33 @@ def test_file_based_sbom_provenance_matches_in_both_scopes(workspace):
         assert {edge["provenance"]["classification"] for edge in response.json()["edges"]} == {
             "imported_declaration",
         }
+
+
+def test_workspace_attribution_changes_when_freshness_changes(workspace):
+    import hashlib
+    import json
+
+    client, app, _, root = workspace
+    sign_in(client)
+    directory = root / "source"
+    directory.mkdir()
+    (directory / "resource.txt").write_text("evidence")
+    source = make_source(client, "local_directory", "Directory", path=str(directory))
+    sync_and_drain(client, app, source["id"])
+    first = client.get(ENDPOINT).json()
+    again = client.get(ENDPOINT).json()
+    assert first["attribution"] == again["attribution"]
+
+    for path in (ENDPOINT, f"/api/v4/graph/DATA_SOURCE/{source['id']}"):
+        response = client.get(path)
+        assert response.status_code == 200, response.text
+        body = response.json()
+        payload = {key: value for key, value in body.items() if key not in ("as_of", "attribution")}
+        exact = json.dumps(payload, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+        assert body["attribution"]["projection_sha256"] == hashlib.sha256(exact.encode()).hexdigest()
+    import time
+    with app.state.session_factory() as db:
+        changed = workspace_graph.workspace_security_graph(
+            db, now=time.time() + 8 * 86400, status="active", evidence_kind=None)
+    assert changed["attribution"]["projection_sha256"] != first["attribution"]["projection_sha256"]
+    assert any(edge["freshness"] == "stale" for edge in changed["edges"])

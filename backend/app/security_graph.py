@@ -1,5 +1,6 @@
 """A bounded, read-only projection of saved inventory and relationship evidence."""
 
+import hashlib
 import json
 
 from sqlalchemy import and_, or_, select
@@ -28,7 +29,7 @@ from .relationships import (
     edge_freshness,
 )
 
-SCHEMA_VERSION = 5
+SCHEMA_VERSION = 6
 MAX_NODES = 2_000
 MAX_EDGES = 4_000
 MAX_BACKING_ROWS = 4_000
@@ -37,7 +38,7 @@ MAX_ID_LENGTH = 2_048
 MAX_LABEL_LENGTH = 1_024
 
 # F1: fixed byte allowances for the build-time byte budget (see
-# _item_bytes / _charge below). The envelope allowance (2,048 bytes)
+# _item_bytes / _charge below). The envelope allowance (2,304 bytes)
 # exceeds the real response envelope (schema_version, scope, inventory
 # block, as_of, coverage, coverage_notes, provenance_notes) — measured
 # at 1,793 bytes in one empty response. The reviewed envelope also
@@ -48,7 +49,7 @@ MAX_LABEL_LENGTH = 1_024
 # budget must trip before the true serialized size reaches
 # MAX_RESPONSE_BYTES, never after. The route's post-serialization check
 # stays as a backstop.
-_ENVELOPE_OVERHEAD_BYTES = 2_048
+_ENVELOPE_OVERHEAD_BYTES = 2_304
 _ITEM_OVERHEAD_BYTES = 2
 
 # F4: the declared relationship kinds promotion stores as edges. A stored
@@ -238,7 +239,8 @@ def _read_edges(db, *conditions):
             DomainRelationship.target_type, DomainRelationship.target_id, DomainRelationship.rel_type,
             DomainRelationship.status, DomainRelationship.producer, DomainRelationship.producer_ref,
             DomainRelationship.evidence_kind, DomainRelationship.evidence_id,
-            DomainRelationship.last_verified_at, DomainRelationship.stale_after_seconds,
+            DomainRelationship.created_at, DomainRelationship.last_verified_at,
+            DomainRelationship.stale_after_seconds,
         )).order_by(DomainRelationship.id).limit(MAX_EDGES + 1)
     ).all()
     if len(rows) > MAX_EDGES:
@@ -345,10 +347,35 @@ def _edge_record(row, classification, now):
             "producer_ref": _redacted_id(row.producer_ref),
             "evidence_kind": row.evidence_kind,
             "evidence_id": _redacted_id(row.evidence_id),
+            "first_recorded_at": iso(row.created_at),
             "last_verified_at": iso(row.last_verified_at),
         },
     }
     return edge
+
+
+def begin_projection_read(db):
+    """Give all projection queries one database snapshot."""
+    if db.get_bind().dialect.name == "postgresql":
+        db.connection(execution_options={"isolation_level": "REPEATABLE READ"})
+    else:
+        # The SQLite driver's legacy transaction mode does not begin on SELECT.
+        db.connection().exec_driver_sql("BEGIN")
+
+
+def with_current_attribution(result):
+    """Fingerprints the redacted projection; the original binding is unavailable."""
+    encoder = json.JSONEncoder(sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    payload = {key: value for key, value in result.items() if key not in ("as_of", "attribution")}
+    checksum = hashlib.sha256()
+    for chunk in encoder.iterencode(payload):
+        checksum.update(chunk.encode("utf-8"))
+    result["attribution"] = {
+        "binding": "current",
+        "prior_binding": "unknown",
+        "projection_sha256": checksum.hexdigest(),
+    }
+    return result
 
 
 def inventory_security_graph(db, inventory, *, now: float) -> dict:
@@ -582,7 +609,7 @@ def inventory_security_graph(db, inventory, *, now: float) -> dict:
     declared = len(payload.get("relationships", []))
     unpromoted = max(0, declared - promoted_declared)
 
-    return {
+    return with_current_attribution({
         "schema_version": SCHEMA_VERSION,
         "scope": "saved_inventory_evidence",
         "inventory": {
@@ -605,4 +632,4 @@ def inventory_security_graph(db, inventory, *, now: float) -> dict:
         },
         "coverage_notes": COVERAGE_NOTES,
         "provenance_notes": PROVENANCE_NOTES,
-    }
+    })

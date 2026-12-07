@@ -282,9 +282,9 @@ def workspace_security_graph(db, *, now, status, evidence_kind):
         filters.append(Edge.status == status)
     if evidence_kind is not None:
         filters.append(Edge.evidence_kind == evidence_kind)
-    return {**project(db, graph._read_edges(db, *filters), now=now),
+    return graph.with_current_attribution({**project(db, graph._read_edges(db, *filters), now=now),
             "scope": "workspace_relationship_evidence",
-            "filters": {"status": status, "evidence_kind": evidence_kind}}
+            "filters": {"status": status, "evidence_kind": evidence_kind}})
 
 
 def entity_security_graph(db, entity_type, entity_id, *, now, kind=None):
@@ -314,16 +314,17 @@ def entity_security_graph(db, entity_type, entity_id, *, now, kind=None):
         incoming = edge["direction"] == "incoming"
         neighbour = edge["source"] if incoming else edge["target"]
         node_kind = nodes[neighbour["type"], neighbour["id"]]["kind"]
-        bucket = _bucket_for(neighbour["type"], neighbour["id"])
-        if bucket == "workloads":
-            if node_kind not in WORKLOAD_KINDS:
+        if neighbour["type"] == "RESOURCE":
+            bucket = "releases" if node_kind == "release_artifact" else (
+                "workloads" if node_kind in WORKLOAD_KINDS else None)
+        else:
+            bucket = _bucket_for(neighbour["type"], neighbour["id"])
+        if bucket == "workloads" and is_release:
+            qualifies = incoming and edge["type"] in ("CONTAINS", "DEPENDS_ON") and edge["freshness"] == "fresh"
+            if qualifies:
+                release_has_workload = True
+            else:
                 bucket = None
-            elif is_release:
-                qualifies = incoming and edge["type"] in ("CONTAINS", "DEPENDS_ON") and edge["freshness"] == "fresh"
-                if qualifies:
-                    release_has_workload = True
-                else:
-                    bucket = None
         neighbours.add((neighbour["type"], edge["type"]))
         if bucket:
             affected[bucket].add(neighbour["id"])
@@ -348,10 +349,10 @@ def entity_security_graph(db, entity_type, entity_id, *, now, kind=None):
         unknown.append({"missing_link": "entity record", "reason": "Could not resolve the entity in this graph",
                         "would_need": "A saved record with this canonical identity"})
     stale = any(edge["type"] == "AFFECTS" and edge["freshness"] == "stale" for edge in result["edges"])
-    return {
+    return graph.with_current_attribution({
         **result, "scope": "entity_relationship_evidence",
         "entity": {"type": entity_type, "id": public, "state": "resolved" if root_resolved else "unknown"},
         "affected": {bucket: sorted(ids) for bucket, ids in affected.items()},
         "unknown": unknown,
         **({"advisory_freshness": "stale"} if stale else {}),
-    }
+    })

@@ -141,3 +141,11 @@ Migration 0023 adds `EVIDENCE_SOURCE` to the relationship endpoint constraints. 
 
 - Mac port regression: 53 passed, 2 skipped because the original dev and app-gaps trees are absent. The source-only candidate regression passed 126 tests with six environment skips. GPT 2 independently passed the two new migration and monitor graph tests.
 - PostgreSQL 16 independently of the application database: upgrade and downgrade before recording a new edge passed, all three graph scopes projected the new monitor source, and downgrade with a new edge was refused. Local logs are in the graph milestone's qualification directory.
+
+## P1 increment 6 graph attribution and resumption
+
+Resumed at `243bd37be79d8487ecd6bdc7393d54ab9621c7d4`, migration head 0023. The three unfinished graph files, five scanner files from the validation directory, and available previous logs were preserved with SHA-256 checksums under `runtime/qualification/resume-243bd37/`. The process inventory showed the existing development server on 8021 and no abandoned test worker. The handoff and untracked local database were retained. The interrupted graph run has no completed test result.
+
+Schema 6 fingerprints each bounded, redacted projection. Consumers can recompute the digest over canonical UTF-8 JSON after removing the read time and attribution fields. A rescan or freshness change can change the digest. All graph queries within a request use one database snapshot. Current evidence IDs and first-recorded and last-verified times are visible. The preceding evidence binding is explicitly unknown because an in-place relationship refresh does not retain the former binding or distinguish it from the same-evidence refresh. This is the implementation's deviation from the proposed historical reattribution flag. A digest is a comparison aid and carries no signature or immutable history guarantee.
+
+- 36 Mac SQLite graph tests passed. GPT 2 independently passed 35 graph tests and reviewed attribution semantics. The additional test recalculates workspace and entity digests and verifies a change in freshness. PostgreSQL 16 at 0023 passed all three projections, independent digest recomputation, scan refresh and retained history after source deletion.

@@ -1,3 +1,4 @@
+import hashlib
 import json
 
 import pytest
@@ -326,8 +327,8 @@ def test_f4_declared_reconciles_with_projected_and_unpromoted(workspace):
     graph = _graph(client, inv_id)
     cov = graph["coverage"]
     # Increment 1: schema_version 2 -> 3 (new node types).
-    # The shared response schema includes evidence-source nodes as of version 5.
-    assert graph["schema_version"] == 5, graph
+    # Version 6 adds the fingerprint and explicit current-attribution scope.
+    assert graph["schema_version"] == 6, graph
     assert cov["declared_relationships"] == 1, cov
     assert cov["projected_relationships"] == 0, cov
     assert cov["unpromoted_relationships"] == 1, cov
@@ -488,8 +489,8 @@ def test_cross_domain_chain_projects_all_types(workspace, tmp_path):
     scan_id = _run_scan(client, app, settings, str(release_dir))
 
     graph = _graph(client, inv_id)
-    # The shared response schema includes evidence-source nodes as of version 5.
-    assert graph["schema_version"] == 5, graph
+    # Version 6 adds the fingerprint and explicit current-attribution scope.
+    assert graph["schema_version"] == 6, graph
     assert {n["type"] for n in graph["nodes"]} == {
         "RESOURCE", "PRINCIPAL", "CONTRACT", "ANALYSIS", "INVENTORY",
         "SBOM_SCAN", "COMPONENT", "ADVISORY", "COLLECTION_RUN"}, graph["nodes"]
@@ -572,8 +573,8 @@ def test_scan_with_non_payload_target_not_projected(workspace, tmp_path):
     # attributed to this inventory.
     assert client.get("/api/relationships", params={"rel_type": "CONTAINS"}).json()["items"]
     graph = _graph(client, inv_id)
-    # The shared response schema includes evidence-source nodes as of version 5.
-    assert graph["schema_version"] == 5, graph
+    # Version 6 adds the fingerprint and explicit current-attribution scope.
+    assert graph["schema_version"] == 6, graph
     assert _node_by_type(graph, "SBOM_SCAN") == [], graph["nodes"]
     assert _node_by_type(graph, "COMPONENT") == [], graph["nodes"]
     assert _node_by_type(graph, "ADVISORY") == [], graph["nodes"]
@@ -642,7 +643,7 @@ def test_provenance_collection_contains_is_observed(workspace):
     collected = sync_and_drain(client, app, source["id"])
     assert collected["status"] == "succeeded", collected
     graph = _graph(client, collected["inventory_id"])
-    assert graph["schema_version"] == 5, graph
+    assert graph["schema_version"] == 6, graph
     contains = [e for e in graph["edges"] if e["type"] == "CONTAINS"]
     assert contains, graph["edges"]
     assert all(e["provenance"]["classification"] == "observed" for e in contains), contains
@@ -669,7 +670,7 @@ def test_provenance_import_contains_is_imported_declaration(workspace, tmp_path)
     run = sync_and_drain(client, app, source["id"])
     assert run["status"] == "succeeded", run
     graph = _graph(client, run["inventory_id"])
-    assert graph["schema_version"] == 5, graph
+    assert graph["schema_version"] == 6, graph
     contains = [e for e in graph["edges"] if e["type"] == "CONTAINS"]
     assert contains, graph["edges"]
     assert all(e["provenance"]["classification"] == "imported_declaration" for e in contains), contains
@@ -690,7 +691,7 @@ def test_provenance_scan_affects_is_derived_fact(workspace, tmp_path):
     inv_id = _cloud_import(client, app, tmp_path, str(release_dir))
     scan_id = _run_scan(client, app, settings, str(release_dir))
     graph = _graph(client, inv_id)
-    assert graph["schema_version"] == 5, graph
+    assert graph["schema_version"] == 6, graph
     affects = [e for e in graph["edges"] if e["type"] == "AFFECTS"]
     assert affects, graph["edges"]
     assert all(e["provenance"]["classification"] == "derived_fact" for e in affects), affects
@@ -706,7 +707,7 @@ def test_provenance_contract_protects_is_derived_fact(workspace, tmp_path):
     inv_id = _cloud_import(client, app, tmp_path)
     contract = _make_contract(client, inv_id)
     graph = _graph(client, inv_id)
-    assert graph["schema_version"] == 5, graph
+    assert graph["schema_version"] == 6, graph
     protects = [e for e in graph["edges"] if e["type"] == "PROTECTS"]
     assert protects, graph["edges"]
     assert all(e["provenance"]["classification"] == "derived_fact" for e in protects), protects
@@ -812,3 +813,31 @@ def test_total_node_limit_includes_the_cross_domain_endpoints(workspace, monkeyp
     response = client.get(f"/api/v4/inventories/{inventory}/security-graph")
     assert response.status_code == 422, response.text
     assert "node limit" in response.json()["detail"]
+
+
+def test_graph_attribution_fingerprint_detects_real_scan_refresh(workspace, tmp_path):
+    client, app, settings, _ = workspace
+    sign_in(client)
+    release = tmp_path / "release"
+    release.mkdir()
+    (release / "requirements.txt").write_text("requests==2.28.0\n")
+    inventory = _cloud_import(client, app, tmp_path, str(release))
+    first_scan = _run_scan(client, app, settings, str(release))
+    first = _graph(client, inventory)
+    again = _graph(client, inventory)
+    assert first["attribution"] == again["attribution"]
+    assert first["attribution"]["binding"] == "current"
+    assert first["attribution"]["prior_binding"] == "unknown"
+
+    renewed = _run_scan(client, app, settings, str(release))
+    second = _graph(client, inventory)
+    first_edge = next(edge for edge in first["edges"] if edge["type"] == "AFFECTS")
+    second_edge = next(edge for edge in second["edges"] if edge["id"] == first_edge["id"])
+    assert first_edge["provenance"]["evidence_id"] == first_scan
+    assert second_edge["provenance"]["evidence_id"] == renewed
+    assert first_edge["provenance"]["first_recorded_at"] == second_edge["provenance"]["first_recorded_at"]
+    assert first["attribution"]["projection_sha256"] != second["attribution"]["projection_sha256"]
+    for result in (first, second):
+        contents = {key: value for key, value in result.items() if key not in ("as_of", "attribution")}
+        canonical = json.dumps(contents, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+        assert result["attribution"]["projection_sha256"] == hashlib.sha256(canonical.encode()).hexdigest()

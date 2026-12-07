@@ -1996,9 +1996,10 @@ def create_app(settings: Settings | None = None, *, worker_enabled: bool | None 
 
     @app.get("/api/v4/inventories/{record_id}/security-graph")
     def inventory_graph(record_id: str, user=Depends(auth.require_user)):
-        from .security_graph import MAX_RESPONSE_BYTES, GraphLimitError, inventory_security_graph
+        from .security_graph import MAX_RESPONSE_BYTES, GraphLimitError, begin_projection_read, inventory_security_graph
 
         with factory() as db:
+            begin_projection_read(db)
             inventory = db.get(Inventory, record_id)
             if inventory is None:
                 raise HTTPException(404, "Inventory not found")
@@ -2019,10 +2020,11 @@ def create_app(settings: Settings | None = None, *, worker_enabled: bool | None 
                                "evidence_review", "advisory_cache", "evidence_monitor"] | None = None,
         user=Depends(auth.require_user),
     ):
-        from .security_graph import MAX_RESPONSE_BYTES, GraphLimitError
+        from .security_graph import MAX_RESPONSE_BYTES, GraphLimitError, begin_projection_read
         from .workspace_graph import workspace_security_graph
 
         with factory() as db:
+            begin_projection_read(db)
             try:
                 result = workspace_security_graph(db, now=time.time(), status=status,
                                                   evidence_kind=evidence_kind)
@@ -2036,12 +2038,13 @@ def create_app(settings: Settings | None = None, *, worker_enabled: bool | None 
     @app.get("/api/v4/graph/{entity_type}/{entity_id:path}")
     def entity_graph(entity_type: str, entity_id: str, kind: str | None = Query(None, max_length=40),
                      depth: int = Query(1, ge=1, le=1), user=Depends(auth.require_user)):
-        from .security_graph import MAX_ID_LENGTH, MAX_RESPONSE_BYTES, GraphLimitError
+        from .security_graph import MAX_ID_LENGTH, MAX_RESPONSE_BYTES, GraphLimitError, begin_projection_read
         from .workspace_graph import entity_security_graph
 
         if not entity_id or len(entity_id) > MAX_ID_LENGTH:
             raise HTTPException(422, "Security graph entity identifier exceeds its limit")
         with factory() as db:
+            begin_projection_read(db)
             try:
                 result = entity_security_graph(db, entity_type, entity_id, kind=kind, now=time.time())
             except (GraphLimitError, RelationshipError) as exc:
