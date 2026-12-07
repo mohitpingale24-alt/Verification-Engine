@@ -560,3 +560,15 @@ class RecoverySelectionApprove(Strict):
 
 class ReleaseReject(Strict):
     reason: str = Field(default="", max_length=2000)
+
+
+
+class DefensiveCounterfactual(Strict):
+    remove_edge_ids: list[str] = Field(min_length=1, max_length=50)
+
+    @field_validator("remove_edge_ids")
+    @classmethod
+    def validate_edge_ids(cls, values: list[str]) -> list[str]:
+        if any(not value or len(value) > 36 for value in values):
+            raise ValueError("Each edge identifier must contain 1 to 36 characters")
+        return values

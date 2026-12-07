@@ -31,7 +31,7 @@ from .database import CollectionRun, LabRun, Analysis, Audit, ContainmentPolicy,
 from .database import CollectedResource, CollectionRoot, CollectionRun, DataSource, LiveEnvironment, SbomScan, SbomComponent, TelemetryEvent, VulnerabilityFinding, VulnerabilityFindingReview
 from .database import P8RequalificationRun, PgDestination, PgDestinationAudit
 from .schemas import LocalLabJob, TeamMemberCreate, ChangePassword, ResetMemberPassword, Analyze, RecoverabilityJob, PolicyRecheck, CertificateVerification, ContractBody, EvidenceReviewRequest, EvidenceSourceCreate, EvidenceSubmissionRequest, EvidenceMonitorCreate, EvidenceMonitorPolicy, Harden, ImportInventory, Login, Scan, Setup, PolicySynthesisProposal, PolicySynthesisPreview
-from .schemas import DataSourceCreate, DataSourceUpdate, SbomScanCreate, PgDestinationCreate
+from .schemas import DefensiveCounterfactual, DataSourceCreate, DataSourceUpdate, SbomScanCreate, PgDestinationCreate
 from .schemas import CollectionRootCreate, ContainmentPolicyCreate, IncidentCreate, IncidentStatusUpdate, IncidentEvidenceAttach, IncidentRecoveryDecision, VulnerabilityReview, VulnerabilityIncidentCreate, RecoverySelectionCreate, RecoverySelectionApprove, ReleaseReject
 from .data_collection import live_env as live_environment
 from .data_collection.service import (collection_run_view, collected_resource_view, data_source_view,
@@ -2071,6 +2071,28 @@ def create_app(settings: Settings | None = None, *, worker_enabled: bool | None 
             if len(response.body) > MAX_RESPONSE_BYTES:
                 raise HTTPException(422, "Security graph exceeds the response size limit")
             return response
+
+    @app.post("/api/v4/inventories/{record_id}/defensive-counterfactual")
+    def defensive_counterfactual(record_id: str, body: DefensiveCounterfactual,
+                                 user=Depends(auth.require_owner)):
+        from .counterfactuals import counterfactual
+        from .exposure import ExposureError
+        from .security_graph import MAX_RESPONSE_BYTES, GraphLimitError, begin_projection_read, inventory_security_graph
+
+        with factory() as db:
+            begin_projection_read(db)
+            inventory = db.get(Inventory, record_id)
+            if inventory is None:
+                raise HTTPException(404, "Inventory not found")
+            try:
+                graph = inventory_security_graph(db, inventory, now=time.time())
+                result = counterfactual(graph, remove_edge_ids=body.remove_edge_ids, add_edges=[])
+            except (GraphLimitError, ExposureError) as exc:
+                raise HTTPException(422, str(exc)) from None
+        response = JSONResponse(result)
+        if len(response.body) > MAX_RESPONSE_BYTES:
+            raise HTTPException(422, "Counterfactual exceeds the response size limit")
+        return response
 
     @app.get("/api/v4/security-graph")
     def workspace_graph(

@@ -103,7 +103,7 @@
  */
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AlertTriangle, RefreshCw, ShieldAlert } from 'lucide-react';
-import { api } from './api';
+import { api, send } from './api';
 import { DataTable, date, DependencyGraph, EmptyState, ErrorBanner, ErrorState, JsonView, PageHeading, Panel, SelectFilter, Spinner, StatusBadge, Tabs, Toolbar, label, short } from './components';
 import type { GraphEdge as DsGraphEdge, GraphNode as DsGraphNode } from './components';
 import type { Snapshot } from './types';
@@ -1102,6 +1102,45 @@ export default function ExposureManagement({ id, notify }: {
 
 /* ---------- Evidence inspector ---------- */
 
+function DefensivePreview({ finding, inventoryId }: { finding: ExposureFinding; inventoryId: string }) {
+  const [owner, setOwner] = useState(false);
+  const [result, setResult] = useState<{ before: { findings: unknown[] }; after: { findings: unknown[] }; changed: boolean } | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  useEffect(() => {
+    const controller = new AbortController();
+    api<{ can_manage_team: boolean }>('/team/access', { signal: controller.signal })
+      .then(access => setOwner(access.can_manage_team))
+      .catch(() => {});
+    return () => controller.abort();
+  }, []);
+  if (!owner || !finding.chainEdgeIds.length) return null;
+
+  async function preview() {
+    setBusy(true);
+    setError('');
+    setResult(null);
+    try {
+      setResult(await send<NonNullable<typeof result>>(
+        `/v4/inventories/${encodeURIComponent(inventoryId)}/defensive-counterfactual`,
+        'POST', { remove_edge_ids: finding.chainEdgeIds },
+      ));
+    } catch (failure) {
+      setError((failure as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return <>
+    <button className="button small-button" type="button" disabled={busy} onClick={() => void preview()}>
+      {busy ? 'Comparing…' : 'Preview without these evidence links'}
+    </button>
+    {error && <p className="error-text" role="alert">{error}</p>}
+    {result && <p role="status">Modeled findings across this inventory · {result.before.findings.length} before · {result.after.findings.length} after · {result.changed ? 'Exposure comparison changed' : 'Exposure comparison unchanged'}</p>}
+  </>;
+}
+
 function FindingInspector({ finding, inventoryId, impact, impactLoading, impactError, onClose }: {
   finding: ExposureFinding | null; inventoryId: string;
   impact: ImpactResult | null; impactLoading: boolean; impactError: string;
@@ -1156,6 +1195,7 @@ function FindingInspector({ finding, inventoryId, impact, impactLoading, impactE
           {impact.unknown.map((u, i) => <div className="gap-card" key={i}><AlertTriangle size={16} /><div><strong>{safeText(u.missing_link)}</strong><p>{safeText(u.reason)}</p><small>Would need: {safeText(u.would_need)}</small></div></div>)}
           <p className="muted small">Unknown legs are reported, not hidden: a missing hop means the impact cannot be determined from stored evidence.</p></>}
       </>}
+      <DefensivePreview key={`${inventoryId}:${finding.id}`} finding={finding} inventoryId={inventoryId} />
       <h3 className="section-title">Raw evidence</h3>
       <JsonView value={{
         level: finding.level,
