@@ -19,6 +19,25 @@ linking a release to a workload, so workload exposure is always
 module: no transitive DEPENDS_ON, no RELEASE -> WORKLOAD, no
 ADVISORY -> CONTRACT / ANALYSIS, no COMPROMISED edge.
 
+Slice 1b (Mohit's ruling; MacBook Addendum 322): the widening. When the
+HAS_SCAN edge's resource is NOT a release artifact, follow EXACTLY ONE
+stored CONTAINS edge from that scanned resource to a release artifact
+and form the finding on that release:
+
+    ADVISORY --AFFECTS--> COMPONENT <--CONTAINS-- SBOM_SCAN <--HAS_SCAN-- RESOURCE
+        (scanned resource) --CONTAINS--> RESOURCE (release_artifact)
+
+The followed hop is one typed hop, not traversal: general multi-hop
+stays forbidden (Addendum 322). The extra edge is part of the chain —
+it appears in the finding's evidence (chain edge ids), freshness (worst
+of the whole chain, including the extra edge), and per-edge provenance —
+and the finding labels the hop in ``followed_hop`` (the intermediate
+resource and the CONTAINS edge), so it is never silently presented as
+a direct scan of the release. Boundaries, all hard: exactly one extra
+hop, exactly the CONTAINS type, from the scanned resource to a
+release_artifact. No other edge types, no second hop, no workload hop —
+the release -> workload leg stays unknown.
+
 Chain rules (all decided here, none guessed):
 
 * Only edges with status ``"active"`` form a chain. A superseded or
@@ -33,7 +52,13 @@ Chain rules (all decided here, none guessed):
   edge whose endpoint node is absent counts as an unresolved chain link;
   it forms no finding.
 * Only a ``release_artifact`` resource is an affected resource. A
-  HAS_SCAN edge from any other resource kind is counted, not a finding.
+  HAS_SCAN edge from any other resource kind is a candidate for the
+  slice-1b followed hop (exactly one CONTAINS edge from that resource
+  to a release artifact); when no such edge exists the scan is counted
+  in ``scanned_resources_without_release``, never a finding.
+* A direct finding and a followed finding for the same
+  (advisory, component, scan, release) are the same finding: the direct
+  one wins, the followed one is not duplicated.
 * Findings are deduplicated on (advisory, component, scan, release) and
   returned sorted by that tuple, so the output is deterministic.
 * A finding never invents a severity or a fixed version: when the
@@ -82,6 +107,14 @@ ASSUMPTIONS = (
     "No workload is named: no stored edge links a release to a workload.",
     "A finding is a modeled correlation over stored evidence, not an "
     "observed compromise.",
+)
+
+# Slice 1b: appended to a followed finding's assumptions only, naming
+# the hop so the finding is never read as a direct scan of the release.
+_FOLLOWED_HOP_ASSUMPTION = (
+    "Followed hop: the scan ran against {intermediate_id}, which CONTAINS "
+    "{release_id} (edge {edge_id}); the finding is formed on the release "
+    "through this one stored hop, not as a direct scan of the release."
 )
 
 _WORKLOAD_UNKNOWN = {
@@ -194,6 +227,13 @@ def correlate_exposure(graph: dict) -> dict:
     affects: list[dict] = []
     contains: list[dict] = []
     has_scan: list[dict] = []
+    # Slice 1b: HAS_SCAN edges from non-release resources (candidates
+    # for the followed hop) and RESOURCE -> RESOURCE CONTAINS edges
+    # (the followed hop itself). Classified in a separate pass below —
+    # a CONTAINS edge only matters when its source is a scanned
+    # resource, so it is not bucketed here.
+    has_scan_scanned: list[dict] = []
+    resource_contains: list[dict] = []
     excluded: list[dict] = []
     non_release_has_scan = 0
     for raw in edges_in:
@@ -213,7 +253,15 @@ def correlate_exposure(graph: dict) -> dict:
             role = "contains"
         elif rel_type == "HAS_SCAN" and source_key[0] == "RESOURCE" and target_key[0] == "SBOM_SCAN":
             role = "has_scan"
+        elif rel_type == "CONTAINS" and source_key[0] == "RESOURCE" and target_key[0] == "RESOURCE":
+            role = "resource_contains"
         if role is None:
+            continue
+        if role == "resource_contains":
+            # Slice 1b: status is judged in the followed-hop pass, only
+            # when the source is a scanned resource; an unrelated
+            # CONTAINS edge is not a chain link of any kind.
+            resource_contains.append(raw)
             continue
         if raw.get("status") != "active":
             excluded.append({
@@ -229,11 +277,13 @@ def correlate_exposure(graph: dict) -> dict:
         elif role == "contains":
             contains.append(raw)
         else:
-            # A HAS_SCAN from a non-release resource is not exposure of
-            # a release artifact; it is counted, never a finding.
+            # Slice 1b: a HAS_SCAN from a non-release resource is a
+            # followed-hop candidate, not a finding on its own; it is
+            # counted here and resolved in the followed-hop pass.
             source_node = nodes.get(source_key)
             if not isinstance(source_node, dict) or source_node.get("kind") != _RELEASE_KIND:
                 non_release_has_scan += 1
+                has_scan_scanned.append(raw)
                 continue
             has_scan.append(raw)
 
@@ -247,6 +297,10 @@ def correlate_exposure(graph: dict) -> dict:
     for edge in has_scan:
         source_key, target_key = _edge_endpoints(edge)
         releases_for_scan.setdefault(target_key, []).append(edge)
+    scanned_for_scan: dict[tuple, list[dict]] = {}
+    for edge in has_scan_scanned:
+        source_key, target_key = _edge_endpoints(edge)
+        scanned_for_scan.setdefault(target_key, []).append(edge)
 
     findings_by_key: dict[tuple, dict] = {}
     unresolved: list[dict] = []
@@ -258,6 +312,135 @@ def correlate_exposure(graph: dict) -> dict:
             "role": role,
             "reason": reason,
         })
+
+    def _excluded(edge, reason):
+        excluded.append({
+            "edge_id": edge.get("id"),
+            "rel_type": edge.get("type"),
+            "status": edge.get("status"),
+            "reason": reason,
+        })
+
+    # Slice 1b — followed-hop pass (once, before any finding is built,
+    # so every classification is counted exactly once no matter how many
+    # advisories share the scan). For each scanned non-release resource,
+    # look at its RESOURCE -> RESOURCE CONTAINS edges: an active one to
+    # a release artifact is a followed hop; a superseded / invalidated
+    # one is excluded (counted, not followed); one to a non-release is
+    # counted, not followed; one whose target node is absent is
+    # unresolved. A scanned resource with no hop to a release is
+    # counted, never a finding.
+    followed_hops: dict[tuple, list[tuple]] = {}
+    scanned_without_release: list[dict] = []
+    contains_not_to_release = 0
+    _seen_followed_edge: set = set()
+    for scan_key, scanned_edges in scanned_for_scan.items():
+        for scanned_edge in scanned_edges:
+            (resource_key, _) = _edge_endpoints(scanned_edge)
+            hop_key = (scan_key, resource_key)
+            if hop_key in followed_hops or any(
+                    entry["scan_id"] == scan_key[1] and entry["resource_id"] == resource_key[1]
+                    for entry in scanned_without_release):
+                continue
+            found_hop = False
+            for contains_edge in resource_contains:
+                (source_key, target_key) = _edge_endpoints(contains_edge)
+                if source_key != resource_key:
+                    continue
+                target_node = nodes.get(target_key)
+                if not isinstance(target_node, dict):
+                    if contains_edge.get("id") not in _seen_followed_edge:
+                        _seen_followed_edge.add(contains_edge.get("id"))
+                        _unresolved(contains_edge, "followed_contains",
+                                    "Release node absent from the response; "
+                                    "the followed hop cannot be correlated.")
+                    continue
+                if target_node.get("kind") != _RELEASE_KIND:
+                    if contains_edge.get("id") not in _seen_followed_edge:
+                        _seen_followed_edge.add(contains_edge.get("id"))
+                        contains_not_to_release += 1
+                    continue
+                if contains_edge.get("status") != "active":
+                    if contains_edge.get("id") not in _seen_followed_edge:
+                        _seen_followed_edge.add(contains_edge.get("id"))
+                        _excluded(contains_edge,
+                                  "Only active edges form an exposure chain; a "
+                                  f"{contains_edge.get('status')} followed hop is "
+                                  "historical, not current evidence.")
+                    continue
+                # Active hop: always recorded for this (scan, resource)
+                # pair — the same CONTAINS edge may serve two scans of
+                # the same resource. Only the counting branches above
+                # dedupe by edge id, so an excluded / unresolved /
+                # not-to-release edge is counted once.
+                followed_hops.setdefault(hop_key, []).append((contains_edge, target_key))
+                found_hop = True
+            if not found_hop and hop_key not in followed_hops:
+                scanned_without_release.append({
+                    "scan_id": scan_key[1],
+                    "resource_id": resource_key[1],
+                    "has_scan_edge_id": scanned_edge.get("id"),
+                    "reason": "The scanned resource has no active CONTAINS edge "
+                              "to a release artifact; the scan cannot be "
+                              "followed onto a release.",
+                })
+
+    def _build_finding(chain, advisory_key, component_key, scan_key, release_key,
+                       advisory_node, component_node, release_node, followed_hop):
+        """One finding from a complete chain. ``followed_hop`` is None
+        for a direct finding, else the slice-1b hop record."""
+        freshness = "stale" if any(
+            edge.get("freshness") == "stale" for edge in chain) else "fresh"
+        advisory_attrs = advisory_node.get("attributes") or {}
+        component_attrs = component_node.get("attributes") or {}
+        if not isinstance(advisory_attrs, dict):
+            advisory_attrs = {}
+        if not isinstance(component_attrs, dict):
+            component_attrs = {}
+        assumptions = list(ASSUMPTIONS)
+        if followed_hop is not None:
+            assumptions.append(_FOLLOWED_HOP_ASSUMPTION.format(
+                intermediate_id=followed_hop["intermediate_resource"]["id"],
+                release_id=release_key[1],
+                edge_id=followed_hop["edge_id"]))
+        return {
+            "id": _finding_id(advisory_key[1], component_key[1], scan_key[1], release_key[1]),
+            "affected_resource": {
+                "type": "RESOURCE",
+                "id": release_key[1],
+                "kind": release_node.get("kind"),
+                "label": release_node.get("label"),
+            },
+            "vulnerability": {
+                "advisory_id": advisory_key[1],
+                "severity": advisory_attrs.get("severity"),
+                "fixed_version": advisory_attrs.get("fixed_version"),
+                "component": {
+                    "id": component_key[1],
+                    "name": component_attrs.get("name"),
+                    "version": component_attrs.get("version"),
+                    "ecosystem": component_attrs.get("ecosystem"),
+                    "purl": component_attrs.get("purl"),
+                },
+            },
+            "evidence": {
+                "edge_ids": [edge.get("id") for edge in chain],
+                "evidence_ids": [_evidence_id(edge) for edge in chain],
+                "scan_id": scan_key[1],
+                "advisory_node_id": advisory_key[1],
+                "component_node_id": component_key[1],
+                "release_node_id": release_key[1],
+            },
+            "freshness": freshness,
+            "edge_freshness": {role: edge.get("freshness") for role, edge in zip(
+                ("affects", "contains", "has_scan", "followed_contains")[:len(chain)], chain)},
+            "provenance": {role: _provenance_classification(edge) for role, edge in zip(
+                ("affects", "contains", "has_scan", "followed_contains")[:len(chain)], chain)},
+            "followed_hop": followed_hop,
+            "assumptions": assumptions,
+            "unknown": [dict(_WORKLOAD_UNKNOWN)],
+            "statement": MODELED_STATEMENT,
+        }
 
     for affects_edge in affects:
         (advisory_key, component_key) = _edge_endpoints(affects_edge)
@@ -278,6 +461,9 @@ def correlate_exposure(graph: dict) -> dict:
                 _unresolved(contains_edge, "contains",
                             "Scan node absent from the response; the edge cannot be correlated.")
                 continue
+            # Direct findings first: a direct finding for the same
+            # (advisory, component, scan, release) wins over a followed
+            # one — the same tuple is one finding, not two.
             for has_scan_edge in releases_for_scan.get(scan_key, []):
                 (release_key, _) = _edge_endpoints(has_scan_edge)
                 release_node = nodes.get(release_key)
@@ -288,58 +474,41 @@ def correlate_exposure(graph: dict) -> dict:
                 chain_key = (advisory_key[1], component_key[1], scan_key[1], release_key[1])
                 if chain_key in findings_by_key:
                     continue
-                chain = (affects_edge, contains_edge, has_scan_edge)
-                freshness = "stale" if any(
-                    edge.get("freshness") == "stale" for edge in chain) else "fresh"
-                advisory_attrs = advisory_node.get("attributes") or {}
-                component_attrs = component_node.get("attributes") or {}
-                if not isinstance(advisory_attrs, dict):
-                    advisory_attrs = {}
-                if not isinstance(component_attrs, dict):
-                    component_attrs = {}
-                findings_by_key[chain_key] = {
-                    "id": _finding_id(*chain_key),
-                    "affected_resource": {
-                        "type": "RESOURCE",
-                        "id": release_key[1],
-                        "kind": release_node.get("kind"),
-                        "label": release_node.get("label"),
-                    },
-                    "vulnerability": {
-                        "advisory_id": advisory_key[1],
-                        "severity": advisory_attrs.get("severity"),
-                        "fixed_version": advisory_attrs.get("fixed_version"),
-                        "component": {
-                            "id": component_key[1],
-                            "name": component_attrs.get("name"),
-                            "version": component_attrs.get("version"),
-                            "ecosystem": component_attrs.get("ecosystem"),
-                            "purl": component_attrs.get("purl"),
+                findings_by_key[chain_key] = _build_finding(
+                    (affects_edge, contains_edge, has_scan_edge),
+                    advisory_key, component_key, scan_key, release_key,
+                    advisory_node, component_node, release_node, None)
+            # Slice 1b: followed findings, one per CONTAINS hop from the
+            # scanned resource to a release artifact.
+            for scanned_edge in scanned_for_scan.get(scan_key, []):
+                (resource_key, _) = _edge_endpoints(scanned_edge)
+                resource_node = nodes.get(resource_key)
+                if not isinstance(resource_node, dict):
+                    _unresolved(scanned_edge, "has_scan",
+                                "Scanned resource node absent from the response; "
+                                "the edge cannot be correlated.")
+                    continue
+                for contains_edge_hop, release_key in followed_hops.get((scan_key, resource_key), []):
+                    release_node = nodes.get(release_key)
+                    if not isinstance(release_node, dict):
+                        continue
+                    chain_key = (advisory_key[1], component_key[1], scan_key[1], release_key[1])
+                    if chain_key in findings_by_key:
+                        continue
+                    followed_hop = {
+                        "intermediate_resource": {
+                            "type": "RESOURCE",
+                            "id": resource_key[1],
+                            "kind": resource_node.get("kind"),
+                            "label": resource_node.get("label"),
                         },
-                    },
-                    "evidence": {
-                        "edge_ids": [edge.get("id") for edge in chain],
-                        "evidence_ids": [_evidence_id(edge) for edge in chain],
-                        "scan_id": scan_key[1],
-                        "advisory_node_id": advisory_key[1],
-                        "component_node_id": component_key[1],
-                        "release_node_id": release_key[1],
-                    },
-                    "freshness": freshness,
-                    "edge_freshness": {
-                        "affects": affects_edge.get("freshness"),
-                        "contains": contains_edge.get("freshness"),
-                        "has_scan": has_scan_edge.get("freshness"),
-                    },
-                    "provenance": {
-                        "affects": _provenance_classification(affects_edge),
-                        "contains": _provenance_classification(contains_edge),
-                        "has_scan": _provenance_classification(has_scan_edge),
-                    },
-                    "assumptions": list(ASSUMPTIONS),
-                    "unknown": [dict(_WORKLOAD_UNKNOWN)],
-                    "statement": MODELED_STATEMENT,
-                }
+                        "edge_id": contains_edge_hop.get("id"),
+                        "rel_type": "CONTAINS",
+                    }
+                    findings_by_key[chain_key] = _build_finding(
+                        (affects_edge, contains_edge, scanned_edge, contains_edge_hop),
+                        advisory_key, component_key, scan_key, release_key,
+                        advisory_node, component_node, release_node, followed_hop)
 
     if len(findings_by_key) > MAX_FINDINGS:
         raise ExposureLimitError(
@@ -368,6 +537,13 @@ def correlate_exposure(graph: dict) -> dict:
             "contains_edges": len(contains),
             "has_scan_edges": len(has_scan),
             "findings": len(findings),
+            "findings_via_followed_hop": sum(
+                1 for finding in findings if finding["followed_hop"] is not None),
+            "followed_hop_edges": len(
+                {finding["followed_hop"]["edge_id"] for finding in findings
+                 if finding["followed_hop"] is not None}),
+            "scanned_resources_without_release": len(scanned_without_release),
+            "contains_edges_not_to_release": contains_not_to_release,
             "releases_with_unknown_workload": len(
                 {finding["affected_resource"]["id"] for finding in findings}),
             "excluded_chain_links": len(excluded),
@@ -380,12 +556,18 @@ def correlate_exposure(graph: dict) -> dict:
         "excluded_chain_links_truncated": len(excluded) > MAX_LISTED_LINKS,
         "unresolved_chain_links": unresolved[:MAX_LISTED_LINKS],
         "unresolved_chain_links_truncated": len(unresolved) > MAX_LISTED_LINKS,
+        "scanned_resources_without_release": scanned_without_release[:MAX_LISTED_LINKS],
+        "scanned_resources_without_release_truncated": (
+            len(scanned_without_release) > MAX_LISTED_LINKS),
         "assumptions": list(ASSUMPTIONS),
         "verification_scope": {
             "checked": [
                 "Stored edges in this inventory graph response only.",
                 "Single-hop chain: ADVISORY -AFFECTS-> COMPONENT "
                 "<-CONTAINS- SBOM_SCAN <-HAS_SCAN- RESOURCE (release_artifact).",
+                "Slice 1b followed hop: when the HAS_SCAN resource is not a "
+                "release artifact, exactly one stored CONTAINS edge from that "
+                "resource to a release artifact, labelled in followed_hop.",
                 "Active edges only; a stale edge forms a finding labelled stale (B6).",
             ],
             "not_checked": [

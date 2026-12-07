@@ -167,6 +167,7 @@ def test_single_chain_finding():
     assert finding["evidence"]["evidence_ids"] == [SCAN_1, SCAN_1, SCAN_1]
     assert finding["evidence"]["scan_id"] == SCAN_1
     assert finding["freshness"] == "fresh"
+    assert finding["followed_hop"] is None
     assert finding["edge_freshness"] == {
         "affects": "fresh", "contains": "fresh", "has_scan": "fresh"}
     assert finding["provenance"] == {
@@ -379,3 +380,182 @@ def test_finding_limit_is_fail_closed():
                            ("SBOM_SCAN", scan_id)))
     with pytest.raises(ExposureLimitError, match="above the 500 bound"):
         correlate_exposure(_graph(nodes, edges))
+
+
+# ------------------------------------------------------------------ slice 1b
+
+import json as _json
+from pathlib import Path as _Path
+
+_P7_GRAPH = _Path(__file__).resolve().parents[3] / "p7-exposure-page" / "verify" / "graph-response.json"
+I_WEB = "local://ec2_instance/i-web"
+P7_RELEASE = "local://release_artifact/release-artifact-1"
+
+
+def _followed_chain(scan_id=SCAN_1, release_id=RELEASE_1, scanned_id=I_WEB, suffix=""):
+    """Slice-1b chain: the scan ran against an EC2 instance, which
+    CONTAINS the release artifact. Mirrors the real P7 graph (e1–e5)."""
+    nodes = [
+        _advisory_node(GHSA_PYYAML, severity="critical", fixed_version="5.4"),
+        _component_node(PY_YAML, "pyyaml", "5.3.1"),
+        _scan_node(scan_id, release_id),
+        _resource_node(scanned_id, "ec2_instance", "web-server"),
+        _resource_node(release_id, "release_artifact", "app-release"),
+    ]
+    edges = [
+        _edge(f"e-affects{suffix}", "AFFECTS", ("ADVISORY", GHSA_PYYAML),
+              ("COMPONENT", PY_YAML), evidence_id=scan_id),
+        _edge(f"e-contains{suffix}", "CONTAINS", ("SBOM_SCAN", scan_id),
+              ("COMPONENT", PY_YAML), evidence_id=scan_id),
+        _edge(f"e-hasscan{suffix}", "HAS_SCAN", ("RESOURCE", scanned_id),
+              ("SBOM_SCAN", scan_id), evidence_id=scan_id),
+        _edge(f"e-follow{suffix}", "CONTAINS", ("RESOURCE", scanned_id),
+              ("RESOURCE", release_id), classification="observed",
+              producer="cloud_import", evidence_id="inv-0001"),
+    ]
+    return nodes, edges
+
+
+def test_p7_real_graph_returns_two_findings():
+    """The real P7 graph case (verify/graph-response.json): the scan's
+    HAS_SCAN edge comes from the EC2 instance i-web, not the release.
+    Slice 1 returned 0 findings here; slice 1b must return the same 2
+    findings the page derives (GHSA high + PYSEC medium, same component,
+    same scan, same freshness) — formed on the release through the
+    labeled followed hop. One deliberate difference from the page: the
+    page names i-web as the finding's resource (with the protecting
+    contract); slice 1b names the release artifact, with followed_hop
+    naming i-web and edge e1, per Mohit's ruling."""
+    if not _P7_GRAPH.exists():
+        pytest.skip(f"P7 verify graph not present: {_P7_GRAPH}")
+    graph = _json.loads(_P7_GRAPH.read_text())
+    assert graph["schema_version"] == 6
+    assert graph["scope"] == "saved_inventory_evidence"
+    result = correlate_exposure(graph)
+    assert len(result["findings"]) == 2
+    by_advisory = {f["vulnerability"]["advisory_id"]: f for f in result["findings"]}
+    assert set(by_advisory) == {"GHSA-8q59-q68h-6hv4", "PYSEC-2023-74"}
+    ghsa = by_advisory["GHSA-8q59-q68h-6hv4"]
+    assert ghsa["vulnerability"]["severity"] == "high"
+    assert ghsa["vulnerability"]["fixed_version"] == "5.4"
+    assert ghsa["vulnerability"]["component"]["id"] == "pkg:pypi/pyyaml@5.3.1"
+    assert ghsa["evidence"]["scan_id"] == "scan-1"
+    assert ghsa["affected_resource"]["id"] == P7_RELEASE
+    assert ghsa["affected_resource"]["kind"] == "release_artifact"
+    assert ghsa["followed_hop"] == {
+        "intermediate_resource": {"type": "RESOURCE", "id": I_WEB,
+                                  "kind": "ec2_instance", "label": "web-server"},
+        "edge_id": "e1", "rel_type": "CONTAINS"}
+    assert ghsa["evidence"]["edge_ids"] == ["e2", "e4", "e5", "e1"]
+    assert ghsa["evidence"]["evidence_ids"] == ["scan-1", "scan-1", "scan-1", "probe-inv"]
+    assert ghsa["freshness"] == "fresh"
+    assert ghsa["edge_freshness"] == {
+        "affects": "fresh", "contains": "fresh", "has_scan": "fresh",
+        "followed_contains": "fresh"}
+    assert ghsa["provenance"] == {
+        "affects": "derived_fact", "contains": "derived_fact",
+        "has_scan": "derived_fact", "followed_contains": "observed"}
+    assert any("e1" in a and I_WEB in a for a in ghsa["assumptions"])
+    assert "not an observed compromise" in ghsa["statement"]
+    pysec = by_advisory["PYSEC-2023-74"]
+    assert pysec["vulnerability"]["severity"] == "medium"
+    assert pysec["vulnerability"]["fixed_version"] == "6.0"
+    assert pysec["affected_resource"]["id"] == P7_RELEASE
+    assert pysec["followed_hop"]["edge_id"] == "e1"
+    assert pysec["freshness"] == "stale"
+    assert pysec["edge_freshness"]["affects"] == "stale"
+    assert result["coverage"]["findings"] == 2
+    assert result["coverage"]["findings_via_followed_hop"] == 2
+    assert result["coverage"]["followed_hop_edges"] == 1
+    assert result["coverage"]["scanned_resources_without_release"] == 0
+
+
+def test_followed_hop_labels_the_intermediate():
+    nodes, edges = _followed_chain()
+    # The followed hop itself is stale: the finding is stale (worst of
+    # the whole four-edge chain, including the extra edge).
+    edges[3]["freshness"] = "stale"
+    result = correlate_exposure(_graph(nodes, edges))
+    assert len(result["findings"]) == 1
+    finding = result["findings"][0]
+    assert finding["affected_resource"]["id"] == RELEASE_1
+    assert finding["followed_hop"] == {
+        "intermediate_resource": {"type": "RESOURCE", "id": I_WEB,
+                                  "kind": "ec2_instance", "label": "web-server"},
+        "edge_id": "e-follow", "rel_type": "CONTAINS"}
+    assert finding["evidence"]["edge_ids"] == [
+        "e-affects", "e-contains", "e-hasscan", "e-follow"]
+    assert finding["freshness"] == "stale"
+    assert finding["edge_freshness"]["followed_contains"] == "stale"
+    assert finding["provenance"]["followed_contains"] == "observed"
+    assert any("e-follow" in a and I_WEB in a for a in finding["assumptions"])
+    assert result["coverage"]["findings_via_followed_hop"] == 1
+    assert result["coverage"]["followed_hop_edges"] == 1
+
+
+def test_followed_hop_fans_out_to_two_releases():
+    nodes, edges = _followed_chain()
+    release2 = "local://release_artifact/payments-2.1"
+    nodes.append(_resource_node(release2, "release_artifact", "payments-2.1"))
+    edges.append(_edge("e-follow-2", "CONTAINS", ("RESOURCE", I_WEB),
+                       ("RESOURCE", release2), classification="observed",
+                       producer="cloud_import", evidence_id="inv-0001"))
+    result = correlate_exposure(_graph(nodes, edges))
+    assert len(result["findings"]) == 2
+    assert {f["affected_resource"]["id"] for f in result["findings"]} == {
+        RELEASE_1, release2}
+    assert result["coverage"]["findings_via_followed_hop"] == 2
+    assert result["coverage"]["followed_hop_edges"] == 2
+
+
+def test_scanned_resource_without_contains_to_release():
+    nodes, edges = _followed_chain()
+    edges = [edge for edge in edges if edge["id"] != "e-follow"]
+    result = correlate_exposure(_graph(nodes, edges))
+    assert result["findings"] == []
+    assert result["coverage"]["scanned_resources_without_release"] == 1
+    entry = result["scanned_resources_without_release"][0]
+    assert entry["scan_id"] == SCAN_1
+    assert entry["resource_id"] == I_WEB
+    assert entry["has_scan_edge_id"] == "e-hasscan"
+    assert result["coverage"]["non_release_has_scan_edges"] == 1
+
+
+def test_contains_to_non_release_not_followed():
+    nodes, edges = _followed_chain()
+    other = "local://ec2_instance/i-other"
+    nodes.append(_resource_node(other, "ec2_instance", "other"))
+    edges = [edge for edge in edges if edge["id"] != "e-follow"]
+    edges.append(_edge("e-follow-other", "CONTAINS", ("RESOURCE", I_WEB),
+                       ("RESOURCE", other), classification="observed",
+                       producer="cloud_import", evidence_id="inv-0001"))
+    result = correlate_exposure(_graph(nodes, edges))
+    assert result["findings"] == []
+    assert result["coverage"]["contains_edges_not_to_release"] == 1
+    assert result["coverage"]["scanned_resources_without_release"] == 1
+
+
+def test_superseded_contains_not_followed():
+    nodes, edges = _followed_chain()
+    edges[3]["status"] = "superseded"
+    result = correlate_exposure(_graph(nodes, edges))
+    assert result["findings"] == []
+    assert result["coverage"]["excluded_chain_links"] == 1
+    assert result["excluded_chain_links"][0]["edge_id"] == "e-follow"
+    assert result["excluded_chain_links"][0]["rel_type"] == "CONTAINS"
+    assert result["excluded_chain_links"][0]["status"] == "superseded"
+    assert result["coverage"]["scanned_resources_without_release"] == 1
+
+
+def test_direct_finding_wins_over_followed_hop():
+    nodes, edges = _followed_chain()
+    # The same release is ALSO the direct HAS_SCAN source: one finding,
+    # direct, not duplicated through the hop.
+    edges.append(_edge("e-hasscan-direct", "HAS_SCAN", ("RESOURCE", RELEASE_1),
+                       ("SBOM_SCAN", SCAN_1), evidence_id=SCAN_1))
+    result = correlate_exposure(_graph(nodes, edges))
+    assert len(result["findings"]) == 1
+    assert result["findings"][0]["followed_hop"] is None
+    assert result["findings"][0]["evidence"]["edge_ids"] == [
+        "e-affects", "e-contains", "e-hasscan-direct"]
+    assert result["coverage"]["findings_via_followed_hop"] == 0
