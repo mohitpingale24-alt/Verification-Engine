@@ -71,6 +71,226 @@ def _analysis_entry(connection, kind, snapshot, params):
         connection.close()
 
 
+def _policy_synthesis_unknown(reason: str, stage: str) -> dict:
+    """The synthesis result shape for a job that could not run the
+    solver: unknown with its reason and stage, never a ranked
+    proposal, never a fabricated core."""
+    from .policy_synthesis import MODELED_STATEMENT
+    return {
+        "status": "unknown", "reason": reason, "stage": stage,
+        "method": "fallback_estimate", "fallback": None,
+        "alternatives": [], "conflict": None, "closest": None,
+        "available_controls": [], "excluded_controls": [],
+        "graph_fingerprint": None, "statement": MODELED_STATEMENT,
+        "coverage": {}, "workspace": None,
+    }
+
+
+def _policy_synthesis_trusted_principals(contracts) -> set:
+    """The trusted team for C3: the recovery principals and the
+    destination restore role named by the contracts."""
+    trusted = set()
+    for contract in contracts:
+        body = contract.body or {}
+        for key in ("recovery_principal_arn", "independent_recovery_principal_arn"):
+            if body.get(key):
+                trusted.add(body[key])
+        destination = body.get("destination") or {}
+        if destination.get("restore_role_arn"):
+            trusted.add(destination["restore_role_arn"])
+    return trusted
+
+
+def _policy_synthesis_mapping_controls(findings_output: dict, graph: dict) -> list[dict]:
+    """One mapping-table control per distinct CONTAINS chain edge: it
+    invalidates that stored edge. The control id names the component
+    and the release it is removed from, in the worked-example shape
+    (``remove-component:<component>@<release>``); a followed hop
+    names the scanned resource as the component side. Cost is None:
+    mapping-table controls carry no hardening weight, so they sort
+    after weighted controls and the total is a lower bound."""
+    edges = {}
+    for raw in graph.get("edges") or []:
+        if isinstance(raw, dict) and isinstance(raw.get("id"), str):
+            edges[raw["id"]] = raw
+    controls: dict[str, dict] = {}
+    for finding in findings_output.get("findings") or []:
+        if not isinstance(finding, dict):
+            continue
+        affected = (finding.get("affected_resource") or {}).get("id")
+        for edge_id in (finding.get("evidence") or {}).get("edge_ids") or []:
+            edge = edges.get(edge_id)
+            if edge is None or edge.get("type") != "CONTAINS" or edge.get("status") != "active":
+                continue
+            source = edge.get("source") or {}
+            target = edge.get("target") or {}
+            if source.get("type") == "SBOM_SCAN":
+                component_id, release_id = target.get("id"), affected
+            else:
+                # RESOURCE -> RESOURCE followed hop: the scanned
+                # resource's content moves into the release.
+                component_id, release_id = source.get("id"), target.get("id")
+            if not isinstance(component_id, str) or not isinstance(release_id, str):
+                continue
+            control_id = f"remove-component:{component_id}@{release_id}"
+            if control_id in controls:
+                continue
+            controls[control_id] = {
+                "id": control_id, "kind": "mapping_table", "provenance": "mapping_table",
+                "title": f"Remove {component_id} from {release_id}",
+                "edge_ids": [edge_id], "denies_actions": [], "falsifies_atoms": [],
+                "cost": None,
+            }
+    return list(controls.values())
+
+
+def _policy_synthesis_landed_controls(snapshot: dict, contract) -> tuple[list[dict], dict]:
+    """The landed candidate controls for one contract, mapped to the
+    synthesis control shape. The original hardening control is kept
+    alongside (by id) so Stage 2 can apply it to a snapshot copy
+    with ``apply_controls``. Resource scope is not evaluated by the
+    synthesis (it checks action + principal only), so one denied
+    action carries the first resource ARN."""
+    from .engine.hardening import candidate_controls
+    controls: list[dict] = []
+    by_id: dict[str, dict] = {}
+    for raw in candidate_controls(snapshot, contract.body or {}):
+        resource_arns = raw.get("resource_arns") or []
+        controls.append({
+            "id": raw["id"], "kind": raw.get("kind") or "permissions_boundary_deny",
+            "provenance": "landed", "title": raw.get("title"), "edge_ids": [],
+            "denies_actions": [{"action": action, "principal_arn": raw.get("principal_arn"),
+                                "resource_arn": resource_arns[0] if resource_arns else None}
+                               for action in raw.get("actions") or []],
+            "falsifies_atoms": [], "cost": raw.get("cost"),
+        })
+        by_id[raw["id"]] = raw
+    return controls, by_id
+
+
+def _policy_synthesis_plan_sets(snapshot: dict, contracts, bounds: dict) -> list[dict]:
+    """One plan set per contract, from a baseline engine run: the
+    exported plans (``requirements`` mapped to the synthesis atom
+    shape), the baseline verdict, the engine-resolved bounds, and
+    the contract's validation required actions (C2)."""
+    from .engine.recoverability import verify_recoverability
+    plan_sets = []
+    for contract in contracts:
+        body = contract.body or {}
+        baseline = verify_recoverability(snapshot, body, bounds)
+        plan_sets.append({
+            "resource_id": body.get("workload_id") or contract.id,
+            "contract_id": contract.id,
+            "baseline_verdict": baseline.get("verdict"),
+            "bounds": baseline.get("bounds") or bounds,
+            "plans": [{"backup_id": plan["backup_id"],
+                       "atoms": [{"id": atom["id"], "kind": atom["kind"],
+                                  "resource_id": atom.get("resource_id")}
+                                 for atom in plan.get("requirements") or []]}
+                      for plan in baseline.get("plans") or []],
+            "validation_actions": ((body.get("validation") or {}).get("required_actions") or []),
+        })
+    return plan_sets
+
+
+def _policy_synthesis_reverify(snapshot: dict, contracts_by_id: dict, bounds: dict,
+                               landed_by_id: dict):
+    """Stage 2 (the verdict): apply a candidate's landed controls to
+    a copy of the snapshot — never the stored snapshot, never a live
+    system — and run the real 2.0 engine under the same bounds, plus
+    the legitimate-operation check (C4). Mapping-table controls
+    invalidate stored evidence, not snapshot state, so they need no
+    snapshot change: recovery is unaffected by an edge cut."""
+    from copy import deepcopy
+
+    from .engine.hardening import apply_controls, operational_checks
+    from .engine.recoverability import verify_recoverability
+
+    def reverify(candidate, plan_sets):
+        contracts_out = {}
+        for plan_set in plan_sets:
+            contract = contracts_by_id[plan_set["contract_id"]]
+            copied = deepcopy(snapshot)
+            selected = [landed_by_id[cid] for cid in candidate["cut_ids"]
+                        if cid in landed_by_id]
+            if selected:
+                copied = apply_controls(copied, selected)
+            result = verify_recoverability(copied, contract.body or {}, bounds)
+            ops_status, _checks = operational_checks(copied, contract.body or {})
+            realized = (result.get("witness") or {}).get("realized_killing_set") or []
+            falsified = []
+            if realized:
+                realized_set = set(realized)
+                for plan in result.get("plans") or []:
+                    atom_ids = {atom["id"] for atom in plan.get("requirements") or []}
+                    if atom_ids and atom_ids <= realized_set:
+                        falsified.append(plan["backup_id"])
+            contracts_out[plan_set["contract_id"]] = {
+                "verdict": result.get("verdict", "unknown"),
+                "witness": result.get("witness"),
+                "unknown_reasons": list(result.get("unknown_reasons") or []),
+                "required_operations": ops_status,
+                "falsified_plans": falsified,
+            }
+        return {"contracts": contracts_out}
+
+    return reverify
+
+
+def run_policy_synthesis(session_factory, params: dict) -> dict:
+    """Run one policy-synthesis job from stored data: the inventory
+    graph, the correlator's findings, the contracts' recovery plans,
+    and the candidate controls (landed + mapping-table). Returns the
+    synthesis result; the caller stores it in the Job row's params.
+
+    The exposure correlator is absent from this build (dev-v4): the
+    job then completes with an unknown result stating so, never a
+    ranked proposal. Where the landed correlator exists (stage tree,
+    Mac), the real path runs."""
+    from .policy_synthesis import synthesize
+    from .security_graph import begin_projection_read, inventory_security_graph
+
+    inventory_id = params["inventory_id"]
+    contract_ids = params["contract_ids"]
+    bounds = params.get("bounds") or {}
+    with session_factory() as db:
+        begin_projection_read(db)
+        inventory = db.get(Inventory, inventory_id)
+        if inventory is None:
+            raise RuntimeError("The inventory for this job is no longer available")
+        snapshot = inventory.payload
+        graph = inventory_security_graph(db, inventory, now=time.time())
+        contracts = []
+        for contract_id in contract_ids:
+            contract = db.get(RecoveryContract, contract_id)
+            if contract is None:
+                raise RuntimeError(f"Recovery contract {contract_id} is no longer available")
+            contracts.append(contract)
+    try:
+        from .exposure import ExposureError, correlate_exposure
+    except ImportError:
+        return _policy_synthesis_unknown(
+            "exposure correlator unavailable in this build", "findings")
+    try:
+        findings_output = correlate_exposure(graph)
+    except ExposureError as exc:
+        return _policy_synthesis_unknown(str(exc), "findings")
+    plan_sets = _policy_synthesis_plan_sets(snapshot, contracts, bounds)
+    controls: list[dict] = []
+    landed_by_id: dict[str, dict] = {}
+    for contract in contracts:
+        landed, by_id = _policy_synthesis_landed_controls(snapshot, contract)
+        controls.extend(landed)
+        landed_by_id.update(by_id)
+    controls.extend(_policy_synthesis_mapping_controls(findings_output, graph))
+    contracts_by_id = {contract.id: contract for contract in contracts}
+    reverify = _policy_synthesis_reverify(snapshot, contracts_by_id, bounds, landed_by_id)
+    return synthesize(
+        graph, findings_output, plan_sets, controls,
+        trusted_principals=_policy_synthesis_trusted_principals(contracts),
+        reverify=reverify)
+
+
 def persist_hardening_recommendations(db, analysis, result: dict) -> int:
     """Persist selected hardening controls as real rows (Step 2a / P2).
 
@@ -514,6 +734,24 @@ class Worker:
                 rebuild_id = rebuild_release(self.session_factory, params["release_version"], user)
                 record = None
                 job_message = f"Release rebuild recorded as {rebuild_id}"
+            elif kind == "policy_synthesis":
+                # P5: recovery-aware policy synthesis. The result is
+                # stored in the Job row's params (no table fits a
+                # multi-contract proposal without a migration, and a
+                # proposal is not an operator-authored policy); the
+                # poll endpoint reads it from there.
+                self._progress(job_id, 15, "Synthesizing recovery-aware policy proposals")
+                result = run_policy_synthesis(self.session_factory, params)
+                self._progress(job_id, 90, "Saving the synthesis result")
+                with self.session_factory() as db:
+                    updated = db.execute(update(Job).where(
+                        Job.id == job_id, Job.worker_id == self.identity,
+                        Job.status == "running").values(params={**params, "result": result}))
+                    if updated.rowcount != 1:
+                        raise Cancelled()
+                    db.commit()
+                record = None
+                job_message = "Policy synthesis completed"
             else:
                 with self.session_factory() as db:
                     inventory = db.get(Inventory, params["snapshot_id"])

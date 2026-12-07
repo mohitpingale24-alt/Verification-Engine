@@ -29,7 +29,7 @@ from .config import Settings
 from .database import CollectionRun, LabRun, Analysis, Audit, ContainmentPolicy, DomainRelationship, EvidenceReview, EvidenceSource, EvidenceSubmission, EvidenceMonitor, EvidenceMonitorRun, HardeningRecommendation, Incident, Inventory, Job, LoginSession, RecoveryContract, RecoverySelection, ReleaseRebuild, User, Workspace, audit, iso, make_database, migrate_database
 from .database import CollectedResource, CollectionRoot, CollectionRun, DataSource, LiveEnvironment, SbomScan, SbomComponent, TelemetryEvent, VulnerabilityFinding, VulnerabilityFindingReview
 from .database import PgDestination, PgDestinationAudit
-from .schemas import LocalLabJob, TeamMemberCreate, ChangePassword, ResetMemberPassword, Analyze, RecoverabilityJob, PolicyRecheck, CertificateVerification, ContractBody, EvidenceReviewRequest, EvidenceSourceCreate, EvidenceSubmissionRequest, EvidenceMonitorCreate, EvidenceMonitorPolicy, Harden, ImportInventory, Login, Scan, Setup
+from .schemas import LocalLabJob, TeamMemberCreate, ChangePassword, ResetMemberPassword, Analyze, RecoverabilityJob, PolicyRecheck, CertificateVerification, ContractBody, EvidenceReviewRequest, EvidenceSourceCreate, EvidenceSubmissionRequest, EvidenceMonitorCreate, EvidenceMonitorPolicy, Harden, ImportInventory, Login, Scan, Setup, PolicySynthesisProposal, PolicySynthesisPreview
 from .schemas import DataSourceCreate, DataSourceUpdate, SbomScanCreate, PgDestinationCreate
 from .schemas import CollectionRootCreate, ContainmentPolicyCreate, IncidentCreate, IncidentStatusUpdate, IncidentEvidenceAttach, IncidentRecoveryDecision, VulnerabilityReview, VulnerabilityIncidentCreate, RecoverySelectionCreate, RecoverySelectionApprove, ReleaseReject
 from .data_collection import live_env as live_environment
@@ -1812,6 +1812,58 @@ def create_app(settings: Settings | None = None, *, worker_enabled: bool | None 
                                                          "snapshot_id": contract.snapshot_id, "contract": contract.body,
                                                          "bounds": body.bounds.model_dump(exclude_none=True),
                                                          "harden": body.harden})
+
+    @app.post("/api/v4/policy-synthesis/proposals", status_code=202)
+    def propose_policy_synthesis(body: PolicySynthesisProposal, user=Depends(auth.require_user)):
+        # P5 (design §11.1): the synthesis runs as a job, not as a
+        # synchronous call — the engine runs can take up to
+        # timeout_seconds. Gate matches the recoverability-job route.
+        # There is no apply endpoint: a proposal is a draft, never
+        # an installed policy.
+        with factory() as db:
+            inventory = db.get(Inventory, body.inventory_id)
+            if not inventory:
+                raise HTTPException(404, "Inventory not found")
+            for contract_id in body.contract_ids:
+                contract = db.get(RecoveryContract, contract_id)
+                if not contract:
+                    raise HTTPException(404, f"Recovery contract not found: {contract_id}")
+                if contract.snapshot_id != inventory.id:
+                    raise HTTPException(422, f"Recovery contract {contract_id} is not on this inventory")
+            return save_job(db, user, "policy_synthesis", {
+                "inventory_id": inventory.id, "contract_ids": list(body.contract_ids),
+                "bounds": body.bounds.model_dump(exclude_none=True)})
+
+    @app.get("/api/v4/policy-synthesis/proposals/{record_id}")
+    def poll_policy_synthesis(record_id: str, user=Depends(auth.require_user)):
+        with factory() as db:
+            record = db.get(Job, record_id)
+            if not record or record.kind != "policy_synthesis":
+                raise HTTPException(404, "Policy synthesis proposal not found")
+            view = job_view(record)
+            view["result"] = (record.params or {}).get("result")
+            return view
+
+    @app.post("/api/v4/policy-synthesis/preview")
+    def preview_policy_synthesis(body: PolicySynthesisPreview, user=Depends(auth.require_user)):
+        # P5 what-if preview (§7.1, §11.1): synchronous, Z3 only, with
+        # a small deadline. Every candidate is labelled
+        # ``not re-verified`` — Stage 2 has not run, so no candidate
+        # here is verified.
+        from .policy_synthesis import (
+            PREVIEW_DEADLINE_SECONDS,
+            SynthesisError,
+            synthesize_stage1,
+        )
+        deadline = min(body.deadline_seconds or PREVIEW_DEADLINE_SECONDS,
+                       PREVIEW_DEADLINE_SECONDS)
+        try:
+            return synthesize_stage1(
+                body.graph, body.findings, body.plan_sets, body.controls,
+                trusted_principals=set(body.trusted_principals) if body.trusted_principals else None,
+                deadline_seconds=deadline)
+        except SynthesisError as exc:
+            raise HTTPException(422, str(exc)) from None
 
     @app.post("/api/jobs/harden", status_code=202)
     def harden(body: Harden, user=Depends(auth.require_user)):

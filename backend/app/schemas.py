@@ -367,6 +367,28 @@ class RecoverabilityJob(Strict):
     harden: bool = Field(default=False, strict=True)
 
 
+class PolicySynthesisProposal(Strict):
+    """P5 propose body (design §11.1): the inventory and the contracts
+    whose recovery plans must survive. The synthesis runs as a job."""
+    inventory_id: str
+    contract_ids: list[str] = Field(min_length=1, max_length=50)
+    bounds: Bounds = Field(default_factory=Bounds)
+
+
+class PolicySynthesisPreview(Strict):
+    """P5 what-if preview body: the synthesis inputs as the caller
+    already holds them (graph response, correlate_exposure output,
+    plan sets, candidate controls). Synchronous; the endpoint caps
+    the deadline at PREVIEW_DEADLINE_SECONDS and the result is
+    labelled ``not re-verified``."""
+    graph: dict[str, Any]
+    findings: dict[str, Any]
+    plan_sets: list[dict[str, Any]]
+    controls: list[dict[str, Any]]
+    trusted_principals: list[str] | None = None
+    deadline_seconds: float | None = Field(default=None, ge=0.1, le=10)
+
+
 class Harden(Strict):
     analysis_id: str
     controls: list[str] | None = Field(default=None, max_length=100)
