@@ -547,6 +547,15 @@ class Worker:
         queue_due_monitors(self.session_factory, now=evidence_monitor_time().timestamp())
         from .data_collection.service import queue_due_collections
         queue_due_collections(self.session_factory, now=evidence_monitor_time().timestamp())
+        if self.settings.p8_requalification_schedule:
+            now = evidence_monitor_time().timestamp()
+            if now >= getattr(self, "_next_requalification_poll", 0):
+                from .requalification_schedule import (
+                    queue_due_formal_backstop, queue_recovery_contract_drift)
+
+                self._next_requalification_poll = now + 60
+                queue_due_formal_backstop(self.session_factory, now=now)
+                queue_recovery_contract_drift(self.session_factory, now=now)
         job_id = self.claim()
         if not job_id:
             return False
@@ -677,6 +686,35 @@ class Worker:
                     job_message += f"; failed: {', '.join(failed)}"
                 if result["cve_limit_reached"]:
                     job_message += "; CVE refresh limit reached"
+            elif kind == "p8_requalification":
+                # P8 (design §6.4): dependency-scoped incremental
+                # requalification. The job's params are frozen at
+                # queue time (change set + manifests + inputs_sha256);
+                # run_p8_requalification verifies the binding, plans
+                # the incremental run, executes the per-result re-runs
+                # and records the run rows. It never queues another
+                # p8_requalification job (no loop); a full re-run
+                # decision is reported, not run inline. The job
+                # itself completes with record None (its outcome
+                # lives in p8_requalification_runs + the audit rows).
+                from .requalification import run_p8_requalification
+                self._progress(job_id, 10, "Planning incremental requalification")
+                def guard_requalification_write(db):
+                    if self.stopping.is_set():
+                        raise Cancelled()
+                    owned = db.execute(update(Job).where(
+                        Job.id == job_id, Job.status == "running",
+                        Job.worker_id == self.identity, Job.cancel_requested.is_(False),
+                    ).values(lease_until=time.time() + 60))
+                    if owned.rowcount != 1:
+                        raise Cancelled()
+
+                outcome = run_p8_requalification(
+                    self.session_factory, user, params, job_id=job_id,
+                    guard=guard_requalification_write)
+                self._progress(job_id, 90, "Recording requalification history")
+                record = None
+                job_message = outcome["job_message"]
             elif kind == "reassessment":
                 # Step 2a (P2): an authorized reassessment job. It re-runs
                 # the assessment for the flagged analysis's contract by

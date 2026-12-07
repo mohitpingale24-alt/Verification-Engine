@@ -29,7 +29,7 @@ from .threat_intel import routes as threat_intel_routes
 from .config import Settings
 from .database import CollectionRun, LabRun, Analysis, Audit, ContainmentPolicy, DomainRelationship, EvidenceReview, EvidenceSource, EvidenceSubmission, EvidenceMonitor, EvidenceMonitorRun, HardeningRecommendation, Incident, Inventory, Job, LoginSession, RecoveryContract, RecoverySelection, ReleaseRebuild, User, Workspace, audit, iso, make_database, migrate_database
 from .database import CollectedResource, CollectionRoot, CollectionRun, DataSource, LiveEnvironment, SbomScan, SbomComponent, TelemetryEvent, VulnerabilityFinding, VulnerabilityFindingReview
-from .database import PgDestination, PgDestinationAudit
+from .database import P8RequalificationRun, PgDestination, PgDestinationAudit
 from .schemas import LocalLabJob, TeamMemberCreate, ChangePassword, ResetMemberPassword, Analyze, RecoverabilityJob, PolicyRecheck, CertificateVerification, ContractBody, EvidenceReviewRequest, EvidenceSourceCreate, EvidenceSubmissionRequest, EvidenceMonitorCreate, EvidenceMonitorPolicy, Harden, ImportInventory, Login, Scan, Setup, PolicySynthesisProposal, PolicySynthesisPreview
 from .schemas import DataSourceCreate, DataSourceUpdate, SbomScanCreate, PgDestinationCreate
 from .schemas import CollectionRootCreate, ContainmentPolicyCreate, IncidentCreate, IncidentStatusUpdate, IncidentEvidenceAttach, IncidentRecoveryDecision, VulnerabilityReview, VulnerabilityIncidentCreate, RecoverySelectionCreate, RecoverySelectionApprove, ReleaseReject
@@ -2112,6 +2112,47 @@ def create_app(settings: Settings | None = None, *, worker_enabled: bool | None 
         if len(response.body) > MAX_RESPONSE_BYTES:
             raise HTTPException(422, "Security graph exceeds the response size limit")
         return response
+
+    @app.get("/api/v4/requalification/history/{result_id}")
+    def requalification_history(result_id: str, limit: int = Query(50, ge=1, le=100),
+                                after: str | None = Query(None, max_length=36),
+                                user=Depends(auth.require_user)):
+        run = P8RequalificationRun
+        columns = (run.id, run.trigger, run.result_kind, run.state_before, run.state_after,
+                   run.re_run_inputs_sha256, run.verdict_changed, run.job_id,
+                   run.duration_ms, run.created_at, run.finished_at,
+                   run.re_run_output["verdict"].as_string().label("verdict"))
+        query = select(*columns).where(run.result_id == result_id)
+        with factory() as db:
+            if after is not None:
+                anchor = db.scalar(select(run.created_at).where(
+                    run.id == after, run.result_id == result_id))
+                if anchor is None:
+                    raise HTTPException(422, "Invalid requalification history cursor")
+                query = query.where(or_(run.created_at > anchor,
+                                        and_(run.created_at == anchor, run.id > after)))
+            rows = db.execute(query.order_by(run.created_at, run.id)
+                              .limit(limit + 1)).mappings().all()
+        return {"result_id": result_id, "history": [dict(row) for row in rows[:limit]],
+                "truncated": len(rows) > limit,
+                "next_cursor": rows[limit - 1]["id"] if len(rows) > limit else None}
+
+    @app.get("/api/v4/requalification/runs")
+    def requalification_runs(trigger: str | None = Query(None, max_length=20),
+                            state: str | None = Query(None, max_length=20),
+                            limit: int = Query(50, ge=1, le=100),
+                            user=Depends(auth.require_user)):
+        run = P8RequalificationRun
+        query = select(run.id, run.trigger, run.result_id, run.result_kind, run.state_before,
+                       run.state_after, run.verdict_changed, run.job_id, run.created_at)
+        if trigger:
+            query = query.where(run.trigger == trigger)
+        if state:
+            query = query.where(run.state_after == state)
+        with factory() as db:
+            rows = db.execute(query.order_by(run.created_at.desc(), run.id.desc())
+                              .limit(limit + 1)).mappings().all()
+        return {"runs": [dict(row) for row in rows[:limit]], "truncated": len(rows) > limit}
 
     @app.get("/api/inventories/{record_id}/twin")
     def inventory_twin(record_id: str, user=Depends(auth.require_user)):

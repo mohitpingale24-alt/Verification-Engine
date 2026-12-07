@@ -22,6 +22,7 @@ class Settings:
     # backends). Opt-in while Docker is absent in some environments;
     # POST /api/jobs/local-lab with adapter="postgres" 409s without it.
     local_postgres_lab: bool = False
+    p8_requalification_schedule: bool = False
 
     @classmethod
     def from_environment(cls) -> "Settings":
@@ -55,4 +56,6 @@ class Settings:
             auto_create_schema=os.getenv("CSX_AUTO_CREATE_SCHEMA", "false" if production else "true").lower() == "true",
             cloud_access_enabled=os.getenv("CSX_CLOUD_ACCESS_ENABLED", "false").lower() == "true",
             local_postgres_lab=os.getenv("CSX_LOCAL_POSTGRES_LAB", "false").lower() == "true",
+            p8_requalification_schedule=os.getenv(
+                "CSX_P8_REQUALIFICATION_SCHEDULE", "false").lower() == "true",
         )
