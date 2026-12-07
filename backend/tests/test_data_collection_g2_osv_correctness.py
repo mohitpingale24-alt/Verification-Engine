@@ -385,7 +385,7 @@ def test_migration_0010_requalifies_stored_defective_scan(tmp_path):
         grype = db.execute(
             "SELECT status, correction_notice FROM sbom_scans WHERE id = 'scan-grype'").fetchone()
         assert grype == ("completed", None)
-        assert db.execute("SELECT version_num FROM alembic_version").fetchone()[0] == "0023"
+        assert db.execute("SELECT version_num FROM alembic_version").fetchone()[0] == "0024"
         audits = db.execute(
             "SELECT COUNT(*) FROM audit_events WHERE action = 'sbom_scan.requalified_g2'").fetchone()[0]
         assert audits == 1

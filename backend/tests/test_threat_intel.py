@@ -14,15 +14,12 @@ from __future__ import annotations
 
 import json
 import sqlite3
-import sys
 from pathlib import Path
 
 import pytest
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-
-from threat_intel import attack, cache, cve_records, enrich, epss, kev  # noqa: E402
-from threat_intel.core import FetchError, SchemaError, freshness  # noqa: E402
+from backend.app.threat_intel import attack, cache, cve_records, enrich, epss, kev
+from backend.app.threat_intel.core import FetchError, SchemaError, freshness
 
 
 # ---------------------------------------------------------------- fixtures

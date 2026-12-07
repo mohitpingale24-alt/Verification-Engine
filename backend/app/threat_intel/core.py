@@ -52,11 +52,15 @@ def fetch_bytes(url: str, *, timeout: int = TIMEOUT_SECONDS,
     """
     last_error: Exception | None = None
     merged_headers = {"User-Agent": USER_AGENT}
-    if headers:
-        merged_headers.update(headers)
+    private_headers = {}
+    for name, value in (headers or {}).items():
+        destination = private_headers if name.lower() == "apikey" else merged_headers
+        destination[name] = value
     for attempt in range(1, max_attempts + 1):
         try:
             request = urllib.request.Request(url, headers=merged_headers)
+            for name, value in private_headers.items():
+                request.add_unredirected_header(name, value)
             with urllib.request.urlopen(request, timeout=timeout) as handle:
                 body = handle.read(max_bytes + 1)
         except urllib.error.HTTPError as exc:

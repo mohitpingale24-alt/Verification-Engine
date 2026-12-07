@@ -649,6 +649,34 @@ class Worker:
                 requalified = requalify_osv_scans(self.session_factory, user)
                 record = None
                 job_message = f"Requalified {len(requalified)} stored OSV scan(s)"
+            elif kind == "threat_intel_refresh":
+                # P6 wiring: refresh the threat-intel cache from the feeds.
+                # refresh_all is fail-closed per source; a failed source
+                # stores nothing and the last-good rows survive stale.
+                from .threat_intel.refresh import refresh_all
+                self._progress(job_id, 10, "Refreshing threat-intel sources")
+                def checkpoint():
+                    self._progress(job_id, 10, "Refreshing threat-intel sources")
+
+                result = refresh_all(
+                    self.session_factory,
+                    sources=params.get("sources"),
+                    cve_ids=params.get("cve_ids"),
+                    actor=user,
+                    checkpoint=checkpoint,
+                    progress=lambda source, index, total, status: self._progress(
+                        job_id, 10 + int(80 * index / max(total, 1)),
+                        f"Refreshing {source}: {status}"))
+                record = None
+                refreshed = [s for s, r in result["sources"].items()
+                             if r["status"] == "refreshed"]
+                failed = [s for s, r in result["sources"].items()
+                          if r["status"] == "failed"]
+                job_message = f"Refreshed {len(refreshed)} threat-intel source(s)"
+                if failed:
+                    job_message += f"; failed: {', '.join(failed)}"
+                if result["cve_limit_reached"]:
+                    job_message += "; CVE refresh limit reached"
             elif kind == "reassessment":
                 # Step 2a (P2): an authorized reassessment job. It re-runs
                 # the assessment for the flagged analysis's contract by
