@@ -168,10 +168,9 @@ EXTENDED_SEMANTICS = {
 REVIEWED_EXTENDED_FINGERPRINT = "a951bc8f13957f9efb4850c121c11e7f5ca0d089db3b7a54d746d38cfcc01adf"
 
 
-def extended_refinement_fingerprint(backend_dir: Path) -> str:
-    """Hash the extended semantic fragment (P4 §A.1 table)."""
+def _fingerprint(backend_dir: Path, semantics: dict) -> str:
     fragment = {}
-    for rel_path, declarations in EXTENDED_SEMANTICS.items():
+    for rel_path, declarations in semantics.items():
         tree = ast.parse((backend_dir / rel_path).read_text(encoding="utf-8"))
         fragment[rel_path] = {
             name: ast.dump(_declaration(tree, name), include_attributes=False)
@@ -179,6 +178,11 @@ def extended_refinement_fingerprint(backend_dir: Path) -> str:
         }
     canonical = json.dumps(fragment, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+def extended_refinement_fingerprint(backend_dir: Path) -> str:
+    """Hash the declared extended semantic fragment."""
+    return _fingerprint(backend_dir, EXTENDED_SEMANTICS)
 
 
 def extended_refinement_review_scope(backend_dir: Path) -> dict:
@@ -320,3 +324,60 @@ def check_call_closure(backend_dir: Path, *, exclusions=None):
     unresolvable.sort(key=lambda v: (v["caller"], v["call"]))
     return {"violations": deduped, "unresolvable": unresolvable,
             "exclusions_used": sorted(used)}
+
+
+APP_SEMANTICS = {
+    "app/policy_synthesis.py": (
+        "SOLVER_PER_CALL_TIMEOUT_MS", "SYNTHESIS_DEADLINE_CAP_SECONDS",
+        "REVERIFY_CAP", "ALTERNATIVES_RETURNED", "PREVIEW_DEADLINE_SECONDS",
+        "MAX_GRAPH_NODES", "MAX_GRAPH_EDGES", "MAX_FINDINGS", "MAX_KILLING_SETS",
+        "MAX_FALLBACK_SUBSETS", "STAGE2_RESERVE_SECONDS",
+        "SUPPORTED_GRAPH_SCHEMA_VERSION", "SUPPORTED_GRAPH_SCOPE",
+        "SUPPORTED_EXPOSURE_SCHEMA_VERSION", "SUPPORTED_EXPOSURE_SCOPE",
+        "REPAIR_ACTIONS", "SHARED_ATOM_KINDS", "CHAIN_ROLES",
+        "COST_NOTE", "MODELED_STATEMENT", "_WOULD_NEED_WORKLOAD",
+        "SynthesisError", "SynthesisLimitError", "_Unknown",
+        "_require_str", "_require_list",
+        "validate_graph", "validate_findings", "validate_plan_sets", "validate_controls",
+        "MAPPING_TABLE", "mapping_table_fingerprint",
+        "_denies_repair_action", "classify_control", "_classified",
+        "_ranking_key", "_candidate_record", "_evaluate_subset", "_fallback_enumeration",
+        "_solve_with_z3", "_optimise_levels", "_NoMoreCandidates", "_lex_smallest_cut_ids",
+        "_Unsat", "explain_conflict", "_exclusion_words", "_exclusion_detail",
+        "estimate_cost", "rank_candidates", "build_workspace", "check_stale",
+        "temporal_fields", "_deadline_seconds", "_classify_all", "_stage1_result",
+        "synthesize_stage1", "synthesize", "_preserves", "_partly_closed", "_coverage",
+    ),
+    "validation/recovery_properties.py": (
+        "MAX_STATES", "MAX_TRANSITIONS", "_path",
+        "check_recovery_properties", "replay_liveness_counterexample",
+        "bounded_failure_check", "replay_failure",
+    ),
+}
+APP_PROPOSED_FINGERPRINT = "657eec5223fc5e9dbfbf23df2411d24f218d320b99599390490e564133b64cc0"
+
+
+def app_refinement_fingerprint(backend_dir: Path) -> str:
+    """The app pin: the synthesis module plus the temporal checker,
+    over a backend dir holding both (``app/policy_synthesis.py`` and
+    ``validation/recovery_properties.py``)."""
+    return _fingerprint(backend_dir, APP_SEMANTICS)
+
+
+def app_refinement_review_scope(backend_dir: Path) -> dict:
+    """The app pin's scope. Deliberately NOT ``conditional_review``:
+    the pin is PROPOSED, not reviewed — P5 is with MacBook for
+    verification. ``state`` is ``proposed`` while the computed pin
+    matches the proposed value, ``requalification_required`` otherwise
+    (or when the files are missing). Rename the state and the
+    constant only after MacBook confirms the P5 app pin."""
+    try:
+        actual = app_refinement_fingerprint(backend_dir)
+    except (OSError, SyntaxError, ValueError, UnicodeError):
+        actual = None
+    return {
+        "fingerprint": actual,
+        "proposed_fingerprint": APP_PROPOSED_FINGERPRINT,
+        "state": "proposed" if actual == APP_PROPOSED_FINGERPRINT else "requalification_required",
+        "open_obligations": list(OPEN_OBLIGATIONS),
+    }
