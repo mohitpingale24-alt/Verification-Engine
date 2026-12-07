@@ -780,3 +780,35 @@ def test_provenance_superseded_edge_keeps_classification(workspace, tmp_path):
     assert superseded[0]["status"] == superseded[0]["freshness"] == "superseded", superseded
     assert superseded[0]["provenance"]["classification"] == "derived_fact", superseded
     assert superseded[0]["provenance"]["producer"] == "analysis_completion", superseded
+
+
+def test_distinct_nodes_with_the_same_redacted_id_fail_closed(workspace):
+    client, _, _, _ = workspace
+    sign_in(client)
+    second = FAKE_GHP[:-1] + ("A" if FAKE_GHP[-1] != "A" else "B")
+    inventory = _import(client, [_res(FAKE_GHP), _res(second)])
+    response = client.get(f"/api/v4/inventories/{inventory}/security-graph")
+    assert response.status_code == 422, response.text
+    assert "ambiguous redacted identifiers" in response.json()["detail"]
+    assert FAKE_GHP not in response.text and second not in response.text
+
+
+def test_backing_record_limit_rejects_graph_without_partial_payload(workspace, monkeypatch):
+    client, app, settings, root = workspace
+    sign_in(client)
+    inventory = _cloud_import(client, app, root)
+    _make_contract(client, inventory)
+    monkeypatch.setattr(security_graph, "MAX_BACKING_ROWS", 0)
+    response = client.get(f"/api/v4/inventories/{inventory}/security-graph")
+    assert response.status_code == 422, response.text
+    assert response.json() == {"detail": "Security graph exceeds the backing record limit"}
+
+
+def test_total_node_limit_includes_the_cross_domain_endpoints(workspace, monkeypatch):
+    client, app, _, root = workspace
+    sign_in(client)
+    inventory = _cloud_import(client, app, root)
+    monkeypatch.setattr(security_graph, "MAX_NODES", 5)
+    response = client.get(f"/api/v4/inventories/{inventory}/security-graph")
+    assert response.status_code == 422, response.text
+    assert "node limit" in response.json()["detail"]

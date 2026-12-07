@@ -104,3 +104,10 @@ The killing-set enumeration and the Z3 objective use the existing 2.0 model dead
 - Backend: 504 passed, including the three demo verdict checks, solver budget cases, MUSE graph tests and pinned comparison cases. GPT 2 independently passed the 4 recoverability tests and reviewed the deadline and witness semantics.
 - Full frontend suite: 124 passed. The production build passed with its existing Vite chunk-size warning. A fresh isolated Mac instance served the built frontend through `scripts/start.py`.
 - This closes the reported unbounded optimizer call. Mode A agreement and optional hardening still take their own budgets. Refinement obligation enforcement, temporal liveness and the wider verification gate remain open.
+
+## P1 inventory graph read bounds and public references
+
+Inventory evidence attribution now uses SQL subqueries. Typed backing reads return only the projected columns and enforce a 4,000-record limit per read. Inventory and analysis metadata queries select scalar JSON fields. The 2,000-node limit covers every projected type, including relationship endpoints. Distinct canonical nodes that redact to the same public ID within a type cause a 422 with a generic error. Canonical duplicates retain their deterministic attribution and separate coverage count. The SQL limits bound transferred rows and application materialization. Database scan or sort work may still exceed the returned row count.
+
+- Mac targeted run passed 51 tests on inventory graph, persisted relationships, process identity and recoverability.
+- GPT 2 independently passed 26 graph and Mac identity tests, including collision and backing-record caps. Live PostgreSQL equivalence is still owed.

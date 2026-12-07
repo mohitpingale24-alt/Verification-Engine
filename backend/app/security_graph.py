@@ -28,6 +28,7 @@ from .relationships import (
 
 MAX_NODES = 2_000
 MAX_EDGES = 4_000
+MAX_BACKING_ROWS = 4_000
 MAX_RESPONSE_BYTES = 2 * 1024 * 1024
 MAX_ID_LENGTH = 2_048
 MAX_LABEL_LENGTH = 1_024
@@ -36,8 +37,8 @@ MAX_LABEL_LENGTH = 1_024
 # _item_bytes / _charge below). The envelope allowance (2,048 bytes)
 # exceeds the real response envelope (schema_version, scope, inventory
 # block, as_of, coverage, coverage_notes, provenance_notes) — measured
-# at 1,793 bytes with empty nodes/edges, the maximum the constant text
-# and bounded fields can reach, so 255 bytes of margin remain. A future
+# at 1,793 bytes in one empty response. The reviewed envelope also
+# covers the longer counter and metadata combinations. A future
 # increment that adds a response field must re-measure the envelope
 # against this allowance. The per-item allowance (2 bytes) covers the
 # array comma after each item. Both are over-estimates by design: the
@@ -158,8 +159,8 @@ class GraphLimitError(ValueError):
     """The inventory cannot be projected completely within the API budget."""
 
 
-def _label(value: str) -> str | None:
-    return redact_text(value) if len(value) <= MAX_LABEL_LENGTH else None
+def _label(value: str | None) -> str | None:
+    return redact_text(value) if isinstance(value, str) and len(value) <= MAX_LABEL_LENGTH else None
 
 
 def _redacted_id(value: str) -> str:
@@ -195,38 +196,29 @@ _NODE_TYPES = frozenset({
 })
 
 
-def _attributed_evidence_ids(db, inventory, payload: dict) -> dict[str, list[str]]:
-    """Increment 1: the evidence ids attributed to this inventory, as a
-    fixed set of exact-equality lookups derived from the inventory's own
-    foreign keys and payload — never a LIKE, never a whole-table scan.
-
-    inventory: the inventory itself. analysis: analyses whose snapshot is
-    this inventory. contract: contracts whose snapshot is this inventory.
-    sbom_scan: scans whose target is a release_artifact resource of this
-    inventory's payload (the writer's own HAS_SCAN condition, exact
-    equality on the raw target string)."""
-    analysis_ids = list(db.scalars(select(Analysis.id).where(
-        Analysis.snapshot_id == inventory.id)))
-    contract_ids = list(db.scalars(select(RecoveryContract.id).where(
-        RecoveryContract.snapshot_id == inventory.id)))
-    release_ids = {str(r.get("id") or "") for r in payload.get("resources", [])
+def _attributed_evidence(inventory, resources):
+    """Keep evidence selection in SQL so old history cannot expand Python lists."""
+    release_ids = {r["id"] for r in resources
                    if isinstance(r, dict) and r.get("type") == "release_artifact"
-                   and str(r.get("id") or "")}
-    scan_ids = list(db.scalars(select(SbomScan.id).where(
-        SbomScan.target.in_(sorted(release_ids))))) if release_ids else []
-    return {"inventory": [inventory.id], "analysis": analysis_ids,
-            "contract": contract_ids, "sbom_scan": scan_ids}
+                   and isinstance(r.get("id"), str) and 0 < len(r["id"]) <= MAX_ID_LENGTH}
+    return {
+        "inventory": [inventory.id],
+        "analysis": select(Analysis.id).where(Analysis.snapshot_id == inventory.id),
+        "contract": select(RecoveryContract.id).where(RecoveryContract.snapshot_id == inventory.id),
+        "sbom_scan": select(SbomScan.id).where(SbomScan.target.in_(sorted(release_ids))),
+    }
 
 
-def _label_for_analysis(row) -> str | None:
-    """Analysis label (plan §2.1): the verdict label from summary, else
-    the stored status. A malformed summary never breaks the projection."""
-    summary = getattr(row, "summary", None)
-    if isinstance(summary, dict):
-        label = summary.get("label")
-        if isinstance(label, str) and label:
-            return _label(label)
-    return _label(str(row.status))
+def _endpoint_ids(rows, kind):
+    return sorted({row.source_id for row in rows if row.source_type == kind}
+                  | {row.target_id for row in rows if row.target_type == kind})
+
+
+def _backing_rows(db, statement):
+    rows = db.execute(statement.limit(MAX_BACKING_ROWS + 1)).all()
+    if len(rows) > MAX_BACKING_ROWS:
+        raise GraphLimitError("Security graph exceeds the backing record limit")
+    return rows
 
 
 def inventory_security_graph(db, inventory, *, now: float) -> dict:
@@ -249,12 +241,12 @@ def inventory_security_graph(db, inventory, *, now: float) -> dict:
     # Increment 1: edges attributed to this inventory — the promotion
     # edges (evidence_kind inventory) plus analysis / contract / sbom_scan
     # edges whose evidence row references this inventory (see
-    # _attributed_evidence_ids). One fixed evidence-id set, exact
-    # equality only; the MAX_EDGES cap still applies to the whole set.
-    evidence_ids = _attributed_evidence_ids(db, inventory, payload)
+    # _attributed_evidence). One fixed evidence-id set, exact
+    # equality only; the MAX_EDGES cap applies before rows are materialized.
+    evidence_ids = _attributed_evidence(inventory, resources)
     clauses = [and_(DomainRelationship.evidence_kind == kind,
                     DomainRelationship.evidence_id.in_(ids))
-               for kind, ids in evidence_ids.items() if ids]
+               for kind, ids in evidence_ids.items()]
     rows = db.scalars(
         select(DomainRelationship).where(
             DomainRelationship.workspace_id == WORKSPACE_ID,
@@ -289,6 +281,17 @@ def inventory_security_graph(db, inventory, *, now: float) -> dict:
             raise GraphLimitError("Security graph exceeds the response size limit")
 
     nodes = {}
+    public_ids = {}
+
+    def _add_node(key, node):
+        public_key = (key[0], node["id"])
+        if public_ids.setdefault(public_key, key) != key:
+            raise GraphLimitError("Security graph contains ambiguous redacted identifiers")
+        if key not in nodes and len(nodes) >= MAX_NODES:
+            raise GraphLimitError(f"Security graph exceeds the {MAX_NODES}-node limit")
+        _charge(node)
+        nodes[key] = node
+
     unprojectable = 0
     duplicate_node_records = 0
     for resource in resources:
@@ -317,8 +320,7 @@ def inventory_security_graph(db, inventory, *, now: float) -> dict:
             # and is not caught here.
             unprojectable += 1
             continue
-        nodes[key] = node
-        _charge(node)
+        _add_node(key, node)
     for principal in principals:
         try:
             identity = principal["arn"]
@@ -339,50 +341,52 @@ def inventory_security_graph(db, inventory, *, now: float) -> dict:
             # F3: the principals loop previously had no guard at all.
             unprojectable += 1
             continue
-        nodes[key] = node
-        _charge(node)
+        _add_node(key, node)
 
-    # Increment 1: backing rows for the cross-domain node builders — one
-    # exact-equality lookup per evidence set (no LIKE, no table scan).
-    # Component rows are keyed by their canonical id (purl, else the
-    # synthetic pkg:eco/name@version the writer used); findings are keyed
-    # by advisory id, first row wins in (scan_id, created_at) order so
-    # the ADVISORY node's severity is deterministic.
-    contracts = {r.id: r for r in db.scalars(select(RecoveryContract).where(
-        RecoveryContract.id.in_(evidence_ids["contract"]))).all()} \
-        if evidence_ids["contract"] else {}
-    analyses = {r.id: r for r in db.scalars(select(Analysis).where(
-        Analysis.id.in_(evidence_ids["analysis"]))).all()} \
-        if evidence_ids["analysis"] else {}
-    scans = {r.id: r for r in db.scalars(select(SbomScan).where(
-        SbomScan.id.in_(evidence_ids["sbom_scan"]))).all()} \
-        if evidence_ids["sbom_scan"] else {}
+    contracts = {row.id: row for row in _backing_rows(db, select(
+        RecoveryContract.id, RecoveryContract.name, RecoveryContract.version).where(
+        RecoveryContract.id.in_(_endpoint_ids(rows, "CONTRACT")),
+        RecoveryContract.id.in_(evidence_ids["contract"])))}
+    analyses = {row.id: row for row in _backing_rows(db, select(
+        Analysis.id, Analysis.status, Analysis.summary["label"].as_string().label("label")).where(
+        Analysis.id.in_(_endpoint_ids(rows, "ANALYSIS")),
+        Analysis.id.in_(evidence_ids["analysis"])))}
+    scans = {row.id: row for row in _backing_rows(db, select(
+        SbomScan.id, SbomScan.target, SbomScan.tool, SbomScan.status,
+        SbomScan.correction_notice.is_not(None).label("corrected")).where(
+        SbomScan.id.in_(_endpoint_ids(rows, "SBOM_SCAN")),
+        SbomScan.id.in_(evidence_ids["sbom_scan"])))}
     components = {}
-    if evidence_ids["sbom_scan"]:
-        for comp in db.scalars(select(SbomComponent).where(
-                SbomComponent.scan_id.in_(evidence_ids["sbom_scan"]))).all():
+    component_ids = set(_endpoint_ids(rows, "COMPONENT"))
+    if component_ids:
+        component_columns = select(
+            SbomComponent.ecosystem, SbomComponent.name, SbomComponent.version, SbomComponent.purl)
+        for comp in _backing_rows(db, component_columns.where(
+                SbomComponent.scan_id.in_(evidence_ids["sbom_scan"])).order_by(SbomComponent.id)):
             try:
                 key = canonical_component_id(comp.ecosystem, comp.name, comp.version, comp.purl)
             except RelationshipError:
                 continue
-            components.setdefault(key, comp)
+            if key in component_ids:
+                components.setdefault(key, comp)
     findings = {}
-    if evidence_ids["sbom_scan"]:
-        for finding in db.scalars(select(VulnerabilityFinding).where(
-                VulnerabilityFinding.scan_id.in_(evidence_ids["sbom_scan"])).order_by(
-                VulnerabilityFinding.scan_id, VulnerabilityFinding.created_at)).all():
+    advisory_ids = _endpoint_ids(rows, "ADVISORY")
+    if advisory_ids:
+        for finding in _backing_rows(db, select(
+                VulnerabilityFinding.advisory_id, VulnerabilityFinding.severity,
+                VulnerabilityFinding.fixed_version).where(
+                VulnerabilityFinding.scan_id.in_(evidence_ids["sbom_scan"]),
+                VulnerabilityFinding.advisory_id.in_(advisory_ids)).order_by(
+                VulnerabilityFinding.scan_id, VulnerabilityFinding.created_at, VulnerabilityFinding.id)):
             findings.setdefault(finding.advisory_id, finding)
-    inventory_ids = ({row.source_id for row in rows if row.source_type == "INVENTORY"}
-                     | {row.target_id for row in rows if row.target_type == "INVENTORY"})
-    inventories = {inventory.id: inventory}
-    if inventory_ids - {inventory.id}:
-        for row in db.scalars(select(Inventory).where(
-                Inventory.id.in_(sorted(inventory_ids - {inventory.id})))).all():
-            inventories[row.id] = row
-    run_ids = ({row.source_id for row in rows if row.source_type == "COLLECTION_RUN"}
-               | {row.target_id for row in rows if row.target_type == "COLLECTION_RUN"})
-    runs = {r.id: r for r in db.scalars(select(CollectionRun).where(
-        CollectionRun.id.in_(sorted(run_ids)))).all()} if run_ids else {}
+    inventories = {row.id: row for row in _backing_rows(db, select(
+        Inventory.id, Inventory.name, Inventory.source,
+        Inventory.payload["collected_at"].as_string().label("collected_at")).where(
+        Inventory.id.in_(_endpoint_ids(rows, "INVENTORY"))))}
+    runs = {row.id: row for row in _backing_rows(db, select(
+        CollectionRun.id, CollectionRun.status, CollectionRun.discovered, CollectionRun.new_count,
+        CollectionRun.changed_count, CollectionRun.removed_count).where(
+        CollectionRun.id.in_(_endpoint_ids(rows, "COLLECTION_RUN"))))}
 
     def _ensure_node(key):
         """Increment 1: build the node for a cross-domain endpoint from
@@ -412,20 +416,16 @@ def inventory_security_graph(db, inventory, *, now: float) -> dict:
                 row = analyses.get(entity_id)
                 if row is not None:
                     node = {"type": "ANALYSIS", "id": _redacted_id(entity_id),
-                            "kind": "analysis", "label": _label_for_analysis(row),
+                            "kind": "analysis", "label": _label(row.label) or _label(row.status),
                             "source_record_id": _redacted_id(entity_id),
                             "attributes": {"status": row.status}}
             elif entity_type == "INVENTORY":
                 row = inventories.get(entity_id)
                 if row is not None:
-                    try:
-                        collected = (row.payload or {}).get("collected_at")
-                    except (AttributeError, TypeError):
-                        collected = None
                     node = {"type": "INVENTORY", "id": _redacted_id(entity_id),
                             "kind": "inventory", "label": _label(row.name),
                             "source_record_id": _redacted_id(entity_id),
-                            "attributes": {"source": row.source, "collected_at": collected}}
+                            "attributes": {"source": row.source, "collected_at": _label(row.collected_at)}}
             elif entity_type == "SBOM_SCAN":
                 row = scans.get(entity_id)
                 if row is not None:
@@ -433,15 +433,15 @@ def inventory_security_graph(db, inventory, *, now: float) -> dict:
                             "kind": "sbom_scan", "label": _label(row.target),
                             "source_record_id": _redacted_id(entity_id),
                             "attributes": {"tool": row.tool, "status": row.status,
-                                           "correction_notice": bool(row.correction_notice)}}
+                                           "correction_notice": row.corrected}}
             elif entity_type == "COMPONENT":
                 comp = components.get(entity_id)
                 if comp is not None:
                     node = {"type": "COMPONENT", "id": _redacted_id(entity_id),
-                            "kind": comp.ecosystem, "label": _label(comp.name),
+                            "kind": _label(comp.ecosystem), "label": _label(comp.name),
                             "source_record_id": _redacted_id(entity_id),
-                            "attributes": {"name": comp.name, "version": comp.version,
-                                           "ecosystem": comp.ecosystem, "purl": comp.purl}}
+                            "attributes": {"name": _label(comp.name), "version": _label(comp.version),
+                                           "ecosystem": _label(comp.ecosystem), "purl": _label(comp.purl)}}
             elif entity_type == "ADVISORY":
                 finding = findings.get(entity_id)
                 if finding is not None:
@@ -449,7 +449,7 @@ def inventory_security_graph(db, inventory, *, now: float) -> dict:
                             "kind": entity_id.split("-", 1)[0], "label": _label(entity_id),
                             "source_record_id": _redacted_id(entity_id),
                             "attributes": {"severity": finding.severity,
-                                           "fixed_version": finding.fixed_version}}
+                                           "fixed_version": _label(finding.fixed_version)}}
             elif entity_type == "COLLECTION_RUN":
                 row = runs.get(entity_id)
                 if row is not None:
@@ -465,22 +465,17 @@ def inventory_security_graph(db, inventory, *, now: float) -> dict:
             return None
         if node is None:
             return None
-        nodes[key] = node
-        _charge(node)
+        _add_node(key, node)
         return node
 
     # Increment 2 (deviation — see classify_provenance): resolve the
     # promoting run's data source kind once per graph call. One
     # exact-equality lookup; None when the inventory has no promoting
     # run (a direct import has none — and no edges to classify).
-    run_source_kind = None
-    promoting_run = db.scalar(
-        select(CollectionRun).where(CollectionRun.inventory_id == inventory.id)
-        .order_by(CollectionRun.created_at.desc()).limit(1)
-    )
-    if promoting_run is not None:
-        run_source = db.get(DataSource, promoting_run.source_id)
-        run_source_kind = run_source.kind if run_source is not None else None
+    run_source_kind = db.scalar(select(DataSource.kind).join(
+        CollectionRun, CollectionRun.source_id == DataSource.id).where(
+        CollectionRun.inventory_id == inventory.id)
+        .order_by(CollectionRun.created_at.desc(), CollectionRun.id.desc()).limit(1))
 
     edges = []
     unresolved = 0
@@ -508,9 +503,9 @@ def inventory_security_graph(db, inventory, *, now: float) -> dict:
             "provenance": {
                 "classification": classify_provenance(row, inventory, run_source_kind=run_source_kind),
                 "producer": row.producer,
-                "producer_ref": row.producer_ref,
+                "producer_ref": _redacted_id(row.producer_ref),
                 "evidence_kind": row.evidence_kind,
-                "evidence_id": row.evidence_id,
+                "evidence_id": _redacted_id(row.evidence_id),
                 "last_verified_at": iso(row.last_verified_at),
             },
         }
@@ -537,7 +532,7 @@ def inventory_security_graph(db, inventory, *, now: float) -> dict:
         "inventory": {
             "id": inventory.id,
             "origin": inventory.source,
-            "collected_at": payload.get("collected_at"),
+            "collected_at": _label(payload.get("collected_at")),
             "reported_gap_count": len(payload.get("gaps", [])),
         },
         "as_of": iso(now),
