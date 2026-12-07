@@ -127,3 +127,9 @@ The workspace projection limits returned edges, typed endpoints, backing queries
 
 - 57 targeted tests passed on Mac. GPT 2 passed all four final entity tests and independently re-ran the four P4 R1 recoverability tests.
 - The disposable PostgreSQL 16 scenario exercised inventory, workspace and advisory entity reads, using real persistence and a test-only advisory response. Source deletion preserved the expected history state. Full integration regression results are recorded separately against the exact source revision.
+
+## Integrated graph milestone regression
+
+The complete backend run at `923283c864e51541a41ddd6ad803e4e03348a557` used disposable PostgreSQL and Docker fixtures. It finished with 5,999 passed, 2 failed, 21 skipped and 6 warnings in 983.58 seconds. Both failures were tests for Docker being absent. They had used the host's running Docker daemon and received real evaluation or restore statuses. The correction makes those two fixtures supply an unavailable Docker predicate and preserves the API assertions. No production behavior changes in that correction. The corrected recovery and PostgreSQL suites passed 78 tests. GPT 2 independently passed the two corrected cases.
+
+All 124 frontend tests, the production build and three genuine scheduled Docker observations passed on the graph milestone. The embedded worker observed an empty bridge, detected a newly attached container and detected removal at the next schedule after restarting against the same disposable database. Logs are under `runtime/qualification/923283c864e51541a41ddd6ad803e4e03348a557/`. The full run remains a failed qualification and is retained as executed.
