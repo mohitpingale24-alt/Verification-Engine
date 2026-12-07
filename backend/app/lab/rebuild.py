@@ -206,12 +206,14 @@ def _scan_image(factory, image_tag: str, version: str, user_id: str) -> str | No
         findings, fetched_at = sbom_module.run_external_scan(
             "grype", sbom_path, image_tag)
         target = f"docker-image://{image_tag}"
+        finished_at = time.time()
+        fresh = sbom_module.external_advisory_is_fresh(fetched_at, now=finished_at)
         with factory() as db:
-            scan = SbomScan(target=target, tool="grype", status="completed",
+            scan = SbomScan(target=target, tool="grype", status="completed" if fresh else "unknown",
                             component_count=len(components), finding_count=len(findings),
-                            advisory_fetched_at=fetched_at, advisory_stale=False,
+                            advisory_fetched_at=fetched_at, advisory_stale=not fresh,
                             sbom_sha256=sbom_module.sbom_sha256(document), sbom=document,
-                            finished_at=time.time(), created_by=user_id)
+                            finished_at=finished_at, created_by=user_id)
             db.add(scan)
             db.flush()
             scan_id = scan.id
@@ -235,15 +237,14 @@ def _scan_image(factory, image_tag: str, version: str, user_id: str) -> str | No
             # no HAS_SCAN edge is invented).
             from ..relationships import (canonical_advisory_id, canonical_component_id as _ccid,
                                         write_relationships, RelationshipError)
-            by_name_version = {(c["name"], c["version"]): c for c in components}
             image_edges = [
                 {"source_type": "SBOM_SCAN", "source_id": scan_id, "rel_type": "CONTAINS",
                  "target_type": "COMPONENT",
                  "target_id": _ccid(c["ecosystem"], c["name"], c["version"], c.get("purl")),
                  "stale_after_seconds": None} for c in components]
-            for finding in findings:
-                matched = by_name_version.get(
-                    (finding["component_name"], finding["component_version"]))
+            component_index = sbom_module.index_finding_components(components)
+            for finding in findings if fresh else ():
+                matched = sbom_module.component_for_finding(component_index, finding)
                 if matched is None:
                     continue
                 try:
@@ -253,7 +254,9 @@ def _scan_image(factory, image_tag: str, version: str, user_id: str) -> str | No
                 image_edges.append({"source_type": "ADVISORY", "source_id": advisory_id,
                                     "rel_type": "AFFECTS", "target_type": "COMPONENT",
                                     "target_id": _ccid(matched["ecosystem"], matched["name"],
-                                                       matched["version"], matched.get("purl"))})
+                                                       matched["version"], matched.get("purl")),
+                                    "stale_after_seconds": max(0, int(
+                                        fetched_at + sbom_module.ADVISORY_MAX_AGE_SECONDS - time.time()))})
             if image_edges:
                 write_relationships(db, producer="scan_completion", producer_ref=scan_id,
                                     evidence_id=scan_id, evidence_kind="sbom_scan",

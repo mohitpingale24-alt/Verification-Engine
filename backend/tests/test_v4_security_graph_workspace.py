@@ -139,3 +139,48 @@ def test_workspace_attribution_changes_when_freshness_changes(workspace):
             db, now=time.time() + 8 * 86400, status="active", evidence_kind=None)
     assert changed["attribution"]["projection_sha256"] != first["attribution"]["projection_sha256"]
     assert any(edge["freshness"] == "stale" for edge in changed["edges"])
+
+
+def test_stale_grype_scan_retains_findings_without_renewing_advisory_edges(workspace, monkeypatch):
+    import time
+
+    from backend.app.data_collection import sbom
+
+    client, app, _, root = workspace
+    sign_in(client)
+    release = root / "release"
+    release.mkdir()
+    (release / "requirements.txt").write_text("requests==2.28.0\n")
+    now = time.time()
+    built = now - 86400
+    finding = {"advisory_id": "GHSA-9hjg-9r4m-mvj7", "component_name": "requests",
+               "component_version": "2.28.0", "component_purl": "pkg:pypi/requests@2.28.0"}
+    monkeypatch.setattr(sbom, "detect_scanner", lambda: ("grype", "fixture"))
+    monkeypatch.setattr(sbom, "run_external_scan", lambda *args, **kwargs: ([finding], built))
+
+    def collect():
+        created = client.post("/api/sbom-scans", json={"target": str(release)})
+        assert created.status_code == 201, created.text
+        from backend.tests.gate_helpers import drain
+        assert drain(app) >= 1
+        return client.get(f"/api/sbom-scans/{created.json()['id']}").json()
+
+    first = collect()
+    assert first["status"] == "completed"
+    built = now + 3600
+    stale = collect()
+    assert stale["status"] == "unknown" and stale["advisory_stale"]
+    assert stale["finding_count"] == 1
+    active = client.get(ENDPOINT, params={"evidence_kind": "sbom_scan"}).json()
+    [advisory] = [edge for edge in active["edges"] if edge["type"] == "AFFECTS"]
+    assert advisory["provenance"]["evidence_id"] == first["id"]
+    for scan in (first, stale):
+        response = client.post(f"/api/sbom-scans/{scan['id']}/rederive")
+        assert response.status_code == 200, response.text
+    active = client.get(ENDPOINT, params={"evidence_kind": "sbom_scan"}).json()
+    assert [edge for edge in active["edges"] if edge["type"] == "AFFECTS"] == [advisory]
+    with app.state.session_factory() as db:
+        expired = workspace_graph.workspace_security_graph(
+            db, now=now + 6 * 86400 + 10, status="active", evidence_kind="sbom_scan")
+    [expired_advisory] = [edge for edge in expired["edges"] if edge["type"] == "AFFECTS"]
+    assert expired_advisory["freshness"] == "stale"

@@ -224,26 +224,64 @@ def test_d2_long_log_line_redaction_is_bounded():
 
 def test_d2_external_scan_output_capped_at_10mb(monkeypatch):
     import subprocess
+    import sys
 
-    class FinishedHugeProcess:
-        def __init__(self, *args, **kwargs):
-            self.returncode = 0
+    real_popen = subprocess.Popen
+    children = []
 
-        def poll(self):
-            return 0
+    def scanner(command, **kwargs):
+        child = real_popen([sys.executable, "-c",
+                            "import os; stdout = b'x' * 65536; "
+                            "[os.write(1, stdout) for _ in range(161)]"], **kwargs)
+        children.append(child)
+        return child
 
-        def kill(self):
-            raise AssertionError("kill must not be called for a finished process")
-
-        def wait(self):
-            return 0
-
-        def communicate(self):
-            return "x" * (10 * 1024 * 1024 + 1), ""
-
-    monkeypatch.setattr(subprocess, "Popen", lambda *a, **k: FinishedHugeProcess())
+    monkeypatch.setattr(subprocess, "Popen", scanner)
     with pytest.raises(RuntimeError, match="over the .* byte output limit"):
-        sbom_module.run_external_scan("grype", "/tmp/sbom.json", "/tmp")
+        sbom_module.run_external_scan("grype", "/tmp/sbom.json", "/tmp", timeout_seconds=5)
+    assert len(children) == 1 and children[0].poll() is not None
+
+
+def test_d2_external_scan_drains_both_pipes_before_waiting(monkeypatch):
+    import subprocess
+    import sys
+
+    real_popen = subprocess.Popen
+
+    def scanner(command, **kwargs):
+        program = 'import os; os.write(2, b"." * 262144); os.write(1, b" " * 262144 + b\'{"matches":[]}\')'
+        return real_popen([sys.executable, "-c", program], **kwargs)
+
+    monkeypatch.setattr(subprocess, "Popen", scanner)
+    assert sbom_module.run_external_scan("grype", "/tmp/sbom.json", "/tmp", timeout_seconds=5) == ([], None)
+
+
+def test_d2_external_scan_rejects_invalid_utf8_before_parsing(monkeypatch):
+    import subprocess
+    import sys
+
+    real_popen = subprocess.Popen
+    def scanner(command, **kwargs):
+        program = 'import os; os.write(1, b\'{"matches":[],"untrusted":"\\xff"}\')'
+        return real_popen([sys.executable, "-c", program], **kwargs)
+
+    monkeypatch.setattr(subprocess, "Popen", scanner)
+    with pytest.raises(RuntimeError, match="invalid UTF-8"):
+        sbom_module.run_external_scan("grype", "/tmp/sbom.json", "/tmp", timeout_seconds=5)
+
+
+@pytest.mark.parametrize(("db", "expected"), [
+    ({"status": {"built": "2026-12-06T06:20:04Z", "valid": True}}, 1796538004.0),
+    ({"built": "2026-12-06T06:20:04+00:00"}, 1796538004.0),
+    ({"built": "2026-12-06T06:20:04Z", "status": {"valid": False}}, None),
+    ({"status": {"built": "2026-12-06T06:20:04"}}, None),
+    ({"status": {"built": "2026-12-06T06:20:04Z", "valid": "false"}}, None),
+    ({"status": {"built": "2026-12-06T06:20:04Z", "valid": 0}}, None),
+    ({"status": {"built": 1234}}, None),
+])
+def test_grype_database_build_reads_scan_metadata_with_timezone(db, expected):
+    _, built = sbom_module._grype_findings({"descriptor": {"db": db, "timestamp": "2026-12-07T00:00:00Z"}})
+    assert built == expected
 
 
 def test_d2_advisory_cache_read_is_capped_at_5000(workspace):
@@ -281,3 +319,21 @@ def test_d2_dist_info_dirs_do_not_push_manifest_total_over_5000(workspace):
     _sbom, components = sbom_module.generate_sbom(str(root), settings=settings,
                                                   factory=app.state.session_factory)
     assert len(components) <= 5000, f"expected the 5000 manifest bound, got {len(components)}"
+
+
+def test_external_advisory_freshness_rejects_missing_old_and_future_timestamps():
+    now = 1796538004.0
+    assert sbom_module.external_advisory_is_fresh(now - 1, now=now)
+    for timestamp in (None, now + 1, now - sbom_module.ADVISORY_MAX_AGE_SECONDS - 1):
+        assert not sbom_module.external_advisory_is_fresh(timestamp, now=now)
+
+
+def test_finding_component_requires_exact_unambiguous_identity():
+    pypi = {"name": "shared", "version": "1", "purl": "pkg:pypi/shared@1"}
+    npm = {"name": "shared", "version": "1", "purl": "pkg:npm/shared@1"}
+    finding = {"component_name": "shared", "component_version": "1"}
+    assert sbom_module.component_for_finding(sbom_module.index_finding_components([pypi, npm]), finding) is None
+    assert sbom_module.component_for_finding(
+        sbom_module.index_finding_components([pypi, npm]), {**finding, "component_purl": pypi["purl"]}) == pypi
+    assert sbom_module.component_for_finding(
+        sbom_module.index_finding_components([pypi]), {**finding, "component_version": "2"}) is None

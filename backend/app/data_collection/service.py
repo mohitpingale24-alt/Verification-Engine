@@ -1677,7 +1677,7 @@ def _run_sbom_scan_inner(factory, scan_id: str, user_id: str, target: str, sourc
                 findings, fetched_at = sbom_module.run_external_scan(tool, sbom_path, target, on_cancel=on_cancel)
             finally:
                 sbom_path.unlink(missing_ok=True)
-            stale = fetched_at is None or fetched_at < _now() - ADVISORY_MAX_AGE_SECONDS
+            stale = not sbom_module.external_advisory_is_fresh(fetched_at, now=_now())
             status = "completed" if not stale else "unknown"
         except Cancelled:
             raise
@@ -1776,8 +1776,11 @@ def _run_sbom_scan_inner(factory, scan_id: str, user_id: str, target: str, sourc
             # every prior scan's release -> scan edge stayed active and
             # impact queries listed several scans for one release).
             from ..relationships import canonical_advisory_id, RelationshipError
+            external = tool in ("grype", "trivy", "pip-audit")
+            advisory_edge_ttl = None
+            if external and not stale:
+                advisory_edge_ttl = max(0, int(fetched_at + ADVISORY_MAX_AGE_SECONDS - _now()))
             scan_edges = []
-            by_name_version = {(c["name"], c["version"]): c for c in components}
             for component in components:
                 scan_edges.append({"source_type": "SBOM_SCAN", "source_id": scan_id,
                                    "rel_type": "CONTAINS", "target_type": "COMPONENT",
@@ -1786,9 +1789,9 @@ def _run_sbom_scan_inner(factory, scan_id: str, user_id: str, target: str, sourc
                                        component["version"], component.get("purl")),
                                    "stale_after_seconds": None})
             skipped_advisories = []
-            for finding in findings:
-                matched = by_name_version.get(
-                    (finding["component_name"], finding["component_version"]))
+            component_index = sbom_module.index_finding_components(components)
+            for finding in findings if not (external and stale) else ():
+                matched = sbom_module.component_for_finding(component_index, finding)
                 if matched is None:
                     skipped_advisories.append(finding["advisory_id"])
                     continue
@@ -1802,6 +1805,7 @@ def _run_sbom_scan_inner(factory, scan_id: str, user_id: str, target: str, sourc
                                    "target_id": canonical_component_id(
                                        matched["ecosystem"], matched["name"],
                                        matched["version"], matched.get("purl")),
+                                   **({"stale_after_seconds": advisory_edge_ttl} if external else {}),
                                    "detail": {"fixed_version": finding.get("fixed_version")}
                                    if finding.get("fixed_version") else {}})
             release = db.scalars(select(CollectedResource).where(
@@ -1874,9 +1878,11 @@ def _run_sbom_scan_inner(factory, scan_id: str, user_id: str, target: str, sourc
                 SbomScan.status.in_(("completed", "unknown")))).all()]
             if prior_scan_ids:
                 from ..database import DomainRelationship
+                superseded_types = ("CONTAINS", "HAS_SCAN") if external and stale else (
+                    "CONTAINS", "AFFECTS", "HAS_SCAN")
                 for edge in db.scalars(select(DomainRelationship).where(
                         DomainRelationship.evidence_id.in_(prior_scan_ids),
-                        DomainRelationship.rel_type.in_(("CONTAINS", "AFFECTS", "HAS_SCAN")),
+                        DomainRelationship.rel_type.in_(superseded_types),
                         DomainRelationship.status == "active")).all():
                     edge.status = "superseded"
                     edge.updated_at = _now()

@@ -1195,35 +1195,21 @@ def test_budgets_are_centralized():
 
 
 def test_external_scan_timeout_kills_process(monkeypatch):
-    class NeverFinishingProcess:
-        def __init__(self, *args, **kwargs):
-            self.killed = False
-            self.returncode = None
+    import signal
+    import sys
 
-        def poll(self):
-            return None
-
-        def kill(self):
-            self.killed = True
-
-        def wait(self):
-            return 0
-
-        def communicate(self):
-            return "", ""
-
-    created = []
+    children = []
     real_popen = subprocess.Popen
 
-    def fake_popen(*args, **kwargs):
-        process = NeverFinishingProcess(*args, **kwargs)
-        created.append(process)
-        return process
+    def scanner(command, **kwargs):
+        child = real_popen([sys.executable, "-c", "import time; time.sleep(60)"], **kwargs)
+        children.append(child)
+        return child
 
-    monkeypatch.setattr(subprocess, "Popen", fake_popen)
+    monkeypatch.setattr(subprocess, "Popen", scanner)
     with pytest.raises(RuntimeError, match="timed out"):
         sbom_module.run_external_scan("grype", Path("/tmp/sbom.json"), "/tmp", timeout_seconds=1)
-    assert created and created[0].killed
+    assert len(children) == 1 and children[0].poll() == -signal.SIGKILL
 
 
 def test_cancel_during_persistence_marks_run_cancelled(workspace, monkeypatch):

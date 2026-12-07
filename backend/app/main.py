@@ -1261,7 +1261,10 @@ def create_app(settings: Settings | None = None, *, worker_enabled: bool | None 
             components, error = sbom_module.parse_sbom_document(document)
             if error:
                 raise HTTPException(422, f"The stored SBOM could not be parsed: {error}")
-            findings = db.scalars(select(VulnerabilityFinding).where(
+            # An SBOM re-derive has neither new external advisory evidence
+            # nor the exact package identity returned by the scanner.
+            external = record.tool in ("grype", "trivy", "pip-audit")
+            findings = () if external else db.scalars(select(VulnerabilityFinding).where(
                 VulnerabilityFinding.scan_id == record_id)).all()
             db.execute(SbomComponent.__table__.delete().where(
                 SbomComponent.scan_id == record_id))
@@ -1303,9 +1306,10 @@ def create_app(settings: Settings | None = None, *, worker_enabled: bool | None 
             # Supersede only the edges this re-derivation no longer
             # produces; write_relationships upserts the rest back active.
             wanted = {(e["source_id"], e["rel_type"], e["target_id"]) for e in edges}
+            derived_types = ("CONTAINS",) if external else ("CONTAINS", "AFFECTS")
             for edge in db.scalars(select(DomainRelationship).where(
                     DomainRelationship.evidence_id == record_id,
-                    DomainRelationship.rel_type.in_(("CONTAINS", "AFFECTS")),
+                    DomainRelationship.rel_type.in_(derived_types),
                     DomainRelationship.status == "active")).all():
                 if (edge.source_id, edge.rel_type, edge.target_id) not in wanted:
                     edge.status = "superseded"

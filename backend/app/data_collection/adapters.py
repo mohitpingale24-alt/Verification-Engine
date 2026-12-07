@@ -62,88 +62,72 @@ def _telemetry(kind, message, resource_id=None, details=None):
             "details": redact_obj(details or {})}
 
 
-def _run(command, timeout=20, env=None):
-    """Run a subprocess with a wall-clock timeout and a bounded output.
-
-    D2: the old implementation used subprocess.run(capture_output=True),
-    which buffers stdout/stderr without limit — a repository with a huge
-    `git status`, a database with a huge psql dump, or a host with
-    thousands of containers could grow memory without bound before any
-    cap was checked. Here both streams are read in 64 KiB chunks under a
-    selector with a hard deadline, and the process is killed as soon as
-    either exceeds MAX_SUBPROCESS_OUTPUT_BYTES (1 MiB); the caller gets
-    an honest "over the output limit" failure instead of a truncated
-    result. Returns (stdout, error, latency_ms); stdout is None on
-    failure. Output is decoded as UTF-8 with replacement, as before.
-    `env`, when given, is a dict of extra environment variables merged
-    over the parent environment for the child only. Callers that must
-    not inherit parent variables (the psql fallback — a parent PGHOST
-    or PGSERVICE must not redirect the connection) scrub the parent
-    environment around the call instead of changing this contract; see
-    _postgres_query.
-    """
-    import os
+def _run(command, timeout=20, env=None, *, on_cancel=None,
+         max_output_bytes=MAX_SUBPROCESS_OUTPUT_BYTES, decode_errors="replace"):
+    """Drain both subprocess pipes under independent byte limits and a deadline."""
     import selectors
 
+    _check_cancel(on_cancel)
     started = time.monotonic()
+    deadline = started + timeout
     try:
-        process = subprocess.Popen(command, stdout=subprocess.PIPE,
-                                   stderr=subprocess.PIPE,
+        process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                    env={**os.environ, **env} if env is not None else None)
     except OSError as exc:
         return None, f"Command failed: {type(exc).__name__}", int((time.monotonic() - started) * 1000)
-    selector = selectors.DefaultSelector()
-    selector.register(process.stdout, selectors.EVENT_READ, "stdout")
-    selector.register(process.stderr, selectors.EVENT_READ, "stderr")
     buffers = {"stdout": bytearray(), "stderr": bytearray()}
-    over_limit = False
-    timed_out = False
+    error = None
     try:
-        while selector.get_map():
-            remaining = timeout - (time.monotonic() - started)
-            if remaining <= 0:
-                timed_out = True
-                break
-            events = selector.select(remaining)
-            if not events:
-                timed_out = True
-                break
-            for key, _ in events:
-                try:
-                    chunk = os.read(key.fd, 65536)
-                except OSError:
-                    chunk = b""
-                if not chunk:
-                    selector.unregister(key.fd)
-                    continue
-                buffer = buffers[key.data]
-                buffer.extend(chunk)
-                if len(buffer) > MAX_SUBPROCESS_OUTPUT_BYTES:
-                    over_limit = True
+        with selectors.DefaultSelector() as selector:
+            selector.register(process.stdout, selectors.EVENT_READ, "stdout")
+            selector.register(process.stderr, selectors.EVENT_READ, "stderr")
+            while selector.get_map() or process.poll() is None:
+                _check_cancel(on_cancel)
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    error = "Command failed: TimeoutExpired"
                     break
-            if over_limit:
-                break
-            if process.poll() is not None and not selector.get_map():
-                break
+                interval = min(remaining, 0.2) if on_cancel is not None else remaining
+                if not selector.get_map():
+                    try:
+                        process.wait(timeout=interval)
+                    except subprocess.TimeoutExpired:
+                        continue
+                    continue
+                for key, _ in selector.select(interval):
+                    buffer = buffers[key.data]
+                    try:
+                        chunk = os.read(key.fd, min(65536, max_output_bytes + 1 - len(buffer)))
+                    except OSError:
+                        error = "Command output could not be read"
+                        break
+                    if not chunk:
+                        selector.unregister(key.fd)
+                        continue
+                    buffer.extend(chunk)
+                    if len(buffer) > max_output_bytes:
+                        error = f"Command output over the {max_output_bytes} byte output limit"
+                        break
+                if error:
+                    break
     finally:
-        selector.close()
-        if timed_out or over_limit:
+        if process.poll() is None:
             try:
                 process.kill()
-            except OSError:
+            except ProcessLookupError:
                 pass
-        try:
-            process.wait(timeout=5)
-        except subprocess.TimeoutExpired:
-            process.kill()
-            process.wait()
+        process.wait()
+        process.stdout.close()
+        process.stderr.close()
+    _check_cancel(on_cancel)
     latency = int((time.monotonic() - started) * 1000)
-    if timed_out:
-        return None, "Command failed: TimeoutExpired", latency
-    if over_limit:
-        return None, f"Command output over the {MAX_SUBPROCESS_OUTPUT_BYTES} byte output limit", latency
-    stdout = bytes(buffers["stdout"]).decode("utf-8", errors="replace")
-    stderr = bytes(buffers["stderr"]).decode("utf-8", errors="replace")
+    if error:
+        return None, error, latency
+    try:
+        stdout = buffers["stdout"].decode("utf-8", errors=decode_errors)
+        stderr = buffers["stderr"].decode("utf-8", errors=decode_errors)
+    except UnicodeDecodeError:
+        return None, "Command returned invalid UTF-8", latency
     if process.returncode != 0:
         return None, redact_text((stderr or stdout or "command failed").strip()[:500]), latency
     return stdout, "", latency

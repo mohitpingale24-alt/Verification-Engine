@@ -216,36 +216,23 @@ def test_d4_worker_sbom_scan_with_missing_scan_id_param(workspace):
 # --- D5 -----------------------------------------------------------------------
 
 def test_d5_cancel_during_external_scan_kills_process(monkeypatch):
-    class NeverFinishingProcess:
-        def __init__(self, *args, **kwargs):
-            self.killed = False
-            self.returncode = None
+    import signal
+    import sys
 
-        def poll(self):
-            return None
+    children = []
+    real_popen = subprocess.Popen
 
-        def kill(self):
-            self.killed = True
+    def scanner(command, **kwargs):
+        child = real_popen([sys.executable, "-c", "import time; time.sleep(60)"], **kwargs)
+        children.append(child)
+        return child
 
-        def wait(self):
-            return 0
-
-        def communicate(self):
-            return "", ""
-
-    created = []
+    monkeypatch.setattr(subprocess, "Popen", scanner)
     started = time.monotonic()
-
-    def fake_popen(*args, **kwargs):
-        process = NeverFinishingProcess(*args, **kwargs)
-        created.append(process)
-        return process
-
-    monkeypatch.setattr(subprocess, "Popen", fake_popen)
     with pytest.raises(Cancelled):
         sbom_module.run_external_scan("grype", "/tmp/sbom.json", "/tmp",
                                       on_cancel=lambda: time.monotonic() - started > 0.5)
-    assert created and created[0].killed, "cancel did not terminate the scanner subprocess"
+    assert len(children) == 1 and children[0].poll() == -signal.SIGKILL
 
 
 def test_d5_pre_promotion_checkpoint_blocks_inventory(workspace):
