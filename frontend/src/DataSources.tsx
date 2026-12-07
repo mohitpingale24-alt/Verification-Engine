@@ -14,6 +14,8 @@ export const DATA_SOURCE_KIND_LABELS: Record<string, string> = {
   mac_listeners: 'Mac application listeners',
   mac_process_identity: 'Mac collector identity',
   mac_docker_network: 'Mac Docker network',
+  mac_interfaces: 'Mac network interfaces',
+  mac_local_directory: 'Mac local users and groups',
 };
 const PATH_KINDS = new Set(['local_directory', 'git_repo', 'sqlite_db', 'app_logs', 'release_artifacts', 'backup_repo', 'sbom_import', 'cloud_import']);
 const MAX_SCHEDULE_SECONDS = 31536000;
@@ -255,6 +257,8 @@ function AddSourceDialog({ onClose, onCreated }: { onClose: () => void; onCreate
       {needsPath(kind) && <Field label="Path" hint="Path must be under an approved collection root (see Approved collection roots below)."><input value={path} required maxLength={1000} placeholder="/path/to/source" onChange={e => setPath(e.target.value)} /></Field>}
       {kind === 'postgres_db' && <Field label="Connection string" hint="PostgreSQL connection string. Credentials are stored encrypted and never displayed."><input value={dsn} required maxLength={1000} placeholder="postgresql://…" onChange={e => setDsn(e.target.value)} /></Field>}
       {kind === 'mac_docker_network' && <Field label="Docker network ID" hint="Full ID of an internal bridge network you own."><input value={networkId} required pattern="[0-9a-f]{64}" maxLength={64} onChange={e => setNetworkId(e.target.value)} /></Field>}
+      {kind === 'mac_local_directory' && <p className="muted small">Reads local user and group records and direct memberships.</p>}
+      {kind === 'mac_interfaces' && <p className="muted small">Reads local interface addresses and prefix lengths.</p>}
       {kind === 'mac_process_identity' && <p className="muted small">Observes the collection process’s user and group IDs.</p>}
       {kind === 'mac_listeners' && <p className="muted small">Observes TCP listening sockets in the collection process.</p>}
       {(kind === 'vuln_intel' || kind === 'container_env') && <p className="muted small">This kind needs no path or connection string.</p>}

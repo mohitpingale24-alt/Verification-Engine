@@ -562,7 +562,9 @@ def discover(kind: str, config: dict, probe: bool = False, settings=None, factor
                "release_artifacts": _release_artifacts, "backup_repo": _backup_repo,
                "sbom_import": _sbom_import, "cloud_import": _cloud_import,
                "vuln_intel": _vuln_intel, "mac_listeners": _mac_listeners,
-               "mac_process_identity": _mac_process_identity, "mac_docker_network": _mac_docker_network}.get(kind)
+               "mac_process_identity": _mac_process_identity, "mac_docker_network": _mac_docker_network,
+               "mac_interfaces": _mac_interfaces,
+               "mac_local_directory": _mac_local_directory}.get(kind)
     if handler is None:
         return _result("unsupported", f"Unsupported data source kind: {kind}")
     path = config.get("path") if isinstance(config, dict) else None
@@ -989,6 +991,61 @@ def _mac_docker_network(config, probe, settings=None, factory=None, on_cancel=No
             [{"kind": "contains", "target_kind": "docker_network", "target_external_id": network_id}],
         ))
     return _result("ok", "Observed one internal Docker network and its recorded attachments", resources)
+
+
+def _mac_local_directory(config, probe, settings=None, factory=None, on_cancel=None):
+    from .mac_local_directory import DirectoryEvidenceError, parse_local_directory
+
+    if sys.platform != "darwin":
+        return _result("unsupported", "Mac local directory collection requires macOS")
+    directory = ["/usr/bin/dscl", "-plist", "/Local/Default", "-readall"]
+    users_text, _, _ = _run(directory + ["/Users", "RecordName", "UniqueID", "PrimaryGroupID"],
+                            timeout=5, on_cancel=on_cancel, decode_errors="strict")
+    groups_text, _, _ = _run(directory + ["/Groups", "RecordName", "PrimaryGroupID", "GroupMembership"],
+                             timeout=5, on_cancel=on_cancel, decode_errors="strict")
+    if users_text is None or groups_text is None:
+        return _result("failed", "Could not read local user and group records")
+    try:
+        users, groups, unresolved = parse_local_directory(users_text, groups_text)
+    except DirectoryEvidenceError as exc:
+        return _result("failed", str(exc))
+    group_ids = {group["gid"] for group in groups}
+    resources = [
+        _resource("local_group", f"mac-local/{group['gid']}", group["name"],
+                  {"gid": group["gid"], "directory": "mac_local"})
+        for group in groups
+    ]
+    for user in users:
+        memberships = sorted(({user["primary_gid"]} | set(user["listed_group_ids"])) & group_ids)
+        resources.append(_resource(
+            "local_user", f"mac-local/{user['uid']}", user["name"],
+            {"uid": user["uid"], "primary_gid": user["primary_gid"],
+             "listed_group_ids": user["listed_group_ids"], "directory": "mac_local"},
+            [{"kind": "contains", "target_kind": "local_group", "target_external_id": f"mac-local/{gid}"}
+             for gid in memberships],
+        ))
+    gaps = [_gap("mac_local_directory", "membership", f"{unresolved} directory memberships could not be resolved")
+            ] if unresolved else []
+    return _result("ok", "Observed local directory accounts and direct memberships", resources, gaps)
+
+
+def _mac_interfaces(config, probe, settings=None, factory=None, on_cancel=None):
+    from .mac_interfaces import InterfaceEvidenceError, parse_interfaces
+
+    if sys.platform != "darwin":
+        return _result("unsupported", "Mac network interfaces require macOS")
+    output, _, _ = _run(["/sbin/ifconfig", "-a"], timeout=5, on_cancel=on_cancel)
+    if output is None:
+        return _result("failed", "Could not read local network interface metadata")
+    try:
+        records = parse_interfaces(output)
+    except InterfaceEvidenceError as exc:
+        return _result("failed", str(exc))
+    resources = [_resource("network_interface", f"mac-collector/{record['name']}",
+                           record["name"], {**record, "scope": "local_configuration",
+                                            "evidence_source": "system_ifconfig"})
+                 for record in records]
+    return _result("ok", "Observed local network interface configuration", resources)
 
 
 def _mac_process_identity(config, probe, settings=None, factory=None, on_cancel=None):

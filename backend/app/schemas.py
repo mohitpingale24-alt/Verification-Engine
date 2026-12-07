@@ -72,7 +72,7 @@ class Resource(Strict):
     type: Literal["ec2_instance", "ebs_volume", "recovery_point", "backup_vault", "kms_key", "iam_role", "ebs_snapshot",
                   "local_directory", "local_file", "git_repository", "sqlite_database", "sqlite_table",
                   "postgres_database", "postgres_table", "container", "container_image", "log_file",
-                  "release_artifact", "backup_file", "sbom_component", "service", "local_process_identity", "docker_network", "docker_endpoint"]
+                  "release_artifact", "backup_file", "sbom_component", "service", "local_process_identity", "docker_network", "docker_endpoint", "network_interface", "local_user", "local_group"]
     account_id: str
     region: str
     name: str
@@ -386,7 +386,7 @@ class LocalLabJob(Strict):
 
 DataSourceKind = Literal["local_directory", "git_repo", "sqlite_db", "postgres_db", "container_env",
                          "app_logs", "release_artifacts", "backup_repo", "sbom_import",
-                         "cloud_import", "vuln_intel", "mac_listeners", "mac_process_identity", "mac_docker_network"]
+                         "cloud_import", "vuln_intel", "mac_listeners", "mac_process_identity", "mac_docker_network", "mac_interfaces", "mac_local_directory"]
 
 
 class DataSourceCreate(Strict):
@@ -408,7 +408,7 @@ class DataSourceCreate(Strict):
             raise ValueError("A connection string is required for a PostgreSQL data source")
         if (self.kind == "mac_docker_network") != (self.docker_network_id is not None):
             raise ValueError("Supply a full network ID only for a Mac Docker network source")
-        pathless = {"container_env", "vuln_intel", "mac_listeners", "mac_process_identity", "mac_docker_network"}
+        pathless = {"container_env", "vuln_intel", "mac_listeners", "mac_process_identity", "mac_docker_network", "mac_interfaces", "mac_local_directory"}
         if self.kind in pathless and (self.path or self.dsn):
             raise ValueError("This data source kind takes no path or connection string")
         if self.schedule_seconds != 0 and self.schedule_seconds < 60:

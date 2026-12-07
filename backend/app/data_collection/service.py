@@ -34,7 +34,7 @@ from .limits import MAX_TELEMETRY_EVENTS_PER_RUN
 from .redact import redact_dsn, redact_obj, redact_text
 
 KINDS = {"local_directory", "git_repo", "sqlite_db", "postgres_db", "container_env", "app_logs", "mac_listeners",
-         "mac_process_identity", "mac_docker_network",
+         "mac_process_identity", "mac_docker_network", "mac_interfaces", "mac_local_directory",
          "release_artifacts", "backup_repo", "sbom_import", "cloud_import", "vuln_intel"}
 ADVISORY_MAX_AGE_SECONDS = sbom_module.ADVISORY_MAX_AGE_SECONDS
 
