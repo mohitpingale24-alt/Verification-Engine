@@ -9,8 +9,8 @@ replacement. Unauthenticated rate limit: 5 requests / 30 s; a free NVD
 API key (50 / 30 s) can be passed with --api-key — it is passed on the
 command line for this prototype only and is never written to a file.
 
-Failure behaviour (matches the OSV conventions in
-backend/app/data_collection/sbom.py): 15 s timeout, at most 3 attempts
+Failure behaviour (OSV conventions in
+backend/app/data_collection/sbom.py, except the timeout): 30 s timeout, at most 3 attempts
 with backoff, 5 MB byte cap. Any failure exits non-zero with the error
 on stderr and no summary. A 404 is "no record", not an error — the
 fetcher reports it as unknown and exits 1.

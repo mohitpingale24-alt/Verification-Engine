@@ -198,7 +198,7 @@ def _require_list(value, field: str) -> list:
 
 
 def validate_graph(graph: dict) -> dict:
-    """Validate an inventory security-graph response (schema 6).
+    """Validate an inventory security-graph response (schema 7).
 
     Returns a normalised view: nodes and edges indexed by id, plus the
     graph fingerprint. Raises SynthesisError on a wrong schema/scope

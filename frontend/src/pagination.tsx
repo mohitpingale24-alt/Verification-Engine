@@ -29,6 +29,9 @@ export function useCollectionPage<T>(path: string, query = '') {
   // `result` to its deps (that would re-run the fetch on every result).
   const resultRef = useRef(result);
   resultRef.current = result;
+  // Ref the caller attaches to the element wrapping the list (table +
+  // PageControls): the poll pauses while focus is inside it.
+  const listRef = useRef<HTMLDivElement | null>(null);
   const refresh = useCallback(() => setRevision(x => x + 1), []);
   useEffect(() => {
     const controller = new AbortController();
@@ -49,14 +52,24 @@ export function useCollectionPage<T>(path: string, query = '') {
     return () => {window.clearTimeout(timer); controller.abort();};
   }, [request, revision, query]);
   useEffect(() => {
-    const timer = window.setInterval(() => {if (document.visibilityState === 'visible') refresh();}, 5000);
+    const timer = window.setInterval(() => {
+      if (document.visibilityState !== 'visible') return;
+      // Do not mutate the list under an active keyboard pass: while focus is
+      // inside the list, skip the tick. A refresh replaces the rows, which
+      // destroys the focused node and drops the user to the top of the page;
+      // with 50 rows ahead of them, they never reach the controls at the
+      // bottom (Next / Refresh list). The poll resumes when focus leaves
+      // the list, and Refresh list is always available for a manual refresh.
+      if (listRef.current && listRef.current.contains(document.activeElement)) return;
+      refresh();
+    }, 5000);
     return () => window.clearInterval(timer);
   }, [refresh]);
   const page = result?.request === request ? result.page : undefined;
   return {items: page?.items ?? [], loading, refreshing, error, refresh, pageNumber: cursors.length,
     previous: () => setNavigation({scope, cursors: cursors.slice(0, -1)}),
     next: () => {if (page?.next_cursor && !cursors.includes(page.next_cursor)) setNavigation({scope, cursors: [...cursors, page.next_cursor]});},
-    hasPrevious: cursors.length > 1, hasNext: !!page?.has_more};
+    hasPrevious: cursors.length > 1, hasNext: !!page?.has_more, listRef};
 }
 export function PageControls({page}: {page: ReturnType<typeof useCollectionPage>}) {
   return <div className="panel-padding"><ErrorBanner message={page.error} onRetry={page.refresh} />

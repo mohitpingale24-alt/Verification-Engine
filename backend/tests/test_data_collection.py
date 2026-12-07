@@ -15,7 +15,8 @@ from sqlalchemy import func, select, text
 
 from backend.app import auth
 from backend.app.config import Settings
-from backend.app.database import Audit, CollectedResource, CollectionRun, DataSource, Inventory, Job, SbomComponent, SbomScan, TelemetryEvent, User
+from backend.app.database import Audit, CollectedResource, CollectionRun, DataSource, DomainRelationship, Inventory, Job, SbomComponent, SbomScan, TelemetryEvent, User
+from backend.app.relationships import canonical_resource_id
 from backend.app.data_collection import adapters
 from backend.app.data_collection import sbom as sbom_module
 from backend.app.data_collection import service as service_module
@@ -1250,3 +1251,122 @@ def test_app_logs_details_line_is_redacted(workspace):
     body = json.dumps(result)
     assert FAKE_GHP_TOKEN not in body
     assert "[redacted]" in body
+
+
+# Followed-hop producer leg (P5 gap, Addendum 336 ruling 1): a scan whose
+# target is a collected non-release resource that CONTAINS a release
+# artifact must write the HAS_SCAN edge the slice-1b correlator follows.
+# The scanned resource here is a local_directory: the scanner only
+# accepts absolute filesystem paths, so a pure workload id (an EC2
+# instance id) fails at SBOM generation before Step 2a — pre-existing
+# scanner behaviour, out of scope for this fix. The leg itself is
+# kind-agnostic: any non-release resource with the stored CONTAINS edge.
+
+
+def _stub_osv(payload):
+    """One stubbed advisory for requests (2.31.0 < fixed 2.32.0)."""
+    vuln = {"id": "GHSA-2c2m-59x9-fr3g",
+            "summary": "Stubbed advisory for test only",
+            "severity": [{"type": "CVSS_V3", "score": "7.5"}],
+            "affected": [{"package": {"name": "requests", "ecosystem": "PyPI"},
+                          "ranges": [{"type": "ECOSYSTEM",
+                                      "events": [{"introduced": "0"}, {"fixed": "2.32.0"}]}]}]}
+    return {"results": [{"vulns": [vuln] if q["package"]["name"] == "requests" else []}
+                        for q in payload["queries"]]}
+
+
+def _seed_followed_hop_inventory(client, app, tmp_path, *, with_contains=True):
+    """Seed a local_directory resource + a release artifact via the real
+    collection flow, with (or without) a stored CONTAINS edge from the
+    directory to the release. Returns (workdir, release_dir)."""
+    workdir = fixture_project(tmp_path)
+    release_dir = tmp_path / "release"
+    release_dir.mkdir()
+    (release_dir / "requirements.txt").write_text("requests==2.28.0\n")
+    payload = {"account_id": "123456789012", "regions": ["us-east-1"],
+               "collected_at": "2026-11-29T00:00:00Z", "source": "import",
+               "resources": [{"id": str(workdir), "type": "local_directory",
+                              "account_id": "123456789012", "region": "local",
+                              "name": "workdir", "properties": {}, "tags": {}, "evidence": {}},
+                             {"id": str(release_dir), "type": "release_artifact",
+                              "account_id": "123456789012", "region": "local",
+                              "name": "release", "properties": {}, "tags": {}, "evidence": {}}],
+               "principals": [],
+               "relationships": ([{"source": str(workdir), "target": str(release_dir),
+                                   "kind": "contains"}] if with_contains else []),
+               "gaps": []}
+    inventory_path = tmp_path / "followed-hop-inventory.json"
+    inventory_path.write_text(json.dumps(payload))
+    source = make_source(client, "cloud_import", "Followed-hop seed", path=str(inventory_path))
+    run = sync_and_drain(client, app, source["id"])
+    assert run["status"] == "succeeded", run
+    return workdir, release_dir
+
+
+def _scan_target(client, app, target):
+    """Run a real scan of one target through the scan worker path."""
+    created = client.post("/api/sbom-scans", json={"target": str(target)})
+    assert created.status_code == 201, created.text
+    scan_id = created.json()["id"]
+    _run_sbom_scan(app.state.session_factory, scan_id, "test-user", fetcher=_stub_osv,
+                   settings=app.state.settings, secret=app.state.settings.secret)
+    scan = client.get(f"/api/sbom-scans/{scan_id}").json()
+    assert scan["status"] == "completed", scan
+    return scan_id
+
+
+def _has_scan_edges(app, scan_id):
+    """HAS_SCAN edges for one scan as plain tuples, read in a fresh
+    session (NF3: never assert on a row in the session that wrote it)."""
+    with app.state.session_factory() as db:
+        rows = db.scalars(select(DomainRelationship).where(
+            DomainRelationship.rel_type == "HAS_SCAN",
+            DomainRelationship.target_type == "SBOM_SCAN",
+            DomainRelationship.target_id == scan_id)).all()
+        return [(row.source_type, row.source_id, row.status,
+                 row.producer, row.evidence_id) for row in rows]
+
+
+def test_scan_of_non_release_resource_with_contains_writes_followed_hop_leg(workspace):
+    client, app, settings, tmp_path = workspace
+    sign_in(client)
+    workdir, release_dir = _seed_followed_hop_inventory(client, app, tmp_path)
+    scan_id = _scan_target(client, app, workdir)
+    edges = _has_scan_edges(app, scan_id)
+    assert edges == [("RESOURCE",
+                      canonical_resource_id("local_directory", str(workdir)),
+                      "active", "scan_completion", scan_id)]
+
+
+def test_scan_of_non_release_resource_without_contains_writes_no_has_scan(workspace):
+    client, app, settings, tmp_path = workspace
+    sign_in(client)
+    workdir, release_dir = _seed_followed_hop_inventory(client, app, tmp_path,
+                                                         with_contains=False)
+    scan_id = _scan_target(client, app, workdir)
+    assert _has_scan_edges(app, scan_id) == []
+
+
+def test_scan_of_release_still_writes_direct_has_scan(workspace):
+    client, app, settings, tmp_path = workspace
+    sign_in(client)
+    workdir, release_dir = _seed_followed_hop_inventory(client, app, tmp_path)
+    scan_id = _scan_target(client, app, release_dir)
+    edges = _has_scan_edges(app, scan_id)
+    assert edges == [("RESOURCE",
+                      canonical_resource_id("release_artifact", str(release_dir)),
+                      "active", "scan_completion", scan_id)]
+
+
+def test_rescan_of_non_release_resource_supersedes_prior_followed_hop_leg(workspace):
+    client, app, settings, tmp_path = workspace
+    sign_in(client)
+    workdir, release_dir = _seed_followed_hop_inventory(client, app, tmp_path)
+    first_id = _scan_target(client, app, workdir)
+    second_id = _scan_target(client, app, workdir)
+    first = _has_scan_edges(app, first_id)
+    second = _has_scan_edges(app, second_id)
+    assert len(first) == 1 and first[0][2] == "superseded"
+    assert second == [("RESOURCE",
+                       canonical_resource_id("local_directory", str(workdir)),
+                       "active", "scan_completion", second_id)]

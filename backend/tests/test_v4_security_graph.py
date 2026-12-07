@@ -703,6 +703,88 @@ def test_scan_with_non_payload_target_not_projected(workspace, tmp_path):
         "RECOVERS_VIA", "ASSESSES", "EVIDENCES"}, graph["edges"]
 
 
+def _cloud_import_with_workdir(client, app, tmp_path, workdir, release_dir, *, with_contains=True):
+    """Cloud inventory plus a real local_directory resource (the
+    scannable workdir) and, unless with_contains is False, a stored
+    CONTAINS edge from it to the release artifact."""
+    payload = _cloud_payload(str(release_dir))
+    payload["resources"].append(
+        {"id": str(workdir), "type": "local_directory", "account_id": "123456789012",
+         "region": "local", "name": "workdir", "properties": {}, "tags": {}, "evidence": {}})
+    if with_contains:
+        payload["relationships"].append(
+            {"source": str(workdir), "target": str(release_dir), "kind": "contains"})
+    path = tmp_path / "cloud-inventory-workdir.json"
+    path.write_text(json.dumps(payload))
+    source = make_source(client, "cloud_import", "Cloud workdir", path=str(path))
+    run = sync_and_drain(client, app, source["id"])
+    assert run["status"] == "succeeded", run
+    return run["inventory_id"]
+
+
+def test_scan_of_payload_resource_with_contains_to_release_is_projected(workspace, tmp_path):
+    """Followed-hop projection (P5 gap, Addendum 336 ruling 1): a scan
+    of a payload non-release resource that CONTAINS a release artifact
+    is attributed to the inventory, so its HAS_SCAN leg, scan->component
+    leg and AFFECTS leg project and the slice-1b correlator can follow
+    the hop. The mirror image of
+    test_scan_with_non_payload_target_not_projected."""
+    client, app, settings, directory = workspace
+    sign_in(client)
+    workdir = tmp_path / "workdir"
+    workdir.mkdir()
+    (workdir / "requirements.txt").write_text("requests==2.28.0\n")
+    release_dir = tmp_path / "release"
+    release_dir.mkdir()
+    (release_dir / "requirements.txt").write_text("requests==2.28.0\n")
+    inv_id = _cloud_import_with_workdir(client, app, tmp_path, workdir, release_dir)
+    _run_scan(client, app, settings, str(workdir))
+    graph = _graph(client, inv_id)
+    assert graph["schema_version"] == 7, graph
+    scan_nodes = _node_by_type(graph, "SBOM_SCAN")
+    assert len(scan_nodes) == 1, graph["nodes"]
+    assert len(_node_by_type(graph, "COMPONENT")) == 1, graph["nodes"]
+    assert len(_node_by_type(graph, "ADVISORY")) == 1, graph["nodes"]
+    workdir_node = next(n for n in graph["nodes"] if n.get("kind") == "local_directory")
+    release_node = next(n for n in graph["nodes"] if n.get("kind") == "release_artifact")
+    component_node = _node_by_type(graph, "COMPONENT")[0]
+    has_scan = [e for e in graph["edges"] if e["type"] == "HAS_SCAN"]
+    assert len(has_scan) == 1, graph["edges"]
+    assert has_scan[0]["source"]["id"] == workdir_node["id"], has_scan
+    assert has_scan[0]["target"]["id"] == scan_nodes[0]["id"], has_scan
+    assert len([e for e in graph["edges"] if e["type"] == "AFFECTS"]) == 1, graph["edges"]
+    contains = [e for e in graph["edges"] if e["type"] == "CONTAINS"]
+    assert any(e["source"]["id"] == scan_nodes[0]["id"]
+               and e["target"]["id"] == component_node["id"] for e in contains), contains
+    assert any(e["source"]["id"] == workdir_node["id"]
+               and e["target"]["id"] == release_node["id"] for e in contains), contains
+
+
+def test_scan_of_payload_resource_without_contains_to_release_not_projected(workspace, tmp_path):
+    """Same seed without the CONTAINS edge: the scan stays
+    unattributed and invisible in the graph, exactly as before — the
+    followed-hop attribution needs the stored hop, not just a payload
+    resource."""
+    client, app, settings, directory = workspace
+    sign_in(client)
+    workdir = tmp_path / "workdir"
+    workdir.mkdir()
+    (workdir / "requirements.txt").write_text("requests==2.28.0\n")
+    release_dir = tmp_path / "release"
+    release_dir.mkdir()
+    (release_dir / "requirements.txt").write_text("requests==2.28.0\n")
+    inv_id = _cloud_import_with_workdir(client, app, tmp_path, workdir, release_dir,
+                                        with_contains=False)
+    _run_scan(client, app, settings, str(workdir))
+    graph = _graph(client, inv_id)
+    assert graph["schema_version"] == 7, graph
+    assert _node_by_type(graph, "SBOM_SCAN") == [], graph["nodes"]
+    assert _node_by_type(graph, "COMPONENT") == [], graph["nodes"]
+    assert _node_by_type(graph, "ADVISORY") == [], graph["nodes"]
+    assert [e for e in graph["edges"] if e["type"] in ("HAS_SCAN", "CONTAINS", "AFFECTS")] == [], graph["edges"]
+    assert graph["coverage"]["unresolved_relationships"] == 0, graph["coverage"]
+
+
 def test_superseded_analysis_chain(workspace, tmp_path):
     """(c) Two analyses of the same contract: the newer analysis's
     SUPERSEDES edge to the older one projects, and both ANALYSIS nodes

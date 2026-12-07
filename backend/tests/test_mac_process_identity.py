@@ -42,7 +42,7 @@ def test_real_process_identity_reaches_inventory_and_security_graph(workspace):
     assert graph.status_code == 200, graph.text
     nodes = {(node["type"], node["id"]): node for node in graph.json()["nodes"]}
     assert set(nodes) == {("RESOURCE", resource_id), ("INVENTORY", inventory_id),
-                          ("COLLECTION_RUN", run["id"])}
+                          ("COLLECTION_RUN", run["id"]), ("DATA_SOURCE", source["id"])}
     identity = nodes["RESOURCE", resource_id]
     assert identity["kind"] == "local_process_identity"
     assert identity["label"] == "Mac collector identity"

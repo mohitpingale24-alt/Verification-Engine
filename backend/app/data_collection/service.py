@@ -1773,11 +1773,16 @@ def _run_sbom_scan_inner(factory, scan_id: str, user_id: str, target: str, sourc
             # same-scan component matches on exact (name, version)
             # equality; ecosystem comes from that component row), HAS_SCAN
             # release -> scan (only on an exact target match against a
-            # collected release_artifact). Prior scans for the same
-            # target have their CONTAINS / AFFECTS / HAS_SCAN edges
-            # superseded (NF4: HAS_SCAN was missing from this set, so
-            # every prior scan's release -> scan edge stayed active and
-            # impact queries listed several scans for one release).
+            # collected release_artifact), HAS_SCAN non-release resource
+            # -> scan (only when that resource has a stored active
+            # CONTAINS edge to a release artifact — the followed-hop leg
+            # the slice-1b correlator follows; the CONTAINS edge is
+            # pre-existing stored evidence, read here, never created).
+            # Prior scans for the same target have their CONTAINS /
+            # AFFECTS / HAS_SCAN edges superseded (NF4: HAS_SCAN was
+            # missing from this set, so every prior scan's release ->
+            # scan edge stayed active and impact queries listed several
+            # scans for one release).
             from ..relationships import canonical_advisory_id, RelationshipError
             external = tool in ("grype", "trivy", "pip-audit")
             advisory_edge_ttl = None
@@ -1820,6 +1825,45 @@ def _run_sbom_scan_inner(factory, scan_id: str, user_id: str, target: str, sourc
                                        "release_artifact", release.external_id),
                                    "rel_type": "HAS_SCAN", "target_type": "SBOM_SCAN",
                                    "target_id": scan_id})
+            else:
+                # Followed-hop producer leg (P5 gap, Addendum 336 ruling
+                # 1): a scan whose target is a collected non-release
+                # resource that CONTAINS a release artifact writes the
+                # same-shaped HAS_SCAN edge from that resource, so the
+                # slice-1b correlator can follow the one stored CONTAINS
+                # hop onto the release. One hop, CONTAINS only, to a
+                # release artifact; no second hop, no workload hop, no
+                # inferred edge. The gate is a stored ACTIVE CONTAINS
+                # edge whose target is the canonical id of a collected
+                # release_artifact row (a row check, not a string-prefix
+                # check); a scanned resource with no such edge writes
+                # nothing new, exactly as before.
+                from ..database import DomainRelationship
+                scanned_resources = db.scalars(select(CollectedResource).where(
+                    CollectedResource.external_id == target,
+                    CollectedResource.kind != "release_artifact")).all()
+                release_ids = None
+                for scanned in scanned_resources:
+                    scanned_id = canonical_resource_id(scanned.kind, scanned.external_id)
+                    contains_targets = [row.target_id for row in db.scalars(
+                        select(DomainRelationship).where(
+                            DomainRelationship.source_type == "RESOURCE",
+                            DomainRelationship.source_id == scanned_id,
+                            DomainRelationship.rel_type == "CONTAINS",
+                            DomainRelationship.status == "active")).all()]
+                    if not contains_targets:
+                        continue
+                    if release_ids is None:
+                        release_ids = {canonical_resource_id(
+                            "release_artifact", row.external_id) for row in db.scalars(
+                            select(CollectedResource).where(
+                                CollectedResource.kind == "release_artifact")).all()}
+                    if not set(contains_targets) & release_ids:
+                        continue
+                    scan_edges.append({"source_type": "RESOURCE",
+                                       "source_id": scanned_id,
+                                       "rel_type": "HAS_SCAN", "target_type": "SBOM_SCAN",
+                                       "target_id": scan_id})
             if scan_edges:
                 write_relationships(db, producer="scan_completion", producer_ref=scan_id,
                                     evidence_id=scan_id, evidence_kind="sbom_scan",

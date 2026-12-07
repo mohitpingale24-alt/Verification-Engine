@@ -1,5 +1,18 @@
 # CloudSentinel-X 4.0 implementation register
 
+> **Refreshed 2026-12-07 ~18:22 IST (Prestige, read-only read first).**
+> Amended ~18:27 IST: the Alpha dataset section (landed 18:23 IST, not
+> pending) and the MacBook queue corrected — see those sections.
+> The file as it stood (35,887 B, last modified 2026-12-07 16:24 IST, with an
+> uncommitted modification of unknown authorship) was read in full before
+> editing; no existing section was discarded or rewritten — the refresh
+> updates the phase table to the current state and appends the landings and
+> state changes since, under "Committed landings the register had not
+> recorded" and "Holds 9–14". Current HEAD is `7cce5b0`; Holds 9–14, the
+> orphan removal and the Beta benchmark landing are uncommitted on top of it.
+> Migration head 0026, graph schema 7. Backend suite 6,305 passed / 0 failed
+> / 34 skipped; frontend typecheck clean, Vite build 1,615 modules.
+
 ## P0 baseline
 
 Private GitHub main and the Mac checkout matched `b7bc1161c6933312e70fb49121873ea563649b75` before development. That commit contains the independently verified A1 test-only change on top of r6. Alembic reports `0022` as the sole head. Past backend and frontend acceptance counts belong to the r6 evidence. No 4.0 regression is inferred from them.
@@ -26,15 +39,15 @@ Owner for the initial implementation is the 4.0 worktree author. Shared changes 
 | P0 baseline and architecture | Baseline pinned and backed up. Existing engines and graph audited. |
 | P1 unified security graph | Inventory, workspace and single-entity graphs are verified. Schema v5 adds the typed monitor evidence-source link. Attribution drift remains open. |
 | P2 identity and network collection | Mac listener, process identity and selected Docker bridge attachments integrated with the worker and saved graph. Broader identity and network relationships remain open. |
-| P3 exposure, paths and blast radius | Open. Derived impact requires explicit model assumptions and provenance. |
-| P4 formal model checking | R1 solver deadline corrected. Refinement obligations, temporal fragments and independent reference verification remain open. |
-| P5 recovery-aware policy synthesis | Open. Reuse existing authorization, recovery checks and certificate replay where their semantics apply. |
-| P6 threat intelligence and posture | Open. Existing advisory data remains available through the r6 pipeline. |
-| P7 enterprise interface | Open. The existing 18 pages remain in place. |
-| P8 continuous monitoring and evidence | Open. Existing job, relationship and monitoring paths supply integration points. |
-| P9 operational laboratory | Open. Prior disposable r6 qualification applies to its tested inputs. |
-| P10 research evaluation | Open. No originality, performance or patentability claim is made in this increment. |
-| P11 final qualification and delivery | Open. Private main remains the r6 baseline. |
+| P3 exposure, paths and blast radius | All five slices built, verified and landed (slice 1 ee71457, 1b 4599780, 2 3185ff5, 3 8107a8c, 4 16fb1d4, 5 3f4b29b). Counterfactual endpoint live (`main.py:2077`). |
+| P4 formal model checking | Extended models landed (a635dfe); R2 machinery landed (b419435); R2 obligations checker applied, Hold 9, uncommitted; Lemma 3 counting settled — "ten-template" exactly right (Addendum 354). Gate 17 still open. |
+| P5 recovery-aware policy synthesis | Landed (49fe834); producer gap CLOSED (Addendum 348, Hold 10); app pin 657eec52… REVIEWED (renamed from PROPOSED, see below). |
+| P6 threat intelligence and posture | Package landed (6513c5e); wiring landed (f165966, migration 0024). No NVD API key yet. |
+| P7 enterprise interface | Exposure (1691755) + rework (c41e172), Identity (2a53baf), Threat Intelligence (9910139), Formal Verification workbench (7cce5b0), Blast Radius (Hold 11), Security Posture (Hold 12), Network Topology (Hold 13). 30 pages, 25 nav routes; P11 inventory refreshed (591 controls, 39 files at refresh). |
+| P8 continuous monitoring and evidence | Landed (2c5e16d, migration 0025, REVIEWED pin a951bc8f…); index bound measured (10,000 kept, 12.8× headroom); weekly full re-run manual by Mohit's decision. |
+| P9 operational laboratory | Design done (Red Panda, VERIFIED PASS Addendum 349); build in progress (Red Panda). |
+| P10 research evaluation | Design done, VERIFIED PASS (Addendum 357); harness build started (Green Peas). |
+| P11 final qualification and delivery | Page inventory done (Sun Burn) and refreshed (Prestige, 30 pages / 591 controls); MacBook verifies the refresh before it becomes the checklist. Private main remains the r6 baseline. |
 
 ## Increment verification
 
@@ -156,3 +169,249 @@ The external scanner drains stdout and stderr concurrently and stops its direct 
 
 - Actual Grype 0.122.1 selected by the worker processed the four-component disposable manifest against local database build 2026-12-06 06:20:04 UTC. The worker persisted 56 findings. All 56 unique graph edges matched a persisted scan finding and component version. Individual checks exercised timeout, cancellation, output cap, malformed UTF-8, future timestamps and external re-derive behavior.
 - Final scanner re-derive and authorization regression passed 37 tests. Graph and scanner logs, original copies, and the genuine scanner harness are in `runtime/qualification/resume-243bd37/`. Independently reproduced execution uses disposable storage. No vulnerability policy thresholds changed.
+
+## Resume integration batch (4efc8f3)
+
+Verified resume candidates integrated on the Mac and committed as `4efc8f3` on `codex/cloudsentinel-v4`, pushed. Mac network interface collector (`mac_interfaces.py`, parses `/sbin/ifconfig -a`, bounded 128 interfaces / 128 addresses) and Mac local directory collector (`mac_local_directory.py`, parses `dscl -plist` local users/groups, bounded 512 records / 4096 memberships, unresolved memberships surfaced as a gap), both fail-closed with no packets sent and no secrets. Independent finite recovery checker (`backend/validation/recovery_properties.py` + `validate_recovery_properties.py`): EF/AF/AG checks with independent replay, UNKNOWN on state/transition/deadline/solver limits, "holds_within_bound" only on z3 unsat. Refinement fingerprint (`backend/validation/refinement_scope.py`): AST-fingerprints pinned semantic declarations, pin `a8e60c15…`, state `conditional_review` with three open obligations. Migration-head test correction already in the branch (head stays 0023; r6 stays 0022). GPT 2 Addendum 317 PASS: all 10 preserved candidate files byte-identical to the Mac files; collectors 9 passed on the Mac (7 passed + 2 darwin-only skipped on the VM); migration 6 passed; formal 3 passed; refinement 2 passed; validator re-run 42/42 matched.
+
+## P2 Mac service identity (6ebe5c2)
+
+Read-only launchd service records from the system domain, committed as `6ebe5c2` on `codex/cloudsentinel-v4`, pushed. One `launchctl print system` enumeration (the `services` block; bare `launchctl list` reads the caller's own domain, not system), then one `launchctl print system/<label>` per label. Program from `program =` else the first `arguments` item; username/group are the name strings the record reports; environment blocks always dropped (can carry secrets); no relationships, no process inspection beyond the record. Bounded at 512 services with length caps; fail-closed on malformed input.
+
+- Live Mac test: 33 passed in 2.21s, including the real flow test over 429 system services. The live run settled the two open questions: `launchctl print system` reads without sudo, and the system dump's block is named `services`. Real-data parser fixes found during the live run: `(pe)` / `(jt)` status tokens, `=> {` block openings, `=> }` same-line closes, and parenthesised keys such as `jetsam memory limit (active)`.
+- GPT 2 Addendum 319 PASS: re-ran tests 29 passed / 1 skipped on the VM and its own handler simulation 7/7, including a real token in the environment block confirmed dropped. The delivered test's own token assertion is vacuous (its fixture secret line cannot parse as a scalar) — strengthen the fixture next time the file is touched, do not edit the verified file for it alone.
+
+## P7 Exposure Management page (1691755)
+
+`ExposureManagement.tsx` (43,001 bytes, 668 lines) wired into the Operate group after Vulnerabilities with an `exposure` route, committed as `1691755` on `codex/cloudsentinel-v4`, pushed. Consumes `GET /api/v4/inventories/{id}/security-graph` + `GET /api/impact` (single-hop); findings derived from stored edges only (ADVISORY --AFFECTS--> COMPONENT --CONTAINS--> SBOM_SCAN --HAS_SCAN--> RESOURCE, with CONTRACT --PROTECTS--> RESOURCE as the protecting-contract check). No risk score, no multi-hop paths, no claim beyond the graph. Views: findings table with evidence inspector, exposure graph, coverage and assumptions.
+
+- Mac typecheck 0 errors; production build passed (1,609 modules, Vite chunk-size warning only). Derivation 28/28 against a real graph response; browser 30/30, 0 errors, light + dark; wired-app check 9/9 (nav renders, active at `#/exposure`). Backend gaps remain: no dedicated exposure endpoint (P3), no per-finding exposure severity, no multi-hop impact. The page renders the backend's `coverage_notes` verbatim, so the false evidence-monitor claim (P1 close-out F-D) shows until COVERAGE_NOTES is corrected.
+
+## P4 extended finite recovery models (a635dfe)
+
+33 hand-built extended reference models (`backend/validation/extended_recovery_models.py`) with their test file, validator, crosscheck record and R2/R3 design document, committed as `a635dfe` on `codex/cloudsentinel-v4`, pushed. Categories: boundary 8, cyclic 5, deadlock 3, alternative-plans 3, conflicting-requirements 3, incomplete-evidence 6, limits 5. Every expected verdict is a hand-written literal, computed from the checker's rules, not by calling the checker. The validator replays every returned lasso and failure path. GPT 2 Addendum 320 PASS: 102 tests passed on the VM and on the Mac (0.12s), crosscheck 33/33 matched, 38/38 symbolic; the 42-case baseline reproduced 42/42 twice with byte-identical explicit verdicts; the refinement fingerprint pin matches the dev-v4 engine (`a8e60c15…`, `conditional_review`, three open obligations); the fingerprint gaps are demonstrated (an unpinned `_plan_backup` edit and a `recoverability.py` edit both leave the pin matching).
+
+- Addendum 320a corrects the "13 differing" note: the 13 is the explicit-vs-symbolic path difference within the preserved record (13 of 24 symbolic counterexamples where the Z3 path differs from the BFS path; both valid, both replay), not a preserved-vs-rerun difference. The design doc's D.3 phrasing is ambiguous on this point; the underlying fact is confirmed. The PASS stands unchanged.
+- The SHA256SUMS gap is real and recorded: `external_recovery_model.py` generates the 42 cases but is not pinned in the manifest — a manifest gap, not a content gap (the file is present and verified by reproduction). The §A.1–A.3 obligations are specified in machine-checkable form but the machinery (extended table, call-closure test, manifest checker) is a design, not delivered code. Gate 17 stays open; 42+33 case agreement is finite evidence, not a general correctness proof.
+
+## P1 close-out fixes (5ecc15d)
+
+The close-out audit (Red Panda) found P1 NOT COMPLETELY INTEGRATED; GPT 2 Addendum 318 confirmed F-A, F-B, F-C, F-D, F-J and narrowed F-H to the missing workspace/entity role-matrix test (F-G was closed by the 05:48 `begin_projection_read` change). Butter implemented the fixes in the VM; GPT 2 Addendum 321 PASS; integrated on the Mac and committed as `5ecc15d` on `codex/cloudsentinel-v4`, pushed. F-A: DATA_SOURCE + EVIDENCE_REVIEW now project in inventory scope (fixed FK lookups: CollectionRun by inventory_id, EvidenceReview by comparison_snapshot_id; backing queries for both types) — all 13 types project in every scope. F-B: one provenance rule shared by both scopes — no promoting run/source link → `unknown` (read-time answer, never persisted); `inventory.source` is no longer read by the classifier. The §2.3 plan amendment is APPROVED by Addendum 321. F-D: the stale COVERAGE_NOTES sentence is removed (no still-unprojected legs remain in inventory scope) and the _NODE_TYPES comment corrected. F-H: workspace + entity role-matrix tests added (reviewer and collaborator both read 200). F-J: `Principal.arn` format validation at import (IAM user/role/group/federated-user, root, sts assumed-role, aws/aws-us-gov/aws-cn partitions, 12-digit account); `principal_count` is APPROVED as accepted control with no column — the post-load gate trips deterministically before projection, pinned by the F5 test.
+
+- Mac run: 42 passed in 21.38s across the four graph test files, including the two tests the VM overlay could not run (monitor-source projection and the 0023 migration round-trip). F-C remains the recorded deviation: attribution is digest-only (schema 6 fingerprint, prior binding explicitly unknown); no per-edge `reattributed` flag.
+
+## P6 threat intelligence wiring and migration 0024
+
+- Source commit `f165966fad246cf1995b9228f1f9873aee702a33` is on the private development branch. Review confirmed the transferred source and patches matched MUSE’s checksum prefixes and migration 0023 retained its verified SHA-256.
+- The worker refreshes CISA KEV, FIRST EPSS, NVD, CVE.org and a commit-pinned MITRE ATT&CK catalog. It limits each request to 20 CVEs, prioritizes selected CVEs, reports when the limit is reached, and checks cancellation before publishing a fetched record.
+- Reviewed fixes cover EPSS score provenance, the ATT&CK bundle digest and active pin, bounded status reads, and NVD key handling across HTTP redirects.
+- Mac isolation tests recorded 213 passes, 3 skips and 8 deselections across the selected SQLite, PostgreSQL and backend tests. All 59 existing recovery regression tests passed with loopback available. The three genuine feed tests passed with TLS verification. Frontend regression passed all 124 checks. Logs and checksums are in `docs/verification/cloudsentinel-v4-p6/`.
+- Default discovery covers the first bounded set of CVEs. Other CVEs can be requested explicitly. Scheduled or rotating full coverage, fully qualified monitoring, and full integrated regression remain pending.
+
+## P6 full Mac regression
+
+The uninterrupted run at the P6 checkpoint recorded 6,234 passed, 33 skipped and six warnings in 753.80 seconds. It included the retained Mac working changes. The warnings came from multiprocessing tests that fork from a multithreaded parent. The disposable startup returned HTTP 200 for health and HTTP 401 for an unauthenticated threat-intelligence request.
+
+## P8 bounded requalification and migration 0025
+
+The opt-in worker schedules formal recovery checking weekly and when its declared engine fingerprint changes. Recovery-contract edits mark the previous assessment stale and queue a new assessment through the existing worker. Outcomes record stale or inconclusive states before publishing a fresh verdict. History queries have bounded result sets and omit raw result payloads.
+
+Qualification logs cover 55 tests on the final focused source, a 135-pass database integration run with two external-source skips, and a real contract update followed by reassessment. The 10,000-entry reverse-index and traversal control measured a 15.43 ms median in ten traced runs. A 10,001-entry input was refused. Qualification of live manifests across the remaining domains and their full scheduled rerun is still open.
+
+## Service identity and subsequent handoffs
+
+Migration 0026 and graph schema 7 landed at `536ccc1`. Launchd service projection requires retained collector attribution. An imported service-shaped ID stays a resource. Frontend test failures from the missing test environment were corrected in that environment, and the service evidence tests cover source multiplicity and freshness.
+
+P3 defensive exposure previews landed at `3f4b29b`. The workspace owner can remove selected links from a bounded in-memory comparison of an inventory's stored evidence. The preview preserves the original graph. The backend suite recorded 69 passes and 4 missing-external-fixture skips.
+
+Threat Intelligence landed at `9910139`. It reads stored feed evidence, labels freshness and updates the selected result after an owner refresh. The integrated frontend suite recorded 128 passes, and the production build passed.
+
+The R2 app pin covers 67 declarations across policy synthesis and the temporal checker. The schema-7 fingerprint was independently recomputed as `657eec5223fc5e9dbfbf23df2411d24f218d320b99599390490e564133b64cc0`. The dedicated semantic review remains open. (Superseded 2026-12-07: the pin was renamed to `APP_REVIEWED_FINGERPRINT`, state reviewed — see "App-pin rename" below.)
+
+## Committed landings the register had not recorded
+
+The register's last entry before this refresh stopped at the Threat
+Intelligence landing (9910139) and the R2 app pin. The following committed
+landings happened before HEAD `7cce5b0` but were never recorded here. All are
+on `codex/cloudsentinel-v4`, pushed.
+
+- P3 slice 1 exposure correlator — `ee71457`, Addendum 322 PASS, 19 tests
+  green on Mac. Mohit's ruling: widen P3 by one typed CONTAINS hop from the
+  scan to a release; general multi-hop stays forbidden.
+- P3 slice 1b single hop — `4599780`, Addendum 327 PASS, 26 tests. Full
+  backend suite certified there: 6,078 passed, 33 skipped, 0 failed.
+- P6 threat-intel package — `6513c5e`, Addendum 328 PASS, 26/26 on Mac.
+- P3 slice 2 instance/release exposure — `3185ff5`, Addendum 329 PASS,
+  34 tests.
+- P7 Exposure page rework — `c41e172` (75,330 B VM / 77,106 B Mac);
+  derivation 102/102, browser 49/49, wired 9/9 against the P3 shared
+  evidence contract. The Mac file adds DefensivePreview (slice-5
+  counterfactual) — see the P11 inventory §5.
+- P3 slice 3 cut sets — `8107a8c`, Addendum 331 PASS, 49 tests.
+- P4 R2 machinery — `b419435`, Addendum 332 PASS.
+- P3 slice 4 blast radius — `16fb1d4`, Addendum 335 PASS, 60 tests.
+- P5 policy synthesis — `49fe834`, Addendum 336 PASS, 64 tests on Mac.
+- P7 Identity Security page — `2a53baf` (40,454 B VM / 41,566 B Mac; the
+  Mac file adds the Services tab for SERVICE_IDENTITY).
+- P8 monitoring — `2c5e16d`, Addenda 333 + 337, T1 gate passed, REVIEWED
+  pin `a951bc8f…` set; Addendum 343 verified the renumbered migration 0025,
+  87 tests green.
+- Formal Verification workbench — HEAD `7cce5b0`:
+  `backend/app/formal_verification.py` (82 lines),
+  `frontend/src/FormalVerification.tsx` (138 lines), API test, evidence
+  under `verification/cloudsentinel-v4-formal/` (README, SHA256SUMS, logs,
+  `reference-33/42.json`). Verified from scratch by MacBook (Addendum 345,
+  post-landing audit, PASS).
+- Full backend suite at `7cce5b0`: 6,298 passed, 0 failed, 34 skipped in
+  896.73 s. Frontend `tsc -b` clean; Vite build 1,612 modules in 775 ms.
+  App smoke test on port 8021 passed (migrations 0023→0024→0025→0026 clean).
+
+## Holds 9–14 (working tree, uncommitted on top of 7cce5b0)
+
+Applied to the Mac working tree after HEAD `7cce5b0`; none is committed.
+"Hold" is the Mac-side landing sequence; MacBook verification is the gate
+before anything counts as landed.
+
+- Hold 9 — R2 obligations checker (Mac-rebased): 3 obligations
+  machine-checked across 8 premises, status open/stale only; 15 tests passed
+  over Mac files + 105 model tests; validators re-run 42/42 + 33/33 over the
+  Mac files; the landed manifests were rebased (they were stale three ways:
+  VM pins, v4-work paths, one changed validator hash). Finding:
+  `synthesize_containment` is a live oracle-calling effect outside every
+  pin (T2 open). Gate 17 still open.
+- Hold 10 — P5 producer-gap fix: the followed-hop producer gap is CLOSED
+  (Addendum 348 VERIFIED PASS, 5 files, anchors + fixed md5s verified by
+  pull-back). Full Mac suite after the fix: 6,305 passed, 0 failed,
+  34 skipped in 780.93 s — +7 passed, exactly the 7 new tests.
+- Hold 11 — Blast Radius page: `BlastRadius.tsx` (85,209 B, 1,491 lines) +
+  hand-merged App.tsx wiring (Target icon). Addendum 350 VERIFIED PASS
+  (derivation 137/137, typecheck 0, browser 44/44, wired 10/10).
+  Typecheck clean, build 1,615 modules.
+- Hold 12 — Security Posture page: `SecurityPosture.tsx` (29,464 B,
+  588 lines) + hand-merged App.tsx wiring (Gauge icon). Addendum 352
+  VERIFIED PASS (derivation 54/54, typecheck 0, browser 30/30, wired
+  14/14). Typecheck clean, build 1,615 modules.
+- Hold 13 — Network Topology page: `NetworkTopology.tsx` (47,177 B,
+  709 lines) + hand-merged App.tsx wiring (Share2 icon). Addendum 353
+  VERIFIED PASS (derivation 73/73, typecheck 0, browser 46/46, wired
+  13/13). Typecheck clean, build 1,615 modules.
+- Hold 14 — CSX-SRB runner + doc: `scripts/benchmark_csx_srb.py`
+  (4,682 B, sha256 `14c2553a…`) + `scripts/CSX-SRB.md` (3,118 B, sha256
+  `7bb3d828…`). Addendum 355 VERIFIED PASS (GPT 2 re-ran the runner on a
+  VM copy: 42/42 + 33/33 reproduced). Run on the Mac 2026-12-07 ~18:08 IST:
+  reference agreement 42/42 + 33/33; `csx-srb-results.json` at the checkout
+  root, SHA-256 pinned `093ce9bf…`. (The `__pycache__` entry for the runner,
+  18:08 IST, is the run's own compile artifact.)
+
+The three landed P7 pages are byte-identical to their VM-verified copies
+(md5s match Addenda 350/352/353), so their verification numbers transfer.
+The P11 page inventory was refreshed for them (30 pages, 25 nav routes,
+591 controls, 39 files — see the P11 section above).
+
+## App-pin rename (APP_REVIEWED_FINGERPRINT)
+
+The app pin constant was renamed to `APP_REVIEWED_FINGERPRINT` and its state
+to reviewed (from PROPOSED, 2026-12-07, Addendum 340). Pin
+`657eec5223fc5e9dbfbf23df2411d24f218d320b99599390490e564133b64cc0`,
+67 declarations across policy synthesis and the temporal checker. Fresh
+recompute matched; applied to the Mac and pull-back verified. MacBook
+verifies before it counts as landed.
+
+Current pins: engine `a8e60c15…` (conditional_review, three open
+obligations); extended `a951bc8f…` REVIEWED (120 declarations); app
+`657eec52…` REVIEWED.
+
+## Orphan removal
+
+`OperationalPages.tsx`, `IncidentRelationships.tsx` and
+`ScanRemediation.tsx` were removed from `frontend/src/` on 2026-12-07
+(trashed, recoverable). They had no importer: OperationalPages exported
+superseded page copies, IncidentRelationships exported an unused component,
+and ScanRemediation was reachable only through the orphaned file.
+`VulnerabilityExplorer.tsx` remains reachable via `ResilienceLab.tsx`.
+
+This was the first use of Mohit's rule of 2026-12-07 ~18:13 IST: routine
+dead-code cleanup and implementation decisions within the approved scope
+need no further approval; the per-hold approval pattern is retired for
+in-scope work. MacBook independent verification remains the gate before
+anything counts as landed; anything outside the approved scope still needs
+approval.
+
+Effect on the P11 inventory (refreshed 18:13 IST, before the removal):
+the Mac frontend is now 36 `.tsx` files and 578 extracted controls
+(591 − 13 orphan controls: OperationalPages 7, IncidentRelationships 2,
+ScanRemediation 4). P11's live click test should use 578; the extractor
+is re-run at P11 time to confirm. This closes P11 gap item 9 (the orphan
+decision).
+
+## Beta benchmark landing (Addendum 358 VERIFIED PASS)
+
+Landed 2026-12-07 ~18:17 IST (working tree, uncommitted), verified PASS
+under Addendum 358 before landing: `scripts/csx_srb_benchmark.py`
+(29,971 B, sha256 `3c2e25c99695…`), `scripts/csx_srb_manifest.py`
+(9,761 B, stdlib only), `scripts/test_csx_srb_manifest.py` (6,617 B,
+13 tests, 0.04 s), design docs, and `.gitignore` additions
+(`csx-srb-results.json`, `csx-srb-benchmark-results.json`,
+`csx-srb-benchmark-manifest.json`, `datasets/`, `benchmark-results/` —
+the Mac `.gitignore` is now 23 lines). The extended runner imports the
+base runner's functions unchanged (`measure`, `state_controls`,
+`graph_controls`) and replays 42/42 + 33/33 plus identity, network,
+exposure, formal-category, Stage-1 policy and requalification families;
+GPT 2 re-ran it in a scratch copy and reproduced every claimed result.
+Counterfactuals are out of scope (they pull the app database) and that is
+recorded as a limit, not a hidden gap. The first run from the checkout
+root must re-record the real frozen tree (commit, migration head 0026,
+R2 pins) in its manifest; the VM tree's `uncommitted-tree` manifest is
+verification evidence, not a benchmark result. Gate 17 stays open.
+
+## Alpha dataset deliverable (Addendum 359 VERIFIED PASS, LANDED)
+
+Alpha's CSX-SRB dataset deliverable is verified PASS under Addendum 359
+and LANDED on the Mac 2026-12-07 ~18:23 IST (working tree, uncommitted):
+`datasets/` root with manifest `csx-srb-dataset-v1` (sha256
+`a488dacc50a49e21…`), 2,532 normalized records (KEV 1,814; ATT&CK
+techniques 706; EPSS 3; CVE records 4; advisories 2; Topology Zoo 3),
+7 adapters, acquisition scripts (`acquire.py`, `acquire_records.py`,
+`acquire_zoo.py`, `build_manifest.py`), `manifests/SHA256SUMS` 13/13 OK,
+verdicts 7 incorporate + 4 reference_only. `evidence/csx-srb/
+dataset-manifests/` holds the committed manifest + SHA256SUMS as
+evidence. Bulk data stays in the VM work dir, re-fetchable via the
+landed scripts (gitignored `datasets/`); only manifests + hashes are
+committed as evidence. The two trivial prose fixes from Addendum 359
+were applied at landing (SHA256SUMS count 12 → 13; `record_kind` →
+`kind` — the landed register reads "13 OK" and `kind` throughout).
+SNAP terms review is the only gated acquisition.
+
+## Current state (2026-12-07 ~18:22 IST)
+
+- HEAD `7cce5b0` on `codex/cloudsentinel-v4` (private repo, stays private
+  until a provisional patent filing). Uncommitted on top: Holds 9–14,
+  orphan removal, Beta benchmark landing, Alpha dataset landing. Nothing
+  merges into main without Mohit's explicit approval.
+- Migration head 0026 (0024 threat-intel cache, 0025 P8 requalification,
+  0026 service-identity relationships). Graph schema 7 (14 node types,
+  SERVICE_IDENTITY the 14th).
+- Backend suite 6,305 passed, 0 failed, 34 skipped (post-Hold-10,
+  780.93 s). Frontend: `tsc -b` clean, Vite build 1,615 modules.
+  Frontend pages 30 (25 nav routes), 36 `.tsx` files, 578 controls after
+  the orphan removal. App.tsx 55,984 B / 503 lines.
+- Pins: engine `a8e60c15…`, extended `a951bc8f…` REVIEWED, app
+  `657eec52…` REVIEWED.
+- No NVD API key yet for threat-intel refresh. If obtained, store as a
+  secret, never hardcode.
+- Worker state: P9 build (Red Panda, in progress); P10 harness build
+  (Green Peas, started); Attack Paths build as Exposure Chains
+  (Mayonnaise, started); Microsegmentation build (Sun Burn, in progress);
+  P11 re-update done (Prestige, MacBook verifies); app-pin rename
+  (Butter, MacBook verifies). MacBook queue: app-pin rename
+  verification (active), Microsegmentation page verification, P11
+  re-update verification.
+- Standing rule change (Mohit, 2026-12-07 ~18:13 IST): routine dead-code
+  cleanup and implementation decisions within the approved scope need no
+  further approval; the per-hold approval pattern is retired for in-scope
+  work. MacBook independent verification remains the gate.
+- Still open: Gate 17 (R2 obligations undischarged, R3 liveness caveat,
+  `synthesize_containment` outside every pin — T2); Mac-side acceptance
+  (full suite at the new head, 2.0 demo run, live OSV re-scan, Postgres
+  discovery); admin password reset (deferred); VoiceOver half of item 7;
+  r6 Mac reconciliation paused at 54/390 files.

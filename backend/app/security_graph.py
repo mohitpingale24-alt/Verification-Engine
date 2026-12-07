@@ -249,17 +249,52 @@ _NODE_TYPES = frozenset({
 })
 
 
-def _attributed_evidence(inventory, resources):
+def _attributed_evidence(db, inventory, resources):
     """Keep evidence selection in SQL so old history cannot expand Python lists."""
     release_ids = {r["id"] for r in resources
                    if isinstance(r, dict) and r.get("type") == "release_artifact"
                    and isinstance(r.get("id"), str) and 0 < len(r["id"]) <= MAX_ID_LENGTH}
+    # Followed-hop scan attribution (P5 gap, Addendum 336 ruling 1):
+    # a scan of a non-release payload resource that CONTAINS a release
+    # artifact is attributed to this inventory, so the slice-1b
+    # correlator can follow the one stored CONTAINS hop onto the
+    # release. Same gate as the producer leg: one hop, CONTAINS only,
+    # active edge, target a release artifact of this inventory. A scan
+    # of a payload resource with no such edge, and a scan of a target
+    # that is not a payload resource at all, stay unattributed exactly
+    # as before (test_scan_with_non_payload_target_not_projected).
+    # An id that cannot canonicalize is unprojectable — the same rule
+    # as the node loop below — never a 500 for the whole graph.
+    release_canon = set()
+    candidates = {}
+    for r in resources:
+        if not (isinstance(r, dict) and isinstance(r.get("id"), str)
+                and 0 < len(r["id"]) <= MAX_ID_LENGTH):
+            continue
+        try:
+            identity = canonical_resource_id(r)
+        except (RelationshipError, KeyError, TypeError, AttributeError):
+            continue
+        if r.get("type") == "release_artifact":
+            release_canon.add(identity)
+        else:
+            candidates[identity] = r["id"]
+    followed_targets = set()
+    if candidates and release_canon:
+        followed_targets = {candidates[s] for s in db.scalars(select(
+            DomainRelationship.source_id).where(
+                DomainRelationship.rel_type == "CONTAINS",
+                DomainRelationship.status == "active",
+                DomainRelationship.source_id.in_(sorted(candidates)),
+                DomainRelationship.target_id.in_(sorted(release_canon)),
+            )).all() if s in candidates}
     return {
         "inventory": [inventory.id],
         "analysis": select(Analysis.id).where(Analysis.snapshot_id == inventory.id),
         "contract": select(RecoveryContract.id).where(RecoveryContract.snapshot_id == inventory.id),
         "evidence_monitor": select(EvidenceMonitor.id).join(Analysis).where(Analysis.snapshot_id == inventory.id),
-        "sbom_scan": select(SbomScan.id).where(SbomScan.target.in_(sorted(release_ids))),
+        "sbom_scan": select(SbomScan.id).where(SbomScan.target.in_(
+            sorted(release_ids) + sorted(followed_targets))),
         # F-A: collection_run evidence is the promoting run(s) of this
         # inventory (CollectionRun.inventory_id, set at promotion);
         # evidence_review evidence is the reviews whose comparison
@@ -456,7 +491,7 @@ def inventory_security_graph(db, inventory, *, now: float) -> dict:
     # edges whose evidence row references this inventory (see
     # _attributed_evidence). One fixed evidence-id set, exact
     # equality only; the MAX_EDGES cap applies before rows are materialized.
-    evidence_ids = _attributed_evidence(inventory, resources)
+    evidence_ids = _attributed_evidence(db, inventory, resources)
     clauses = [and_(DomainRelationship.evidence_kind == kind,
                     DomainRelationship.evidence_id.in_(ids))
                for kind, ids in evidence_ids.items()]

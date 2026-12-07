@@ -354,7 +354,7 @@ APP_SEMANTICS = {
         "bounded_failure_check", "replay_failure",
     ),
 }
-APP_PROPOSED_FINGERPRINT = "657eec5223fc5e9dbfbf23df2411d24f218d320b99599390490e564133b64cc0"
+APP_REVIEWED_FINGERPRINT = "c7c727d1b5dcfd220199625f3934432ceca456b9d2b6466fe8a0e3e11b347c57"
 
 
 def app_refinement_fingerprint(backend_dir: Path) -> str:
@@ -366,18 +366,21 @@ def app_refinement_fingerprint(backend_dir: Path) -> str:
 
 def app_refinement_review_scope(backend_dir: Path) -> dict:
     """The app pin's scope. Deliberately NOT ``conditional_review``:
-    the pin is PROPOSED, not reviewed — P5 is with MacBook for
-    verification. ``state`` is ``proposed`` while the computed pin
-    matches the proposed value, ``requalification_required`` otherwise
-    (or when the files are missing). Rename the state and the
-    constant only after MacBook confirms the P5 app pin."""
+    the pin is REVIEWED — MacBook confirmed the P5 app pin
+    (Addendum 340); renamed from PROPOSED at landing, then re-pinned
+    to ``c7c727d1...`` after the ``validate_graph`` docstring fix
+    (schema 6 → 7, Addendum 358) moved the pin from ``657eec52...``;
+    the re-pin awaits MacBook verification. ``state`` is ``reviewed``
+    while the computed pin matches the reviewed value,
+    ``requalification_required`` otherwise (or when the files are
+    missing)."""
     try:
         actual = app_refinement_fingerprint(backend_dir)
     except (OSError, SyntaxError, ValueError, UnicodeError):
         actual = None
     return {
         "fingerprint": actual,
-        "proposed_fingerprint": APP_PROPOSED_FINGERPRINT,
-        "state": "proposed" if actual == APP_PROPOSED_FINGERPRINT else "requalification_required",
+        "reviewed_fingerprint": APP_REVIEWED_FINGERPRINT,
+        "state": "reviewed" if actual == APP_REVIEWED_FINGERPRINT else "requalification_required",
         "open_obligations": list(OPEN_OBLIGATIONS),
     }

@@ -16,7 +16,7 @@ the candidate's P5 pin) is kept as an optional field for
 compatibility, and an ``extended_fingerprint`` field is added for
 the R2 extended pin (§A.1 non-engine files), verified the same way.
 The app pin is now integrated into ``refinement_scope`` as a
-PROPOSED pin (``APP_SEMANTICS`` + ``APP_PROPOSED_FINGERPRINT``),
+REVIEWED pin (``APP_SEMANTICS`` + ``APP_REVIEWED_FINGERPRINT``),
 so ``check_manifest`` verifies it too when the backend dir holds
 ``app/policy_synthesis.py``: ``current`` when the entry's recorded
 app pin matches the computed one, ``stale`` when it differs or the
@@ -66,7 +66,7 @@ def check_manifest(entry: dict, base_dir: Path, engine_dir: Path | None = None,
     ``backend_dir`` is the backend dir the extended pin is computed
     over (``app/`` + ``validation/``); the engine pin is checked from
     ``engine_dir``. When the entry carries an ``app_fingerprint``
-    (the P5 app pin, proposed), it is verified against
+    (the P5 app pin, reviewed), it is verified against
     ``app_refinement_fingerprint(backend_dir)`` the same way: a
     backend dir without ``app/policy_synthesis.py`` cannot recompute
     it, so a recorded app pin is ``stale`` there and an unrecorded

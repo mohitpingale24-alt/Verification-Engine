@@ -12,3 +12,12 @@ runtime/
 coverage/
 .DS_Store
 *.zip
+
+# CSX-SRB benchmark artifacts (code + manifests are committed; bulk
+# data and regenerable run outputs are not -- see
+# csx-srb-benchmark/gitignore-and-evidence.md in the work dir)
+csx-srb-results.json
+csx-srb-benchmark-results.json
+csx-srb-benchmark-manifest.json
+datasets/
+benchmark-results/

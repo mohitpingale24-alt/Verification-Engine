@@ -20,6 +20,7 @@ from backend.app.data_collection import sbom as sbom_module
 from backend.app.data_collection.service import _run_sbom_scan
 from backend.app.exposure import correlate_exposure
 from backend.app.policy_synthesis import check_stale, synthesize, synthesize_stage1, temporal_fields
+from backend.app.relationships import canonical_resource_id
 from backend.app.worker import (
     _policy_synthesis_plan_sets,
     _policy_synthesis_reverify,
@@ -418,3 +419,128 @@ def test_temporal_leg_with_real_checker(workspace, tmp_path, monkeypatch):
     no_system = temporal_fields()
     assert all(v["status"] == "unknown" for v in no_system.values())
     assert no_system["possible_recovery"]["reason"] == "no transition system"
+
+
+def _seed_followed_hop(client, app, settings, tmp_path, monkeypatch):
+    """Seed the followed-hop chain end to end: the same demo inventory
+    and contract as _seed, plus a real local_directory resource (the
+    scanned workdir) with a stored CONTAINS edge to the release
+    artifact, then a real scan of the workdir through the scan worker.
+    The release itself is never scanned: every release finding must
+    arrive via the one stored CONTAINS hop the producer writes the
+    HAS_SCAN leg for. Returns the seed dict plus "workdir"."""
+    monkeypatch.setattr(sbom_module, "detect_scanner", lambda: (None, None))
+    payload = complete_evidence(load("demo-inventory-safe.json")["payload"])
+    workdir = tmp_path / "workdir"
+    workdir.mkdir()
+    (workdir / "requirements.txt").write_text("requests==2.28.0\n")
+    release_dir = tmp_path / "release"
+    release_dir.mkdir()
+    (release_dir / "requirements.txt").write_text("requests==2.28.0\n")
+    payload["resources"].append({
+        "id": str(release_dir), "type": "release_artifact",
+        "account_id": "123456789012", "region": "local",
+        "name": "release", "properties": {}, "tags": {}, "evidence": {}})
+    payload["resources"].append({
+        "id": str(workdir), "type": "local_directory",
+        "account_id": "123456789012", "region": "local",
+        "name": "workdir", "properties": {}, "tags": {}, "evidence": {}})
+    payload["relationships"].append(
+        {"source": "i-payments", "target": str(release_dir), "kind": "contains"})
+    payload["relationships"].append(
+        {"source": str(workdir), "target": str(release_dir), "kind": "contains"})
+    inventory_path = tmp_path / "demo-inventory-followed-hop.json"
+    inventory_path.write_text(json.dumps(payload))
+    source = make_source(client, "cloud_import", "Followed-hop chain",
+                         path=str(inventory_path))
+    run = sync_and_drain(client, app, source["id"])
+    assert run["status"] == "succeeded", run
+    inventory_id = run["inventory_id"]
+
+    created = client.post("/api/sbom-scans", json={"target": str(workdir)})
+    assert created.status_code == 201, created.text
+    scan_id = created.json()["id"]
+    _run_sbom_scan(app.state.session_factory, scan_id, _user_id(app),
+                   fetcher=lambda payload: minimal_batch([ADVISORY]),
+                   detail_fetcher=detail_fetcher_factory(),
+                   settings=settings, secret="test-secret-" * 4)
+    scan = client.get(f"/api/sbom-scans/{scan_id}").json()
+    assert scan["status"] == "completed", scan
+    drain(app)  # Advisory refresh adds real AFFECTS edges; graph then stable.
+
+    contract_body = make_contract(["key-y", "key-c"], [KEY_Y, KEY_C])
+    contract_body["snapshot_id"] = inventory_id
+    created = client.post("/api/contracts", json=contract_body)
+    assert created.status_code == 201, created.text
+    return {"inventory_id": inventory_id, "contract": created.json(),
+            "contract_body": contract_body, "snapshot": payload,
+            "workdir": str(workdir), "release_dir": str(release_dir)}
+
+
+def test_verified_proposal_on_followed_hop_chain(workspace, tmp_path, monkeypatch):
+    """End to end, no hand-built graph, no hand-seeded edge: a real
+    scan of a non-release resource that CONTAINS a release artifact
+    produces a followed-hop finding (followed_hop set, 4-edge chain,
+    level release), and P5 synthesis verifies a proposal closing it.
+    The scanned resource is a local_directory because the scanner
+    only accepts absolute filesystem paths — a pure workload id fails
+    at SBOM generation before Step 2a (pre-existing, out of scope)."""
+    client, app, settings, _directory = workspace
+    sign_in(client)
+    seed = _seed_followed_hop(client, app, settings, tmp_path, monkeypatch)
+    analysis = _run_recoverability(client, app, seed["contract"]["id"])
+    assert analysis["result"]["verdict"] == "holds_within_bounds"
+    assert len(analysis["result"]["plans"]) == 3
+    graph = _graph(client, seed["inventory_id"])
+    assert graph["schema_version"] == 7
+    findings_output = correlate_exposure(graph)
+    assert findings_output["schema_version"] == 7
+
+    release_findings = [f for f in findings_output["findings"]
+                        if f["level"] == "release"
+                        and f["affected_resource"]["kind"] == "release_artifact"]
+    assert release_findings, findings_output
+    assert all(f["affected_resource"]["id"].endswith(seed["release_dir"])
+               for f in release_findings)
+    # The release was never scanned: every release finding arrived via
+    # the one stored CONTAINS hop from the scanned workdir.
+    assert all(f["followed_hop"] is not None for f in release_findings)
+    followed = next(f for f in release_findings
+                    if f["vulnerability"]["advisory_id"] == ADVISORY)
+    assert len(followed["evidence"]["edge_ids"]) == 4
+    hop = followed["followed_hop"]
+    assert hop["rel_type"] == "CONTAINS"
+    assert hop["intermediate_resource"]["id"] == canonical_resource_id(
+        "local_directory", seed["workdir"])
+    hop_edge = next(e for e in graph["edges"] if e["id"] == hop["edge_id"])
+    assert hop_edge["type"] == "CONTAINS"
+    assert hop_edge["id"] in followed["evidence"]["edge_ids"]
+    assert followed["release_attribution"]["status"] == "attributed"
+
+    all_ids = {f["id"] for f in release_findings}
+    all_advisories = {f["vulnerability"]["advisory_id"] for f in release_findings}
+    result = _propose_and_poll(client, app, seed)
+    assert result["status"] == "verified", result
+    assert result["method"] == "proven_optimum"
+    top = result["alternatives"][0]
+    assert set(top["findings_closed"]) == all_ids
+    assert set(top["advisories_closed"]) == all_advisories
+    assert top["verification"]["contracts"][seed["contract"]["id"]]["verdict"] == "holds_within_bounds"
+    assert {p["plan"] for p in top["preserves"][seed["contract_body"]["workload_id"]]} == {
+        "rp-a", "rp-b", "rp-c"}
+    # Every cut traces to a stored edge id and a named control; every
+    # closed finding traces to a broken chain edge.
+    graph_edge_ids = {e["id"] for e in graph["edges"]}
+    chain_edge_ids = set()
+    for f in release_findings:
+        chain_edge_ids |= set(f["evidence"]["edge_ids"])
+    for cut in top["cuts"]:
+        assert cut["edge_ids"] and all(e in graph_edge_ids for e in cut["edge_ids"])
+        assert all(e in chain_edge_ids for e in cut["edge_ids"])
+        assert cut["provenance"] == "mapping_table"
+    workspace_record = result["workspace"]
+    assert workspace_record["state"] == "verified"
+    assert set(workspace_record["removed_exposures"]["findings_closed"]) == all_ids
+    assert workspace_record["affected_dependencies"]["edges_removed"] == []
+    assert workspace_record["supporting_evidence"]["graph_fingerprint"] == graph["attribution"]["projection_sha256"]
+    assert result["statement"].startswith("Modeled correlation")

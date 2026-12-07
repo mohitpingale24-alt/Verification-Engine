@@ -13,8 +13,8 @@ def test_app_pin_and_qualification_manifest_detect_changed_synthesis(tmp_path):
         path.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(BACKEND / name, path)
     original = scope.app_refinement_review_scope(tmp_path)
-    assert original["fingerprint"] == scope.APP_PROPOSED_FINGERPRINT
-    assert original["state"] == "proposed"
+    assert original["fingerprint"] == scope.APP_REVIEWED_FINGERPRINT
+    assert original["state"] == "reviewed"
     entry = manifest_entry("policy-synthesis", None, "unused", {},
                            app_fingerprint=original["fingerprint"],
                            extended_fingerprint=scope.extended_refinement_fingerprint(tmp_path))

@@ -1,6 +1,6 @@
 import { useCollectionPage, PageControls } from './pagination';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Activity, AlertTriangle, ArrowRight, Bell, Boxes, Bug, ChevronDown, ChevronRight, ChevronsLeft, ChevronsRight, ClipboardCheck, Cloud, Crosshair, Database, FileCheck2, FileText, FlaskConical, KeyRound, LayoutDashboard, LifeBuoy, LogOut, Menu, Moon, Network, Package, RefreshCw, ScrollText, Search, Settings2, ShieldAlert, ShieldCheck, Sun, Wrench, X } from 'lucide-react';
+import { Activity, AlertTriangle, ArrowRight, Bell, Boxes, Bug, ChevronDown, ChevronRight, ChevronsLeft, ChevronsRight, ClipboardCheck, Cloud, Crosshair, Database, FileCheck2, FileText, FlaskConical, Gauge, KeyRound, LayoutDashboard, Layers, LifeBuoy, LogOut, Menu, Moon, Network, Package, RefreshCw, ScrollText, Search, Settings2, Share2, ShieldAlert, ShieldCheck, Sun, Target, Wrench, X } from 'lucide-react';
 import { api, collection, onUnauthorized, send, setSession } from './api';
 import Auth from './Auth';
 import ResilienceLab from './ResilienceLab';
@@ -14,6 +14,10 @@ import SoftwareReleases from './SoftwareReleases';
 import Dependencies from './Dependencies';
 import Vulnerabilities from './Vulnerabilities';
 import ExposureManagement from './ExposureManagement';
+import NetworkTopology from './NetworkTopology';
+import Microsegmentation from './Microsegmentation';
+import SecurityPosture from './SecurityPosture';
+import BlastRadius from './BlastRadius';
 import IdentitySecurity from './IdentitySecurity';
 import FormalVerification from './FormalVerification';
 import ThreatIntelligence from './ThreatIntelligence';
@@ -39,6 +43,10 @@ export const NAV_GROUPS: { name: string; items: NavItem[] }[] = [
     { key: 'dependencies', name: 'Dependencies', icon: Boxes },
     { key: 'vulnerabilities', name: 'Vulnerabilities', icon: Bug },
     { key: 'exposure', name: 'Exposure Management', icon: ShieldAlert },
+    { key: 'topology', name: 'Network Topology', icon: Share2 },
+    { key: 'microsegmentation', name: 'Microsegmentation', icon: Layers },
+    { key: 'security-posture', name: 'Security Posture', icon: Gauge },
+    { key: 'blast-radius', name: 'Blast Radius', icon: Target },
     { key: 'threat-intel', name: 'Threat Intelligence', icon: Crosshair },
     { key: 'identity', name: 'Identity Security', icon: KeyRound },
   ] },
@@ -294,6 +302,10 @@ export default function App() {
       {route.page === 'dependencies' && <Dependencies readOnly={user?.role === 'reviewer'} />}
       {route.page === 'vulnerabilities' && <Vulnerabilities readOnly={user?.role === 'reviewer'} onOpenIncidents={() => navigate('incidents')} />}
       {route.page === 'exposure' && <ExposureManagement id={route.id} notify={notify} />}
+      {route.page === 'topology' && <NetworkTopology id={route.id} notify={notify} />}
+      {route.page === 'microsegmentation' && <Microsegmentation id={route.id} notify={notify} readOnly={user?.role === 'reviewer'} />}
+      {route.page === 'security-posture' && <SecurityPosture id={route.id} notify={notify} readOnly={user?.role === 'reviewer'} />}
+      {route.page === 'blast-radius' && <BlastRadius id={route.id} notify={notify} />}
       {route.page === 'formal-verification' && <FormalVerification readOnly={user?.role === 'reviewer'} />}
       {route.page === 'threat-intel' && <ThreatIntelligence id={route.id} notify={notify} readOnly={user?.role === 'reviewer'} />}
       {route.page === 'identity' && <IdentitySecurity id={route.id} notify={notify} />}
