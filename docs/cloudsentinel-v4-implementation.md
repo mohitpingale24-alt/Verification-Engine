@@ -120,3 +120,10 @@ The workspace projection limits returned edges, typed endpoints, backing queries
 
 - 51 Mac SQLite regression tests passed. Independent review re-ran four workspace tests after the provenance corrections and passed all four.
 - A disposable PostgreSQL 16 run migrated to 0022 and passed inventory and workspace graph reads over two collected inventories, real analysis, persisted scan processing with a test-only OSV response, and source deletion. The first harness could not spawn its child from stdin. The successful harness used an on-disk entry point and a private Unix socket. Session log: `/private/tmp/csx-v4-graph-pg.3MrmF1/postgresql.log`.
+
+## P1 increment 4 single-entity graph
+
+`GET /api/v4/graph/{entity_type}/{entity_id}` uses the same bounded evidence projection with exact typed endpoint selection. Depth is fixed at one. The result preserves stored direction, query-relative direction, freshness, provenance and explicit unknown legs. A fresh incoming relationship from a recognized workload is necessary to establish the release-to-workload leg. Removal can leave a historical relationship with unavailable evidence. Those rows are counted without manufacturing an entity. Masked display IDs cannot be used to recover undisclosed identifiers.
+
+- 57 targeted tests passed on Mac. GPT 2 passed all four final entity tests and independently re-ran the four P4 R1 recoverability tests.
+- The disposable PostgreSQL 16 scenario exercised inventory, workspace and advisory entity reads, using real persistence and a test-only advisory response. Source deletion preserved the expected history state. Full integration regression results are recorded separately against the exact source revision.

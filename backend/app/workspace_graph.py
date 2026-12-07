@@ -3,7 +3,7 @@
 from collections import Counter, defaultdict
 from types import SimpleNamespace
 
-from sqlalchemy import Text, cast, func, select, tuple_
+from sqlalchemy import Text, and_, cast, func, or_, select, tuple_
 
 from . import security_graph as graph
 from .database import (
@@ -11,9 +11,13 @@ from .database import (
     DomainRelationship as Edge, EvidenceMonitor, EvidenceReview, Inventory,
     RecoveryContract, SbomComponent, SbomScan, VulnerabilityFinding, iso,
 )
-from .relationships import _EVIDENCE_MODELS, RelationshipError, canonical_resource_id
+from .relationships import (
+    ENTITY_TYPES, _AFFECTED_BUCKETS, _EVIDENCE_MODELS, _IMPLIED_NEIGHBOURS,
+    RelationshipError, _bucket_for, canonical_id, canonical_resource_id,
+)
 
 MAX_SNAPSHOT_CHARS = 4 * 1024 * 1024
+WORKLOAD_KINDS = frozenset({"ec2_instance", "ebs_volume", "container"})
 
 # Project scalar fields only. Large bodies, secrets, logs and configuration
 # remain deferred throughout the relationship and backing-record reads.
@@ -280,3 +284,73 @@ def workspace_security_graph(db, *, now, status, evidence_kind):
     return {**project(db, graph._read_edges(db, *filters), now=now),
             "scope": "workspace_relationship_evidence",
             "filters": {"status": status, "evidence_kind": evidence_kind}}
+
+
+def entity_security_graph(db, entity_type, entity_id, *, now, kind=None):
+    """Single-hop view of the stored evidence for a typed entity."""
+    if entity_type not in ENTITY_TYPES:
+        raise RelationshipError("Unsupported security graph entity type")
+    try:
+        identity = canonical_id(entity_type, entity_id, kind=kind)
+    except RelationshipError:
+        raise RelationshipError("Invalid identifier for this security graph entity type") from None
+    if not identity or len(identity) > graph.MAX_ID_LENGTH:
+        raise RelationshipError("Security graph entity identifier exceeds its limit")
+    root = (entity_type, identity)
+    rows = graph._read_edges(db, or_(
+        and_(Edge.source_type == entity_type, Edge.source_id == identity),
+        and_(Edge.target_type == entity_type, Edge.target_id == identity),
+    ))
+    result = project(db, rows, now=now, root=root)
+    public = graph._redacted_id(identity)
+    nodes = {(node["type"], node["id"]): node for node in result["nodes"]}
+    root_node = nodes.get((entity_type, public))
+    is_release = root_node is not None and root_node["kind"] == "release_artifact"
+    affected = {bucket: set() for bucket in _AFFECTED_BUCKETS}
+    neighbours = set()
+    release_has_workload = False
+    for edge in result["edges"]:
+        incoming = edge["direction"] == "incoming"
+        neighbour = edge["source"] if incoming else edge["target"]
+        node_kind = nodes[neighbour["type"], neighbour["id"]]["kind"]
+        bucket = _bucket_for(neighbour["type"], neighbour["id"])
+        if bucket == "workloads":
+            if node_kind not in WORKLOAD_KINDS:
+                bucket = None
+            elif is_release:
+                qualifies = incoming and edge["type"] in ("CONTAINS", "DEPENDS_ON") and edge["freshness"] == "fresh"
+                if qualifies:
+                    release_has_workload = True
+                else:
+                    bucket = None
+        neighbours.add((neighbour["type"], edge["type"]))
+        if bucket:
+            affected[bucket].add(neighbour["id"])
+
+    unknown = [
+        {"missing_link": missing_link, "reason": "Evidence could not establish this relationship",
+         "would_need": would_need}
+        for neighbour_type, rel_type, missing_link, would_need in _IMPLIED_NEIGHBOURS.get(entity_type, ())
+        if ((is_release and not release_has_workload) if missing_link == "release -> workload"
+            else (neighbour_type, rel_type) not in neighbours)
+    ]
+    if entity_type in ("ADVISORY", "COMPONENT", "SBOM_SCAN") and not affected["workloads"]:
+        unknown.append({"missing_link": "release -> workload",
+                        "reason": "Evidence could not establish an affected workload",
+                        "would_need": "CONTAINS or DEPENDS_ON edge from a workload to the release"})
+    if entity_type == "ADVISORY" and not (affected["contracts"] or affected["analyses"]):
+        unknown.append({"missing_link": "advisory -> contract/analysis",
+                        "reason": "Evidence could not establish an affected assessment",
+                        "would_need": "An evidenced release-to-workload and recovery contract relationship"})
+    root_resolved = root_node is not None
+    if not root_resolved:
+        unknown.append({"missing_link": "entity record", "reason": "Could not resolve the entity in this graph",
+                        "would_need": "A saved record with this canonical identity"})
+    stale = any(edge["type"] == "AFFECTS" and edge["freshness"] == "stale" for edge in result["edges"])
+    return {
+        **result, "scope": "entity_relationship_evidence",
+        "entity": {"type": entity_type, "id": public, "state": "resolved" if root_resolved else "unknown"},
+        "affected": {bucket: sorted(ids) for bucket, ids in affected.items()},
+        "unknown": unknown,
+        **({"advisory_freshness": "stale"} if stale else {}),
+    }

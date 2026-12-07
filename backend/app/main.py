@@ -2034,6 +2034,24 @@ def create_app(settings: Settings | None = None, *, worker_enabled: bool | None 
             raise HTTPException(422, "Security graph exceeds the response size limit")
         return response
 
+    @app.get("/api/v4/graph/{entity_type}/{entity_id:path}")
+    def entity_graph(entity_type: str, entity_id: str, kind: str | None = Query(None, max_length=40),
+                     depth: int = Query(1, ge=1, le=1), user=Depends(auth.require_user)):
+        from .security_graph import MAX_ID_LENGTH, MAX_RESPONSE_BYTES, GraphLimitError
+        from .workspace_graph import entity_security_graph
+
+        if not entity_id or len(entity_id) > MAX_ID_LENGTH:
+            raise HTTPException(422, "Security graph entity identifier exceeds its limit")
+        with factory() as db:
+            try:
+                result = entity_security_graph(db, entity_type, entity_id, kind=kind, now=time.time())
+            except (GraphLimitError, RelationshipError) as exc:
+                raise HTTPException(422, str(exc)) from None
+        response = JSONResponse(result)
+        if len(response.body) > MAX_RESPONSE_BYTES:
+            raise HTTPException(422, "Security graph exceeds the response size limit")
+        return response
+
     @app.get("/api/inventories/{record_id}/twin")
     def inventory_twin(record_id: str, user=Depends(auth.require_user)):
         """Digital Twin data from stored relationships (Step 2a follow-up).
