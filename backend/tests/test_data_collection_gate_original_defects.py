@@ -186,11 +186,11 @@ def test_b6_migration_head_is_0009_upgrade_downgrade_reupgrade(workspace):
             return connection.execute(
                 text("SELECT version_num FROM alembic_version")).scalar_one()
 
-    assert version_num() == "0022"
+    assert version_num() == "0023"
     command.downgrade(cfg, "0014")
     assert version_num() == "0014"
     command.upgrade(cfg, "head")
-    assert version_num() == "0022"
+    assert version_num() == "0023"
 
     with create_engine(settings.database_url).connect() as connection:
         diffs = compare_metadata(

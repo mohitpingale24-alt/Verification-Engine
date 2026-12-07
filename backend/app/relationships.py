@@ -23,7 +23,7 @@ from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 from sqlalchemy.exc import IntegrityError
 
 from .database import (AdvisoryCache, Analysis, CollectionRun, DataSource, DomainRelationship,
-                       EvidenceMonitor, EvidenceReview, Inventory, RecoveryContract, SbomScan,
+                       EvidenceMonitor, EvidenceReview, EvidenceSource, Inventory, RecoveryContract, SbomScan,
                        Workspace, audit)
 
 WORKSPACE_ID = "primary"
@@ -31,7 +31,7 @@ WORKSPACE_ID = "primary"
 ENTITY_TYPES = frozenset({
     "RESOURCE", "PRINCIPAL", "COMPONENT", "ADVISORY", "CONTRACT", "ANALYSIS",
     "INVENTORY", "SBOM_SCAN", "DATA_SOURCE", "COLLECTION_RUN",
-    "EVIDENCE_REVIEW", "EVIDENCE_MONITOR",
+    "EVIDENCE_REVIEW", "EVIDENCE_MONITOR", "EVIDENCE_SOURCE",
 })
 
 REL_TYPES = frozenset({
@@ -59,6 +59,7 @@ ALLOWED_TRIPLES = frozenset({
     ("INVENTORY", "SUPERSEDES", "INVENTORY"),
     ("EVIDENCE_MONITOR", "MONITORS", "ANALYSIS"),
     ("EVIDENCE_MONITOR", "MONITORS", "DATA_SOURCE"),
+    ("EVIDENCE_MONITOR", "MONITORS", "EVIDENCE_SOURCE"),
     ("RESOURCE", "COLLECTED_FROM", "DATA_SOURCE"),
     ("COLLECTION_RUN", "COLLECTED_FROM", "DATA_SOURCE"),
     ("INVENTORY", "DERIVED_FROM", "COLLECTION_RUN"),
@@ -98,6 +99,7 @@ _UUID_MODELS = {
     "COLLECTION_RUN": CollectionRun,
     "EVIDENCE_REVIEW": EvidenceReview,
     "EVIDENCE_MONITOR": EvidenceMonitor,
+    "EVIDENCE_SOURCE": EvidenceSource,
 }
 
 # Per-type staleness TTL in seconds (design doc §3.6). None = lifecycle only.
@@ -790,7 +792,11 @@ _IMPLIED_NEIGHBOURS = {
     "COLLECTION_RUN": [("INVENTORY", "DERIVED_FROM", "collection run -> inventory",
                         "DERIVED_FROM edge from an inventory promoted from this run")],
     "EVIDENCE_MONITOR": [("ANALYSIS", "MONITORS", "monitor -> analysis",
-                          "MONITORS edge from this monitor to an analysis")],
+                          "MONITORS edge from this monitor to an analysis"),
+                         ("EVIDENCE_SOURCE", "MONITORS", "monitor -> evidence source",
+                          "MONITORS edge recorded when the monitor is created")],
+    "EVIDENCE_SOURCE": [("EVIDENCE_MONITOR", "MONITORS", "evidence source -> monitor",
+                         "MONITORS edge recorded when the monitor is created")],
     "EVIDENCE_REVIEW": [("INVENTORY", "EVIDENCES", "review -> inventory",
                          "EVIDENCES edge from an inventory to this review")],
     "PRINCIPAL": [("CONTRACT", "RECOVERS_VIA", "principal -> contract",

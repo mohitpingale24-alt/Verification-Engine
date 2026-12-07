@@ -61,22 +61,22 @@ def _columns(engine, table):
         return {r[1] for r in conn.execute(text(f"PRAGMA table_info({table})"))}
 
 
-def test_r05_chain_head_0022(tmp_path):
+def test_r05_chain_head_0023(tmp_path):
     url = f"sqlite:///{tmp_path / 'chain.db'}"
     script = ScriptDirectory.from_config(_cfg_for(url))
-    assert script.get_current_head() == "0022"
+    assert script.get_current_head() == "0023"
     walk = []
-    rev = "0022"
+    rev = "0023"
     while rev is not None:
         walk.append(rev)
         rev = script.get_revision(rev).down_revision
     # Landed chain is complete: 0022 -> 0021 -> 0020 -> 0019 -> 0018
     # -> ... -> 0001, single and linear with one head.
-    assert walk == ["0022"] + [f"{i:04d}" for i in range(21, 0, -1)]
+    assert walk == [f"{i:04d}" for i in range(23, 0, -1)]
     versions = [f for f in
                 (ROOT / "backend/migrations/versions").iterdir()
                 if f.suffix == ".py"]
-    assert len(versions) == 22
+    assert len(versions) == 23
     parents = {}
     for rev_id in walk:
         for child in script.get_revision(rev_id).nextrev:
@@ -84,11 +84,11 @@ def test_r05_chain_head_0022(tmp_path):
     assert all(len(v) <= 1 for v in parents.values())
 
 
-def test_r05_fresh_install_head_0022(tmp_path):
+def test_r05_fresh_install_head_0023(tmp_path):
     url = f"sqlite:///{tmp_path / 'fresh.db'}"
     command.upgrade(_cfg_for(url), "head")
     engine = create_engine(url)
-    assert _version(engine) == "0022"
+    assert _version(engine) == "0023"
     command.check(_cfg_for(url))
     from backend.app.database import Base
     with engine.connect() as conn:
@@ -223,7 +223,7 @@ def test_r05_backfill_matrix(tmp_path):
     before = _read_jobs(url)
     assert len(before) == 14, before
     command.upgrade(_cfg_for(url), "head")
-    assert _version(create_engine(url)) == "0022"
+    assert _version(create_engine(url)) == "0023"
     after = _read_jobs(url)
     assert len(after) == 14, "the backfill must not delete rows"
     for job_id, row in before.items():
@@ -254,7 +254,7 @@ def test_r05_downgrade_reupgrade_keeps_backfilled_keys(tmp_path):
     command.upgrade(_cfg_for(url), "0016")
     ids = _seed_legacy_rows(url)
     command.upgrade(_cfg_for(url), "head")
-    assert _version(create_engine(url)) == "0022"
+    assert _version(create_engine(url)) == "0023"
     jobs_before = _read_jobs(url)
     keyed_before = {label: jobs_before[job_id]["dedupe_key"]
                     for label, job_id in ids.items()}
@@ -265,7 +265,7 @@ def test_r05_downgrade_reupgrade_keeps_backfilled_keys(tmp_path):
     for label, job_id in ids.items():
         assert mid[job_id]["dedupe_key"] == keyed_before[label], label
     command.upgrade(_cfg_for(url), "head")
-    assert _version(create_engine(url)) == "0022"
+    assert _version(create_engine(url)) == "0023"
     after = _read_jobs(url)
     for label, job_id in ids.items():
         assert after[job_id]["dedupe_key"] == keyed_before[label], label

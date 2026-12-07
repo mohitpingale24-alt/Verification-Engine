@@ -841,7 +841,7 @@ def test_backfill_counts_and_idempotent(tmp_path):
              "severity": "high", "summary": "", "created_at": 1.0}])
     command.upgrade(cfg, "head")
     with engine.connect() as conn:
-        assert conn.execute(text("SELECT version_num FROM alembic_version")).scalar_one() == "0022"
+        assert conn.execute(text("SELECT version_num FROM alembic_version")).scalar_one() == "0023"
         rows = conn.execute(text("SELECT rel_type, status FROM domain_relationships")).fetchall()
         by_type = {}
         for rel_type, status in rows:
@@ -897,7 +897,7 @@ def test_fresh_head_0022_schema(tmp_path):
     command.upgrade(cfg, "head")
     engine = create_engine(url)
     with engine.connect() as conn:
-        assert conn.execute(text("SELECT version_num FROM alembic_version")).scalar_one() == "0022"
+        assert conn.execute(text("SELECT version_num FROM alembic_version")).scalar_one() == "0023"
         assert conn.execute(text(
             "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='domain_relationships'")).scalar_one() == 1
         # Step 3 tables ride the same fresh install.

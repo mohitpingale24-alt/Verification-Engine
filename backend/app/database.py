@@ -555,12 +555,12 @@ class DomainRelationship(Base):
         CheckConstraint(
             "source_type IN ('RESOURCE', 'PRINCIPAL', 'COMPONENT', 'ADVISORY', 'CONTRACT', "
             "'ANALYSIS', 'INVENTORY', 'SBOM_SCAN', 'DATA_SOURCE', 'COLLECTION_RUN', "
-            "'EVIDENCE_REVIEW', 'EVIDENCE_MONITOR')",
+            "'EVIDENCE_REVIEW', 'EVIDENCE_MONITOR', 'EVIDENCE_SOURCE')",
             name="ck_domain_relationship_source_type"),
         CheckConstraint(
             "target_type IN ('RESOURCE', 'PRINCIPAL', 'COMPONENT', 'ADVISORY', 'CONTRACT', "
             "'ANALYSIS', 'INVENTORY', 'SBOM_SCAN', 'DATA_SOURCE', 'COLLECTION_RUN', "
-            "'EVIDENCE_REVIEW', 'EVIDENCE_MONITOR')",
+            "'EVIDENCE_REVIEW', 'EVIDENCE_MONITOR', 'EVIDENCE_SOURCE')",
             name="ck_domain_relationship_target_type"),
         CheckConstraint(
             "rel_type IN ('CONTAINS', 'DEPENDS_ON', 'ENCRYPTED_BY', 'STORED_IN', 'BACKS_UP', "

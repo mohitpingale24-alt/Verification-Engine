@@ -24,7 +24,7 @@ Owner for the initial implementation is the 4.0 worktree author. Shared changes 
 | Phase | State |
 | --- | --- |
 | P0 baseline and architecture | Baseline pinned and backed up. Existing engines and graph audited. |
-| P1 unified security graph | MUSE increments 0–2 integrated. Schema v4 adds the F1–F6 corrections, nine node types and evidence provenance. Workspace and entity projections and immutable revisions remain open. |
+| P1 unified security graph | Inventory, workspace and single-entity graphs are verified. Schema v5 adds the typed monitor evidence-source link. Attribution drift remains open. |
 | P2 identity and network collection | Mac listener, process identity and selected Docker bridge attachments integrated with the worker and saved graph. Broader identity and network relationships remain open. |
 | P3 exposure, paths and blast radius | Open. Derived impact requires explicit model assumptions and provenance. |
 | P4 formal model checking | R1 solver deadline corrected. Refinement obligations, temporal fragments and independent reference verification remain open. |
@@ -133,3 +133,11 @@ The workspace projection limits returned edges, typed endpoints, backing queries
 The complete backend run at `923283c864e51541a41ddd6ad803e4e03348a557` used disposable PostgreSQL and Docker fixtures. It finished with 5,999 passed, 2 failed, 21 skipped and 6 warnings in 983.58 seconds. Both failures were tests for Docker being absent. They had used the host's running Docker daemon and received real evaluation or restore statuses. The correction makes those two fixtures supply an unavailable Docker predicate and preserves the API assertions. No production behavior changes in that correction. The corrected recovery and PostgreSQL suites passed 78 tests. GPT 2 independently passed the two corrected cases.
 
 All 124 frontend tests, the production build and three genuine scheduled Docker observations passed on the graph milestone. The embedded worker observed an empty bridge, detected a newly attached container and detected removal at the next schedule after restarting against the same disposable database. Logs are under `runtime/qualification/923283c864e51541a41ddd6ad803e4e03348a557/`. The full run remains a failed qualification and is retained as executed.
+
+
+## P1 increment 5 typed monitor evidence source
+
+Migration 0023 adds `EVIDENCE_SOURCE` to the relationship endpoint constraints. Monitor creation persists its analysis and evidence-source relationships in one transaction. The API distinguishes an evidence-ingestion source from a Data Collection Engine source. Graph schema 5 projects the new endpoint in the inventory, workspace and entity scopes. An older monitor keeps its recorded analysis relationship and an explicit unknown source leg. The migration preserves existing rows. A downgrade after a new evidence-source relationship is recorded fails before dropping the constraints.
+
+- Mac port regression: 53 passed, 2 skipped because the original dev and app-gaps trees are absent. The source-only candidate regression passed 126 tests with six environment skips. GPT 2 independently passed the two new migration and monitor graph tests.
+- PostgreSQL 16 independently of the application database: upgrade and downgrade before recording a new edge passed, all three graph scopes projected the new monitor source, and downgrade with a new edge was refused. Local logs are in the graph milestone's qualification directory.

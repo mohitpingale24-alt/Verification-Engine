@@ -118,21 +118,21 @@ def _diff(engine):
             Base.metadata)
 
 
-def test_m02_chain_head_0022(tmp_path):
+def test_m02_chain_head_0023(tmp_path):
     url = f"sqlite:///{tmp_path / 'chain.db'}"
     script = ScriptDirectory.from_config(_cfg_for(url))
-    assert script.get_current_head() == "0022"
-    assert list(script.get_heads()) == ["0022"]
+    assert script.get_current_head() == "0023"
+    assert list(script.get_heads()) == ["0023"]
     walk = []
-    rev = "0022"
+    rev = "0023"
     while rev is not None:
         walk.append(rev)
         rev = script.get_revision(rev).down_revision
-    assert walk == [f"{i:04d}" for i in range(22, 0, -1)]
+    assert walk == [f"{i:04d}" for i in range(23, 0, -1)]
     versions = [f for f in
                 (ROOT / "backend/migrations/versions").iterdir()
                 if f.suffix == ".py"]
-    assert len(versions) == 22
+    assert len(versions) == 23
     parents = {}
     for rev_id in walk:
         for child in script.get_revision(rev_id).nextrev:
@@ -172,11 +172,11 @@ def test_m02_renumbered_operations_intact():
         assert "PROVISIONAL" not in new and "Provisional number" not in new
 
 
-def test_m02_fresh_install_head_0022(tmp_path):
+def test_m02_fresh_install_head_0023(tmp_path):
     url = f"sqlite:///{tmp_path / 'fresh.db'}"
     command.upgrade(_cfg_for(url), "head")
     engine = create_engine(url)
-    assert _version(engine) == "0022"
+    assert _version(engine) == "0023"
     command.check(_cfg_for(url))
     _empty_diff(engine)
     # dev/ 0016: dedupe column + partial unique index.
@@ -210,7 +210,7 @@ def test_m02_head_downgrade_reupgrade_cycle(tmp_path):
     cfg = _cfg_for(url)
     command.upgrade(cfg, "head")
     engine = create_engine(url)
-    assert _version(engine) == "0022"
+    assert _version(engine) == "0023"
     assert set(SEARCH_INDEXES) <= _indexes(engine)
     command.downgrade(cfg, "0021")
     assert _version(engine) == "0021"
@@ -224,6 +224,6 @@ def test_m02_head_downgrade_reupgrade_cycle(tmp_path):
     assert all(d[0] == "add_index" for d in diffs), diffs
     assert {d[1].name for d in diffs} == set(SEARCH_INDEXES), diffs
     command.upgrade(cfg, "head")
-    assert _version(engine) == "0022"
+    assert _version(engine) == "0023"
     assert set(SEARCH_INDEXES) <= _indexes(engine)
     _empty_diff(engine)

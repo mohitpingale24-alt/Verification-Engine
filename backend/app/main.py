@@ -1546,15 +1546,14 @@ def create_app(settings: Settings | None = None, *, worker_enabled: bool | None 
                                      created_at=now, updated_at=now, next_due_at=now)
             db.add(record)
             db.flush()
-            # Step 2a (P1) — producer monitor_creation: MONITORS monitor ->
-            # analysis. (The monitor -> source leg stays absent: the
-            # monitor's source is an EvidenceSource row, which has no
-            # entity type in the closed enum — see design-doc notes.)
             write_relationships(db, producer="monitor_creation", producer_ref=record.id,
                                 evidence_id=record.id, evidence_kind="evidence_monitor",
                                 edges=[{"source_type": "EVIDENCE_MONITOR", "source_id": record.id,
                                         "rel_type": "MONITORS", "target_type": "ANALYSIS",
-                                        "target_id": record_id}],
+                                        "target_id": record_id},
+                                       {"source_type": "EVIDENCE_MONITOR", "source_id": record.id,
+                                        "rel_type": "MONITORS", "target_type": "EVIDENCE_SOURCE",
+                                        "target_id": source.id}],
                                 actor=user.id)
             audit(db, user.id, "evidence.monitor.created", record.id,
                   {"analysis_id": record_id, "source_id": source.id, "enabled": record.enabled})

@@ -8,7 +8,7 @@ from sqlalchemy import Text, and_, cast, func, or_, select, tuple_
 from . import security_graph as graph
 from .database import (
     AdvisoryCache, Analysis, CollectedResource, CollectionRun, DataSource,
-    DomainRelationship as Edge, EvidenceMonitor, EvidenceReview, Inventory,
+    DomainRelationship as Edge, EvidenceMonitor, EvidenceReview, EvidenceSource, Inventory,
     RecoveryContract, SbomComponent, SbomScan, VulnerabilityFinding, iso,
 )
 from .relationships import (
@@ -37,6 +37,7 @@ _NODE_QUERIES = {
     "DATA_SOURCE": select(DataSource.id, DataSource.kind, DataSource.name, DataSource.status,
                           DataSource.enabled),
     "EVIDENCE_MONITOR": select(EvidenceMonitor.id, EvidenceMonitor.enabled, EvidenceMonitor.revision),
+    "EVIDENCE_SOURCE": select(EvidenceSource.id, EvidenceSource.name, EvidenceSource.latest_sequence),
     "EVIDENCE_REVIEW": select(EvidenceReview.id, EvidenceReview.contract_version),
 }
 
@@ -262,7 +263,7 @@ def project(db, rows, *, now, root=None):
         charge(edge)
         edges.append(edge)
     return {
-        "schema_version": 4, "as_of": iso(now), "nodes": list(nodes.values()), "edges": edges,
+        "schema_version": graph.SCHEMA_VERSION, "as_of": iso(now), "nodes": list(nodes.values()), "edges": edges,
         "coverage": {
             "stored_relationships": len(rows), "projected_relationships": len(edges),
             "missing_evidence_relationships": len(rows) - len(valid),

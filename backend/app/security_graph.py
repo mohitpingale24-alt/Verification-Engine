@@ -11,6 +11,8 @@ from .database import (
     CollectionRun,
     DataSource,
     DomainRelationship,
+    EvidenceMonitor,
+    EvidenceSource,
     Inventory,
     RecoveryContract,
     SbomComponent,
@@ -26,6 +28,7 @@ from .relationships import (
     edge_freshness,
 )
 
+SCHEMA_VERSION = 5
 MAX_NODES = 2_000
 MAX_EDGES = 4_000
 MAX_BACKING_ROWS = 4_000
@@ -195,6 +198,7 @@ def _item_bytes(item: dict) -> int:
 _NODE_TYPES = frozenset({
     "RESOURCE", "PRINCIPAL", "COMPONENT", "ADVISORY", "CONTRACT",
     "ANALYSIS", "INVENTORY", "SBOM_SCAN", "COLLECTION_RUN",
+    "EVIDENCE_MONITOR", "EVIDENCE_SOURCE",
 })
 
 
@@ -207,6 +211,7 @@ def _attributed_evidence(inventory, resources):
         "inventory": [inventory.id],
         "analysis": select(Analysis.id).where(Analysis.snapshot_id == inventory.id),
         "contract": select(RecoveryContract.id).where(RecoveryContract.snapshot_id == inventory.id),
+        "evidence_monitor": select(EvidenceMonitor.id).join(Analysis).where(Analysis.snapshot_id == inventory.id),
         "sbom_scan": select(SbomScan.id).where(SbomScan.target.in_(sorted(release_ids))),
     }
 
@@ -305,6 +310,12 @@ def _cross_domain_node(backing, key):
                 node = {"type": entity_type, "id": _redacted_id(entity_id), "kind": _label(row.kind),
                         "label": _label(row.name), "source_record_id": _redacted_id(entity_id),
                         "attributes": {"status": _label(row.status), "enabled": row.enabled}}
+        elif entity_type == "EVIDENCE_SOURCE":
+            row = backing.get(entity_type, {}).get(entity_id)
+            if row is not None:
+                node = {"type": entity_type, "id": _redacted_id(entity_id), "kind": "evidence_source",
+                        "label": _label(row.name), "source_record_id": _redacted_id(entity_id),
+                        "attributes": {"latest_sequence": row.latest_sequence}}
         elif entity_type in ("EVIDENCE_REVIEW", "EVIDENCE_MONITOR"):
             row = backing.get(entity_type, {}).get(entity_id)
             if row is not None:
@@ -494,8 +505,16 @@ def inventory_security_graph(db, inventory, *, now: float) -> dict:
         CollectionRun.changed_count, CollectionRun.removed_count).where(
         CollectionRun.id.in_(_endpoint_ids(rows, "COLLECTION_RUN"))))}
 
+    monitors = {row.id: row for row in _backing_rows(db, select(
+        EvidenceMonitor.id, EvidenceMonitor.enabled, EvidenceMonitor.revision).where(
+        EvidenceMonitor.id.in_(_endpoint_ids(rows, "EVIDENCE_MONITOR")),
+        EvidenceMonitor.id.in_(evidence_ids["evidence_monitor"])))}
+    evidence_sources = {row.id: row for row in _backing_rows(db, select(
+        EvidenceSource.id, EvidenceSource.name, EvidenceSource.latest_sequence).where(
+        EvidenceSource.id.in_(_endpoint_ids(rows, "EVIDENCE_SOURCE"))))}
     backing = {"CONTRACT": contracts, "ANALYSIS": analyses, "INVENTORY": inventories,
-               "SBOM_SCAN": scans, "COMPONENT": components, "ADVISORY": findings, "COLLECTION_RUN": runs}
+               "SBOM_SCAN": scans, "COMPONENT": components, "ADVISORY": findings, "COLLECTION_RUN": runs,
+               "EVIDENCE_MONITOR": monitors, "EVIDENCE_SOURCE": evidence_sources}
 
     def _ensure_node(key):
         """Increment 1: build the node for a cross-domain endpoint from
@@ -564,7 +583,7 @@ def inventory_security_graph(db, inventory, *, now: float) -> dict:
     unpromoted = max(0, declared - promoted_declared)
 
     return {
-        "schema_version": 4,
+        "schema_version": SCHEMA_VERSION,
         "scope": "saved_inventory_evidence",
         "inventory": {
             "id": inventory.id,

@@ -30,7 +30,7 @@ def test_backup_restore_preserves_evidence_and_stops_pending_work(store, tmp_pat
         original_analysis = db.execute('SELECT * FROM analyses').fetchall()
     archive, target = tmp_path / 'backup', tmp_path / 'restored'
     manifest = backup(source, archive)
-    assert manifest['migration_revision'] == '0022'
+    assert manifest['migration_revision'] == '0023'
     report = restore(archive, target)
     assert report['monitors_paused']
     with sqlite3.connect(target / 'cloudsentinel.db') as db:

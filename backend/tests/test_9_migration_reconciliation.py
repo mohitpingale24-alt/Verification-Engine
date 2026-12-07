@@ -195,17 +195,17 @@ def _seed_parents(engine):
 def test_9_single_linear_chain(tmp_path):
     url = f"sqlite:///{tmp_path / 'chain.db'}"
     script = ScriptDirectory.from_config(_cfg_for(url))
-    assert list(script.get_heads()) == ["0022"]
+    assert list(script.get_heads()) == ["0023"]
     walk = []
-    rev = "0022"
+    rev = "0023"
     while rev is not None:
         walk.append(rev)
         rev = script.get_revision(rev).down_revision
-    assert walk == [f"{i:04d}" for i in range(22, 0, -1)]
+    assert walk == [f"{i:04d}" for i in range(23, 0, -1)]
     versions = [f for f in
                 (ROOT / "backend/migrations/versions").iterdir()
                 if f.suffix == ".py"]
-    assert len(versions) == 22
+    assert len(versions) == 23
     assert [f.name for f in versions if f.name.startswith("0008")] == [
         "0008_collection_roots.py"]
     parents = {}
@@ -219,7 +219,7 @@ def test_9_fresh_install_head(tmp_path):
     url = f"sqlite:///{tmp_path / 'fresh.db'}"
     command.upgrade(_cfg_for(url), "head")
     engine = create_engine(url)
-    assert _version(engine) == "0022"
+    assert _version(engine) == "0023"
     command.check(_cfg_for(url))
     from alembic.autogenerate import compare_metadata
     from alembic.migration import MigrationContext
@@ -248,7 +248,7 @@ def test_9_mac_0007_upgrade(tmp_path):
     snap_users = _snapshot(engine, "users")
     snap_ds = _snapshot(engine, "data_sources")
     command.upgrade(_cfg_for(url), "head")
-    assert _version(engine) == "0022"
+    assert _version(engine) == "0023"
     assert _snapshot(engine, "users") == snap_users
     ds_cols, ds_rows = snap_ds
     assert _rows_projected(engine, "data_sources", ds_cols) == ds_rows
@@ -291,7 +291,7 @@ def test_9_mac_0008_upgrade(tmp_path):
     assert _version(engine) == "0008"
     assert "collection_roots" not in _tables(engine)
     command.upgrade(_cfg_for(url), "head")
-    assert _version(engine) == "0022"
+    assert _version(engine) == "0023"
     with engine.connect() as conn:
         rows = conn.execute(text(
             "SELECT id, event_id, status, created_by, created_at,"
@@ -401,13 +401,13 @@ def test_9_0013_alter_both_origins(tmp_path):
     assert row == ("f-m7",)
     assert "incidents_0013_archive" not in _tables(o2)
     command.upgrade(_cfg_for(url2), "head")
-    assert _version(o2) == "0022"
+    assert _version(o2) == "0023"
     assert _snapshot(o2, "incidents") == snap_head
     assert not ({"incidents_0013_archive", "incidents_0015_archive",
                  "incidents_0015_narrow_archive"} & _tables(o2))
 
 
-def test_9_full_cycle_0022_to_0011_and_back(tmp_path):
+def test_9_full_cycle_0023_to_0011_and_back(tmp_path):
     url = f"sqlite:///{tmp_path / 'cycle.db'}"
     command.upgrade(_cfg_for(url), "0007")
     engine = create_engine(url)
@@ -451,7 +451,7 @@ def test_9_full_cycle_0022_to_0011_and_back(tmp_path):
     assert "incidents_0015_narrow_archive" in _tables(engine)
     assert "containment_policies_0012_archive" in _tables(engine)
     command.upgrade(_cfg_for(url), "head")
-    assert _version(engine) == "0022"
+    assert _version(engine) == "0023"
     assert _snapshot(engine, "incidents") == snap_inc
     assert _snapshot(engine, "containment_policies") == snap_pol
     assert not ({"incidents_0012_archive",

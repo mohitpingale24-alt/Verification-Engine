@@ -326,8 +326,8 @@ def test_f4_declared_reconciles_with_projected_and_unpromoted(workspace):
     graph = _graph(client, inv_id)
     cov = graph["coverage"]
     # Increment 1: schema_version 2 -> 3 (new node types).
-    # Increment 2: schema_version 3 -> 4 (provenance classes).
-    assert graph["schema_version"] == 4, graph
+    # The shared response schema includes evidence-source nodes as of version 5.
+    assert graph["schema_version"] == 5, graph
     assert cov["declared_relationships"] == 1, cov
     assert cov["projected_relationships"] == 0, cov
     assert cov["unpromoted_relationships"] == 1, cov
@@ -488,8 +488,8 @@ def test_cross_domain_chain_projects_all_types(workspace, tmp_path):
     scan_id = _run_scan(client, app, settings, str(release_dir))
 
     graph = _graph(client, inv_id)
-    # Increment 2: schema_version 3 -> 4 (provenance classes).
-    assert graph["schema_version"] == 4, graph
+    # The shared response schema includes evidence-source nodes as of version 5.
+    assert graph["schema_version"] == 5, graph
     assert {n["type"] for n in graph["nodes"]} == {
         "RESOURCE", "PRINCIPAL", "CONTRACT", "ANALYSIS", "INVENTORY",
         "SBOM_SCAN", "COMPONENT", "ADVISORY", "COLLECTION_RUN"}, graph["nodes"]
@@ -572,8 +572,8 @@ def test_scan_with_non_payload_target_not_projected(workspace, tmp_path):
     # attributed to this inventory.
     assert client.get("/api/relationships", params={"rel_type": "CONTAINS"}).json()["items"]
     graph = _graph(client, inv_id)
-    # Increment 2: schema_version 3 -> 4 (provenance classes).
-    assert graph["schema_version"] == 4, graph
+    # The shared response schema includes evidence-source nodes as of version 5.
+    assert graph["schema_version"] == 5, graph
     assert _node_by_type(graph, "SBOM_SCAN") == [], graph["nodes"]
     assert _node_by_type(graph, "COMPONENT") == [], graph["nodes"]
     assert _node_by_type(graph, "ADVISORY") == [], graph["nodes"]
@@ -642,7 +642,7 @@ def test_provenance_collection_contains_is_observed(workspace):
     collected = sync_and_drain(client, app, source["id"])
     assert collected["status"] == "succeeded", collected
     graph = _graph(client, collected["inventory_id"])
-    assert graph["schema_version"] == 4, graph
+    assert graph["schema_version"] == 5, graph
     contains = [e for e in graph["edges"] if e["type"] == "CONTAINS"]
     assert contains, graph["edges"]
     assert all(e["provenance"]["classification"] == "observed" for e in contains), contains
@@ -669,7 +669,7 @@ def test_provenance_import_contains_is_imported_declaration(workspace, tmp_path)
     run = sync_and_drain(client, app, source["id"])
     assert run["status"] == "succeeded", run
     graph = _graph(client, run["inventory_id"])
-    assert graph["schema_version"] == 4, graph
+    assert graph["schema_version"] == 5, graph
     contains = [e for e in graph["edges"] if e["type"] == "CONTAINS"]
     assert contains, graph["edges"]
     assert all(e["provenance"]["classification"] == "imported_declaration" for e in contains), contains
@@ -690,7 +690,7 @@ def test_provenance_scan_affects_is_derived_fact(workspace, tmp_path):
     inv_id = _cloud_import(client, app, tmp_path, str(release_dir))
     scan_id = _run_scan(client, app, settings, str(release_dir))
     graph = _graph(client, inv_id)
-    assert graph["schema_version"] == 4, graph
+    assert graph["schema_version"] == 5, graph
     affects = [e for e in graph["edges"] if e["type"] == "AFFECTS"]
     assert affects, graph["edges"]
     assert all(e["provenance"]["classification"] == "derived_fact" for e in affects), affects
@@ -706,7 +706,7 @@ def test_provenance_contract_protects_is_derived_fact(workspace, tmp_path):
     inv_id = _cloud_import(client, app, tmp_path)
     contract = _make_contract(client, inv_id)
     graph = _graph(client, inv_id)
-    assert graph["schema_version"] == 4, graph
+    assert graph["schema_version"] == 5, graph
     protects = [e for e in graph["edges"] if e["type"] == "PROTECTS"]
     assert protects, graph["edges"]
     assert all(e["provenance"]["classification"] == "derived_fact" for e in protects), protects
