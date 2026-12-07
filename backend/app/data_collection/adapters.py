@@ -564,7 +564,8 @@ def discover(kind: str, config: dict, probe: bool = False, settings=None, factor
                "vuln_intel": _vuln_intel, "mac_listeners": _mac_listeners,
                "mac_process_identity": _mac_process_identity, "mac_docker_network": _mac_docker_network,
                "mac_interfaces": _mac_interfaces,
-               "mac_local_directory": _mac_local_directory}.get(kind)
+               "mac_local_directory": _mac_local_directory,
+               "mac_service_identity": _mac_service_identity}.get(kind)
     if handler is None:
         return _result("unsupported", f"Unsupported data source kind: {kind}")
     path = config.get("path") if isinstance(config, dict) else None
@@ -1027,6 +1028,48 @@ def _mac_local_directory(config, probe, settings=None, factory=None, on_cancel=N
     gaps = [_gap("mac_local_directory", "membership", f"{unresolved} directory memberships could not be resolved")
             ] if unresolved else []
     return _result("ok", "Observed local directory accounts and direct memberships", resources, gaps)
+
+
+def _mac_service_identity(config, probe, settings=None, factory=None, on_cancel=None):
+    from .mac_service_identity import ServiceIdentityError, parse_service_list, parse_service_record
+
+    if sys.platform != "darwin":
+        return _result("unsupported", "Mac service identity collection requires macOS")
+    # Enumeration is one `launchctl print system` call. `launchctl list`
+    # reads the caller's own domain, not the system domain, so it cannot
+    # enumerate system daemons; reading the system domain needs no root
+    # (man launchctl), and the domain dump carries a `services = {`
+    # block, one job per line. Per-job records come from
+    # `launchctl print system/<label>`, which likewise needs no sudo.
+    # N+1 calls, each bounded by timeout=5; no global deadline is
+    # imposed by _run, so a large service set takes proportionally
+    # longer -- MAX_SERVICES bounds the count, not the wall time.
+    output, _, _ = _run(["/bin/launchctl", "print", "system"], timeout=5, on_cancel=on_cancel)
+    if output is None:
+        return _result("failed", "Could not read local launchd service records")
+    try:
+        labels = parse_service_list(output)
+    except ServiceIdentityError as exc:
+        return _result("failed", str(exc))
+    resources = []
+    for label in labels:
+        record_output, _, _ = _run(
+            ["/bin/launchctl", "print", f"system/{label}"], timeout=5, on_cancel=on_cancel)
+        if record_output is None:
+            return _result("failed", f"Could not read launchd service record for {label}")
+        try:
+            record = parse_service_record(record_output)
+        except ServiceIdentityError as exc:
+            return _result("failed", str(exc))
+        if record["label"] != label:
+            return _result("failed", "Launchd service record does not match its label")
+        # No relationships: there is no user resource in this inventory
+        # to point at; the account is recorded as username/group
+        # properties on the service itself.
+        resources.append(_resource("service", f"mac-collector/{label}", label,
+                                   {**record, "scope": "local_configuration",
+                                    "evidence_source": "system_launchctl"}))
+    return _result("ok", "Observed launchd service records in the system domain", resources)
 
 
 def _mac_interfaces(config, probe, settings=None, factory=None, on_cancel=None):
