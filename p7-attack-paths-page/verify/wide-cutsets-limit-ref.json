@@ -1,0 +1,4 @@
+{
+  "error_type": "CutSetLimitError",
+  "message": "Cut-set search reached its time limit"
+}

@@ -62,7 +62,16 @@ class Scan(Strict):
     @field_validator("role_arn")
     @classmethod
     def role_valid(cls, arn):
-        if arn and not re.fullmatch(r"arn:(?:aws|aws-us-gov|aws-cn):iam::\d{12}:role/[\w+=,.@/-]+", arn):
+        # Same segment rule as Principal.arn_valid (A-1): a path
+        # segment is one or more name characters, joined by single
+        # slashes, so an empty segment (role//x, a trailing slash as
+        # in role/x/) never matches. The old class [\\w+=,.@/-]+ let
+        # the slash ride inside the repetition (Addendum 378 ruling).
+        segment = r"[\w+=,.@-]+"
+        path = segment + r"(?:/" + segment + r")*"
+        if arn and not re.fullmatch(
+            r"arn:(?:aws|aws-us-gov|aws-cn):iam::\d{12}:role/" + path, arn
+        ):
             raise ValueError("Use an IAM role ARN")
         return arn
 
@@ -72,7 +81,7 @@ class Resource(Strict):
     type: Literal["ec2_instance", "ebs_volume", "recovery_point", "backup_vault", "kms_key", "iam_role", "ebs_snapshot",
                   "local_directory", "local_file", "git_repository", "sqlite_database", "sqlite_table",
                   "postgres_database", "postgres_table", "container", "container_image", "log_file",
-                  "release_artifact", "backup_file", "sbom_component", "service"]
+                  "release_artifact", "backup_file", "sbom_component", "service", "local_process_identity", "docker_network", "docker_endpoint", "network_interface", "local_user", "local_group"]
     account_id: str
     region: str
     name: str
@@ -82,7 +91,18 @@ class Resource(Strict):
 
 
 class Principal(Strict):
-    arn: str
+    # F-J (P1 close-out): writer-side Principal.arn format validation.
+    # The projection redacts ARNs, but nothing at the writer rejected a
+    # malformed one — Principal.arn was a bare str. The accepted family
+    # is the IAM principal family the collectors and contracts actually
+    # store: iam user / role / group / federated-user, iam root, and
+    # sts assumed-role sessions, on the aws / aws-us-gov / aws-cn
+    # partitions, with a 12-digit account. Anything else (another
+    # service, a short account, a bare string) is rejected at import
+    # with 422, before any row is written. This mirrors Scan.role_valid
+    # (which validates the different role_arn field) and uses the same
+    # character class for path segments.
+    arn: str = Field(max_length=2048)
     account_id: str
     name: str
     identity_policies: list[dict] = Field(default_factory=list)
@@ -90,6 +110,25 @@ class Principal(Strict):
     trust_policy: dict | None = None
     session_policies: list[dict] = Field(default_factory=list)
     coverage: dict[str, Any] = Field(default_factory=dict)
+
+    @field_validator("arn")
+    @classmethod
+    def arn_valid(cls, arn):
+        # A path segment is one or more name characters; segments are
+        # joined by single slashes, so an empty segment (user//, a
+        # trailing slash as in role/x/) never matches. The old class
+        # [\w+=,.@/-]+ let the slash ride inside the repetition.
+        segment = r"[\w+=,.@-]+"
+        path = segment + r"(?:/" + segment + r")*"
+        if not re.fullmatch(
+            r"arn:(?:aws|aws-us-gov|aws-cn):"
+            r"(?:iam::\d{12}:(?:root|user/" + path + r"|role/" + path
+            + r"|group/" + path + r"|federated-user/" + path + r")"
+            r"|sts::\d{12}:assumed-role/" + path + r"/" + path + r")",
+            arn,
+        ):
+            raise ValueError("Use a valid IAM principal ARN")
+        return arn
 
 
 class Relationship(Strict):
@@ -344,6 +383,28 @@ class RecoverabilityJob(Strict):
     harden: bool = Field(default=False, strict=True)
 
 
+class PolicySynthesisProposal(Strict):
+    """P5 propose body (design §11.1): the inventory and the contracts
+    whose recovery plans must survive. The synthesis runs as a job."""
+    inventory_id: str
+    contract_ids: list[str] = Field(min_length=1, max_length=50)
+    bounds: Bounds = Field(default_factory=Bounds)
+
+
+class PolicySynthesisPreview(Strict):
+    """P5 what-if preview body: the synthesis inputs as the caller
+    already holds them (graph response, correlate_exposure output,
+    plan sets, candidate controls). Synchronous; the endpoint caps
+    the deadline at PREVIEW_DEADLINE_SECONDS and the result is
+    labelled ``not re-verified``."""
+    graph: dict[str, Any]
+    findings: dict[str, Any]
+    plan_sets: list[dict[str, Any]]
+    controls: list[dict[str, Any]]
+    trusted_principals: list[str] | None = None
+    deadline_seconds: float | None = Field(default=None, ge=0.1, le=10)
+
+
 class Harden(Strict):
     analysis_id: str
     controls: list[str] | None = Field(default=None, max_length=100)
@@ -362,6 +423,11 @@ class PolicyRecheck(Strict):
     contract: dict[str, Any]
     bounds: dict[str, Any]
     dependency_mode: Literal['complete', 'physical_predicates'] = 'complete'
+
+
+class OperationalLabJob(Strict):
+    authorize_disposable_failure: Literal[True]
+    adapter: Literal["sqlite", "postgres"] = "sqlite"
 
 
 class LocalLabJob(Strict):
@@ -386,7 +452,7 @@ class LocalLabJob(Strict):
 
 DataSourceKind = Literal["local_directory", "git_repo", "sqlite_db", "postgres_db", "container_env",
                          "app_logs", "release_artifacts", "backup_repo", "sbom_import",
-                         "cloud_import", "vuln_intel"]
+                         "cloud_import", "vuln_intel", "mac_listeners", "mac_process_identity", "mac_docker_network", "mac_interfaces", "mac_local_directory", "mac_service_identity"]
 
 
 class DataSourceCreate(Strict):
@@ -394,6 +460,7 @@ class DataSourceCreate(Strict):
     name: str = Field(min_length=1, max_length=160)
     path: str | None = Field(default=None, max_length=4096)
     dsn: str | None = Field(default=None, max_length=4096)
+    docker_network_id: str | None = Field(default=None, min_length=64, max_length=64, pattern=r"^[a-f0-9]{64}$")
     schedule_seconds: int = Field(default=0, ge=0, le=31536000)
     enabled: bool = Field(default=True, strict=True)
 
@@ -405,7 +472,10 @@ class DataSourceCreate(Strict):
             raise ValueError("A path is required for this data source kind")
         if self.kind == "postgres_db" and not self.dsn:
             raise ValueError("A connection string is required for a PostgreSQL data source")
-        if self.kind in ("container_env", "vuln_intel") and (self.path or self.dsn):
+        if (self.kind == "mac_docker_network") != (self.docker_network_id is not None):
+            raise ValueError("Supply a full network ID only for a Mac Docker network source")
+        pathless = {"container_env", "vuln_intel", "mac_listeners", "mac_process_identity", "mac_docker_network", "mac_interfaces", "mac_local_directory", "mac_service_identity"}
+        if self.kind in pathless and (self.path or self.dsn):
             raise ValueError("This data source kind takes no path or connection string")
         if self.schedule_seconds != 0 and self.schedule_seconds < 60:
             raise ValueError("Scheduled synchronization needs at least 60 seconds between runs")
@@ -511,3 +581,20 @@ class RecoverySelectionApprove(Strict):
 
 class ReleaseReject(Strict):
     reason: str = Field(default="", max_length=2000)
+
+
+
+class ExposureCutSets(Strict):
+    advisory_id: str = Field(min_length=1, max_length=128)
+    max_set_size: int = Field(default=3, ge=1, le=3, strict=True)
+
+
+class DefensiveCounterfactual(Strict):
+    remove_edge_ids: list[str] = Field(min_length=1, max_length=50)
+
+    @field_validator("remove_edge_ids")
+    @classmethod
+    def validate_edge_ids(cls, values: list[str]) -> list[str]:
+        if any(not value or len(value) > 36 for value in values):
+            raise ValueError("Each edge identifier must contain 1 to 36 characters")
+        return values

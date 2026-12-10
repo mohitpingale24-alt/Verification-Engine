@@ -433,7 +433,7 @@ def test_remote_disconnected_scan_ends_unknown_with_cached_findings(workspace, m
     assert stale is False
     assert [f["advisory_id"] for f in findings] == ["GHSA-9hjg-9r4m-mvj7"]
     scan_id = _make_scan(client, tmp_path)
-    monkeypatch.setattr(sbom_module.urllib.request, "urlopen", _drop_connection)
+    monkeypatch.setattr(sbom_module, "_open_osv_response", _drop_connection)
     _run_sbom_scan(app.state.session_factory, scan_id, "test-user", settings=settings, secret=settings.secret)
     scan = client.get(f"/api/sbom-scans/{scan_id}").json()
     assert scan["status"] == "unknown", scan

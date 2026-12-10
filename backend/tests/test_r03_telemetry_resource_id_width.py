@@ -148,26 +148,26 @@ def _app(client_settings):
 
 # ---------------------------------------------------------------- SQLite
 
-def test_r03_chain_single_head_0022(tmp_path):
+def test_r03_chain_single_head_0028(tmp_path):
     url = f"sqlite:///{tmp_path / 'chain.db'}"
     script = ScriptDirectory.from_config(_cfg_for(url))
-    assert list(script.get_heads()) == ["0022"]
+    assert list(script.get_heads()) == ["0028"]
     walk = []
-    rev = "0022"
+    rev = "0028"
     while rev is not None:
         walk.append(rev)
         rev = script.get_revision(rev).down_revision
-    assert walk == [f"{i:04d}" for i in range(22, 0, -1)]
+    assert walk == [f"{i:04d}" for i in range(28, 0, -1)]
     versions = [f for f in (ROOT / "backend/migrations/versions").iterdir()
                 if f.suffix == ".py"]
-    assert len(versions) == 22
+    assert len(versions) == 28
 
 
-def test_r03_fresh_install_head_0022(tmp_path):
+def test_r03_fresh_install_head_0028(tmp_path):
     url = f"sqlite:///{tmp_path / 'fresh.db'}"
     command.upgrade(_cfg_for(url), "head")
     engine = create_engine(url)
-    assert _version(engine) == "0022"
+    assert _version(engine) == "0028"
     command.check(_cfg_for(url))
     from alembic.autogenerate import compare_metadata
     from alembic.migration import MigrationContext

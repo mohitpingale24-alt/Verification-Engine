@@ -1,0 +1,22 @@
+{
+  "app_fingerprint": "e3743accbe52f92c084b95daef61fbfe41bed958e539eba05aee7a86920dcb00",
+  "dependencies": {
+    "dev-v4/backend/app/main.py": "0bcfed321166205a13885af1f25c32d1ed9c454ef1853bbe2345cfe56b59a91e",
+    "dev-v4/backend/app/policy_synthesis.py": "af0a9737c4cdbf5cf306249728f109b0f9ae2a475f27e4a6fcafdd2d9282793d",
+    "dev-v4/backend/app/schemas.py": "054de2f6c6b8e5f194b8790416f45fffa453fdfc3cdb2a461ad5feaf3fe8c192",
+    "dev-v4/backend/app/worker.py": "e5eb22afdbbdaf9f5ee3cdf75cbd5756ae90f711ae97c7a6c84ebbc80f0e8661",
+    "dev-v4/backend/tests/test_p5_policy_synthesis.py": "8a0e0acc43885b5fd2b31f6b240f4025ae5211c17c215e350aa88d04406b6626",
+    "dev-v4/backend/tests/test_p5_policy_synthesis_conflicts.py": "cb396a0a2b3a326bad8930b7b1932db61307272dad6a478ff3cf4a049b541acf",
+    "dev-v4/backend/tests/test_p5_policy_synthesis_ranking.py": "4bbad6d1f83fc63d33e0c47f1e37903483ae73cb3375783f50d2013f86aac70e",
+    "p5-policy-synthesis/stage/backend/tests/test_p5_policy_synthesis_integration.py": "d8cf9f4ea30b2ae6593d62f90df92cc149067dac40e3e66b933030203b6d5aed",
+    "resume-243bd37/next-increments/refinement/manifest.py": "26ab1883edeea4ce50eabe7dbca1367d276df2b78a9b908eaf3614f72d11296a",
+    "resume-243bd37/next-increments/refinement/refinement_scope.py": "859f5df922765c368b3ce543b7cff8c6afdb1d12eb3cc505e1f09d7dca6f2919",
+    "resume-243bd37/next-increments/refinement/test_manifest.py": "7391049e74bcf6aac24b151f3317ac9e90ce397ef87a89739c9215aa6827cdda",
+    "resume-243bd37/next-increments/refinement/test_refinement_scope.py": "1a8cea5c9026b179a86a9bfc8507211832ffa3fec1f51edfce57c9fd2cea0b76"
+  },
+  "engine_commit": null,
+  "engine_fingerprint": "b739a3c7ba472a6babf086a34b50c7f4fef2f5d6ce433e0befcb9aa53723ba3c",
+  "note": "engine_commit is null: dev-v4 is not a git checkout, so no commit hash exists; the engine fingerprint (not the commit) is what the checker verifies. The stage tree's overlaid exposure.py (P3 slice 2) and security_graph.py (Mac schema 6) are integration-test fixtures, not P5 deliverables, and are pinned by their md5s in the implementation note instead.",
+  "record": "p5-policy-synthesis",
+  "state": "current"
+}

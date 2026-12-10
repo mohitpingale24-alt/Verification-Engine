@@ -10,8 +10,9 @@ import hmac
 import json
 import logging
 import time
+from threading import BoundedSemaphore
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 from fastapi import Body, Depends, FastAPI, HTTPException, Query, Request, Response
 from fastapi.exceptions import RequestValidationError
@@ -24,13 +25,15 @@ from sqlalchemy.orm.exc import StaleDataError
 
 from . import __version__
 from . import auth
+from .formal_verification import router as formal_verification_router
 from . import gaps_recovery
+from .threat_intel import routes as threat_intel_routes
 from .config import Settings
 from .database import CollectionRun, LabRun, Analysis, Audit, ContainmentPolicy, DomainRelationship, EvidenceReview, EvidenceSource, EvidenceSubmission, EvidenceMonitor, EvidenceMonitorRun, HardeningRecommendation, Incident, Inventory, Job, LoginSession, RecoveryContract, RecoverySelection, ReleaseRebuild, User, Workspace, audit, iso, make_database, migrate_database
 from .database import CollectedResource, CollectionRoot, CollectionRun, DataSource, LiveEnvironment, SbomScan, SbomComponent, TelemetryEvent, VulnerabilityFinding, VulnerabilityFindingReview
-from .database import PgDestination, PgDestinationAudit
-from .schemas import LocalLabJob, TeamMemberCreate, ChangePassword, ResetMemberPassword, Analyze, RecoverabilityJob, PolicyRecheck, CertificateVerification, ContractBody, EvidenceReviewRequest, EvidenceSourceCreate, EvidenceSubmissionRequest, EvidenceMonitorCreate, EvidenceMonitorPolicy, Harden, ImportInventory, Login, Scan, Setup
-from .schemas import DataSourceCreate, DataSourceUpdate, SbomScanCreate, PgDestinationCreate
+from .database import P8RequalificationRun, P9LabRun, PgDestination, PgDestinationAudit, Proposal
+from .schemas import OperationalLabJob, LocalLabJob, TeamMemberCreate, ChangePassword, ResetMemberPassword, Analyze, RecoverabilityJob, PolicyRecheck, CertificateVerification, ContractBody, EvidenceReviewRequest, EvidenceSourceCreate, EvidenceSubmissionRequest, EvidenceMonitorCreate, EvidenceMonitorPolicy, Harden, ImportInventory, Login, Scan, Setup, PolicySynthesisProposal, PolicySynthesisPreview
+from .schemas import DefensiveCounterfactual, ExposureCutSets, DataSourceCreate, DataSourceUpdate, SbomScanCreate, PgDestinationCreate
 from .schemas import CollectionRootCreate, ContainmentPolicyCreate, IncidentCreate, IncidentStatusUpdate, IncidentEvidenceAttach, IncidentRecoveryDecision, VulnerabilityReview, VulnerabilityIncidentCreate, RecoverySelectionCreate, RecoverySelectionApprove, ReleaseReject
 from .data_collection import live_env as live_environment
 from .data_collection.service import (collection_run_view, collected_resource_view, data_source_view,
@@ -137,6 +140,19 @@ def job_view(record: Job):
             "retried_from_job_id": getattr(record, "retried_from_job_id", None),
             "retry_count": getattr(record, "retry_count", 0),
             "retry_depth": getattr(record, "retry_depth", 0)}
+
+
+def proposal_view(record: Proposal):
+    return {"id": record.id, "job_id": record.job_id, "inventory_id": record.inventory_id,
+            "contract_ids": record.contract_ids, "graph_fingerprint": record.graph_fingerprint,
+            "engine_commit": record.engine_commit, "mapping_fingerprint": record.mapping_fingerprint,
+            "status": record.status, "cut_ids": record.cut_ids,
+            "findings_closed": record.findings_closed, "advisories_closed": record.advisories_closed,
+            "cost_total": record.cost_total, "cost_is_lower_bound": record.cost_is_lower_bound,
+            "verification": record.verification, "verdicts": record.verdicts,
+            "stale_reason": record.stale_reason, "rejection_reason": record.rejection_reason,
+            "supersedes_id": record.supersedes_id, "superseded_by_id": record.superseded_by_id,
+            "created_by": record.created_by, "created_at": iso(record.created_at)}
 
 
 def _attach_analysis_list_results(db, items):
@@ -326,6 +342,9 @@ def create_app(settings: Settings | None = None, *, worker_enabled: bool | None 
     # Final-gaps worker A: recovery execution routes (Evaluate / Approve /
     # Restore / Cancel / Validate / Export) live in gaps_recovery.py.
     app.include_router(gaps_recovery.router)
+    # P6 threat-intel wiring (migration 0024): read route + refresh trigger.
+    app.include_router(threat_intel_routes.router)
+    app.include_router(formal_verification_router)
     app.add_middleware(CORSMiddleware, allow_origins=list(settings.allowed_origins), allow_credentials=True,
                        allow_methods=["GET", "POST", "PUT", "DELETE"],
                        allow_headers=["Content-Type", "X-CSRF-Token", "If-Match"])
@@ -585,12 +604,25 @@ def create_app(settings: Settings | None = None, *, worker_enabled: bool | None 
             return inventory_view(record, True)
 
     @app.get("/api/inventories/{record_id}")
-    def inventory(record_id: str, user=Depends(auth.require_user)):
+    def inventory(record_id: str, summary: bool = False, user=Depends(auth.require_user)):
+        from .data_collection.redact import redact_obj
+        from .inventory_projection import shared_inventory_payload
+
         with factory() as db:
             record = db.get(Inventory, record_id)
             if not record:
                 raise HTTPException(404, "Inventory not found")
-            return inventory_view(record, True)
+            workspace = db.get(Workspace, "primary")
+            configuration = not summary and bool(workspace) and workspace.admin_id == user.id
+            result = redact_obj(inventory_view(record))
+            result["payload_view"] = "configuration" if configuration else "summary"
+            payload = record.payload or {}
+            result["payload"] = redact_obj(payload) if configuration else shared_inventory_payload(payload)
+            return result
+
+    @app.get("/api/inventories/{record_id}/configuration")
+    def inventory_configuration(record_id: str, user=Depends(auth.require_owner)):
+        return inventory(record_id, summary=False, user=user)
 
     @app.delete("/api/inventories/{record_id}", status_code=204)
     def delete_inventory(record_id: str, request: Request, user=Depends(auth.require_user)):
@@ -606,8 +638,9 @@ def create_app(settings: Settings | None = None, *, worker_enabled: bool | None 
                     db.scalar(select(Analysis.id).where(Analysis.snapshot_id == record_id).limit(1)) or \
                     db.scalar(select(EvidenceReview.id).where(EvidenceReview.comparison_snapshot_id == record_id).limit(1)) or \
                     db.scalar(select(EvidenceSubmission.id).where(EvidenceSubmission.inventory_id == record_id).limit(1)) or \
+                    db.scalar(select(Proposal.id).where(Proposal.inventory_id == record_id).limit(1)) or \
                     any(j.params.get("snapshot_id") == record_id for j in db.scalars(select(Job).where(Job.status.in_(["queued", "running"])) )):
-                raise HTTPException(409, "Inventory is referenced by a contract, assessment, evidence review, or active job")
+                raise HTTPException(409, "Inventory is referenced by a contract, assessment, evidence review, proposal, or active job")
             # DELETE-inventory 500 (round-2 Step 6): every sync-produced
             # inventory has a collection run pointing at it, and
             # collection_runs.inventory_id is NO ACTION — deleting the
@@ -659,7 +692,12 @@ def create_app(settings: Settings | None = None, *, worker_enabled: bool | None 
             return collection_page(db, EvidenceSource, evidence_source_view, limit, cursor)
 
     @app.post("/api/evidence-sources", status_code=201)
-    def create_evidence_source(body: EvidenceSourceCreate, user=Depends(auth.require_user)):
+    def create_evidence_source(body: EvidenceSourceCreate, request: Request, user=Depends(auth.require_user)):
+        # Evidence-source creation is owner-only (same Task 4D.4
+        # pattern as the monitor endpoints): a collaborator could
+        # otherwise create an evidence source. Denials are recorded
+        # once by the shared auditing in auth.require_owner.
+        auth.require_owner(request)
         with factory() as db:
             record = EvidenceSource(**body.model_dump(), created_by=user.id)
             db.add(record)
@@ -679,9 +717,19 @@ def create_app(settings: Settings | None = None, *, worker_enabled: bool | None 
                                    cursor_scope="evidence_submissions:" + record_id)
 
     @app.post("/api/evidence-sources/{record_id}/submissions", status_code=201)
-    def submit_evidence(record_id: str, body: EvidenceSubmissionRequest, user=Depends(auth.require_user)):
+    def submit_evidence(record_id: str, body: EvidenceSubmissionRequest, request: Request,
+                        user=Depends(auth.require_user)):
         from .evidence_monitoring import MonitoringError, submit_source_inventory
         with factory() as db:
+            # Task 4D.4 pattern (NF5 order): the 404 comes first, then
+            # the gate, then the business call. A collaborator could
+            # otherwise submit an inventory — a recorded declaration.
+            # The source check here mirrors the one inside
+            # submit_source_inventory; the endpoint's check runs first
+            # so a missing source is still 404 for a collaborator.
+            if not db.get(EvidenceSource, record_id):
+                raise HTTPException(404, "Evidence source not found")
+            auth.require_owner(request)
             try:
                 submission, replayed = submit_source_inventory(
                     db, record_id, body.inventory_id, body.idempotency_key, user.id)
@@ -1261,7 +1309,10 @@ def create_app(settings: Settings | None = None, *, worker_enabled: bool | None 
             components, error = sbom_module.parse_sbom_document(document)
             if error:
                 raise HTTPException(422, f"The stored SBOM could not be parsed: {error}")
-            findings = db.scalars(select(VulnerabilityFinding).where(
+            # An SBOM re-derive has neither new external advisory evidence
+            # nor the exact package identity returned by the scanner.
+            external = record.tool in ("grype", "trivy", "pip-audit")
+            findings = () if external else db.scalars(select(VulnerabilityFinding).where(
                 VulnerabilityFinding.scan_id == record_id)).all()
             db.execute(SbomComponent.__table__.delete().where(
                 SbomComponent.scan_id == record_id))
@@ -1303,9 +1354,10 @@ def create_app(settings: Settings | None = None, *, worker_enabled: bool | None 
             # Supersede only the edges this re-derivation no longer
             # produces; write_relationships upserts the rest back active.
             wanted = {(e["source_id"], e["rel_type"], e["target_id"]) for e in edges}
+            derived_types = ("CONTAINS",) if external else ("CONTAINS", "AFFECTS")
             for edge in db.scalars(select(DomainRelationship).where(
                     DomainRelationship.evidence_id == record_id,
-                    DomainRelationship.rel_type.in_(("CONTAINS", "AFFECTS")),
+                    DomainRelationship.rel_type.in_(derived_types),
                     DomainRelationship.status == "active")).all():
                 if (edge.source_id, edge.rel_type, edge.target_id) not in wanted:
                     edge.status = "superseded"
@@ -1546,15 +1598,14 @@ def create_app(settings: Settings | None = None, *, worker_enabled: bool | None 
                                      created_at=now, updated_at=now, next_due_at=now)
             db.add(record)
             db.flush()
-            # Step 2a (P1) — producer monitor_creation: MONITORS monitor ->
-            # analysis. (The monitor -> source leg stays absent: the
-            # monitor's source is an EvidenceSource row, which has no
-            # entity type in the closed enum — see design-doc notes.)
             write_relationships(db, producer="monitor_creation", producer_ref=record.id,
                                 evidence_id=record.id, evidence_kind="evidence_monitor",
                                 edges=[{"source_type": "EVIDENCE_MONITOR", "source_id": record.id,
                                         "rel_type": "MONITORS", "target_type": "ANALYSIS",
-                                        "target_id": record_id}],
+                                        "target_id": record_id},
+                                       {"source_type": "EVIDENCE_MONITOR", "source_id": record.id,
+                                        "rel_type": "MONITORS", "target_type": "EVIDENCE_SOURCE",
+                                        "target_id": source.id}],
                                 actor=user.id)
             audit(db, user.id, "evidence.monitor.created", record.id,
                   {"analysis_id": record_id, "source_id": source.id, "enabled": record.enabled})
@@ -1704,6 +1755,10 @@ def create_app(settings: Settings | None = None, *, worker_enabled: bool | None 
 
     def save_job(db, user, kind, params):
         reserve_job_admission(db)
+        if kind == "p9_lab_run" and db.scalar(select(Job.id).where(
+            Job.kind == kind, Job.status.in_(("queued", "running")),
+        ).limit(1)):
+            raise HTTPException(409, "An operational lab run is already active")
         queued = db.scalar(select(func.count()).select_from(Job).where(Job.status.in_(["queued", "running"])))
         if queued >= 50:
             raise HTTPException(429, "Job queue is full; wait for active jobs to complete")
@@ -1767,6 +1822,50 @@ def create_app(settings: Settings | None = None, *, worker_enabled: bool | None 
             bundle = {**record.result, "independent_check": verify_bundle(record.result)}
             return JSONResponse(bundle, headers={"Content-Disposition": 'attachment; filename="local-lab-evidence.json"'})
 
+    @app.post("/api/jobs/operational-lab", status_code=202)
+    def operational_lab(body: OperationalLabJob, user=Depends(auth.require_owner)):
+        from .operational_lab import queue_lab_run_params
+
+        if body.adapter == "postgres" and not settings.local_postgres_lab:
+            raise HTTPException(409, "Local PostgreSQL exercises are disabled")
+        with factory() as db:
+            return save_job(db, user, "p9_lab_run",
+                            queue_lab_run_params(postgres=body.adapter == "postgres"))
+
+    @app.get("/api/operational-lab/runs")
+    def operational_lab_runs(limit: int = Query(25, ge=1, le=100),
+                             cursor: str | None = Query(None, max_length=1024),
+                             user=Depends(auth.require_owner)):
+        with factory() as db:
+            return collection_page(
+                db, P9LabRun, lambda run: {
+                    "id": run.id, "verdict": run.verdict, "created_at": iso(run.created_at),
+                    "rows_lost": run.rows_lost, "export_id": run.export_id,
+                }, limit, cursor, conditions=(P9LabRun.actor == user.id,),
+                cursor_scope="operational-lab:" + user.id,
+            )
+
+    @app.get("/api/operational-lab/runs/{run_id}")
+    def operational_lab_run(run_id: str, user=Depends(auth.require_owner)):
+        with factory() as db:
+            run = db.get(P9LabRun, run_id)
+            if not run or run.actor != user.id:
+                raise HTTPException(404, "Operational lab run not found")
+            return {key: getattr(run, key) for key in (
+                "id", "job_id", "verdict", "steps", "manifest", "rows_lost",
+                "measured_recovery_seconds", "created_at", "finished_at", "export_id",
+            )}
+
+    @app.get("/api/operational-lab/runs/{run_id}/export")
+    def operational_lab_export(run_id: str, user=Depends(auth.require_owner)):
+        with factory() as db:
+            run = db.get(P9LabRun, run_id)
+            if not run or run.actor != user.id or run.export_id is None:
+                raise HTTPException(404, "Operational lab evidence not found")
+            return Response(run.export_content, media_type="application/zip", headers={
+                "Content-Disposition": 'attachment; filename="operational-lab-evidence.zip"',
+            })
+
     @app.post("/api/lab/verify")
     def lab_verify(body: dict = Body(...), user=Depends(auth.require_user)):
         from .lab.checker import verify_bundle
@@ -1809,6 +1908,133 @@ def create_app(settings: Settings | None = None, *, worker_enabled: bool | None 
                                                          "snapshot_id": contract.snapshot_id, "contract": contract.body,
                                                          "bounds": body.bounds.model_dump(exclude_none=True),
                                                          "harden": body.harden})
+
+    @app.post("/api/v4/policy-synthesis/proposals", status_code=202)
+    def propose_policy_synthesis(body: PolicySynthesisProposal, user=Depends(auth.require_user)):
+        # P5 (design §11.1): the synthesis runs as a job, not as a
+        # synchronous call — the engine runs can take up to
+        # timeout_seconds. Gate matches the recoverability-job route.
+        # There is no apply endpoint: a proposal is a draft, never
+        # an installed policy.
+        with factory() as db:
+            inventory = db.get(Inventory, body.inventory_id)
+            if not inventory:
+                raise HTTPException(404, "Inventory not found")
+            for contract_id in body.contract_ids:
+                contract = db.get(RecoveryContract, contract_id)
+                if not contract:
+                    raise HTTPException(404, f"Recovery contract not found: {contract_id}")
+                if contract.snapshot_id != inventory.id:
+                    raise HTTPException(422, f"Recovery contract {contract_id} is not on this inventory")
+            return save_job(db, user, "policy_synthesis", {
+                "inventory_id": inventory.id, "contract_ids": list(body.contract_ids),
+                "bounds": body.bounds.model_dump(exclude_none=True)})
+
+    @app.get("/api/v4/policy-synthesis/proposals/{record_id}")
+    def poll_policy_synthesis(record_id: str, user=Depends(auth.require_user)):
+        with factory() as db:
+            record = db.get(Job, record_id)
+            if not record or record.kind != "policy_synthesis" or record.created_by != user.id:
+                raise HTTPException(404, "Policy synthesis proposal not found")
+            view = job_view(record)
+            view["result"] = (record.params or {}).get("result")
+            # The proposal id rides alongside the result once the Job
+            # completes (design §2.6); None while it is still running
+            # or the run produced no proposal. The lookup follows the
+            # poll's own gate — the result already carries the
+            # proposal's content — while the row itself is readable
+            # only through the owner-scoped endpoints below.
+            view["proposal_id"] = db.scalar(
+                select(Proposal.id).where(Proposal.job_id == record_id))
+            return view
+
+    @app.get("/api/v4/policy-synthesis/proposals")
+    def list_policy_synthesis_proposals(
+            inventory_id: str | None = Query(None, max_length=36),
+            contract_id: str | None = Query(None, max_length=36),
+            status: str | None = Query(None, max_length=20),
+            limit: int = Query(200, ge=1, le=500), cursor: str | None = Query(None, max_length=1024),
+            user=Depends(auth.require_user)):
+        # P5 proposals table (migration 0028, Addendum 366 D4): an
+        # operator lists their own proposals. The list is the table's
+        # reason to exist — the Job poll is per-job, this is per
+        # proposal, with inventory / contract / status filters. The
+        # list/search UI lands later; this endpoint is the API for it.
+        conditions = [Proposal.created_by == user.id]
+        if inventory_id:
+            conditions.append(Proposal.inventory_id == inventory_id)
+        if status:
+            conditions.append(Proposal.status == status)
+        with factory() as db:
+            if contract_id:
+                # contract_ids is a JSON list; membership is stated
+                # explicitly per dialect. SQLAlchemy's JSON .contains()
+                # renders a LIKE substring match on both dialects —
+                # wrong (contract-1 would match contract-10) — so it
+                # is not used. The Postgres branch is the JSONB
+                # element operator; the SQLite branch is json_each.
+                if db.get_bind().dialect.name == "postgresql":
+                    from sqlalchemy import cast
+                    from sqlalchemy.dialects.postgresql import JSONB
+                    conditions.append(cast(Proposal.contract_ids, JSONB).has_key(contract_id))
+                else:
+                    conditions.append(text(
+                        "EXISTS (SELECT 1 FROM json_each(proposals.contract_ids) "
+                        "WHERE value = :contract_id)").bindparams(contract_id=contract_id))
+            scope = "proposals:" + hashlib.sha256(json.dumps(
+                [inventory_id, contract_id, status], separators=(",", ":")).encode()).hexdigest()
+            return collection_page(db, Proposal, proposal_view, limit, cursor,
+                                   conditions=conditions, cursor_scope=scope)
+
+    @app.get("/api/v4/policy-synthesis/proposals/by-id/{proposal_id}")
+    def get_policy_synthesis_proposal(proposal_id: str, user=Depends(auth.require_user)):
+        # One proposal row by its own id. The path segment is separate
+        # from the Job poll (GET .../proposals/{record_id}) on purpose:
+        # a Job id must never resolve as a proposal id, and a proposal
+        # id must never resolve as a Job id (design §2.6). A proposal
+        # belonging to another user reads as not found.
+        from .proposal_evidence import proposal_unknown_reasons, proposal_validity
+        from .security_graph import begin_projection_read
+
+        with factory() as db:
+            begin_projection_read(db)
+            record = db.get(Proposal, proposal_id)
+            if not record or record.created_by != user.id:
+                raise HTTPException(404, "Policy synthesis proposal not found")
+            response = {**proposal_view(record),
+                        "validity": proposal_validity(db, record, now=time.time()),
+                        "unknown_reasons": proposal_unknown_reasons(db, record)}
+            # D2 (Hold 35): genuine originating tie evidence, when the
+            # originating job's result carries it. Historical proposals
+            # whose job result predates tie information get no key —
+            # nothing is fabricated or reconstructed from current
+            # graph state.
+            job = db.get(Job, record.job_id) if record.job_id else None
+            result = ((job.params or {}).get("result") or {}) if job is not None else {}
+            if "tie_information" in result:
+                response["tie_information"] = result["tie_information"]
+            return response
+
+    @app.post("/api/v4/policy-synthesis/preview")
+    def preview_policy_synthesis(body: PolicySynthesisPreview, user=Depends(auth.require_user)):
+        # P5 what-if preview (§7.1, §11.1): synchronous, Z3 only, with
+        # a small deadline. Every candidate is labelled
+        # ``not re-verified`` — Stage 2 has not run, so no candidate
+        # here is verified.
+        from .policy_synthesis import PREVIEW_DEADLINE_SECONDS, MODELED_STATEMENT
+        from .verification_deadline import VerificationLimit, run_policy_preview
+
+        deadline = min(body.deadline_seconds or PREVIEW_DEADLINE_SECONDS,
+                       PREVIEW_DEADLINE_SECONDS)
+        try:
+            error, result = run_policy_preview(body.model_dump(), timeout_seconds=deadline)
+        except VerificationLimit as exc:
+            return {"status": "unknown", "reason": str(exc), "method": "fallback_estimate",
+                    "statement": MODELED_STATEMENT, "alternatives": [], "conflict": None,
+                    "fallback": None, "closest": None, "coverage": {}}
+        if error is not None:
+            raise HTTPException(422, error)
+        return result
 
     @app.post("/api/jobs/harden", status_code=202)
     def harden(body: Harden, user=Depends(auth.require_user)):
@@ -1995,6 +2221,217 @@ def create_app(settings: Settings | None = None, *, worker_enabled: bool | None 
             except RelationshipError as exc:
                 raise HTTPException(422, str(exc)) from None
 
+    def stored_security_graph(record_id):
+        from .security_graph import begin_projection_read, inventory_security_graph
+
+        with factory() as db:
+            begin_projection_read(db)
+            inventory = db.get(Inventory, record_id)
+            if inventory is None:
+                raise HTTPException(404, "Inventory not found")
+            return inventory_security_graph(db, inventory, now=time.time())
+
+    @app.get("/api/v4/inventories/{record_id}/security-graph")
+    def inventory_graph(record_id: str, user=Depends(auth.require_user)):
+        from .security_graph import MAX_RESPONSE_BYTES, GraphLimitError
+
+        try:
+            graph = stored_security_graph(record_id)
+        except GraphLimitError as exc:
+            raise HTTPException(422, str(exc)) from None
+        response = JSONResponse(graph)
+        if len(response.body) > MAX_RESPONSE_BYTES:
+            raise HTTPException(422, "Security graph exceeds the response size limit")
+        return response
+
+    @app.get("/api/v4/inventories/{record_id}/exposure-chains")
+    def exposure_chains(record_id: str, user=Depends(auth.require_user)):
+        from .exposure import ExposureError, ExposureLimitError, correlate_exposure
+        from .security_graph import MAX_RESPONSE_BYTES, GraphLimitError
+
+        try:
+            graph = stored_security_graph(record_id)
+            result = correlate_exposure(graph)
+        except (GraphLimitError, ExposureLimitError):
+            return {"status": "unknown", "reason": "Exposure evidence exceeds an analysis limit"}
+        except ExposureError as exc:
+            raise HTTPException(422, str(exc)) from None
+        response = JSONResponse({
+            "status": "complete", "coverage": graph["coverage"],
+            "findings": [{key: finding[key] for key in (
+                "id", "level", "affected_resource", "vulnerability", "evidence",
+                "freshness", "release_attribution", "provenance",
+            )} for finding in result["findings"]],
+        })
+        if len(response.body) > MAX_RESPONSE_BYTES:
+            return {"status": "unknown", "reason": "Exposure result exceeds the response size limit"}
+        return response
+
+    exposure_analysis_slots = BoundedSemaphore(2)
+
+    @app.post("/api/v4/inventories/{record_id}/cut-sets")
+    def exposure_cut_sets(record_id: str, body: ExposureCutSets,
+                          user=Depends(auth.require_owner)):
+        from .cut_sets import cut_sets
+        from .exposure import ExposureError, ExposureLimitError
+        from .security_graph import MAX_RESPONSE_BYTES, GraphLimitError
+
+        if not exposure_analysis_slots.acquire(blocking=False):
+            raise HTTPException(429, "Exposure analysis capacity reached")
+        deadline = time.monotonic() + 4
+        try:
+            graph = stored_security_graph(record_id)
+            result = cut_sets(graph, advisory_id=body.advisory_id,
+                              max_set_size=body.max_set_size, max_sets=100,
+                              max_evaluations=100, deadline=deadline, fast_direct=True)
+        except (GraphLimitError, ExposureLimitError) as exc:
+            return {"status": "unknown", "reason": str(exc)}
+        except ExposureError as exc:
+            raise HTTPException(422, str(exc)) from None
+        finally:
+            exposure_analysis_slots.release()
+        response = JSONResponse({"status": "complete", **result})
+        if len(response.body) > MAX_RESPONSE_BYTES:
+            return {"status": "unknown", "reason": "Cut sets exceed the response size limit"}
+        return response
+
+    @app.post("/api/v4/inventories/{record_id}/counterfactual")
+    def exposure_counterfactual(record_id: str, body: DefensiveCounterfactual,
+                                advisory_id: str = Query(..., min_length=1, max_length=128),
+                                user=Depends(auth.require_owner)):
+        from .counterfactuals import counterfactual
+        from .exposure import ExposureError, ExposureLimitError
+        from .security_graph import MAX_RESPONSE_BYTES, GraphLimitError
+
+        if not exposure_analysis_slots.acquire(blocking=False):
+            raise HTTPException(429, "Exposure analysis capacity reached")
+        deadline = time.monotonic() + 10
+        try:
+            graph = stored_security_graph(record_id)
+            result = counterfactual(graph, remove_edge_ids=body.remove_edge_ids, add_edges=[],
+                                    advisory_id=advisory_id, deadline=deadline)
+        except (GraphLimitError, ExposureLimitError) as exc:
+            return {"status": "unknown", "reason": str(exc)}
+        except ExposureError as exc:
+            raise HTTPException(422, str(exc)) from None
+        finally:
+            exposure_analysis_slots.release()
+        response = JSONResponse({"status": "complete", **result})
+        if len(response.body) > MAX_RESPONSE_BYTES:
+            return {"status": "unknown", "reason": "Counterfactual exceeds the response size limit"}
+        return response
+
+    @app.post("/api/v4/inventories/{record_id}/defensive-counterfactual")
+    def defensive_counterfactual(record_id: str, body: DefensiveCounterfactual,
+                                 user=Depends(auth.require_owner)):
+        from .counterfactuals import counterfactual
+        from .exposure import ExposureError
+        from .security_graph import MAX_RESPONSE_BYTES, GraphLimitError, begin_projection_read, inventory_security_graph
+
+        if not exposure_analysis_slots.acquire(blocking=False):
+            raise HTTPException(429, "Exposure analysis capacity reached")
+        deadline = time.monotonic() + 10
+        try:
+            with factory() as db:
+                begin_projection_read(db)
+                inventory = db.get(Inventory, record_id)
+                if inventory is None:
+                    raise HTTPException(404, "Inventory not found")
+                try:
+                    graph = inventory_security_graph(db, inventory, now=time.time())
+                    result = counterfactual(graph, remove_edge_ids=body.remove_edge_ids, add_edges=[],
+                                            deadline=deadline)
+                except (GraphLimitError, ExposureError) as exc:
+                    raise HTTPException(422, str(exc)) from None
+        finally:
+            exposure_analysis_slots.release()
+        response = JSONResponse(result)
+        if len(response.body) > MAX_RESPONSE_BYTES:
+            raise HTTPException(422, "Counterfactual exceeds the response size limit")
+        return response
+
+    @app.get("/api/v4/security-graph")
+    def workspace_graph(
+        status: Literal["active", "superseded", "invalidated", "all"] = "active",
+        evidence_kind: Literal["collection_run", "sbom_scan", "inventory", "contract", "analysis",
+                               "evidence_review", "advisory_cache", "evidence_monitor"] | None = None,
+        user=Depends(auth.require_user),
+    ):
+        from .security_graph import MAX_RESPONSE_BYTES, GraphLimitError, begin_projection_read
+        from .workspace_graph import workspace_security_graph
+
+        with factory() as db:
+            begin_projection_read(db)
+            try:
+                result = workspace_security_graph(db, now=time.time(), status=status,
+                                                  evidence_kind=evidence_kind)
+            except GraphLimitError as exc:
+                raise HTTPException(422, str(exc)) from None
+        response = JSONResponse(result)
+        if len(response.body) > MAX_RESPONSE_BYTES:
+            raise HTTPException(422, "Security graph exceeds the response size limit")
+        return response
+
+    @app.get("/api/v4/graph/{entity_type}/{entity_id:path}")
+    def entity_graph(entity_type: str, entity_id: str, kind: str | None = Query(None, max_length=40),
+                     depth: int = Query(1, ge=1, le=1), user=Depends(auth.require_user)):
+        from .security_graph import MAX_ID_LENGTH, MAX_RESPONSE_BYTES, GraphLimitError, begin_projection_read
+        from .workspace_graph import entity_security_graph
+
+        if not entity_id or len(entity_id) > MAX_ID_LENGTH:
+            raise HTTPException(422, "Security graph entity identifier exceeds its limit")
+        with factory() as db:
+            begin_projection_read(db)
+            try:
+                result = entity_security_graph(db, entity_type, entity_id, kind=kind, now=time.time())
+            except (GraphLimitError, RelationshipError) as exc:
+                raise HTTPException(422, str(exc)) from None
+        response = JSONResponse(result)
+        if len(response.body) > MAX_RESPONSE_BYTES:
+            raise HTTPException(422, "Security graph exceeds the response size limit")
+        return response
+
+    @app.get("/api/v4/requalification/history/{result_id}")
+    def requalification_history(result_id: str, limit: int = Query(50, ge=1, le=100),
+                                after: str | None = Query(None, max_length=36),
+                                user=Depends(auth.require_user)):
+        run = P8RequalificationRun
+        columns = (run.id, run.trigger, run.result_kind, run.state_before, run.state_after,
+                   run.re_run_inputs_sha256, run.verdict_changed, run.job_id,
+                   run.duration_ms, run.created_at, run.finished_at,
+                   run.re_run_output["verdict"].as_string().label("verdict"))
+        query = select(*columns).where(run.result_id == result_id)
+        with factory() as db:
+            if after is not None:
+                anchor = db.scalar(select(run.created_at).where(
+                    run.id == after, run.result_id == result_id))
+                if anchor is None:
+                    raise HTTPException(422, "Invalid requalification history cursor")
+                query = query.where(or_(run.created_at > anchor,
+                                        and_(run.created_at == anchor, run.id > after)))
+            rows = db.execute(query.order_by(run.created_at, run.id)
+                              .limit(limit + 1)).mappings().all()
+        return {"result_id": result_id, "history": [dict(row) for row in rows[:limit]],
+                "truncated": len(rows) > limit,
+                "next_cursor": rows[limit - 1]["id"] if len(rows) > limit else None}
+
+    @app.get("/api/v4/requalification/runs")
+    def requalification_runs(trigger: str | None = Query(None, max_length=20),
+                            state: str | None = Query(None, max_length=20),
+                            limit: int = Query(50, ge=1, le=100),
+                            user=Depends(auth.require_user)):
+        run = P8RequalificationRun
+        query = select(run.id, run.trigger, run.result_id, run.result_kind, run.state_before,
+                       run.state_after, run.verdict_changed, run.job_id, run.created_at)
+        if trigger:
+            query = query.where(run.trigger == trigger)
+        if state:
+            query = query.where(run.state_after == state)
+        with factory() as db:
+            rows = db.execute(query.order_by(run.created_at.desc(), run.id.desc())
+                              .limit(limit + 1)).mappings().all()
+        return {"runs": [dict(row) for row in rows[:limit]], "truncated": len(rows) > limit}
+
     @app.get("/api/inventories/{record_id}/twin")
     def inventory_twin(record_id: str, user=Depends(auth.require_user)):
         """Digital Twin data from stored relationships (Step 2a follow-up).
@@ -2005,11 +2442,14 @@ def create_app(settings: Settings | None = None, *, worker_enabled: bool | None 
         are visible here as soon as the run promotes — the Twin no longer
         reads only the payload's relationship list.
         """
+        from .data_collection.redact import redact_obj
+        from .inventory_projection import shared_inventory_payload
+
         with factory() as db:
             record = db.get(Inventory, record_id)
             if not record:
                 raise HTTPException(404, "Inventory not found")
-            payload = record.payload or {}
+            payload = shared_inventory_payload(record.payload or {})
             resources = payload.get("resources") or []
             nodes = [{"id": r.get("id"), "label": r.get("name") or r.get("id"),
                       "kind": r.get("type"),
@@ -2023,7 +2463,7 @@ def create_app(settings: Settings | None = None, *, worker_enabled: bool | None 
                 DomainRelationship.evidence_kind == "inventory")).all()
             edges = []
             for edge in stored:
-                view = edge_view(edge, direction="stored")
+                view = redact_obj(edge_view(edge, direction="stored"))
                 edges.append({**view, "kind": view["rel_type"].lower()})
             return {"inventory_id": record_id, "nodes": nodes, "edges": edges,
                     "stored_relationship_count": len(edges),

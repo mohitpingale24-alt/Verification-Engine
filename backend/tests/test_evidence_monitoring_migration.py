@@ -71,7 +71,7 @@ def test_upgrade_from_review_revision_preserves_all_prior_rows_and_reviews(tmp_p
         reflected = MetaData()
         reflected.reflect(engine)
         with engine.connect() as connection:
-            assert connection.execute(text("SELECT version_num FROM alembic_version")).scalar_one() == "0022"
+            assert connection.execute(text("SELECT version_num FROM alembic_version")).scalar_one() == "0028"
             for name in NEW_TABLES:
                 assert connection.execute(select(reflected.tables[name])).first() is None
     finally:

@@ -4,7 +4,7 @@ import { send, setSession } from './api';
 import { ErrorBanner, Field, Spinner } from './components';
 import type { Session } from './types';
 
-export default function Auth({ session, onLogin }: { session: Session; onLogin: (s: Session) => void }) {
+export default function Auth({ session, onLogin, notice }: { session: Session; onLogin: (s: Session) => void; notice?: string }) {
   const [email, setEmail] = useState(''), [name, setName] = useState(''), [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false), [error, setError] = useState('');
   async function submit(e: FormEvent) {
@@ -18,6 +18,7 @@ export default function Auth({ session, onLogin }: { session: Session; onLogin: 
     <div className="brand"><span className="brand-symbol"><ShieldCheck size={20} /></span><span>CloudSentinel-X<small>LOCAL WORKSPACE</small></span></div>
     <h2>{session.setup_required ? 'Create your administrator' : 'Sign in'}</h2>
     {session.setup_required && <p>Set up the first local account.</p>}
+    <ErrorBanner message={notice} />
     <ErrorBanner message={error} />
     <form onSubmit={submit}>{session.setup_required && <Field label="Full name"><input autoComplete="name" value={name} required maxLength={120} onChange={e => setName(e.target.value)} /></Field>}<Field label="Email address"><input type="email" autoComplete="username" value={email} required maxLength={254} onChange={e => setEmail(e.target.value)} /></Field><Field label="Password" hint={session.setup_required ? 'Use at least 12 characters.' : undefined}><input type="password" maxLength={128} autoComplete={session.setup_required ? 'new-password' : 'current-password'} minLength={session.setup_required ? 12 : undefined} required value={password} onChange={e => setPassword(e.target.value)} /></Field><button className="button primary auth-submit" disabled={busy}>{busy ? <Spinner text="Signing in" /> : <>{session.setup_required ? 'Create workspace' : 'Sign in'}<ArrowRight size={17} /></>}</button></form>
     <div className="auth-security"><KeyRound size={16} /><p>Your session uses a secure, server-managed cookie. Cloud credentials stay on the server.</p></div>

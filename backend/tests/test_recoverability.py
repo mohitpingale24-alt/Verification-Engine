@@ -206,3 +206,70 @@ def test_composed_witness_cannot_exceed_attack_bound():
         make_contract(['key-x', 'key-c'], [KEY_X, KEY_C]), {**BOUNDS, 'attack_depth': 0})
     step = {'actor': DEVOPS, 'action': 'kms:DisableKey', 'resource_id': 'key-x'}
     assert _compose_witness(model, frozenset({'key:key-x'}), {'key:key-x': [step]}) == (None, None)
+
+
+def test_killing_set_optimizer_respects_deadline_and_proves_optimum(monkeypatch):
+    from time import monotonic
+
+    import pytest
+    from app.engine import recoverability
+
+    solver = pytest.importorskip("z3")
+    options = [{"a", "b"}, {"b", "c"}]
+    costs = {"a": 1, "b": 3, "c": 1}
+    fallback = [frozenset({"b"})]
+    actual = recoverability._minimum_cost_killing_set
+
+    assert actual(options, costs, fallback, deadline=monotonic() + 1) == (
+        frozenset({"a", "c"}), "z3_optimal",
+    )
+
+    real_optimizer = solver.Optimize
+    optimizer_budgets = []
+
+    class InconclusiveOptimizer:
+        def __init__(self):
+            self.optimizer = real_optimizer()
+
+        def __getattr__(self, name):
+            return getattr(self.optimizer, name)
+
+        def set(self, *, timeout):
+            optimizer_budgets.append(timeout)
+            self.optimizer.set(timeout=timeout)
+
+        def check(self):
+            return solver.unknown
+
+    monkeypatch.setattr(solver, "Optimize", InconclusiveOptimizer)
+    assert actual(options, costs, fallback, deadline=monotonic() + 1) == (
+        frozenset({"b"}), "bounded_enumeration",
+    )
+    assert len(optimizer_budgets) == 1
+    assert 0 < optimizer_budgets[0] <= 1000
+    assert actual(options, costs, fallback, deadline=monotonic() - 1) == (
+        frozenset({"b"}), "bounded_enumeration",
+    )
+    assert len(optimizer_budgets) == 1
+
+
+def test_production_killing_set_is_an_estimate_with_independently_replayed_witness(monkeypatch):
+    from app.engine import recoverability
+
+    def forbidden_optimizer(*_args, **_kwargs):
+        raise AssertionError("native optimization entered the production verification path")
+
+    compute = recoverability._minimum_cost_killing_set
+
+    def verify(*args, **kwargs):
+        assert kwargs.get("allow_soft_optimizer") is False
+        return compute(*args, **kwargs)
+
+    monkeypatch.setattr(recoverability, "_minimum_cost_killing_set", verify)
+    if recoverability.z3 is not None:
+        monkeypatch.setattr(recoverability.z3, "Optimize", forbidden_optimizer)
+    result = verify_recoverability(load("demo-inventory.json"),
+        make_contract(["key-x", "key-c"], [KEY_X, KEY_C]), BOUNDS, _mode_a_agreement=False)
+    assert result["verdict"] == "violation_found"
+    assert result["minimum_killing_set"]["method"] == "bounded_enumeration"
+    assert result["minimum_killing_set"]["composed_witness_verified"] is True

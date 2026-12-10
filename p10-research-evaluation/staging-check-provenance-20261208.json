@@ -1,0 +1,232 @@
+{
+  "adaptations": [
+    "validate_extended_recovery_models.py: NO adaptation applied \u2014 the Mac file is already a proper package module (Addendum 364).",
+    "test_p8_soundness.py: NO adaptation applied \u2014 the Mac file already has schema_version 7 (Addendum 364)."
+  ],
+  "assembled_by": "harness/assemble_eval_tree_mac.py",
+  "files": [
+    {
+      "destination": "backend/__init__.py",
+      "sha256": "14adbdbed3cbe5460d9f080da2aa2101bc06dfad73bea392dd0b7a0f1947c1b8",
+      "source": "/Users/mohit/College/ERI-v4/backend/__init__.py",
+      "staged_from": "/home/hatch/workspace/v4-work/p10-research-evaluation/mac-checkout-20261208/backend/__init__.py"
+    },
+    {
+      "destination": "backend/app/__init__.py",
+      "sha256": "27e8febb48ada44153ea2add9969a2c50a9831a74d9755fdd53c549a888b1cc2",
+      "source": "/Users/mohit/College/ERI-v4/backend/app/__init__.py",
+      "staged_from": "/home/hatch/workspace/v4-work/p10-research-evaluation/mac-checkout-20261208/backend/app/__init__.py"
+    },
+    {
+      "destination": "backend/app/exposure.py",
+      "sha256": "32e59e7d66225fb4e5acccc7e61ae76163524c61c0c9c322f222ff9ec22feb71",
+      "source": "/Users/mohit/College/ERI-v4/backend/app/exposure.py",
+      "staged_from": "/home/hatch/workspace/v4-work/p10-research-evaluation/mac-checkout-20261208/backend/app/exposure.py"
+    },
+    {
+      "destination": "backend/validation/__init__.py",
+      "sha256": "7a5e3fb7d1db5ebb1756edc5ac5aa34585b6eb5d8ce49a139f4e5dc9f798adbf",
+      "source": "/Users/mohit/College/ERI-v4/backend/validation/__init__.py",
+      "staged_from": "/home/hatch/workspace/v4-work/p10-research-evaluation/mac-checkout-20261208/backend/validation/__init__.py"
+    },
+    {
+      "destination": "backend/validation/recovery_properties.py",
+      "sha256": "c11579234163f1ef698ae6f09cadbb5c3f08361b410d3f0440462e7fdadd9fad",
+      "source": "/Users/mohit/College/ERI-v4/backend/validation/recovery_properties.py",
+      "staged_from": "/home/hatch/workspace/v4-work/p10-research-evaluation/mac-checkout-20261208/backend/validation/recovery_properties.py"
+    },
+    {
+      "destination": "backend/validation/external_recovery_model.py",
+      "sha256": "9c8d8e402ec5c479869c30a0ed1d81cad54e00fddaae3c921b4e8c9bf25d114a",
+      "source": "/Users/mohit/College/ERI-v4/backend/validation/external_recovery_model.py",
+      "staged_from": "/home/hatch/workspace/v4-work/p10-research-evaluation/mac-checkout-20261208/backend/validation/external_recovery_model.py"
+    },
+    {
+      "destination": "backend/validation/validate_recovery_properties.py",
+      "sha256": "f56959e29b7e6cce61af20cb732b4b8b27f5ede69dc2cc92b8eb0d6e07ad3dea",
+      "source": "/Users/mohit/College/ERI-v4/backend/validation/validate_recovery_properties.py",
+      "staged_from": "/home/hatch/workspace/v4-work/p10-research-evaluation/mac-checkout-20261208/backend/validation/validate_recovery_properties.py"
+    },
+    {
+      "destination": "backend/validation/extended_recovery_models.py",
+      "sha256": "4bcafcbe740de8be643b3b81be0a4e934e2a4e696e4dd6fa7096024e66ffb7e4",
+      "source": "/Users/mohit/College/ERI-v4/backend/validation/extended_recovery_models.py",
+      "staged_from": "/home/hatch/workspace/v4-work/p10-research-evaluation/mac-checkout-20261208/backend/validation/extended_recovery_models.py"
+    },
+    {
+      "destination": "backend/validation/validate_extended_recovery_models.py",
+      "sha256": "3e89c5f3440283c97a0de6a925df96cbe3ffd94b426917302865b581a0a545a6",
+      "source": "/Users/mohit/College/ERI-v4/backend/validation/validate_extended_recovery_models.py",
+      "staged_from": "/home/hatch/workspace/v4-work/p10-research-evaluation/mac-checkout-20261208/backend/validation/validate_extended_recovery_models.py"
+    },
+    {
+      "destination": "scripts/benchmark_csx_srb.py",
+      "sha256": "14c2553a2917ef79981fff92b8ef2caf7f475000b014e90a19edba72ef903de5",
+      "source": "/Users/mohit/College/ERI-v4/scripts/benchmark_csx_srb.py",
+      "staged_from": "/home/hatch/workspace/v4-work/p10-research-evaluation/mac-checkout-20261208/scripts/benchmark_csx_srb.py"
+    },
+    {
+      "destination": "scripts/CSX-SRB.md",
+      "sha256": "7bb3d8288a4e7c4162700539c2d0cfc22a207c8f23bced8c1fee5196d33a53af",
+      "source": "/Users/mohit/College/ERI-v4/scripts/CSX-SRB.md",
+      "staged_from": "/home/hatch/workspace/v4-work/p10-research-evaluation/mac-checkout-20261208/scripts/CSX-SRB.md"
+    },
+    {
+      "destination": "backend/app/relationships.py",
+      "sha256": "9bdf3fe3dcac2c6a37b6e84e3e4a049c4b1570b0eb55d34afc8eff82f8e8fad0",
+      "source": "/Users/mohit/College/ERI-v4/backend/app/relationships.py",
+      "staged_from": "/home/hatch/workspace/v4-work/p10-research-evaluation/mac-checkout-20261208/backend/app/relationships.py"
+    },
+    {
+      "destination": "backend/app/database.py",
+      "sha256": "c87085def46f1dd3dce8529736d1bb55c0801e53cd50dd4a82966f546843823a",
+      "source": "/Users/mohit/College/ERI-v4/backend/app/database.py",
+      "staged_from": "/home/hatch/workspace/v4-work/p10-research-evaluation/mac-checkout-20261208/backend/app/database.py"
+    },
+    {
+      "destination": "backend/app/engine/__init__.py",
+      "sha256": "a6d5a9e7e8a64e56d64518961a8d27713b4bdcc833cb73fc66dc7a1365de2d19",
+      "source": "/Users/mohit/College/ERI-v4/backend/app/engine/__init__.py",
+      "staged_from": "/home/hatch/workspace/v4-work/p10-research-evaluation/mac-checkout-20261208/backend/app/engine/__init__.py"
+    },
+    {
+      "destination": "backend/app/engine/analysis.py",
+      "sha256": "57863ed6b3d13d08b94fc482699d8a4582db771d0545d0bb0baac15b47204912",
+      "source": "/Users/mohit/College/ERI-v4/backend/app/engine/analysis.py",
+      "staged_from": "/home/hatch/workspace/v4-work/p10-research-evaluation/mac-checkout-20261208/backend/app/engine/analysis.py"
+    },
+    {
+      "destination": "backend/app/engine/certificates.py",
+      "sha256": "ce9c0d1d0685d56543f8deec434afc2323e8a86e12c93cdabe24aa5733b11092",
+      "source": "/Users/mohit/College/ERI-v4/backend/app/engine/certificates.py",
+      "staged_from": "/home/hatch/workspace/v4-work/p10-research-evaluation/mac-checkout-20261208/backend/app/engine/certificates.py"
+    },
+    {
+      "destination": "backend/app/engine/common_recovery.py",
+      "sha256": "4feb70bfe06aa5f5fd8b5a587d4c75b3798102fbb6ec4825850928a453426a26",
+      "source": "/Users/mohit/College/ERI-v4/backend/app/engine/common_recovery.py",
+      "staged_from": "/home/hatch/workspace/v4-work/p10-research-evaluation/mac-checkout-20261208/backend/app/engine/common_recovery.py"
+    },
+    {
+      "destination": "backend/app/engine/containment.py",
+      "sha256": "a6aaf94f2a7257f59fb318519ab99f80fffcc51c57b5ab5761986fd14417b873",
+      "source": "/Users/mohit/College/ERI-v4/backend/app/engine/containment.py",
+      "staged_from": "/home/hatch/workspace/v4-work/p10-research-evaluation/mac-checkout-20261208/backend/app/engine/containment.py"
+    },
+    {
+      "destination": "backend/app/engine/hardening.py",
+      "sha256": "9ce041980d19140756520c6f0eced6d008a705aeddaea7b9c6af3c2284cc34f3",
+      "source": "/Users/mohit/College/ERI-v4/backend/app/engine/hardening.py",
+      "staged_from": "/home/hatch/workspace/v4-work/p10-research-evaluation/mac-checkout-20261208/backend/app/engine/hardening.py"
+    },
+    {
+      "destination": "backend/app/engine/inventory.py",
+      "sha256": "cd1da37a613861811939881917d1697b6ebd5ff79b0dbaaeaf1b48165a140b50",
+      "source": "/Users/mohit/College/ERI-v4/backend/app/engine/inventory.py",
+      "staged_from": "/home/hatch/workspace/v4-work/p10-research-evaluation/mac-checkout-20261208/backend/app/engine/inventory.py"
+    },
+    {
+      "destination": "backend/app/engine/local_recovery.py",
+      "sha256": "1f1cb2af6c4653ace6010ce07596ba3076db4f2d356cdae5ea2160bb8fd18c51",
+      "source": "/Users/mohit/College/ERI-v4/backend/app/engine/local_recovery.py",
+      "staged_from": "/home/hatch/workspace/v4-work/p10-research-evaluation/mac-checkout-20261208/backend/app/engine/local_recovery.py"
+    },
+    {
+      "destination": "backend/app/engine/policy.py",
+      "sha256": "31763dbc622dc4b935009081e1d54d87b7337005bbf8cef26efbca4144d85758",
+      "source": "/Users/mohit/College/ERI-v4/backend/app/engine/policy.py",
+      "staged_from": "/home/hatch/workspace/v4-work/p10-research-evaluation/mac-checkout-20261208/backend/app/engine/policy.py"
+    },
+    {
+      "destination": "backend/app/engine/recoverability.py",
+      "sha256": "75d5fa0cc7d28a071c7d4be56b6714841e9b8ee81956211ea0eed1ef6cc2d08f",
+      "source": "/Users/mohit/College/ERI-v4/backend/app/engine/recoverability.py",
+      "staged_from": "/home/hatch/workspace/v4-work/p10-research-evaluation/mac-checkout-20261208/backend/app/engine/recoverability.py"
+    },
+    {
+      "destination": "backend/app/engine/release_selection.py",
+      "sha256": "97a5c919ba9a3ccf544b6c8ec0aaa82675ba0075a0aa0edf6e27e1f19c892e4b",
+      "source": "/Users/mohit/College/ERI-v4/backend/app/engine/release_selection.py",
+      "staged_from": "/home/hatch/workspace/v4-work/p10-research-evaluation/mac-checkout-20261208/backend/app/engine/release_selection.py"
+    },
+    {
+      "destination": "backend/app/engine/timed.py",
+      "sha256": "256da1b498b38d0b0eaf71cdaa93ed7ed0269d6819cdeb542d767d657e794493",
+      "source": "/Users/mohit/College/ERI-v4/backend/app/engine/timed.py",
+      "staged_from": "/home/hatch/workspace/v4-work/p10-research-evaluation/mac-checkout-20261208/backend/app/engine/timed.py"
+    },
+    {
+      "destination": "backend/app/cut_sets.py",
+      "sha256": "f4c289dec2cd87ea510dc723a6fd7725a2dc022902d442009ac861cd5d349196",
+      "source": "/Users/mohit/College/ERI-v4/backend/app/cut_sets.py",
+      "staged_from": "/home/hatch/workspace/v4-work/p10-research-evaluation/mac-checkout-20261208/backend/app/cut_sets.py"
+    },
+    {
+      "destination": "backend/app/blast_radius.py",
+      "sha256": "59ada0725fdabc14de50e4e0231df13b2c7a9d47c172cdc7744011e7e96d1157",
+      "source": "/Users/mohit/College/ERI-v4/backend/app/blast_radius.py",
+      "staged_from": "/home/hatch/workspace/v4-work/p10-research-evaluation/mac-checkout-20261208/backend/app/blast_radius.py"
+    },
+    {
+      "destination": "backend/app/counterfactuals.py",
+      "sha256": "e4dff352ba7da23b5f39abddb89a758245c087cd0df272827276090bfb2f28eb",
+      "source": "/Users/mohit/College/ERI-v4/backend/app/counterfactuals.py",
+      "staged_from": "/home/hatch/workspace/v4-work/p10-research-evaluation/mac-checkout-20261208/backend/app/counterfactuals.py"
+    },
+    {
+      "destination": "demo-inventory.json",
+      "sha256": "68e38e4984d7bef92ab05acaf8ff27f64b0aee9ffec2f1192ac356b98b7db193",
+      "source": "/Users/mohit/College/ERI-v4/demo-inventory.json",
+      "staged_from": "/home/hatch/workspace/v4-work/p10-research-evaluation/mac-checkout-20261208/demo-inventory.json"
+    },
+    {
+      "destination": "demo-inventory-safe.json",
+      "sha256": "5c97694384a3ba321737aecc03b9c1c522d98ed3dc10d42d507774afc3f40d0e",
+      "source": "/Users/mohit/College/ERI-v4/demo-inventory-safe.json",
+      "staged_from": "/home/hatch/workspace/v4-work/p10-research-evaluation/mac-checkout-20261208/demo-inventory-safe.json"
+    },
+    {
+      "destination": "demo-inventory-shared-role.json",
+      "sha256": "47aa82570230a3633a16878a3f20c09130739a23204320f55bbabf66fca3c13b",
+      "source": "/Users/mohit/College/ERI-v4/demo-inventory-shared-role.json",
+      "staged_from": "/home/hatch/workspace/v4-work/p10-research-evaluation/mac-checkout-20261208/demo-inventory-shared-role.json"
+    },
+    {
+      "destination": "backend/tests/test_recoverability.py",
+      "sha256": "beb3cb98ac8877983e98c4375ac3b550aae402db3e51c89555407ff6757420f7",
+      "source": "/Users/mohit/College/ERI-v4/backend/tests/test_recoverability.py",
+      "staged_from": "/home/hatch/workspace/v4-work/p10-research-evaluation/mac-checkout-20261208/backend/tests/test_recoverability.py"
+    },
+    {
+      "destination": "backend/app/change_detection.py",
+      "sha256": "44616450f906602b0a295531edf504d97624f29c44abad685ea6785552866052",
+      "source": "/Users/mohit/College/ERI-v4/backend/app/change_detection.py",
+      "staged_from": "/home/hatch/workspace/v4-work/p10-research-evaluation/mac-checkout-20261208/backend/app/change_detection.py"
+    },
+    {
+      "destination": "backend/app/requalification.py",
+      "sha256": "ec56fac77679adbe02e88c2265baeb2e04c1b139f8636488596bbbc383a958d7",
+      "source": "/Users/mohit/College/ERI-v4/backend/app/requalification.py",
+      "staged_from": "/home/hatch/workspace/v4-work/p10-research-evaluation/mac-checkout-20261208/backend/app/requalification.py"
+    },
+    {
+      "destination": "backend/validation/manifests.py",
+      "sha256": "fba76b7f5e677dab4c7b6693651ad631fe4f8ce815c4000b6ad4512caffccd3f",
+      "source": "/Users/mohit/College/ERI-v4/backend/validation/manifests.py",
+      "staged_from": "/home/hatch/workspace/v4-work/p10-research-evaluation/mac-checkout-20261208/backend/validation/manifests.py"
+    },
+    {
+      "destination": "backend/tests/test_p8_soundness.py",
+      "sha256": "8538b0382538f62175f40dbb10cb9c8cef7b7c407863fe0ddeae5926a2fb3d24",
+      "source": "/Users/mohit/College/ERI-v4/backend/tests/test_p8_soundness.py",
+      "staged_from": "/home/hatch/workspace/v4-work/p10-research-evaluation/mac-checkout-20261208/backend/tests/test_p8_soundness.py"
+    },
+    {
+      "destination": "reference-benchmark.json",
+      "sha256": "d88aa83e0b19d6e64c6dfec29ee5e4b1202425bd222aa733228291b515df1094",
+      "source": "CSX-SRB landing (recorded Mac reference, Addendum 364; Mac csx-srb-results.json hash confirmation pending Mac return, expected d88aa83e...)",
+      "staged_from": "/home/hatch/workspace/v4-work/csx-srb-landing/reference-benchmark.json"
+    }
+  ],
+  "mac_checkout": "/Users/mohit/College/ERI-v4"
+}

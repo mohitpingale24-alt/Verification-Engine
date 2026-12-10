@@ -1,0 +1,27 @@
+--- mac-current/worker.py	2026-12-07 08:02:26.638088308 +0000
++++ verify-tree/backend/app/worker.py	2026-12-07 08:09:38.767868212 +0000
+@@ -429,6 +429,24 @@
+                 requalified = requalify_osv_scans(self.session_factory, user)
+                 record = None
+                 job_message = f"Requalified {len(requalified)} stored OSV scan(s)"
++            elif kind == "p8_requalification":
++                # P8 (design §6.4): dependency-scoped incremental
++                # requalification. The job's params are frozen at
++                # queue time (change set + manifests + inputs_sha256);
++                # run_p8_requalification verifies the binding, plans
++                # the incremental run, executes the per-result re-runs
++                # and records the run rows. It never queues another
++                # p8_requalification job (no loop); a full re-run
++                # decision is reported, not run inline. The job
++                # itself completes with record None (its outcome
++                # lives in p8_requalification_runs + the audit rows).
++                from .requalification import run_p8_requalification
++                self._progress(job_id, 10, "Planning incremental requalification")
++                outcome = run_p8_requalification(
++                    self.session_factory, user, params, job_id=job_id)
++                self._progress(job_id, 90, "Recording requalification history")
++                record = None
++                job_message = outcome["job_message"]
+             elif kind == "reassessment":
+                 # Step 2a (P2): an authorized reassessment job. It re-runs
+                 # the assessment for the flagged analysis's contract by

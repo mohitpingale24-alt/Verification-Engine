@@ -1,0 +1,59 @@
+{
+  "base_runner_sha256": null,
+  "created_at": null,
+  "dataset": "CSX-SRB",
+  "environment": {
+    "architecture": "arm64",
+    "platform": "Darwin",
+    "python": "3.12.10",
+    "z3": "5.1.0"
+  },
+  "frozen_tree": {
+    "app_fingerprint": "af0176ed61b66709b7cf1a85c9d977694813e415a41cc56b7594524b1ccd785d",
+    "commit": "d905c694e076eb3dc981fba091b0dbb1c1c5048d",
+    "engine_fingerprint": "a8e60c157154312c10af8d7e9d154db23225df99aad25852c2b4fe3d4e5e605c",
+    "extended_fingerprint": "ec54e7ea34d9b56e67d92d0856cc71a360d7d85d1a0976cd3573d1c725465caa",
+    "graph_schema": 7,
+    "migration_head": "0028"
+  },
+  "implementation": {
+    "file:backend/app/exposure.py": "32e59e7d66225fb4e5acccc7e61ae76163524c61c0c9c322f222ff9ec22feb71",
+    "file:backend/validation/recovery_properties.py": "c11579234163f1ef698ae6f09cadbb5c3f08361b410d3f0440462e7fdadd9fad",
+    "file:scripts/csx_srb_manifest.py": "d953857a51c5af4eff6ca5cdbef417662f92b35faa5e33527d0441b93fc31382"
+  },
+  "inputs": {
+    "file:backend/validation/extended_recovery_models.py": {
+      "input_class": "reference_verdict",
+      "kind": "reference_model",
+      "sha256": "4bcafcbe740de8be643b3b81be0a4e934e2a4e696e4dd6fa7096024e66ffb7e4"
+    },
+    "file:backend/validation/external_recovery_model.py": {
+      "input_class": "reference_verdict",
+      "kind": "reference_model",
+      "sha256": "9c8d8e402ec5c479869c30a0ed1d81cad54e00fddaae3c921b4e8c9bf25d114a"
+    },
+    "file:backend/validation/validate_extended_recovery_models.py": {
+      "input_class": "reference_verdict",
+      "kind": "reference_driver",
+      "sha256": "c8cff08ceab1a5f4e0ab4edee87b40814a147af84c5c116d5c971df37e8c1078"
+    },
+    "file:backend/validation/validate_recovery_properties.py": {
+      "input_class": "reference_verdict",
+      "kind": "reference_driver",
+      "sha256": "f56959e29b7e6cce61af20cb732b4b8b27f5ede69dc2cc92b8eb0d6e07ad3dea"
+    }
+  },
+  "manifest_id": "csx-srb-run-e99f6a4be766",
+  "reference_outputs": {
+    "reference:33": {
+      "sha256": "e4adea985981ef2de1f49dda3d00b67eb8693f0049d9bc4bbcc0c2efc1688b61"
+    },
+    "reference:42": {
+      "sha256": "568438b206f13055d2e9c1f5bcfc1bcd5003e46ee83cee8d36cc1b94a80684ae"
+    }
+  },
+  "run_id": "94190bfc-eb0c-4767-be8d-89935e52f4b9",
+  "runner": "scripts/benchmark_csx_srb.py",
+  "runner_sha256": "c83f4eaadb921aa876b68f3de5e7c182fcbe3b4d3e46ab7aebea132d6243a18c",
+  "state": "current"
+}

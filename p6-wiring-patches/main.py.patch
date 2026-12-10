@@ -1,0 +1,19 @@
+--- a/backend/app/main.py
++++ b/backend/app/main.py
+@@ -25,6 +25,7 @@
+ from . import __version__
+ from . import auth
+ from . import gaps_recovery
++from .threat_intel import routes as threat_intel_routes
+ from .config import Settings
+ from .database import CollectionRun, LabRun, Analysis, Audit, ContainmentPolicy, DomainRelationship, EvidenceReview, EvidenceSource, EvidenceSubmission, EvidenceMonitor, EvidenceMonitorRun, HardeningRecommendation, Incident, Inventory, Job, LoginSession, RecoveryContract, RecoverySelection, ReleaseRebuild, User, Workspace, audit, iso, make_database, migrate_database
+ from .database import CollectedResource, CollectionRoot, CollectionRun, DataSource, LiveEnvironment, SbomScan, SbomComponent, TelemetryEvent, VulnerabilityFinding, VulnerabilityFindingReview
+@@ -326,6 +327,8 @@
+     # Final-gaps worker A: recovery execution routes (Evaluate / Approve /
+     # Restore / Cancel / Validate / Export) live in gaps_recovery.py.
+     app.include_router(gaps_recovery.router)
++    # P6 threat-intel wiring (migration 0024): read route + refresh trigger.
++    app.include_router(threat_intel_routes.router)
+     app.add_middleware(CORSMiddleware, allow_origins=list(settings.allowed_origins), allow_credentials=True,
+                        allow_methods=["GET", "POST", "PUT", "DELETE"],
+                        allow_headers=["Content-Type", "X-CSRF-Token", "If-Match"])

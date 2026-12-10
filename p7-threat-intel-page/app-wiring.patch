@@ -1,0 +1,34 @@
+--- a/frontend/src/App.tsx
++++ b/frontend/src/App.tsx
+@@ -1,6 +1,6 @@
+ import { useCollectionPage, PageControls } from './pagination';
+ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+-import { Activity, AlertTriangle, ArrowRight, Bell, Boxes, Bug, ChevronDown, ChevronRight, ChevronsLeft, ChevronsRight, ClipboardCheck, Cloud, Database, FileCheck2, FileText, FlaskConical, LayoutDashboard, LifeBuoy, LogOut, Menu, Moon, Network, Package, RefreshCw, ScrollText, Search, Settings2, ShieldAlert, ShieldCheck, Sun, Wrench, X } from 'lucide-react';
++import { Activity, AlertTriangle, ArrowRight, Bell, Boxes, Bug, ChevronDown, ChevronRight, ChevronsLeft, ChevronsRight, ClipboardCheck, Cloud, Crosshair, Database, FileCheck2, FileText, FlaskConical, LayoutDashboard, LifeBuoy, LogOut, Menu, Moon, Network, Package, RefreshCw, ScrollText, Search, Settings2, ShieldAlert, ShieldCheck, Sun, Wrench, X } from 'lucide-react';
+ import { api, collection, onUnauthorized, send, setSession } from './api';
+ import Auth from './Auth';
+ import ResilienceLab from './ResilienceLab';
+@@ -14,6 +14,7 @@
+ import Dependencies from './Dependencies';
+ import Vulnerabilities from './Vulnerabilities';
+ import ExposureManagement from './ExposureManagement';
++import ThreatIntelligence from './ThreatIntelligence';
+ import Incidents from './Incidents';
+ import RecoverySelection from './RecoverySelection';
+ import { CloudCostSummary, Inventories, InventoryDetail, isFreeMetadataPolicy, type CloudCostPolicy } from './Inventory';
+@@ -36,6 +37,7 @@
+     { key: 'dependencies', name: 'Dependencies', icon: Boxes },
+     { key: 'vulnerabilities', name: 'Vulnerabilities', icon: Bug },
+     { key: 'exposure', name: 'Exposure Management', icon: ShieldAlert },
++    { key: 'threat-intel', name: 'Threat Intelligence', icon: Crosshair },
+   ] },
+   { name: 'Recovery', items: [
+     { key: 'contracts', name: 'Recovery Contracts', icon: ClipboardCheck },
+@@ -288,6 +290,7 @@
+       {route.page === 'dependencies' && <Dependencies readOnly={user?.role === 'reviewer'} />}
+       {route.page === 'vulnerabilities' && <Vulnerabilities readOnly={user?.role === 'reviewer'} onOpenIncidents={() => navigate('incidents')} />}
+       {route.page === 'exposure' && <ExposureManagement id={route.id} notify={notify} />}
++      {route.page === 'threat-intel' && <ThreatIntelligence id={route.id} notify={notify} readOnly={user?.role === 'reviewer'} />}
+       {route.page === 'incidents' && <Incidents readOnly={user?.role === 'reviewer'} />}
+       {route.page === 'hardening' && <HardeningPage analyses={analyses} contracts={contracts} snapshots={snapshots} navigate={navigate} />}
+       {route.page === 'monitoring' && <MonitoringPage analyses={analyses} contracts={contracts} />}

@@ -1,0 +1,15 @@
+{
+  "source": "FIRST EPSS bulk scores",
+  "url": "https://epss.cyentia.com/epss_scores-current.csv.gz",
+  "fetched_at": "2026-12-07T08:04:26.598555+00:00",
+  "model_version": "v2026.06.15",
+  "score_date": "2026-12-06T12:03:03Z",
+  "rows": 419895,
+  "gz_bytes": 2941349,
+  "sha256": "df26a880402215cd48a2fc63ec9c0e2b542173019d361bd56bc47a3a61aca581",
+  "lookup": {
+    "cve": "CVE-2021-44228",
+    "epss": 0.99999,
+    "percentile": 1.0
+  }
+}

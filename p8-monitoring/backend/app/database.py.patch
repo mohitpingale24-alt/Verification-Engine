@@ -1,0 +1,40 @@
+--- mac-current/database.py	2026-12-07 08:02:26.638433828 +0000
++++ verify-tree/backend/app/database.py	2026-12-07 08:09:45.259868165 +0000
+@@ -216,6 +216,37 @@
+     finished_at: Mapped[float | None] = mapped_column(Float, nullable=True)
+ 
+ 
++class P8RequalificationRun(Base):
++    # P8 (design §7.1): one row per requalified result. History is
++    # append-only -- a row is never edited after it is written, and
++    # the current state of a result is the latest row's state_after.
++    # trigger is the first (sorted) trigger that hit this result;
++    # the full trigger list rides in re_run_output.
++    __tablename__ = "p8_requalification_runs"
++    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
++    trigger: Mapped[str] = mapped_column(String(20), index=True)
++    result_id: Mapped[str] = mapped_column(String(200), index=True)
++    result_kind: Mapped[str] = mapped_column(String(40), index=True)
++    state_before: Mapped[str] = mapped_column(String(20))
++    state_after: Mapped[str] = mapped_column(String(20))
++    re_run_inputs_sha256: Mapped[str] = mapped_column(String(64))
++    re_run_output: Mapped[dict] = mapped_column(JSON)
++    verdict_changed: Mapped[bool] = mapped_column(default=False)
++    actor: Mapped[str] = mapped_column(ForeignKey("users.id"))
++    job_id: Mapped[str] = mapped_column(ForeignKey("jobs.id"), index=True)
++    duration_ms: Mapped[float | None] = mapped_column(Float, nullable=True)
++    created_at: Mapped[float] = mapped_column(Float, default=time.time, index=True)
++    finished_at: Mapped[float | None] = mapped_column(Float, nullable=True)
++    __table_args__ = (
++        CheckConstraint("trigger IN ('M1','M2','M3','M4','M5','M6','M7','M8','M9','M10')",
++                        name="ck_p8_run_trigger"),
++        CheckConstraint("state_before IN ('current','stale','requalified','withdrawn','unknown')",
++                        name="ck_p8_run_state_before"),
++        CheckConstraint("state_after IN ('current','stale','requalified','withdrawn','unknown')",
++                        name="ck_p8_run_state_after"),
++    )
++
++
+ class DataSource(Base):
+     __tablename__ = "data_sources"
+     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)

@@ -1,0 +1,38 @@
+{
+  "dimension": 10,
+  "finished_at": "2026-12-08T01:37:31+00:00",
+  "inputs": {
+    "prerequisite": "P9 lab run L8 (recover) on both adapters. The P9 lab build is in progress (Red Panda); no L8 run record exists yet."
+  },
+  "limits": "Awaiting the P9 lab run. This is not a failure and not a pass. The precedent below is the 3.0 record, cited as precedent \u2014 it is not a P10 measurement.",
+  "machine": {
+    "architecture": "x86_64",
+    "hostname": "htch-runtime",
+    "platform": "Linux",
+    "python": "3.12.3"
+  },
+  "method": "P9 L8 runs: measured recovery seconds (wall time from injection to validated restore), rows lost, business-validation pass rate per scenario.",
+  "metric": "recovery-preservation",
+  "notes": "Prerequisite: P9 lab run L8 (recover) on both adapters. The P9 lab build is in progress (Red Panda); no L8 run record exists yet.",
+  "started_at": "2026-12-08T01:37:31+00:00",
+  "status": "awaiting",
+  "tree": {
+    "lab_work_dir": "/home/hatch/workspace/v4-work/p9-operational-lab/",
+    "name": "P9 lab chain (not yet run)"
+  },
+  "unit": "seconds + rows lost + pass rate",
+  "value": {
+    "precedent": {
+      "pg_lab": "19/19",
+      "postgres_measured_ms": 1074,
+      "predicted_rto_ms": 72,
+      "prediction_note": "Recorded separately; never quoted as recovery time (underestimates ~15x).",
+      "rows_lost": 0,
+      "source": "3.0 final acceptance report \u00a73.4 / \u00a72.2 step 6",
+      "sqlite_measured_ms": 1060
+    },
+    "status": "awaiting"
+  },
+  "verification": "MacBook rules on the lab run in an Addendum once it exists (D4).",
+  "worker": "Green Peas (MUSE 707)"
+}

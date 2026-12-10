@@ -118,7 +118,7 @@ def test_upgrade_from_previous_revision_preserves_every_prior_row_and_is_repeata
             migrate_database(url)
         assert _all_prior_rows(engine, metadata) == before
         with engine.connect() as connection:
-            assert connection.execute(text("SELECT version_num FROM alembic_version")).scalar_one() == "0022"
+            assert connection.execute(text("SELECT version_num FROM alembic_version")).scalar_one() == "0028"
             actual = dict(connection.execute(select(reflected.tables["evidence_reviews"])).mappings().one())
             assert actual == _review_values()
     finally:

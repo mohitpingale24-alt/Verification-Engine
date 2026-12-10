@@ -152,7 +152,7 @@ def test_postgres_migration_and_read_committed_override(postgres_store):
     with pg.engine.connect() as connection:
         assert connection.exec_driver_sql("SELECT current_schema()").scalar() == pg.schema
         assert connection.exec_driver_sql("SHOW transaction_isolation").scalar() == "read committed"
-        assert connection.exec_driver_sql("SELECT version_num FROM alembic_version").scalar() == "0022"
+        assert connection.exec_driver_sql("SELECT version_num FROM alembic_version").scalar() == "0028"
         assert set(Base.metadata.tables).issubset(inspect(connection).get_table_names(schema=pg.schema))
 
 

@@ -1,0 +1,32 @@
+--- a/backend/validation/refinement_obligations.py	2026-12-08 05:51:41.995790356 +0000
++++ b/backend/validation/refinement_obligations.py	2026-12-08 05:51:51.218790748 +0000
+@@ -3,9 +3,12 @@
+ Design: p4-r2-r3-design.md section A (R2). This file is the Mac
+ version of the obligations checker: it is written against the
+ Mac's landed refinement file (``backend/validation/refinement_scope.py``,
+-383 lines: original five-file table + P8 extended table, 120
++390 lines: original five-file table + P8 extended table, 120
+ declarations, reviewed pin ``a951bc8f...``, plus the app pin as
+-PROPOSED ``657eec52...``) and the Mac's manifest checker
++REVIEWED ``c7c727d1...`` (re-pinned from ``657eec52...`` after the
++``validate_graph`` docstring fix moved the pin; PROPOSED
++``af0176ed...`` recorded, promotion owed with the hard-bound
++landing) and the Mac's manifest checker
+ (``backend/validation/qualification_manifest.py``). It replaces the
+ VM-only draft in ``p4-extend/r2-obligations/``, which was verified
+ against the VM's R2 tree and is superseded by this file: the Mac's
+@@ -26,7 +29,13 @@
+ 
+ What it uses (nothing re-implemented): the Mac's own call-closure
+ checker (``check_call_closure`` -- O1-P2 calls it and requires zero
+-violations, zero unresolvable, zero exclusions used) and the Mac's
++violations, zero unresolvable, zero exclusions used; T2 stays open
++on this tree (Addendum 411 correction, 2026-12-08): the live
++oracle-calling effect ``synthesize_containment`` and its helpers
++``node_id`` and ``state_evidence`` are outside every pin -- the
++fresh extended table is 120 declarations with no T2 trio, and
++adding them would move the pin, which is MacBook's decision)
++and the Mac's
+ own manifest checker (``qualification_manifest.check_manifest`` --
+ O2-P3 calls it on the two rebased crosscheck manifests). The
+ obligations module only wires those existing checks into the

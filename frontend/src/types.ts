@@ -21,6 +21,7 @@ export interface InventoryPayload {
   gaps: { service: string; region?: string; operation: string; message: string; resource_id?: string }[];
 }
 export interface Snapshot {
+  payload_view?: "configuration" | "summary";
   id: string; name: string; account_id: string; regions: string[]; source: string;
   created_at: string; resource_count: number; gap_count: number; payload?: InventoryPayload;
 }
@@ -178,7 +179,7 @@ export interface SbomFinding {
 }
 export interface SbomScan {
   id: string; source_id: string | null; target: string; tool: string;
-  tool_version: string | null; status: 'completed' | 'unknown' | 'failed';
+  tool_version: string | null; status: 'queued' | 'running' | 'completed' | 'unknown' | 'failed' | 'cancelled';
   component_count: number | null; finding_count: number | null;
   advisory_fetched_at: string | null; advisory_stale: boolean;
   sbom_sha256: string | null; created_at: string;

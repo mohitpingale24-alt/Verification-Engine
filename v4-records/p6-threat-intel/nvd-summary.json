@@ -1,0 +1,32 @@
+{
+  "source": "NVD API 2.0",
+  "fetched_at": "2026-12-07T07:59:33.757792+00:00",
+  "id": "CVE-2021-44228",
+  "published": "2021-12-10T10:15:09.143",
+  "last_modified": "2026-08-11T19:33:44.513",
+  "vuln_status": "Analyzed",
+  "description": "Apache Log4j2 2.0-beta9 through 2.15.0 (excluding security releases 2.12.2, 2.12.3, and 2.3.1) JNDI features used in configuration, log messages, and parameters do not protect against attacker controlled LDAP and other JNDI related endpoints. An attacker who can control log messages or log message p",
+  "cvss": {
+    "family": "cvssMetricV31",
+    "version": "3.1",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+    "base_score": 10.0,
+    "base_severity": null,
+    "source": "nvd@nist.gov",
+    "type": "Primary"
+  },
+  "cwes": [
+    "CWE-20",
+    "CWE-400",
+    "CWE-502",
+    "CWE-917"
+  ],
+  "cpe_vulnerable_criteria": [
+    "cpe:2.3:o:siemens:6bk1602-0aa12-0tp0_firmware:*:*:*:*:*:*:*:*",
+    "cpe:2.3:o:siemens:6bk1602-0aa22-0tp0_firmware:*:*:*:*:*:*:*:*",
+    "cpe:2.3:o:siemens:6bk1602-0aa32-0tp0_firmware:*:*:*:*:*:*:*:*",
+    "cpe:2.3:o:siemens:6bk1602-0aa42-0tp0_firmware:*:*:*:*:*:*:*:*",
+    "cpe:2.3:o:siemens:6bk1602-0aa52-0tp0_firmware:*:*:*:*:*:*:*:*"
+  ],
+  "references": 103
+}

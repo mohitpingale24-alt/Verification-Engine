@@ -1,0 +1,4184 @@
+[
+  {
+    "cases": [
+      {
+        "analytical": false,
+        "bounded_smt": {
+          "max_steps": 1,
+          "status": "holds_within_bound"
+        },
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": [
+              0,
+              1,
+              2
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 2,
+              "states": [
+                0,
+                1,
+                2
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            2
+          ],
+          "possible_recovery": {
+            "holds": false,
+            "witness": null
+          },
+          "reachable_states": 3,
+          "status": "complete"
+        },
+        "matched": true,
+        "scenario": "synchronous_before"
+      },
+      {
+        "analytical": true,
+        "bounded_smt": {
+          "max_steps": 2,
+          "status": "holds_within_bound"
+        },
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": null,
+            "holds": true
+          },
+          "inevitable_recovery": {
+            "counterexample": null,
+            "holds": true
+          },
+          "non_goal_deadlocks": [],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "reachable_states": 4,
+          "status": "complete"
+        },
+        "matched": true,
+        "scenario": "synchronous_at"
+      },
+      {
+        "analytical": true,
+        "bounded_smt": {
+          "max_steps": 3,
+          "status": "holds_within_bound"
+        },
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": null,
+            "holds": true
+          },
+          "inevitable_recovery": {
+            "counterexample": null,
+            "holds": true
+          },
+          "non_goal_deadlocks": [],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "reachable_states": 4,
+          "status": "complete"
+        },
+        "matched": true,
+        "scenario": "synchronous_after"
+      },
+      {
+        "analytical": false,
+        "bounded_smt": {
+          "max_steps": 3,
+          "states": [
+            0,
+            1,
+            3
+          ],
+          "status": "counterexample"
+        },
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": [
+              0,
+              1,
+              3
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 2,
+              "states": [
+                0,
+                1,
+                3
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            3
+          ],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1,
+              2,
+              4
+            ]
+          },
+          "reachable_states": 5,
+          "status": "complete"
+        },
+        "matched": true,
+        "scenario": "synchronous_restore_failure"
+      },
+      {
+        "analytical": false,
+        "bounded_smt": {
+          "max_steps": 3,
+          "states": [
+            0,
+            1,
+            2
+          ],
+          "status": "counterexample"
+        },
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": [
+              0,
+              1,
+              2
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 2,
+              "states": [
+                0,
+                1,
+                2
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            2
+          ],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1,
+              3,
+              4
+            ]
+          },
+          "reachable_states": 5,
+          "status": "complete"
+        },
+        "matched": true,
+        "scenario": "synchronous_restore_abort"
+      },
+      {
+        "analytical": false,
+        "bounded_smt": {
+          "max_steps": 3,
+          "states": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "status": "counterexample"
+        },
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 3,
+              "states": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            3
+          ],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1,
+              2,
+              4
+            ]
+          },
+          "reachable_states": 5,
+          "status": "complete"
+        },
+        "matched": true,
+        "scenario": "synchronous_validation_failure"
+      },
+      {
+        "analytical": false,
+        "bounded_smt": {
+          "max_steps": 3,
+          "states": [
+            0,
+            1,
+            2
+          ],
+          "status": "counterexample"
+        },
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": [
+              0,
+              1,
+              2
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 2,
+              "states": [
+                0,
+                1,
+                2
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            2
+          ],
+          "possible_recovery": {
+            "holds": false,
+            "witness": null
+          },
+          "reachable_states": 3,
+          "status": "complete"
+        },
+        "matched": true,
+        "scenario": "synchronous_failure_only"
+      },
+      {
+        "analytical": false,
+        "bounded_smt": {
+          "max_steps": 2,
+          "status": "holds_within_bound"
+        },
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": [
+              0,
+              1,
+              3,
+              5
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 3,
+              "states": [
+                0,
+                1,
+                3,
+                5
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            5
+          ],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1,
+              2,
+              4
+            ]
+          },
+          "reachable_states": 6,
+          "status": "complete"
+        },
+        "matched": true,
+        "scenario": "narrow_before"
+      },
+      {
+        "analytical": true,
+        "bounded_smt": {
+          "max_steps": 3,
+          "status": "holds_within_bound"
+        },
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": null,
+            "holds": true
+          },
+          "inevitable_recovery": {
+            "counterexample": null,
+            "holds": true
+          },
+          "non_goal_deadlocks": [],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1,
+              2,
+              4
+            ]
+          },
+          "reachable_states": 7,
+          "status": "complete"
+        },
+        "matched": true,
+        "scenario": "narrow_at"
+      },
+      {
+        "analytical": true,
+        "bounded_smt": {
+          "max_steps": 4,
+          "status": "holds_within_bound"
+        },
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": null,
+            "holds": true
+          },
+          "inevitable_recovery": {
+            "counterexample": null,
+            "holds": true
+          },
+          "non_goal_deadlocks": [],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1,
+              2,
+              4
+            ]
+          },
+          "reachable_states": 7,
+          "status": "complete"
+        },
+        "matched": true,
+        "scenario": "narrow_after"
+      },
+      {
+        "analytical": false,
+        "bounded_smt": {
+          "max_steps": 4,
+          "states": [
+            0,
+            1,
+            3
+          ],
+          "status": "counterexample"
+        },
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": [
+              0,
+              1,
+              3
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 2,
+              "states": [
+                0,
+                1,
+                3
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            3,
+            7
+          ],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1,
+              2,
+              5
+            ]
+          },
+          "reachable_states": 9,
+          "status": "complete"
+        },
+        "matched": true,
+        "scenario": "narrow_restore_failure"
+      },
+      {
+        "analytical": false,
+        "bounded_smt": {
+          "max_steps": 4,
+          "states": [
+            0,
+            1,
+            4,
+            6
+          ],
+          "status": "counterexample"
+        },
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": [
+              0,
+              1,
+              2
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 2,
+              "states": [
+                0,
+                1,
+                2
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            2,
+            6
+          ],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1,
+              3,
+              5
+            ]
+          },
+          "reachable_states": 9,
+          "status": "complete"
+        },
+        "matched": true,
+        "scenario": "narrow_restore_abort"
+      },
+      {
+        "analytical": false,
+        "bounded_smt": {
+          "max_steps": 4,
+          "states": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "status": "counterexample"
+        },
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 3,
+              "states": [
+                0,
+                1,
+                2,
+                4
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            4,
+            7
+          ],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1,
+              2,
+              5
+            ]
+          },
+          "reachable_states": 9,
+          "status": "complete"
+        },
+        "matched": true,
+        "scenario": "narrow_validation_failure"
+      },
+      {
+        "analytical": false,
+        "bounded_smt": {
+          "max_steps": 4,
+          "states": [
+            0,
+            1,
+            2
+          ],
+          "status": "counterexample"
+        },
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": [
+              0,
+              1,
+              2
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 2,
+              "states": [
+                0,
+                1,
+                2
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            2,
+            4
+          ],
+          "possible_recovery": {
+            "holds": false,
+            "witness": null
+          },
+          "reachable_states": 5,
+          "status": "complete"
+        },
+        "matched": true,
+        "scenario": "narrow_failure_only"
+      },
+      {
+        "analytical": false,
+        "bounded_smt": {
+          "max_steps": 6,
+          "status": "holds_within_bound"
+        },
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": [
+              0,
+              1,
+              3,
+              8,
+              16,
+              26,
+              36,
+              42
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 7,
+              "states": [
+                0,
+                1,
+                3,
+                8,
+                16,
+                26,
+                36,
+                42
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            42
+          ],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1,
+              2,
+              6
+            ]
+          },
+          "reachable_states": 45,
+          "status": "complete"
+        },
+        "matched": true,
+        "scenario": "delayed_start_before"
+      },
+      {
+        "analytical": true,
+        "bounded_smt": {
+          "max_steps": 7,
+          "status": "holds_within_bound"
+        },
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": null,
+            "holds": true
+          },
+          "inevitable_recovery": {
+            "counterexample": null,
+            "holds": true
+          },
+          "non_goal_deadlocks": [],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1,
+              2,
+              6
+            ]
+          },
+          "reachable_states": 46,
+          "status": "complete"
+        },
+        "matched": true,
+        "scenario": "delayed_start_at"
+      },
+      {
+        "analytical": true,
+        "bounded_smt": {
+          "max_steps": 8,
+          "status": "holds_within_bound"
+        },
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": null,
+            "holds": true
+          },
+          "inevitable_recovery": {
+            "counterexample": null,
+            "holds": true
+          },
+          "non_goal_deadlocks": [],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1,
+              2,
+              6
+            ]
+          },
+          "reachable_states": 46,
+          "status": "complete"
+        },
+        "matched": true,
+        "scenario": "delayed_start_after"
+      },
+      {
+        "analytical": false,
+        "bounded_smt": {
+          "max_steps": 8,
+          "states": [
+            0,
+            1,
+            3
+          ],
+          "status": "counterexample"
+        },
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": [
+              0,
+              1,
+              3
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 2,
+              "states": [
+                0,
+                1,
+                3
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            3,
+            9,
+            13,
+            19,
+            22,
+            27,
+            32,
+            37,
+            45
+          ],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1,
+              2,
+              7
+            ]
+          },
+          "reachable_states": 55,
+          "status": "complete"
+        },
+        "matched": true,
+        "scenario": "delayed_start_restore_failure"
+      },
+      {
+        "analytical": false,
+        "bounded_smt": {
+          "max_steps": 8,
+          "states": [
+            0,
+            1,
+            4,
+            8
+          ],
+          "status": "counterexample"
+        },
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": [
+              0,
+              1,
+              2
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 2,
+              "states": [
+                0,
+                1,
+                2
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            2,
+            8,
+            12,
+            18,
+            21,
+            26,
+            31,
+            36,
+            44
+          ],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1,
+              3,
+              7
+            ]
+          },
+          "reachable_states": 55,
+          "status": "complete"
+        },
+        "matched": true,
+        "scenario": "delayed_start_restore_abort"
+      },
+      {
+        "analytical": false,
+        "bounded_smt": {
+          "max_steps": 8,
+          "states": [
+            0,
+            1,
+            4,
+            12,
+            25,
+            40,
+            53
+          ],
+          "status": "counterexample"
+        },
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": [
+              0,
+              1,
+              2,
+              5
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 3,
+              "states": [
+                0,
+                1,
+                2,
+                5
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            5,
+            13,
+            15,
+            22,
+            26,
+            28,
+            33,
+            37,
+            39,
+            42,
+            44,
+            48,
+            50,
+            53,
+            55,
+            57,
+            60,
+            62
+          ],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1,
+              2,
+              7
+            ]
+          },
+          "reachable_states": 64,
+          "status": "complete"
+        },
+        "matched": true,
+        "scenario": "delayed_start_validation_failure"
+      },
+      {
+        "analytical": false,
+        "bounded_smt": {
+          "max_steps": 8,
+          "states": [
+            0,
+            1,
+            4,
+            9,
+            14
+          ],
+          "status": "counterexample"
+        },
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": [
+              0,
+              1,
+              2
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 2,
+              "states": [
+                0,
+                1,
+                2
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            2,
+            5,
+            8,
+            10,
+            12,
+            14,
+            15,
+            17,
+            18
+          ],
+          "possible_recovery": {
+            "holds": false,
+            "witness": null
+          },
+          "reachable_states": 19,
+          "status": "complete"
+        },
+        "matched": true,
+        "scenario": "delayed_start_failure_only"
+      },
+      {
+        "analytical": false,
+        "bounded_smt": {
+          "max_steps": 4,
+          "status": "holds_within_bound"
+        },
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": [
+              0,
+              1,
+              3,
+              6,
+              9,
+              11
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 5,
+              "states": [
+                0,
+                1,
+                3,
+                6,
+                9,
+                11
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            11
+          ],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1,
+              2,
+              4
+            ]
+          },
+          "reachable_states": 12,
+          "status": "complete"
+        },
+        "matched": true,
+        "scenario": "delayed_completion_before"
+      },
+      {
+        "analytical": true,
+        "bounded_smt": {
+          "max_steps": 5,
+          "status": "holds_within_bound"
+        },
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": null,
+            "holds": true
+          },
+          "inevitable_recovery": {
+            "counterexample": null,
+            "holds": true
+          },
+          "non_goal_deadlocks": [],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1,
+              2,
+              4
+            ]
+          },
+          "reachable_states": 13,
+          "status": "complete"
+        },
+        "matched": true,
+        "scenario": "delayed_completion_at"
+      },
+      {
+        "analytical": true,
+        "bounded_smt": {
+          "max_steps": 6,
+          "status": "holds_within_bound"
+        },
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": null,
+            "holds": true
+          },
+          "inevitable_recovery": {
+            "counterexample": null,
+            "holds": true
+          },
+          "non_goal_deadlocks": [],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1,
+              2,
+              4
+            ]
+          },
+          "reachable_states": 13,
+          "status": "complete"
+        },
+        "matched": true,
+        "scenario": "delayed_completion_after"
+      },
+      {
+        "analytical": false,
+        "bounded_smt": {
+          "max_steps": 6,
+          "states": [
+            0,
+            1,
+            3
+          ],
+          "status": "counterexample"
+        },
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": [
+              0,
+              1,
+              3
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 2,
+              "states": [
+                0,
+                1,
+                3
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            3,
+            7,
+            11,
+            15
+          ],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1,
+              2,
+              5
+            ]
+          },
+          "reachable_states": 17,
+          "status": "complete"
+        },
+        "matched": true,
+        "scenario": "delayed_completion_restore_failure"
+      },
+      {
+        "analytical": false,
+        "bounded_smt": {
+          "max_steps": 6,
+          "states": [
+            0,
+            1,
+            4,
+            6
+          ],
+          "status": "counterexample"
+        },
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": [
+              0,
+              1,
+              2
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 2,
+              "states": [
+                0,
+                1,
+                2
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            2,
+            6,
+            10,
+            14
+          ],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1,
+              3,
+              5
+            ]
+          },
+          "reachable_states": 17,
+          "status": "complete"
+        },
+        "matched": true,
+        "scenario": "delayed_completion_restore_abort"
+      },
+      {
+        "analytical": false,
+        "bounded_smt": {
+          "max_steps": 6,
+          "states": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "status": "counterexample"
+        },
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 3,
+              "states": [
+                0,
+                1,
+                2,
+                4
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            4,
+            8,
+            12,
+            15
+          ],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1,
+              2,
+              5
+            ]
+          },
+          "reachable_states": 17,
+          "status": "complete"
+        },
+        "matched": true,
+        "scenario": "delayed_completion_validation_failure"
+      },
+      {
+        "analytical": false,
+        "bounded_smt": {
+          "max_steps": 6,
+          "states": [
+            0,
+            1,
+            3,
+            5,
+            6
+          ],
+          "status": "counterexample"
+        },
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": [
+              0,
+              1,
+              2
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 2,
+              "states": [
+                0,
+                1,
+                2
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "possible_recovery": {
+            "holds": false,
+            "witness": null
+          },
+          "reachable_states": 9,
+          "status": "complete"
+        },
+        "matched": true,
+        "scenario": "delayed_completion_failure_only"
+      },
+      {
+        "analytical": false,
+        "bounded_smt": {
+          "max_steps": 5,
+          "status": "holds_within_bound"
+        },
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": [
+              0,
+              1,
+              3,
+              5,
+              8,
+              11,
+              14
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 6,
+              "states": [
+                0,
+                1,
+                3,
+                5,
+                8,
+                11,
+                14
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            14
+          ],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1,
+              2,
+              4,
+              7
+            ]
+          },
+          "reachable_states": 16,
+          "status": "complete"
+        },
+        "matched": true,
+        "scenario": "delayed_validation_before"
+      },
+      {
+        "analytical": true,
+        "bounded_smt": {
+          "max_steps": 6,
+          "status": "holds_within_bound"
+        },
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": null,
+            "holds": true
+          },
+          "inevitable_recovery": {
+            "counterexample": null,
+            "holds": true
+          },
+          "non_goal_deadlocks": [],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1,
+              2,
+              4,
+              7
+            ]
+          },
+          "reachable_states": 17,
+          "status": "complete"
+        },
+        "matched": true,
+        "scenario": "delayed_validation_at"
+      },
+      {
+        "analytical": true,
+        "bounded_smt": {
+          "max_steps": 7,
+          "status": "holds_within_bound"
+        },
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": null,
+            "holds": true
+          },
+          "inevitable_recovery": {
+            "counterexample": null,
+            "holds": true
+          },
+          "non_goal_deadlocks": [],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1,
+              2,
+              4,
+              7
+            ]
+          },
+          "reachable_states": 17,
+          "status": "complete"
+        },
+        "matched": true,
+        "scenario": "delayed_validation_after"
+      },
+      {
+        "analytical": false,
+        "bounded_smt": {
+          "max_steps": 7,
+          "states": [
+            0,
+            1,
+            3
+          ],
+          "status": "counterexample"
+        },
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": [
+              0,
+              1,
+              3
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 2,
+              "states": [
+                0,
+                1,
+                3
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            3,
+            7
+          ],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1,
+              2,
+              5,
+              9
+            ]
+          },
+          "reachable_states": 19,
+          "status": "complete"
+        },
+        "matched": true,
+        "scenario": "delayed_validation_restore_failure"
+      },
+      {
+        "analytical": false,
+        "bounded_smt": {
+          "max_steps": 7,
+          "states": [
+            0,
+            1,
+            4,
+            6
+          ],
+          "status": "counterexample"
+        },
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": [
+              0,
+              1,
+              2
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 2,
+              "states": [
+                0,
+                1,
+                2
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            2,
+            6
+          ],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1,
+              3,
+              5,
+              9
+            ]
+          },
+          "reachable_states": 19,
+          "status": "complete"
+        },
+        "matched": true,
+        "scenario": "delayed_validation_restore_abort"
+      },
+      {
+        "analytical": false,
+        "bounded_smt": {
+          "max_steps": 7,
+          "states": [
+            0,
+            1,
+            3,
+            5,
+            9,
+            14,
+            19,
+            21
+          ],
+          "status": "counterexample"
+        },
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": [
+              0,
+              1,
+              2,
+              4,
+              6
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 4,
+              "states": [
+                0,
+                1,
+                2,
+                4,
+                6
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            6,
+            10,
+            13,
+            16,
+            18,
+            21
+          ],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1,
+              2,
+              4,
+              8
+            ]
+          },
+          "reachable_states": 23,
+          "status": "complete"
+        },
+        "matched": true,
+        "scenario": "delayed_validation_validation_failure"
+      },
+      {
+        "analytical": false,
+        "bounded_smt": {
+          "max_steps": 7,
+          "states": [
+            0,
+            1,
+            3,
+            4
+          ],
+          "status": "counterexample"
+        },
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": [
+              0,
+              1,
+              2
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 2,
+              "states": [
+                0,
+                1,
+                2
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            2,
+            4
+          ],
+          "possible_recovery": {
+            "holds": false,
+            "witness": null
+          },
+          "reachable_states": 5,
+          "status": "complete"
+        },
+        "matched": true,
+        "scenario": "delayed_validation_failure_only"
+      },
+      {
+        "analytical": false,
+        "bounded_smt": {
+          "max_steps": 11,
+          "status": "holds_within_bound"
+        },
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": [
+              0,
+              1,
+              3,
+              8,
+              17,
+              32,
+              53,
+              79,
+              108,
+              135,
+              156,
+              170,
+              177
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 12,
+              "states": [
+                0,
+                1,
+                3,
+                8,
+                17,
+                32,
+                53,
+                79,
+                108,
+                135,
+                156,
+                170,
+                177
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            177
+          ],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1,
+              2,
+              6
+            ]
+          },
+          "reachable_states": 180,
+          "status": "complete"
+        },
+        "matched": true,
+        "scenario": "widest_before"
+      },
+      {
+        "analytical": true,
+        "bounded_smt": {
+          "max_steps": 12,
+          "status": "holds_within_bound"
+        },
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": null,
+            "holds": true
+          },
+          "inevitable_recovery": {
+            "counterexample": null,
+            "holds": true
+          },
+          "non_goal_deadlocks": [],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1,
+              2,
+              6
+            ]
+          },
+          "reachable_states": 181,
+          "status": "complete"
+        },
+        "matched": true,
+        "scenario": "widest_at"
+      },
+      {
+        "analytical": true,
+        "bounded_smt": {
+          "max_steps": 13,
+          "status": "holds_within_bound"
+        },
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": null,
+            "holds": true
+          },
+          "inevitable_recovery": {
+            "counterexample": null,
+            "holds": true
+          },
+          "non_goal_deadlocks": [],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1,
+              2,
+              6
+            ]
+          },
+          "reachable_states": 181,
+          "status": "complete"
+        },
+        "matched": true,
+        "scenario": "widest_after"
+      },
+      {
+        "analytical": false,
+        "bounded_smt": {
+          "max_steps": 13,
+          "states": [
+            0,
+            1,
+            4,
+            10,
+            20
+          ],
+          "status": "counterexample"
+        },
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": [
+              0,
+              1,
+              3
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 2,
+              "states": [
+                0,
+                1,
+                3
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            3,
+            9,
+            13,
+            20,
+            24,
+            29,
+            38,
+            41,
+            46,
+            53,
+            63,
+            68,
+            75,
+            84,
+            93,
+            100,
+            109,
+            125,
+            134,
+            155
+          ],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1,
+              2,
+              7
+            ]
+          },
+          "reachable_states": 201,
+          "status": "complete"
+        },
+        "matched": true,
+        "scenario": "widest_restore_failure"
+      },
+      {
+        "analytical": false,
+        "bounded_smt": {
+          "max_steps": 13,
+          "states": [
+            0,
+            1,
+            4,
+            10,
+            19
+          ],
+          "status": "counterexample"
+        },
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": [
+              0,
+              1,
+              2
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 2,
+              "states": [
+                0,
+                1,
+                2
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            2,
+            8,
+            12,
+            19,
+            23,
+            28,
+            37,
+            40,
+            45,
+            52,
+            62,
+            67,
+            74,
+            83,
+            92,
+            99,
+            108,
+            124,
+            133,
+            154
+          ],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1,
+              3,
+              7
+            ]
+          },
+          "reachable_states": 201,
+          "status": "complete"
+        },
+        "matched": true,
+        "scenario": "widest_restore_abort"
+      },
+      {
+        "analytical": false,
+        "bounded_smt": {
+          "max_steps": 13,
+          "states": [
+            0,
+            1,
+            4,
+            12,
+            27,
+            50
+          ],
+          "status": "counterexample"
+        },
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": [
+              0,
+              1,
+              2,
+              5
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 3,
+              "states": [
+                0,
+                1,
+                2,
+                5
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            5,
+            13,
+            16,
+            24,
+            29,
+            32,
+            35,
+            42,
+            47,
+            50,
+            55,
+            57,
+            60,
+            63,
+            68,
+            73,
+            76,
+            81,
+            84,
+            87,
+            91,
+            93,
+            96,
+            99,
+            104,
+            107,
+            112,
+            115,
+            118,
+            122,
+            124,
+            127,
+            130,
+            133,
+            135,
+            138,
+            141,
+            146,
+            149,
+            152,
+            156,
+            158,
+            161,
+            164,
+            167,
+            169,
+            172,
+            175,
+            177,
+            180,
+            183,
+            187,
+            189,
+            192,
+            195,
+            198,
+            200,
+            203,
+            206,
+            208,
+            211,
+            213,
+            216,
+            219,
+            222,
+            224,
+            227,
+            230,
+            232,
+            235,
+            237,
+            239,
+            242,
+            245,
+            247,
+            250,
+            252,
+            254,
+            257,
+            259
+          ],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1,
+              2,
+              7
+            ]
+          },
+          "reachable_states": 261,
+          "status": "complete"
+        },
+        "matched": true,
+        "scenario": "widest_validation_failure"
+      },
+      {
+        "analytical": false,
+        "bounded_smt": {
+          "max_steps": 13,
+          "states": [
+            0,
+            1,
+            3,
+            5
+          ],
+          "status": "counterexample"
+        },
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": [
+              0,
+              1,
+              2
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 2,
+              "states": [
+                0,
+                1,
+                2
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            2,
+            5,
+            8,
+            10,
+            13,
+            15,
+            17,
+            19,
+            21,
+            23,
+            25,
+            27,
+            29,
+            31,
+            32,
+            34,
+            36,
+            37,
+            39,
+            40
+          ],
+          "possible_recovery": {
+            "holds": false,
+            "witness": null
+          },
+          "reachable_states": 41,
+          "status": "complete"
+        },
+        "matched": true,
+        "scenario": "widest_failure_only"
+      }
+    ],
+    "duration_seconds": 1.639088,
+    "scope": "independent_finite_recovery_model"
+  },
+  {
+    "cases": [
+      {
+        "bounded_smt": [
+          {
+            "expected_status": "holds_within_bound",
+            "matched": true,
+            "result": {
+              "max_steps": 0,
+              "status": "holds_within_bound"
+            },
+            "steps": 0
+          }
+        ],
+        "case": "B1_single_state_goal",
+        "category": "boundary",
+        "expected": {
+          "avoids_failure": {
+            "counterexample": null,
+            "holds": true
+          },
+          "inevitable_recovery": {
+            "counterexample": null,
+            "holds": true
+          },
+          "non_goal_deadlocks": [],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0
+            ]
+          },
+          "reachable_states": 1,
+          "status": "complete"
+        },
+        "expected_error": null,
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": null,
+            "holds": true
+          },
+          "inevitable_recovery": {
+            "counterexample": null,
+            "holds": true
+          },
+          "non_goal_deadlocks": [],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0
+            ]
+          },
+          "reachable_states": 1,
+          "status": "complete"
+        },
+        "explicit_error": null,
+        "matched": true
+      },
+      {
+        "bounded_smt": [
+          {
+            "expected_status": "counterexample",
+            "matched": true,
+            "result": {
+              "max_steps": 0,
+              "states": [
+                0
+              ],
+              "status": "counterexample"
+            },
+            "steps": 0
+          }
+        ],
+        "case": "B2_single_state_failure",
+        "category": "boundary",
+        "expected": {
+          "avoids_failure": {
+            "counterexample": [
+              0
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 0,
+              "states": [
+                0
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            0
+          ],
+          "possible_recovery": {
+            "holds": false,
+            "witness": null
+          },
+          "reachable_states": 1,
+          "status": "complete"
+        },
+        "expected_error": null,
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": [
+              0
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 0,
+              "states": [
+                0
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            0
+          ],
+          "possible_recovery": {
+            "holds": false,
+            "witness": null
+          },
+          "reachable_states": 1,
+          "status": "complete"
+        },
+        "explicit_error": null,
+        "matched": true
+      },
+      {
+        "bounded_smt": [
+          {
+            "expected_status": "holds_within_bound",
+            "matched": true,
+            "result": {
+              "max_steps": 3,
+              "status": "holds_within_bound"
+            },
+            "steps": 3
+          }
+        ],
+        "case": "B3_single_state_neither",
+        "category": "boundary",
+        "expected": {
+          "avoids_failure": {
+            "counterexample": null,
+            "holds": true
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 0,
+              "states": [
+                0
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            0
+          ],
+          "possible_recovery": {
+            "holds": false,
+            "witness": null
+          },
+          "reachable_states": 1,
+          "status": "complete"
+        },
+        "expected_error": null,
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": null,
+            "holds": true
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 0,
+              "states": [
+                0
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            0
+          ],
+          "possible_recovery": {
+            "holds": false,
+            "witness": null
+          },
+          "reachable_states": 1,
+          "status": "complete"
+        },
+        "explicit_error": null,
+        "matched": true
+      },
+      {
+        "bounded_smt": [
+          {
+            "expected_status": "holds_within_bound",
+            "matched": true,
+            "result": {
+              "max_steps": 0,
+              "status": "holds_within_bound"
+            },
+            "steps": 0
+          },
+          {
+            "expected_status": "counterexample",
+            "matched": true,
+            "result": {
+              "max_steps": 1,
+              "states": [
+                0,
+                2
+              ],
+              "status": "counterexample"
+            },
+            "steps": 1
+          }
+        ],
+        "case": "B4_goal_and_failure_one_step",
+        "category": "boundary",
+        "expected": {
+          "avoids_failure": {
+            "counterexample": [
+              0,
+              2
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 1,
+              "states": [
+                0,
+                2
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            2
+          ],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1
+            ]
+          },
+          "reachable_states": 3,
+          "status": "complete"
+        },
+        "expected_error": null,
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": [
+              0,
+              2
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 1,
+              "states": [
+                0,
+                2
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            2
+          ],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1
+            ]
+          },
+          "reachable_states": 3,
+          "status": "complete"
+        },
+        "explicit_error": null,
+        "matched": true
+      },
+      {
+        "bounded_smt": [
+          {
+            "expected_status": "holds_within_bound",
+            "matched": true,
+            "result": {
+              "max_steps": 2,
+              "status": "holds_within_bound"
+            },
+            "steps": 2
+          },
+          {
+            "expected_status": "counterexample",
+            "matched": true,
+            "result": {
+              "max_steps": 3,
+              "states": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "status": "counterexample"
+            },
+            "steps": 3
+          }
+        ],
+        "case": "B5_failure_at_distance_three",
+        "category": "boundary",
+        "expected": {
+          "avoids_failure": {
+            "counterexample": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 3,
+              "states": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            3
+          ],
+          "possible_recovery": {
+            "holds": false,
+            "witness": null
+          },
+          "reachable_states": 4,
+          "status": "complete"
+        },
+        "expected_error": null,
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 3,
+              "states": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            3
+          ],
+          "possible_recovery": {
+            "holds": false,
+            "witness": null
+          },
+          "reachable_states": 4,
+          "status": "complete"
+        },
+        "explicit_error": null,
+        "matched": true
+      },
+      {
+        "bounded_smt": [
+          {
+            "expected_status": "counterexample",
+            "matched": true,
+            "result": {
+              "max_steps": 0,
+              "states": [
+                0
+              ],
+              "status": "counterexample"
+            },
+            "steps": 0
+          }
+        ],
+        "case": "B6a_zero_steps_initial_is_failure",
+        "category": "boundary",
+        "expected": {
+          "avoids_failure": {
+            "counterexample": [
+              0
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 1,
+              "states": [
+                0,
+                1
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            1
+          ],
+          "possible_recovery": {
+            "holds": false,
+            "witness": null
+          },
+          "reachable_states": 2,
+          "status": "complete"
+        },
+        "expected_error": null,
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": [
+              0
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 1,
+              "states": [
+                0,
+                1
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            1
+          ],
+          "possible_recovery": {
+            "holds": false,
+            "witness": null
+          },
+          "reachable_states": 2,
+          "status": "complete"
+        },
+        "explicit_error": null,
+        "matched": true
+      },
+      {
+        "bounded_smt": [
+          {
+            "expected_status": "holds_within_bound",
+            "matched": true,
+            "result": {
+              "max_steps": 0,
+              "status": "holds_within_bound"
+            },
+            "steps": 0
+          }
+        ],
+        "case": "B6b_zero_steps_initial_is_not_failure",
+        "category": "boundary",
+        "expected": {
+          "avoids_failure": {
+            "counterexample": [
+              0,
+              1
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 1,
+              "states": [
+                0,
+                1
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            1
+          ],
+          "possible_recovery": {
+            "holds": false,
+            "witness": null
+          },
+          "reachable_states": 2,
+          "status": "complete"
+        },
+        "expected_error": null,
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": [
+              0,
+              1
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 1,
+              "states": [
+                0,
+                1
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            1
+          ],
+          "possible_recovery": {
+            "holds": false,
+            "witness": null
+          },
+          "reachable_states": 2,
+          "status": "complete"
+        },
+        "explicit_error": null,
+        "matched": true
+      },
+      {
+        "bounded_smt": [
+          {
+            "expected_status": "holds_within_bound",
+            "matched": true,
+            "result": {
+              "max_steps": 5,
+              "status": "holds_within_bound"
+            },
+            "steps": 5
+          },
+          {
+            "expected_status": "holds_within_bound",
+            "matched": true,
+            "result": {
+              "max_steps": 32,
+              "status": "holds_within_bound"
+            },
+            "steps": 32
+          }
+        ],
+        "case": "B7_chain_to_deadlock_no_labels",
+        "category": "boundary",
+        "expected": {
+          "avoids_failure": {
+            "counterexample": null,
+            "holds": true
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 2,
+              "states": [
+                0,
+                1,
+                2
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            2
+          ],
+          "possible_recovery": {
+            "holds": false,
+            "witness": null
+          },
+          "reachable_states": 3,
+          "status": "complete"
+        },
+        "expected_error": null,
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": null,
+            "holds": true
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 2,
+              "states": [
+                0,
+                1,
+                2
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            2
+          ],
+          "possible_recovery": {
+            "holds": false,
+            "witness": null
+          },
+          "reachable_states": 3,
+          "status": "complete"
+        },
+        "explicit_error": null,
+        "matched": true
+      },
+      {
+        "bounded_smt": [
+          {
+            "expected_status": "holds_within_bound",
+            "matched": true,
+            "result": {
+              "max_steps": 4,
+              "status": "holds_within_bound"
+            },
+            "steps": 4
+          }
+        ],
+        "case": "C1_self_loop_at_initial_with_goal_exit",
+        "category": "cyclic",
+        "expected": {
+          "avoids_failure": {
+            "counterexample": null,
+            "holds": true
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 0,
+              "states": [
+                0
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1
+            ]
+          },
+          "reachable_states": 2,
+          "status": "complete"
+        },
+        "expected_error": null,
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": null,
+            "holds": true
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 0,
+              "states": [
+                0
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1
+            ]
+          },
+          "reachable_states": 2,
+          "status": "complete"
+        },
+        "explicit_error": null,
+        "matched": true
+      },
+      {
+        "bounded_smt": [
+          {
+            "expected_status": "holds_within_bound",
+            "matched": true,
+            "result": {
+              "max_steps": 4,
+              "status": "holds_within_bound"
+            },
+            "steps": 4
+          }
+        ],
+        "case": "C2_two_state_cycle_no_goal",
+        "category": "cyclic",
+        "expected": {
+          "avoids_failure": {
+            "counterexample": null,
+            "holds": true
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 0,
+              "states": [
+                0,
+                1
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [],
+          "possible_recovery": {
+            "holds": false,
+            "witness": null
+          },
+          "reachable_states": 2,
+          "status": "complete"
+        },
+        "expected_error": null,
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": null,
+            "holds": true
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 0,
+              "states": [
+                0,
+                1
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [],
+          "possible_recovery": {
+            "holds": false,
+            "witness": null
+          },
+          "reachable_states": 2,
+          "status": "complete"
+        },
+        "explicit_error": null,
+        "matched": true
+      },
+      {
+        "bounded_smt": [
+          {
+            "expected_status": "holds_within_bound",
+            "matched": true,
+            "result": {
+              "max_steps": 4,
+              "status": "holds_within_bound"
+            },
+            "steps": 4
+          }
+        ],
+        "case": "C3_cycle_with_goal_exit",
+        "category": "cyclic",
+        "expected": {
+          "avoids_failure": {
+            "counterexample": null,
+            "holds": true
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 0,
+              "states": [
+                0,
+                1
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1,
+              2
+            ]
+          },
+          "reachable_states": 3,
+          "status": "complete"
+        },
+        "expected_error": null,
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": null,
+            "holds": true
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 0,
+              "states": [
+                0,
+                1
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1,
+              2
+            ]
+          },
+          "reachable_states": 3,
+          "status": "complete"
+        },
+        "explicit_error": null,
+        "matched": true
+      },
+      {
+        "bounded_smt": [
+          {
+            "expected_status": "holds_within_bound",
+            "matched": true,
+            "result": {
+              "max_steps": 1,
+              "status": "holds_within_bound"
+            },
+            "steps": 1
+          },
+          {
+            "expected_status": "counterexample",
+            "matched": true,
+            "result": {
+              "max_steps": 2,
+              "states": [
+                0,
+                1,
+                2
+              ],
+              "status": "counterexample"
+            },
+            "steps": 2
+          }
+        ],
+        "case": "C4_cycle_through_failure",
+        "category": "cyclic",
+        "expected": {
+          "avoids_failure": {
+            "counterexample": [
+              0,
+              1,
+              2
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 1,
+              "states": [
+                0,
+                1,
+                2
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [],
+          "possible_recovery": {
+            "holds": false,
+            "witness": null
+          },
+          "reachable_states": 3,
+          "status": "complete"
+        },
+        "expected_error": null,
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": [
+              0,
+              1,
+              2
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 1,
+              "states": [
+                0,
+                1,
+                2
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [],
+          "possible_recovery": {
+            "holds": false,
+            "witness": null
+          },
+          "reachable_states": 3,
+          "status": "complete"
+        },
+        "explicit_error": null,
+        "matched": true
+      },
+      {
+        "bounded_smt": [
+          {
+            "expected_status": "holds_within_bound",
+            "matched": true,
+            "result": {
+              "max_steps": 1,
+              "status": "holds_within_bound"
+            },
+            "steps": 1
+          },
+          {
+            "expected_status": "counterexample",
+            "matched": true,
+            "result": {
+              "max_steps": 2,
+              "states": [
+                0,
+                1,
+                2
+              ],
+              "status": "counterexample"
+            },
+            "steps": 2
+          }
+        ],
+        "case": "C5_goal_state_leads_to_failure",
+        "category": "cyclic",
+        "expected": {
+          "avoids_failure": {
+            "counterexample": [
+              0,
+              1,
+              2
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": null,
+            "holds": true
+          },
+          "non_goal_deadlocks": [
+            2
+          ],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1
+            ]
+          },
+          "reachable_states": 3,
+          "status": "complete"
+        },
+        "expected_error": null,
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": [
+              0,
+              1,
+              2
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": null,
+            "holds": true
+          },
+          "non_goal_deadlocks": [
+            2
+          ],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1
+            ]
+          },
+          "reachable_states": 3,
+          "status": "complete"
+        },
+        "explicit_error": null,
+        "matched": true
+      },
+      {
+        "bounded_smt": [
+          {
+            "expected_status": "holds_within_bound",
+            "matched": true,
+            "result": {
+              "max_steps": 4,
+              "status": "holds_within_bound"
+            },
+            "steps": 4
+          }
+        ],
+        "case": "D1_deadlock_at_initial_unreachable_rest",
+        "category": "deadlock",
+        "expected": {
+          "avoids_failure": {
+            "counterexample": null,
+            "holds": true
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 0,
+              "states": [
+                0
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            0
+          ],
+          "possible_recovery": {
+            "holds": false,
+            "witness": null
+          },
+          "reachable_states": 1,
+          "status": "complete"
+        },
+        "expected_error": null,
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": null,
+            "holds": true
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 0,
+              "states": [
+                0
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            0
+          ],
+          "possible_recovery": {
+            "holds": false,
+            "witness": null
+          },
+          "reachable_states": 1,
+          "status": "complete"
+        },
+        "explicit_error": null,
+        "matched": true
+      },
+      {
+        "bounded_smt": [
+          {
+            "expected_status": "holds_within_bound",
+            "matched": true,
+            "result": {
+              "max_steps": 4,
+              "status": "holds_within_bound"
+            },
+            "steps": 4
+          }
+        ],
+        "case": "D2_two_deadlocks_on_two_branches",
+        "category": "deadlock",
+        "expected": {
+          "avoids_failure": {
+            "counterexample": null,
+            "holds": true
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 2,
+              "states": [
+                0,
+                1,
+                3
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            3,
+            4
+          ],
+          "possible_recovery": {
+            "holds": false,
+            "witness": null
+          },
+          "reachable_states": 5,
+          "status": "complete"
+        },
+        "expected_error": null,
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": null,
+            "holds": true
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 2,
+              "states": [
+                0,
+                1,
+                3
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            3,
+            4
+          ],
+          "possible_recovery": {
+            "holds": false,
+            "witness": null
+          },
+          "reachable_states": 5,
+          "status": "complete"
+        },
+        "explicit_error": null,
+        "matched": true
+      },
+      {
+        "bounded_smt": [
+          {
+            "expected_status": "holds_within_bound",
+            "matched": true,
+            "result": {
+              "max_steps": 4,
+              "status": "holds_within_bound"
+            },
+            "steps": 4
+          }
+        ],
+        "case": "D3_goal_deadlock_vs_plain_deadlock",
+        "category": "deadlock",
+        "expected": {
+          "avoids_failure": {
+            "counterexample": null,
+            "holds": true
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 1,
+              "states": [
+                0,
+                2
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            2
+          ],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1
+            ]
+          },
+          "reachable_states": 3,
+          "status": "complete"
+        },
+        "expected_error": null,
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": null,
+            "holds": true
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 1,
+              "states": [
+                0,
+                2
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            2
+          ],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1
+            ]
+          },
+          "reachable_states": 3,
+          "status": "complete"
+        },
+        "explicit_error": null,
+        "matched": true
+      },
+      {
+        "bounded_smt": [
+          {
+            "expected_status": "holds_within_bound",
+            "matched": true,
+            "result": {
+              "max_steps": 4,
+              "status": "holds_within_bound"
+            },
+            "steps": 4
+          }
+        ],
+        "case": "P1_two_independent_clean_plans",
+        "category": "alternative-plans",
+        "expected": {
+          "avoids_failure": {
+            "counterexample": null,
+            "holds": true
+          },
+          "inevitable_recovery": {
+            "counterexample": null,
+            "holds": true
+          },
+          "non_goal_deadlocks": [],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1,
+              3
+            ]
+          },
+          "reachable_states": 5,
+          "status": "complete"
+        },
+        "expected_error": null,
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": null,
+            "holds": true
+          },
+          "inevitable_recovery": {
+            "counterexample": null,
+            "holds": true
+          },
+          "non_goal_deadlocks": [],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1,
+              3
+            ]
+          },
+          "reachable_states": 5,
+          "status": "complete"
+        },
+        "explicit_error": null,
+        "matched": true
+      },
+      {
+        "bounded_smt": [
+          {
+            "expected_status": "holds_within_bound",
+            "matched": true,
+            "result": {
+              "max_steps": 4,
+              "status": "holds_within_bound"
+            },
+            "steps": 4
+          }
+        ],
+        "case": "P2_one_plan_clean_one_dead_ends",
+        "category": "alternative-plans",
+        "expected": {
+          "avoids_failure": {
+            "counterexample": null,
+            "holds": true
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 2,
+              "states": [
+                0,
+                2,
+                4
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            4
+          ],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1,
+              3
+            ]
+          },
+          "reachable_states": 5,
+          "status": "complete"
+        },
+        "expected_error": null,
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": null,
+            "holds": true
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 2,
+              "states": [
+                0,
+                2,
+                4
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            4
+          ],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1,
+              3
+            ]
+          },
+          "reachable_states": 5,
+          "status": "complete"
+        },
+        "explicit_error": null,
+        "matched": true
+      },
+      {
+        "bounded_smt": [
+          {
+            "expected_status": "holds_within_bound",
+            "matched": true,
+            "result": {
+              "max_steps": 1,
+              "status": "holds_within_bound"
+            },
+            "steps": 1
+          },
+          {
+            "expected_status": "counterexample",
+            "matched": true,
+            "result": {
+              "max_steps": 2,
+              "states": [
+                0,
+                1,
+                5
+              ],
+              "status": "counterexample"
+            },
+            "steps": 2
+          }
+        ],
+        "case": "P3_shared_key_single_point_of_failure",
+        "category": "alternative-plans",
+        "expected": {
+          "avoids_failure": {
+            "counterexample": [
+              0,
+              1,
+              5
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 2,
+              "states": [
+                0,
+                1,
+                5
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            5
+          ],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1,
+              3
+            ]
+          },
+          "reachable_states": 6,
+          "status": "complete"
+        },
+        "expected_error": null,
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": [
+              0,
+              1,
+              5
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 2,
+              "states": [
+                0,
+                1,
+                5
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            5
+          ],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1,
+              3
+            ]
+          },
+          "reachable_states": 6,
+          "status": "complete"
+        },
+        "explicit_error": null,
+        "matched": true
+      },
+      {
+        "bounded_smt": [
+          {
+            "expected_status": "holds_within_bound",
+            "matched": true,
+            "result": {
+              "max_steps": 0,
+              "status": "holds_within_bound"
+            },
+            "steps": 0
+          },
+          {
+            "expected_status": "counterexample",
+            "matched": true,
+            "result": {
+              "max_steps": 1,
+              "states": [
+                0,
+                1
+              ],
+              "status": "counterexample"
+            },
+            "steps": 1
+          }
+        ],
+        "case": "X1_state_is_both_goal_and_failure",
+        "category": "conflicting-requirements",
+        "expected": {
+          "avoids_failure": {
+            "counterexample": [
+              0,
+              1
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": null,
+            "holds": true
+          },
+          "non_goal_deadlocks": [],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1
+            ]
+          },
+          "reachable_states": 2,
+          "status": "complete"
+        },
+        "expected_error": null,
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": [
+              0,
+              1
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": null,
+            "holds": true
+          },
+          "non_goal_deadlocks": [],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1
+            ]
+          },
+          "reachable_states": 2,
+          "status": "complete"
+        },
+        "explicit_error": null,
+        "matched": true
+      },
+      {
+        "bounded_smt": [
+          {
+            "expected_status": "holds_within_bound",
+            "matched": true,
+            "result": {
+              "max_steps": 0,
+              "status": "holds_within_bound"
+            },
+            "steps": 0
+          },
+          {
+            "expected_status": "counterexample",
+            "matched": true,
+            "result": {
+              "max_steps": 1,
+              "states": [
+                0,
+                1
+              ],
+              "status": "counterexample"
+            },
+            "steps": 1
+          }
+        ],
+        "case": "X2_only_recovery_path_crosses_failure",
+        "category": "conflicting-requirements",
+        "expected": {
+          "avoids_failure": {
+            "counterexample": [
+              0,
+              1
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": null,
+            "holds": true
+          },
+          "non_goal_deadlocks": [],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "reachable_states": 4,
+          "status": "complete"
+        },
+        "expected_error": null,
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": [
+              0,
+              1
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": null,
+            "holds": true
+          },
+          "non_goal_deadlocks": [],
+          "possible_recovery": {
+            "holds": true,
+            "witness": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "reachable_states": 4,
+          "status": "complete"
+        },
+        "explicit_error": null,
+        "matched": true
+      },
+      {
+        "bounded_smt": [
+          {
+            "expected_status": "holds_within_bound",
+            "matched": true,
+            "result": {
+              "max_steps": 0,
+              "status": "holds_within_bound"
+            },
+            "steps": 0
+          },
+          {
+            "expected_status": "counterexample",
+            "matched": true,
+            "result": {
+              "max_steps": 1,
+              "states": [
+                0,
+                1
+              ],
+              "status": "counterexample"
+            },
+            "steps": 1
+          }
+        ],
+        "case": "X3_only_recovery_action_denied",
+        "category": "conflicting-requirements",
+        "expected": {
+          "avoids_failure": {
+            "counterexample": [
+              0,
+              1
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 1,
+              "states": [
+                0,
+                1
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            1
+          ],
+          "possible_recovery": {
+            "holds": false,
+            "witness": null
+          },
+          "reachable_states": 2,
+          "status": "complete"
+        },
+        "expected_error": null,
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": [
+              0,
+              1
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 1,
+              "states": [
+                0,
+                1
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            1
+          ],
+          "possible_recovery": {
+            "holds": false,
+            "witness": null
+          },
+          "reachable_states": 2,
+          "status": "complete"
+        },
+        "explicit_error": null,
+        "matched": true
+      },
+      {
+        "bounded_smt": [],
+        "case": "I1_transition_outside_state_space",
+        "category": "incomplete-evidence",
+        "expected": null,
+        "expected_error": "Transition points outside the state space",
+        "explicit": null,
+        "explicit_error": "ValueError: Transition points outside the state space",
+        "matched": true
+      },
+      {
+        "bounded_smt": [],
+        "case": "I2_initial_state_outside_state_space",
+        "category": "incomplete-evidence",
+        "expected": null,
+        "expected_error": "Initial and labelled states must belong to the transition system",
+        "explicit": null,
+        "explicit_error": "ValueError: Initial and labelled states must belong to the transition system",
+        "matched": true
+      },
+      {
+        "bounded_smt": [],
+        "case": "I3_goal_label_outside_state_space",
+        "category": "incomplete-evidence",
+        "expected": null,
+        "expected_error": "Initial and labelled states must belong to the transition system",
+        "explicit": null,
+        "explicit_error": "ValueError: Initial and labelled states must belong to the transition system",
+        "matched": true
+      },
+      {
+        "bounded_smt": [],
+        "case": "I4_empty_transition_system",
+        "category": "incomplete-evidence",
+        "expected": {
+          "reason": "state limit",
+          "status": "unknown"
+        },
+        "expected_error": null,
+        "explicit": {
+          "reason": "state limit",
+          "status": "unknown"
+        },
+        "explicit_error": null,
+        "matched": true
+      },
+      {
+        "bounded_smt": [
+          {
+            "expected_status": "holds_within_bound",
+            "matched": true,
+            "result": {
+              "max_steps": 4,
+              "status": "holds_within_bound"
+            },
+            "steps": 4
+          }
+        ],
+        "case": "I5_evidence_stops_mid_graph",
+        "category": "incomplete-evidence",
+        "expected": {
+          "avoids_failure": {
+            "counterexample": null,
+            "holds": true
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 2,
+              "states": [
+                0,
+                1,
+                2
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            2,
+            3
+          ],
+          "possible_recovery": {
+            "holds": false,
+            "witness": null
+          },
+          "reachable_states": 4,
+          "status": "complete"
+        },
+        "expected_error": null,
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": null,
+            "holds": true
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 2,
+              "states": [
+                0,
+                1,
+                2
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            2,
+            3
+          ],
+          "possible_recovery": {
+            "holds": false,
+            "witness": null
+          },
+          "reachable_states": 4,
+          "status": "complete"
+        },
+        "explicit_error": null,
+        "matched": true
+      },
+      {
+        "bounded_smt": [
+          {
+            "expected_status": "holds_within_bound",
+            "matched": true,
+            "result": {
+              "max_steps": 32,
+              "status": "holds_within_bound"
+            },
+            "steps": 32
+          }
+        ],
+        "case": "I6_symbolic_bound_out_of_range",
+        "category": "incomplete-evidence",
+        "expected": {
+          "avoids_failure": {
+            "counterexample": null,
+            "holds": true
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 2,
+              "states": [
+                0,
+                1,
+                2
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            2
+          ],
+          "possible_recovery": {
+            "holds": false,
+            "witness": null
+          },
+          "reachable_states": 3,
+          "status": "complete"
+        },
+        "expected_error": null,
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": null,
+            "holds": true
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 2,
+              "states": [
+                0,
+                1,
+                2
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            2
+          ],
+          "possible_recovery": {
+            "holds": false,
+            "witness": null
+          },
+          "reachable_states": 3,
+          "status": "complete"
+        },
+        "explicit_error": null,
+        "matched": true
+      },
+      {
+        "bounded_smt": [
+          {
+            "expected_status": "holds_within_bound",
+            "matched": true,
+            "result": {
+              "max_steps": 4,
+              "status": "holds_within_bound"
+            },
+            "steps": 4
+          }
+        ],
+        "case": "T1_deadline_already_passed_explicit",
+        "category": "limits",
+        "expected": {
+          "reason": "deadline",
+          "status": "unknown"
+        },
+        "expected_error": null,
+        "explicit": {
+          "reason": "deadline",
+          "status": "unknown"
+        },
+        "explicit_error": null,
+        "matched": true
+      },
+      {
+        "bounded_smt": [
+          {
+            "expected_status": "unknown",
+            "matched": true,
+            "result": {
+              "reason": "state limit",
+              "status": "unknown"
+            },
+            "steps": 2
+          }
+        ],
+        "case": "T2_more_states_than_max_states",
+        "category": "limits",
+        "expected": {
+          "reason": "state limit",
+          "status": "unknown"
+        },
+        "expected_error": null,
+        "explicit": {
+          "reason": "state limit",
+          "status": "unknown"
+        },
+        "explicit_error": null,
+        "matched": true
+      },
+      {
+        "bounded_smt": [
+          {
+            "expected_status": "unknown",
+            "matched": true,
+            "result": {
+              "reason": "symbolic transition limit",
+              "status": "unknown"
+            },
+            "steps": 2
+          }
+        ],
+        "case": "T3_more_transitions_than_max_transitions",
+        "category": "limits",
+        "expected": {
+          "reason": "transition limit",
+          "status": "unknown"
+        },
+        "expected_error": null,
+        "explicit": {
+          "reason": "transition limit",
+          "status": "unknown"
+        },
+        "explicit_error": null,
+        "matched": true
+      },
+      {
+        "bounded_smt": [
+          {
+            "expected_status": "unknown",
+            "matched": true,
+            "result": {
+              "reason": "symbolic transition limit",
+              "status": "unknown"
+            },
+            "steps": 32
+          }
+        ],
+        "case": "T4_symbolic_transition_limit_only",
+        "category": "limits",
+        "expected": {
+          "avoids_failure": {
+            "counterexample": null,
+            "holds": true
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 0,
+              "states": [
+                0
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [],
+          "possible_recovery": {
+            "holds": false,
+            "witness": null
+          },
+          "reachable_states": 50,
+          "status": "complete"
+        },
+        "expected_error": null,
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": null,
+            "holds": true
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 0,
+              "states": [
+                0
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [],
+          "possible_recovery": {
+            "holds": false,
+            "witness": null
+          },
+          "reachable_states": 50,
+          "status": "complete"
+        },
+        "explicit_error": null,
+        "matched": true
+      },
+      {
+        "bounded_smt": [
+          {
+            "expected_status": "unknown",
+            "matched": true,
+            "result": {
+              "reason": "deadline",
+              "status": "unknown"
+            },
+            "steps": 2
+          }
+        ],
+        "case": "T5_deadline_already_passed_symbolic",
+        "category": "limits",
+        "expected": {
+          "avoids_failure": {
+            "counterexample": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 3,
+              "states": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            3
+          ],
+          "possible_recovery": {
+            "holds": false,
+            "witness": null
+          },
+          "reachable_states": 4,
+          "status": "complete"
+        },
+        "expected_error": null,
+        "explicit": {
+          "avoids_failure": {
+            "counterexample": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "holds": false
+          },
+          "inevitable_recovery": {
+            "counterexample": {
+              "cycle_start": 3,
+              "states": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "holds": false
+          },
+          "non_goal_deadlocks": [
+            3
+          ],
+          "possible_recovery": {
+            "holds": false,
+            "witness": null
+          },
+          "reachable_states": 4,
+          "status": "complete"
+        },
+        "explicit_error": null,
+        "matched": true
+      }
+    ],
+    "checker_sha256": "c11579234163f1ef698ae6f09cadbb5c3f08361b410d3f0440462e7fdadd9fad",
+    "duration_seconds": 0.058949,
+    "models_sha256": "4bcafcbe740de8be643b3b81be0a4e934e2a4e696e4dd6fa7096024e66ffb7e4",
+    "note": "Agreement on 33 hand-built finite cases. Finite evidence only: it does not establish general correctness of the checker, of the 2.0 engine, or of any correspondence with AWS.",
+    "scope": "extended_finite_recovery_models"
+  }
+]

@@ -1,0 +1,157 @@
+{
+  "dimension": 4,
+  "finished_at": "2026-12-08T01:33:18+00:00",
+  "inputs": {
+    "blast_radius_sha256": "59ada0725fdabc14de50e4e0231df13b2c7a9d47c172cdc7744011e7e96d1157",
+    "correlator": "backend/app/exposure.py",
+    "correlator_sha256": "32e59e7d66225fb4e5acccc7e61ae76163524c61c0c9c322f222ff9ec22feb71",
+    "cut_sets_sha256": "f4c289dec2cd87ea510dc723a6fd7725a2dc022902d442009ac861cd5d349196",
+    "p8_index_measurement": "/home/hatch/workspace/v4-work/p8-monitoring/index-bound-measurement.json",
+    "p8_index_sha256": "d7e0f02c3f9c0c350c74360b644bc3f81d215afd93d44e1594c03a807f34bb39",
+    "seed_fixture": "/home/hatch/workspace/v4-work/p7-security-posture-page/verify/graph-response.json",
+    "seed_fixture_sha256": "539c480b1ee28106876a40d2af3c2b4e02111eb4a1cc48ff2fd1697ad6eb45fb"
+  },
+  "limits": "The seeded chains are generated inputs, not collected evidence; each replica contributes two findings (GHSA + PYSEC), so the finding count grows linearly with size and reaches exactly the 500 cap at 250 replicas. A time without the graph size is meaningless; a time without the caps is unrepeatable.",
+  "machine": {
+    "architecture": "x86_64",
+    "hostname": "htch-runtime",
+    "platform": "Linux",
+    "python": "3.12.3"
+  },
+  "method": "Seeded chains of increasing size (1/10/50/100/250 replicas of the P7 fixture structure, distinct ids per replica) through the real correlate_exposure / cut_sets / blast_radius; medians of 3 runs per function per size. CSX-SRB graph controls are the empty-finding-set half.",
+  "metric": "graph-scalability",
+  "notes": "The P8 index-build point is cited from the P8 measurement file, not re-measured: largest real chain 780 entries. The populated-chain curve is this run's own measurement.",
+  "started_at": "2026-12-08T01:33:18+00:00",
+  "status": "measured",
+  "tree": {
+    "name": "eval-tree (disposable, see provenance.json)",
+    "provenance": "/home/hatch/workspace/v4-work/p10-research-evaluation/eval-tree/provenance.json"
+  },
+  "unit": "seconds",
+  "value": {
+    "caps": {
+      "cut_set_max_evaluations": 10000,
+      "edges": 4000,
+      "findings": 500,
+      "nodes": 2000,
+      "radius_max_members": 500
+    },
+    "csx_graph_controls": [
+      {
+        "edges": 9,
+        "exposures": 0,
+        "median_seconds": 4.238400015310617e-05,
+        "nodes": 10,
+        "python_traced_peak_bytes": 3384,
+        "runs": 3
+      },
+      {
+        "edges": 99,
+        "exposures": 0,
+        "median_seconds": 0.00012559899960251641,
+        "nodes": 100,
+        "python_traced_peak_bytes": 8456,
+        "runs": 3
+      },
+      {
+        "edges": 499,
+        "exposures": 0,
+        "median_seconds": 0.0006039360000613669,
+        "nodes": 500,
+        "python_traced_peak_bytes": 28096,
+        "runs": 3
+      },
+      {
+        "edges": 999,
+        "exposures": 0,
+        "median_seconds": 0.004481472000406939,
+        "nodes": 1000,
+        "python_traced_peak_bytes": 55744,
+        "runs": 3
+      },
+      {
+        "edges": 1999,
+        "exposures": 0,
+        "median_seconds": 0.009705759000098624,
+        "nodes": 2000,
+        "python_traced_peak_bytes": 111040,
+        "runs": 3
+      }
+    ],
+    "p8_index_build_existing_point": {
+      "cap_entries": 10000,
+      "headroom": 12.8,
+      "largest_real_chain_entries": 780,
+      "results": 139
+    },
+    "populated_chains": [
+      {
+        "blast_radius_seconds": 0.000211,
+        "correlate_seconds": 0.000138,
+        "cut_set_evaluations": 5,
+        "cut_sets": 4,
+        "cut_sets_seconds": 0.005351,
+        "cut_sets_target": "GHSA-TEST-0000",
+        "edges": 6,
+        "findings": 2,
+        "nodes": 8,
+        "radius_members": 4,
+        "replicas": 1
+      },
+      {
+        "blast_radius_seconds": 0.000733,
+        "correlate_seconds": 0.000692,
+        "cut_set_evaluations": 5,
+        "cut_sets": 4,
+        "cut_sets_seconds": 0.114506,
+        "cut_sets_target": "GHSA-TEST-0000",
+        "edges": 60,
+        "findings": 20,
+        "nodes": 80,
+        "radius_members": 4,
+        "replicas": 10
+      },
+      {
+        "blast_radius_seconds": 0.018179,
+        "correlate_seconds": 0.010838,
+        "cut_set_evaluations": 5,
+        "cut_sets": 4,
+        "cut_sets_seconds": 0.609727,
+        "cut_sets_target": "GHSA-TEST-0000",
+        "edges": 300,
+        "findings": 100,
+        "nodes": 400,
+        "radius_members": 4,
+        "replicas": 50
+      },
+      {
+        "blast_radius_seconds": 0.013157,
+        "correlate_seconds": 0.082586,
+        "cut_set_evaluations": 5,
+        "cut_sets": 4,
+        "cut_sets_seconds": 0.585302,
+        "cut_sets_target": "GHSA-TEST-0000",
+        "edges": 600,
+        "findings": 200,
+        "nodes": 800,
+        "radius_members": 4,
+        "replicas": 100
+      },
+      {
+        "blast_radius_seconds": 0.191331,
+        "correlate_seconds": 0.203719,
+        "cut_set_evaluations": 5,
+        "cut_sets": 4,
+        "cut_sets_seconds": 2.122989,
+        "cut_sets_target": "GHSA-TEST-0000",
+        "edges": 1500,
+        "findings": 500,
+        "nodes": 2000,
+        "radius_members": 4,
+        "replicas": 250
+      }
+    ]
+  },
+  "verification": "MacBook re-runs the same seeded chains on the Mac checkout and rules in an Addendum (D4). The chain generator is in this script's driver, deterministic by construction.",
+  "worker": "Green Peas (MUSE 707)"
+}

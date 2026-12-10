@@ -1,9 +1,9 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Bug, RefreshCw } from 'lucide-react';
-import { send } from './api';
+import { api, send } from './api';
 import { useCollectionPage, PageControls } from './pagination';
 import { Badge, DataTable, date, Empty, ErrorBanner, Field, Modal, PageHeading, Panel, short, Spinner } from './components';
-import type { VulnerabilityRow } from './types';
+import type { SbomFinding, SbomScan, VulnerabilityRow } from './types';
 
 export function vulnerabilityReviewRequest(note: string) {
   return { note: note.trim() };
@@ -13,6 +13,31 @@ export function vulnerabilityIncidentRequest(title: string, severity: string, me
   return { title: title.trim(), severity, message: message.trim() };
 }
 
+type ScanComparison = {
+  status: 'waiting' | 'complete' | 'unknown';
+  rows: { finding: SbomFinding; observation: string }[];
+};
+
+export function compareRescan(before: SbomScan, after: SbomScan): ScanComparison {
+  if (after.status === 'queued' || after.status === 'running') return { status: 'waiting', rows: [] };
+  if (before.target !== after.target || [before, after].some(scan =>
+    scan.status !== 'completed' || scan.advisory_stale || !scan.advisory_fetched_at ||
+    !Array.isArray(scan.findings) || scan.findings.length !== scan.finding_count)) {
+    return { status: 'unknown', rows: [] };
+  }
+  const index = (scan: SbomScan) => new Map(scan.findings?.map(finding => [
+    JSON.stringify([finding.advisory_id, finding.component_name, finding.component_version]), finding,
+  ]));
+  const original = index(before), current = index(after);
+  const keys = [...new Set([...original.keys(), ...current.keys()])].sort();
+  const rows = keys.flatMap(key => {
+    const previous = original.get(key), latest = current.get(key);
+    if (latest) return [{ finding: latest, observation: previous ? 'Still observed' : 'New observation' }];
+    return previous ? [{ finding: previous, observation: 'Not observed in rescan' }] : [];
+  });
+  return { status: 'complete', rows };
+}
+
 export default function Vulnerabilities({ readOnly = false, onOpenIncidents }: { readOnly?: boolean; onOpenIncidents?: () => void }) {
   const [query, setQuery] = useState('');
   const [severity, setSeverity] = useState('');
@@ -20,15 +45,51 @@ export default function Vulnerabilities({ readOnly = false, onOpenIncidents }: {
   const path = `/vulnerabilities${severity ? `?severity=${encodeURIComponent(severity.toLowerCase())}` : ''}${reviewed ? `${severity ? '&' : '?'}reviewed=${reviewed}` : ''}`;
   const page = useCollectionPage<VulnerabilityRow>(path, query);
   const [busy, setBusy] = useState(''), [error, setError] = useState(''), [notice, setNotice] = useState('');
+  const [rescanIds, setRescanIds] = useState<{ before: string; after: string } | null>(null);
+  const [comparison, setComparison] = useState<ScanComparison | null>(null);
   const [reviewing, setReviewing] = useState<VulnerabilityRow | null>(null);
   const [note, setNote] = useState('');
   const [linking, setLinking] = useState<VulnerabilityRow | null>(null);
   const [title, setTitle] = useState(''), [linkSeverity, setLinkSeverity] = useState('medium'), [message, setMessage] = useState('');
+  useEffect(() => {
+    if (!rescanIds) return;
+    const { before, after } = rescanIds;
+    const controller = new AbortController();
+    let timer: number | undefined;
+    const read = (id: string) => api<SbomScan>(`/sbom-scans/${encodeURIComponent(id)}`, { signal: controller.signal });
+    async function pollRescan() {
+      try {
+        const current = await read(after);
+        if (controller.signal.aborted) return;
+        if (current.status === 'queued' || current.status === 'running') {
+          timer = window.setTimeout(() => void pollRescan(), 1000);
+          return;
+        }
+        const original = await read(before);
+        if (controller.signal.aborted) return;
+        setComparison(compareRescan(original, current));
+        page.refresh();
+      } catch (err) {
+        if (!controller.signal.aborted) {
+          setError((err as Error).message);
+          setComparison({ status: 'unknown', rows: [] });
+        }
+      }
+    }
+    void pollRescan();
+    return () => {
+      controller.abort();
+      if (timer !== undefined) window.clearTimeout(timer);
+    };
+  }, [rescanIds, page.refresh]);
+
   async function rescan(finding: VulnerabilityRow) {
     setBusy(`rescan:${finding.id}`); setError(''); setNotice('');
     try {
       const scan = await send<{ id: string; target: string }>(`/sbom-scans/${encodeURIComponent(finding.scan_id)}/rescan`, 'POST');
-      setNotice(`Rescan queued for ${finding.scan_target ?? finding.scan_id}: new scan ${short(scan.id, 12)}. The original scan is kept as history.`);
+      setNotice(`Rescan queued: ${short(scan.id, 12)}`);
+      setComparison({ status: 'waiting', rows: [] });
+      setRescanIds({ before: finding.scan_id, after: scan.id });
       page.refresh();
     } catch (e) { setError((e as Error).message); } finally { setBusy(''); }
   }
@@ -81,6 +142,16 @@ export default function Vulnerabilities({ readOnly = false, onOpenIncidents }: {
       ]} rows={page.items} emptyTitle="No vulnerability findings recorded" emptyDescription="Run an SBOM scan with advisory lookup to record findings." />}
       <PageControls page={page} />
     </Panel>
+    {comparison && <Panel title="Scan comparison">
+      {comparison.status === 'waiting' && <div className="panel-padding"><Spinner text="Comparing after the rescan completes" /></div>}
+      {comparison.status === 'unknown' && <p className="panel-padding" role="status">Comparison unavailable. Both scans need complete advisory evidence.</p>}
+      {comparison.status === 'complete' && <DataTable columns={[
+        { key: 'advisory', header: 'Advisory', render: row => row.finding.advisory_id },
+        { key: 'component', header: 'Component', render: row => `${row.finding.component_name} ${row.finding.component_version}` },
+        { key: 'observation', header: 'Observation', render: row => row.observation },
+      ]} rows={comparison.rows.map((row, id) => ({ ...row, id: String(id) }))}
+          emptyTitle="No advisory findings in either scan" emptyDescription="" />}
+    </Panel>}
     {reviewing && <Modal title={`Review ${reviewing.advisory_id}`} subtitle={`${reviewing.component_name} ${reviewing.component_version} · ${reviewing.severity}`} onClose={() => setReviewing(null)}>
       <form onSubmit={review} className="modal-body"><ErrorBanner message={error} />
         <Field label="Review note" hint="Persisted with the reviewer and time. Re-reviewing replaces the note."><textarea rows={3} value={note} onChange={e => setNote(e.target.value)} placeholder="What was checked, and what happens next." /></Field>

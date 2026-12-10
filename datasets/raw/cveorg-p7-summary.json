@@ -1,0 +1,74 @@
+{
+  "CVE-2020-14343": {
+    "id": "CVE-2020-14343",
+    "state": "PUBLISHED",
+    "assigner": "redhat",
+    "date_published": "2021-02-09T00:00:00.000Z",
+    "date_updated": "2024-08-04T12:39:36.530Z",
+    "title": null,
+    "description": "A vulnerability was discovered in the PyYAML library in versions before 5.4, where it is susceptible to arbitrary code execution when it processes untrusted YAML files through the full_load method or with the FullLoader loader. Applications that use the library to process untrusted input may be vulnerable to this flaw. This flaw allows an attacker to execute arbitrary code on the system by abusing the python/object/new constructor. This flaw is due to an incomplete fix for CVE-2020-1747.",
+    "affected": [
+      {
+        "vendor": "n/a",
+        "product": "PyYAML",
+        "versions": [
+          {
+            "version": "PyYAML 5.4",
+            "status": "affected"
+          }
+        ]
+      }
+    ],
+    "affected_ranges_computable": false,
+    "references": [
+      "https://github.com/yaml/pyyaml/issues/420",
+      "https://bugzilla.redhat.com/show_bug.cgi?id=1860466",
+      "https://www.oracle.com/security-alerts/cpuapr2022.html",
+      "https://www.oracle.com/security-alerts/cpujul2022.html",
+      "https://github.com/SeldonIO/seldon-core/issues/2252"
+    ],
+    "source": "CVE.org API",
+    "fetched_at": "2026-12-07T12:12:49.601375+00:00",
+    "bytes": 2149,
+    "sha256": "ba6e00fc759836b6c85cc56582000b58481162e8f5303001ec9064f4fbedcc3d",
+    "license": "CVE Program Terms of Use: perpetual, worldwide, irrevocable licence to reproduce, prepare derivative works of, sublicense and distribute CVE content, provided every copy reproduces MITRE's copyright designation and the licence itself.",
+    "license_url": "https://www.cve.org/Legal/TermsOfUse"
+  },
+  "CVE-2023-32681": {
+    "id": "CVE-2023-32681",
+    "state": "PUBLISHED",
+    "assigner": "GitHub_M",
+    "date_published": "2023-05-26T17:02:52.899Z",
+    "date_updated": "2025-02-13T16:54:56.639Z",
+    "title": "Unintended leak of Proxy-Authorization header in requests",
+    "description": "Requests is a HTTP library. Since Requests 2.3.0, Requests has been leaking Proxy-Authorization headers to destination servers when redirected to an HTTPS endpoint. This is a product of how we use `rebuild_proxies` to reattach the `Proxy-Authorization` header to requests. For HTTP connections sent through the tunnel, the proxy will identify the header in the request itself and remove it prior to forwarding to the destination server. However when sent over HTTPS, the `Proxy-Authorization` header must be sent in the CONNECT request as the proxy has no visibility into the tunneled request. This results in Requests forwarding proxy credentials to the destination server unintentionally, allowing a malicious actor to potentially exfiltrate sensitive information. This issue has been patched in version 2.31.0.",
+    "affected": [
+      {
+        "vendor": "psf",
+        "product": "requests",
+        "versions": [
+          {
+            "version": ">= 2.3.0, < 2.31.0",
+            "status": "affected"
+          }
+        ]
+      }
+    ],
+    "affected_ranges_computable": false,
+    "references": [
+      "https://github.com/psf/requests/security/advisories/GHSA-j8r2-6x86-q33q",
+      "https://github.com/psf/requests/commit/74ea7cf7a6a27a4eeb2ae24e162bcc942a6706d5",
+      "https://github.com/psf/requests/releases/tag/v2.31.0",
+      "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/AW7HNFGYP44RT3DUDQXG2QT3OEV2PJ7Y/",
+      "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/KOYASTZDGQG2BWLSNBPL3TQRL2G7QYNZ/",
+      "https://lists.debian.org/debian-lts-announce/2023/06/msg00018.html",
+      "https://security.gentoo.org/glsa/202309-08"
+    ],
+    "source": "CVE.org API",
+    "fetched_at": "2026-12-07T12:17:11.449315+00:00",
+    "bytes": 4782,
+    "sha256": "bb91581dac8f8b2fbac99df983e98454143f9c7d6a4ba9526a04eb66aef41d99",
+    "license": "CVE Program Terms of Use: perpetual, worldwide, irrevocable licence to reproduce, prepare derivative works of, sublicense and distribute CVE content, provided every copy reproduces MITRE's copyright designation and the licence itself.",
+    "license_url": "https://www.cve.org/Legal/TermsOfUse"
+  }
+}

@@ -104,7 +104,7 @@ function SourceSubmissionHistory({ source }: { source: EvidenceSource }) {
   </section>;
 }
 
-function MonitorRecord({ monitor, source, onSaved }: { monitor: EvidenceMonitor; source?: EvidenceSource; onSaved: () => Promise<void> }) {
+export function MonitorRecord({ monitor, source, onSaved, readOnly = false }: { monitor: EvidenceMonitor; source?: EvidenceSource; onSaved: () => Promise<void>; readOnly?: boolean }) {
   const [interval, setInterval] = useState(String(monitor.interval_seconds));
   const [age, setAge] = useState(String(monitor.max_snapshot_age_seconds));
   const [enabled, setEnabled] = useState(monitor.enabled);
@@ -159,12 +159,12 @@ function MonitorRecord({ monitor, source, onSaved }: { monitor: EvidenceMonitor;
     <form onSubmit={save}>
       <ErrorBanner message={error} />
       <div className="form-grid">
-        <Field label="Review interval (seconds)"><input type="number" required min="10" max="31536000" step="1" value={interval} disabled={busy} onChange={event => setInterval(event.target.value)} /></Field>
-        <Field label="Maximum inventory age (seconds)"><input type="number" required min="1" max="31536000" step="1" value={age} disabled={busy} onChange={event => setAge(event.target.value)} /></Field>
+        <Field label="Review interval (seconds)"><input type="number" required min="10" max="31536000" step="1" value={interval} disabled={busy || readOnly} onChange={event => setInterval(event.target.value)} /></Field>
+        <Field label="Maximum inventory age (seconds)"><input type="number" required min="1" max="31536000" step="1" value={age} disabled={busy || readOnly} onChange={event => setAge(event.target.value)} /></Field>
       </div>
-      <label className="check-row"><input type="checkbox" checked={enabled} disabled={busy} onChange={event => setEnabled(event.target.checked)} /><span>Enable scheduled reviews</span></label>
+      <label className="check-row"><input type="checkbox" checked={enabled} disabled={busy || readOnly} onChange={event => setEnabled(event.target.checked)} /><span>Enable scheduled reviews</span></label>
       <p className="muted small">Pausing stops future jobs. Reviews already queued or running finish using their frozen inputs and policy.</p>
-      <button className="button" disabled={busy}>{busy ? <Spinner text="Saving monitor" /> : 'Save monitor settings'}</button>
+      <button className="button" disabled={busy || readOnly}>{busy ? <Spinner text="Saving monitor" /> : 'Save monitor settings'}</button>
     </form>
     <div className="evidence-heading"><h4>Complete review job history</h4><button type="button" className="button small-button" disabled={loading || busy} onClick={() => void load()}><RefreshCw size={15} />Refresh jobs</button></div>
     <ErrorBanner message={historyError} onRetry={() => void load()} />
@@ -173,11 +173,11 @@ function MonitorRecord({ monitor, source, onSaved }: { monitor: EvidenceMonitor;
   </section>;
 }
 
-export function EvidenceMonitoring({ analysisId }: { analysisId: string }) {
-  return <EvidenceMonitoringWorkspace key={analysisId} analysisId={analysisId} />;
+export function EvidenceMonitoring({ analysisId, readOnly = false }: { analysisId: string; readOnly?: boolean }) {
+  return <EvidenceMonitoringWorkspace key={analysisId} analysisId={analysisId} readOnly={readOnly} />;
 }
 
-function EvidenceMonitoringWorkspace({ analysisId }: { analysisId: string }) {
+function EvidenceMonitoringWorkspace({ analysisId, readOnly = false }: { analysisId: string; readOnly?: boolean }) {
   const [inventories, setInventories] = useState<Snapshot[]>([]);
   const [sources, setSources] = useState<EvidenceSource[]>([]);
   const [monitors, setMonitors] = useState<EvidenceMonitor[]>([]);
@@ -258,7 +258,7 @@ function EvidenceMonitoringWorkspace({ analysisId }: { analysisId: string }) {
       void action(monitorPath, body, () => 'Monitor saved. Its recorded settings and review jobs appear below.', () => { setMonitorSource(''); setInterval(''); setAge(''); setEnabled(false); });
     } catch (failure) { setError((failure as Error).message); }
   }
-  const disabled = loading || busy || !!loadError;
+  const disabled = loading || busy || !!loadError || readOnly;
   const selectedSource = sources.find(source => source.id === submissionSource);
   return <Panel title="Evidence monitoring" subtitle="Schedule saved-evidence reviews against inventories you explicitly submit to a named source.">
     <div className="panel-padding">
@@ -297,7 +297,7 @@ function EvidenceMonitoringWorkspace({ analysisId }: { analysisId: string }) {
         <button className="button primary" disabled={disabled || !sources.length}><Clock3 size={16} />Save monitor</button>
       </form>
       <h3>Saved monitors for this assessment</h3>
-      {!loading && !loadError && (!monitors.length ? <Empty title="No evidence monitors" description="Create a named source, submit actual saved evidence, and declare the review interval and inventory age policy." /> : monitors.map(monitor => <MonitorRecord key={`${monitor.id}:${monitor.revision}:${historyVersion}`} monitor={monitor} source={sources.find(source => source.id === monitor.source_id)} onSaved={load} />))}
+      {!loading && !loadError && (!monitors.length ? <Empty title="No evidence monitors" description="Create a named source, submit actual saved evidence, and declare the review interval and inventory age policy." /> : monitors.map(monitor => <MonitorRecord key={`${monitor.id}:${monitor.revision}:${historyVersion}`} monitor={monitor} source={sources.find(source => source.id === monitor.source_id)} readOnly={readOnly} onSaved={load} />))}
     </div>
   </Panel>;
 }

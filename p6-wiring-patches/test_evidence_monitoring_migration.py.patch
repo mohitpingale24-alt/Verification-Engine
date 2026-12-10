@@ -1,0 +1,11 @@
+--- a/backend/tests/test_evidence_monitoring_migration.py
++++ b/backend/tests/test_evidence_monitoring_migration.py
+@@ -71,7 +71,7 @@
+         reflected = MetaData()
+         reflected.reflect(engine)
+         with engine.connect() as connection:
+-            assert connection.execute(text("SELECT version_num FROM alembic_version")).scalar_one() == "0022"
++            assert connection.execute(text("SELECT version_num FROM alembic_version")).scalar_one() == "0024"
+             for name in NEW_TABLES:
+                 assert connection.execute(select(reflected.tables[name])).first() is None
+     finally:

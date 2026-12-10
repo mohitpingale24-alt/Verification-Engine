@@ -1,0 +1,75 @@
+{
+  "model": "RandomForestRegressor",
+  "artifact_format": "JSON forest export (plain data, no pickle; pure-Python walker reproduces sklearn exactly)",
+  "model_version": "ml-runtime-prediction-v1",
+  "sklearn_version": "1.9.1",
+  "seed": 42,
+  "n_estimators": 200,
+  "features_numeric": [
+    "n_states",
+    "n_transitions",
+    "goal_size",
+    "failure_size",
+    "mean_branching",
+    "max_branching",
+    "steps",
+    "declared_steps",
+    "is_extended"
+  ],
+  "categories_onehot": [
+    "alternative-plans",
+    "boundary",
+    "conflicting-requirements",
+    "cyclic",
+    "deadlock",
+    "incomplete-evidence",
+    "limits",
+    "recovery_timing"
+  ],
+  "feature_order": [
+    "n_states",
+    "n_transitions",
+    "goal_size",
+    "failure_size",
+    "mean_branching",
+    "max_branching",
+    "steps",
+    "declared_steps",
+    "is_extended",
+    "category=alternative-plans",
+    "category=boundary",
+    "category=conflicting-requirements",
+    "category=cyclic",
+    "category=deadlock",
+    "category=incomplete-evidence",
+    "category=limits",
+    "category=recovery_timing"
+  ],
+  "target": "wall_seconds (production check via run_with_deadline, 4s timeout)",
+  "dataset": {
+    "train_rows": 352,
+    "test_rows": 224,
+    "total_rows": 600,
+    "censored_rows": 0,
+    "invalid_rows": 24,
+    "measurements_sha256": "0f6455c7d80bf93684c469a78c02e1350e09463f2278bff7ed41c877f1d474dc",
+    "split_sha256": "b543c35d727b2c83fa72ad4a8ee497c8178d076052c795fdb06c32dc7399fc60",
+    "source": "Native Mac grouped experiment; deterministic reproduction of original training split"
+  },
+  "held_out_metrics_seconds": {
+    "mae": 0.12590679783163278,
+    "rmse": 0.21879200850561298,
+    "r2": -0.13544136542970997
+  },
+  "median_baseline_metrics_seconds": {
+    "mae": 0.09907812500000002,
+    "rmse": 0.2083483668385373,
+    "r2": -0.02963193197078029
+  },
+  "median_baseline_seconds": 1.3689500000000001,
+  "artifact_sha256": "8e0de086299fd635c0cd3af3e4a3b666f8c4a71e25886a1fa49a407c1a15a548",
+  "limitations": [
+    "Experimental and advisory only. The Random Forest underperformed the training median on held-out MAE, RMSE and R\u00b2.",
+    "Never influences formal verdicts, bounds or deadlines."
+  ]
+}

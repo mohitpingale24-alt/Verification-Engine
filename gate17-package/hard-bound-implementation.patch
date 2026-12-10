@@ -1,0 +1,1035 @@
+diff -ruN '--exclude=__pycache__' '--exclude=.pytest_cache' mac-fresh-run/backend/app/engine/recoverability.py mac-fresh-impl/backend/app/engine/recoverability.py
+--- mac-fresh-run/backend/app/engine/recoverability.py	2026-12-08 01:25:22.494553385 +0000
++++ mac-fresh-impl/backend/app/engine/recoverability.py	2026-12-08 01:50:18.052073238 +0000
+@@ -473,11 +473,19 @@
+ 
+ def _minimum_cost_killing_set(family: list[set], atom_costs: dict[str, int],
+                               candidates: list[frozenset], *, deadline: float,
+-                              allow_soft_optimizer: bool = True) -> tuple[frozenset, str]:
+-    """Use a found estimate, or opt in to the soft-deadline benchmark solver."""
++                              allow_soft_optimizer: bool = True,
++                              hard_bound: bool = False) -> tuple[frozenset, str]:
++    """Use a found estimate, or opt in to the soft-deadline benchmark solver.
++
++    With ``hard_bound`` set, the solver is never invoked: the
++    bounded-enumeration fallback is returned at once, so the call
++    returns within the deadline by construction (the fallback is
++    O(candidates)). The verdict is unaffected -- the caller computes
++    it from the exploration before the killing-set pass.
++    """
+     fallback = (min(candidates, key=lambda s: (sum(atom_costs[a] for a in s), len(s), sorted(s))),
+                 "bounded_enumeration")
+-    if not allow_soft_optimizer or z3 is None or monotonic() >= deadline:
++    if hard_bound or not allow_soft_optimizer or z3 is None or monotonic() >= deadline:
+         return fallback
+ 
+     optimizer = z3.Optimize()
+@@ -583,7 +591,8 @@
+ 
+ 
+ def verify_recoverability(snapshot: dict, contract: dict, bounds: dict | None = None,
+-                          *, harden: bool = False, _mode_a_agreement: bool = True) -> dict:
++                          *, harden: bool = False, _mode_a_agreement: bool = True,
++                          hard_bound: bool = False) -> dict:
+     """Verify the 2.0 property for one snapshot/contract pair.
+ 
+     Returns the three-valued verdict with the AND/OR plan structure, the
+@@ -629,7 +638,8 @@
+     if killing_sets:
+         minimum, method = _minimum_cost_killing_set(family, atom_costs, killing_sets,
+                                                     deadline=model.deadline,
+-                                                    allow_soft_optimizer=False)
++                                                    allow_soft_optimizer=False,
++                                                    hard_bound=hard_bound)
+         try:
+             composed, _final = _compose_witness(rmodel, minimum, exploration["atom_witnesses"])
+         except LimitReached:
+@@ -691,13 +701,15 @@
+     }
+     if harden:
+         result["hardening"] = harden_recoverability(
+-            snapshot, contract, bounds, _baseline=result)["hardening"]
++            snapshot, contract, bounds, _baseline=result,
++            hard_bound=hard_bound)["hardening"]
+     return result
+ 
+ 
+ def harden_recoverability(snapshot: dict, contract: dict, bounds: dict | None = None,
+                           controls: list[str] | None = None,
+-                          weights: dict | None = None, *, _baseline: dict | None = None) -> dict:
++                          weights: dict | None = None, *, _baseline: dict | None = None,
++                          hard_bound: bool = False) -> dict:
+     """Weighted MaxSMT/CEGIS hardening re-verified by the 2.0 verifier.
+ 
+     Candidate controls and their application are the 1.5.0 permissions-
+@@ -717,7 +729,8 @@
+         return max(.01, deadline - monotonic())
+ 
+     baseline = _baseline or verify_recoverability(
+-        snapshot, contract, {**bounds, "timeout_seconds": remaining()}, _mode_a_agreement=False)
++        snapshot, contract, {**bounds, "timeout_seconds": remaining()}, _mode_a_agreement=False,
++        hard_bound=hard_bound)
+     if baseline["verdict"] != "violation_found":
+         baseline["hardening"] = {"status": "not_applicable",
+                                  "reason": "Baseline does not exhibit a 2.0 violation to harden against",
+@@ -799,7 +812,7 @@
+         else:
+             result = verify_recoverability(
+                 proposed, contract, {**bounds, "timeout_seconds": remaining()},
+-                _mode_a_agreement=False)
++                _mode_a_agreement=False, hard_bound=hard_bound)
+             outcome = result["verdict"] if operation_status == "holds" else "required_operations_unknown"
+         history.append({"iteration": iteration + 1,
+                         "selected_control_ids": [c["id"] for c in selection],
+diff -ruN '--exclude=__pycache__' '--exclude=.pytest_cache' mac-fresh-run/backend/app/requalification.py mac-fresh-impl/backend/app/requalification.py
+--- mac-fresh-run/backend/app/requalification.py	2026-12-08 01:25:22.494820736 +0000
++++ mac-fresh-impl/backend/app/requalification.py	2026-12-08 01:50:52.188071771 +0000
+@@ -12,6 +12,10 @@
+ An engine-commit advance is also a full re-run (ruling 1: weekly
+ full re-run AND on every engine-commit advance; the weekly half is
+ the scheduler's job, the commit half is decided here, T7).
++
++The worker may pass a job_deadline (a monotonic deadline for the
++whole job) and a rerun_runner (a bounded per-action runner); both
++are optional and the direct path is unchanged without them.
+ """
+ 
+ from backend.validation import manifests as _manifests
+@@ -42,6 +46,11 @@
+     "monitor_verdict": ("next_monitor_run", "M6"),
+ }
+ 
++# Re-run actions that touch a solver and therefore run through a
++# bounded child when the worker supplies a rerun_runner. A future
++# action defaults to direct and must be deliberately added here.
++_BOUNDED_RERUN_ACTIONS = {"reverify_recoverability", "recrosscheck", "replay_certificate"}
++
+ 
+ def _trigger_for(change):
+     """The trigger one change fires. S5 is split: a removal is
+@@ -436,7 +445,7 @@
+     if action == "reverify_recoverability":
+         from .engine.recoverability import verify_recoverability
+         result = verify_recoverability(inputs["snapshot"], inputs["contract"],
+-                                       inputs.get("bounds"))
++                                       inputs.get("bounds"), hard_bound=True)
+         return {"verdict": result.get("verdict", "unknown"), "output": result}
+     if action == "reassess":
+         return {"verdict": "reassessment_queued",
+@@ -545,7 +554,8 @@
+ 
+ def run_p8_requalification(session_factory, user, params, *, job_id,
+                            now=None, day=None, fetch_hashes=None,
+-                           guard=None, verification_checkpoint=None):
++                           guard=None, verification_checkpoint=None,
++                           rerun_runner=None, job_deadline=None):
+     """Execute one p8_requalification job. params (frozen at queue
+     time): {"change_set", "manifests", "inputs_sha256", "trigger",
+     "force_full", "force_full_reason"}. Returns {"job_message",
+@@ -637,9 +647,17 @@
+             current_hashes.get(dep_id) != facts["sha256"]
+             for dep_id, facts in manifest["dependencies"].items()
+         )
+-        inputs = None if profile_changed else fetch_rerun_inputs(
++        capped = job_deadline is not None and _time.monotonic() >= job_deadline
++        inputs = None if (capped or profile_changed) else fetch_rerun_inputs(
+             session_factory, rerun, manifest, now=now)
+-        if profile_changed:
++        if capped:
++            # The whole-job cap tripped: this and every remaining
++            # rerun record unknown without fetching inputs or
++            # spawning, and the loop continues through its normal
++            # recording path for each of them.
++            outcome = {"verdict": "unknown",
++                       "output": {"reason": "Job time limit; no completed verification"}}
++        elif profile_changed:
+             outcome = {"verdict": "unknown", "output": {"reason": "queued formal inputs changed"}}
+         elif inputs is None:
+             # The inputs the re-run needs are gone: the evidence is
+@@ -649,7 +667,9 @@
+                        "output": {"inputs": "unavailable"}}
+         else:
+             action = rerun["action"]
+-            if action in {"recrosscheck", "replay_certificate", "reverify_recoverability"}:
++            if action in _BOUNDED_RERUN_ACTIONS and rerun_runner is not None:
++                outcome = rerun_runner(action, inputs)
++            elif action in _BOUNDED_RERUN_ACTIONS:
+                 from .verification_deadline import VerificationLimit, run_with_deadline
+ 
+                 budget = (inputs.get("timeout", 30) if action == "recrosscheck" else
+diff -ruN '--exclude=__pycache__' '--exclude=.pytest_cache' mac-fresh-run/backend/app/worker.py mac-fresh-impl/backend/app/worker.py
+--- mac-fresh-run/backend/app/worker.py	2026-12-08 01:25:22.494778743 +0000
++++ mac-fresh-impl/backend/app/worker.py	2026-12-08 01:50:40.729072263 +0000
+@@ -1,7 +1,9 @@
+ """Durable database job claims, leases, cancellation, and evidence persistence."""
+ from __future__ import annotations
+ 
++import importlib
+ import logging
++import multiprocessing
+ import secrets
+ import threading
+ import time
+@@ -66,6 +68,69 @@
+                                 controls=params.get("controls"), weights=params.get("weights"))
+ 
+ 
++def _resolve_dotted(dotted):
++    """Import "module.attr" and return the callable, or None. TEST-ONLY
++    seam: production call sites never set a dotted compute/runner;
++    the value is a Python argument, never read from job params."""
++    if not dotted:
++        return None
++    module_name, _, attr = dotted.rpartition(".")
++    module = importlib.import_module(module_name)
++    return getattr(module, attr)
++
++
++def _policy_synthesis_entry(connection, payload):
++    """Child target for a bounded policy-synthesis run: pure computation
++    only. Receives only picklable plain data (snapshot, contract
++    {id, body} rows, graph, findings_output, bounds, plus the
++    parent-phase fingerprints / upgrades / upgrade exclusions);
++    returns the synthesis result dict. No DB access here -- the parent
++    loads every input and persists the result. A dotted compute (the
++    test-only seam) takes exactly the five plan args; the default
++    compute also takes the parent-phase extras as keywords."""
++    try:
++        from types import SimpleNamespace
++        contracts = [SimpleNamespace(id=c["id"], body=c.get("body") or {})
++                     for c in payload["contracts"]]
++        dotted = payload.get("compute")
++        compute = _resolve_dotted(dotted) or _policy_synthesis_compute
++        args = (payload["snapshot"], contracts, payload["graph"],
++                payload["findings_output"], payload["bounds"])
++        if dotted:
++            result = compute(*args)
++        else:
++            result = compute(*args,
++                             fingerprints=payload.get("fingerprints"),
++                             upgrades=payload.get("upgrades") or [],
++                             upgrade_exclusions=payload.get("upgrade_exclusions") or [])
++        connection.send((True, result))
++    except Exception:  # noqa: BLE001 - returned, asserted by the parent
++        try:
++            connection.send((False, "worker_failed"))
++        except Exception:
++            pass
++    finally:
++        connection.close()
++
++
++def _p8_rerun_entry(connection, payload):
++    """Child target for one bounded P8 re-run action. Pure computation
++    only: receives (action, inputs); returns the outcome dict. No DB
++    access here -- the parent fetches inputs and records the outcome."""
++    try:
++        from .requalification import execute_rerun
++        run = _resolve_dotted(payload.get("runner")) or execute_rerun
++        outcome = run(payload["action"], inputs=payload["inputs"])
++        connection.send((True, outcome))
++    except Exception:  # noqa: BLE001 - returned, asserted by the parent
++        try:
++            connection.send((False, "worker_failed"))
++        except Exception:
++            pass
++    finally:
++        connection.close()
++
++
+ def _policy_synthesis_unknown(reason: str, stage: str) -> dict:
+     """The synthesis result shape for a job that could not run the
+     solver: unknown with its reason and stage, never a ranked
+@@ -254,7 +319,7 @@
+     plan_sets = []
+     for contract in contracts:
+         body = contract.body or {}
+-        baseline = verify_recoverability(snapshot, body, bounds)
++        baseline = verify_recoverability(snapshot, body, bounds, hard_bound=True)
+         plan_sets.append({
+             "resource_id": body.get("workload_id") or contract.id,
+             "contract_id": contract.id,
+@@ -292,7 +357,7 @@
+                         if cid in landed_by_id]
+             if selected:
+                 copied = apply_controls(copied, selected)
+-            result = verify_recoverability(copied, contract.body or {}, bounds)
++            result = verify_recoverability(copied, contract.body or {}, bounds, hard_bound=True)
+             ops_status, _checks = operational_checks(copied, contract.body or {})
+             realized = (result.get("witness") or {}).get("realized_killing_set") or []
+             falsified = []
+@@ -314,17 +379,19 @@
+     return reverify
+ 
+ 
+-def run_policy_synthesis(session_factory, params: dict) -> dict:
+-    """Run one policy-synthesis job from stored data: the inventory
+-    graph, the correlator's findings, the contracts' recovery plans,
+-    and the candidate controls (landed + mapping-table). Returns the
+-    synthesis result; the caller stores it in the Job row's params.
+-
+-    The exposure correlator is absent from this build (dev-v4): the
+-    job then completes with an unknown result stating so, never a
+-    ranked proposal. Where the landed correlator exists (stage tree,
+-    Mac), the real path runs."""
+-    from .policy_synthesis import synthesize
++def _policy_synthesis_inputs(session_factory, params: dict):
++    """Parent phase: DB reads + correlate_exposure only. No solver call
++    lives here (correlate_exposure and inventory_security_graph are
++    pure), so this stays in-process. Returns (snapshot, contracts,
++    graph, findings_output, bounds, fingerprints, upgrades,
++    upgrade_exclusions): the five plan values first, then the three
++    parent-phase products the fresh code computes from the same DB
++    session -- the input fingerprints need the ORM contracts'
++    versions, and the upgrade controls need the stored fixed
++    versions, so neither can be recomputed in the child. Returns the
++    unknown result dict itself for a missing correlator or an
++    ExposureError, exactly as run_policy_synthesis does today; the
++    bounded wrapper passes it through before any spawn."""
+     from .proposal_evidence import proposal_input_fingerprints
+     from .security_graph import begin_projection_read, inventory_security_graph
+ 
+@@ -355,6 +422,20 @@
+         except ExposureError as exc:
+             return _policy_synthesis_unknown(str(exc), "findings")
+         upgrades, upgrade_exclusions = _policy_synthesis_upgrades(db, findings_output)
++    return snapshot, contracts, graph, findings_output, bounds, fingerprints, upgrades, upgrade_exclusions
++
++
++def _policy_synthesis_compute(snapshot, contracts, graph, findings_output, bounds,
++                              *, fingerprints=None, upgrades=None, upgrade_exclusions=None):
++    """Compute phase: plan sets + controls + synthesize. Pure
++    computation over plain dicts and contract rows; runs in the
++    child under M6 and in-process when called directly. The
++    parent-phase extras (fingerprints, upgrades, upgrade_exclusions)
++    arrive as keywords -- the child cannot recompute them (the
++    fingerprints need the ORM contracts' versions; the upgrades need
++    the stored fixed versions)."""
++    from .policy_synthesis import synthesize
++
+     plan_sets = _policy_synthesis_plan_sets(snapshot, contracts, bounds)
+     controls: list[dict] = []
+     landed_by_id: dict[str, dict] = {}
+@@ -363,24 +444,38 @@
+         controls.extend(landed)
+         landed_by_id.update(by_id)
+     controls.extend(_policy_synthesis_mapping_controls(findings_output, graph))
+-    controls.extend(upgrades)
++    controls.extend(upgrades or [])
+     contracts_by_id = {contract.id: contract for contract in contracts}
+     reverify = _policy_synthesis_reverify(snapshot, contracts_by_id, bounds, landed_by_id)
+     result = synthesize(
+         graph, findings_output, plan_sets, controls,
+         trusted_principals=_policy_synthesis_trusted_principals(contracts),
+         reverify=reverify)
+-    result.setdefault("excluded_controls", []).extend(upgrade_exclusions)
++    result.setdefault("excluded_controls", []).extend(upgrade_exclusions or [])
+     result["input_fingerprints"] = fingerprints
+     return result
+ 
+ 
+-def _policy_synthesis_compute(database_url, params, *, deadline):
+-    engine, sessions = make_database(database_url)
+-    try:
+-        return run_policy_synthesis(sessions, params)
+-    finally:
+-        engine.dispose()
++def run_policy_synthesis(session_factory, params: dict) -> dict:
++    """Run one policy-synthesis job from stored data: the inventory
++    graph, the correlator's findings, the contracts' recovery plans,
++    and the candidate controls (landed + mapping-table). Returns the
++    synthesis result; the caller stores it in the Job row's params.
++
++    The exposure correlator is absent from this build (dev-v4): the
++    job then completes with an unknown result stating so, never a
++    ranked proposal. Where the landed correlator exists (stage tree,
++    Mac), the real path runs."""
++    loaded = _policy_synthesis_inputs(session_factory, params)
++    if isinstance(loaded, dict):
++        return loaded
++    snapshot, contracts, graph, findings_output, bounds = loaded[:5]
++    fingerprints, upgrades, upgrade_exclusions = (
++        (loaded[5], loaded[6], loaded[7]) if len(loaded) > 5 else (None, [], []))
++    return _policy_synthesis_compute(
++        snapshot, contracts, graph, findings_output, bounds,
++        fingerprints=fingerprints, upgrades=upgrades,
++        upgrade_exclusions=upgrade_exclusions)
+ 
+ 
+ def persist_proposal(db, job, params: dict, result: dict) -> str | None:
+@@ -716,6 +811,103 @@
+                     "strategy": {"status": "unknown"}, "hardening": None,
+                     "evidence": {"reason": reason}}
+ 
++    def _run_policy_synthesis_bounded(self, job_id, params, *, _compute=None):
++        """Parent phase in-process, compute phase in a spawned child
++        with the same hard bound _analyze gives the recoverability
++        jobs (timeout_seconds + 5, then unknown + kill)."""
++        loaded = _policy_synthesis_inputs(self.session_factory, params)
++        if isinstance(loaded, dict):
++            # _policy_synthesis_inputs returns the unknown result
++            # itself for a missing correlator / ExposureError; pass
++            # it through before any spawn.
++            return loaded
++        snapshot, contracts, graph, findings_output, bounds = loaded[:5]
++        fingerprints, upgrades, upgrade_exclusions = (
++            (loaded[5], loaded[6], loaded[7]) if len(loaded) > 5 else (None, [], []))
++        context = multiprocessing.get_context("spawn")
++        receiving, sending = context.Pipe(duplex=False)
++        payload = {
++            "snapshot": snapshot,
++            "contracts": [{"id": c.id, "body": c.body or {}} for c in contracts],
++            "graph": graph,
++            "findings_output": findings_output,
++            "bounds": bounds,
++            "fingerprints": fingerprints,
++            "upgrades": upgrades,
++            "upgrade_exclusions": upgrade_exclusions,
++        }
++        if _compute is not None:  # test-only seam
++            payload["compute"] = _compute
++        process = context.Process(target=_policy_synthesis_entry,
++                                  args=(sending, payload), daemon=True)
++        process.start()
++        sending.close()
++        timeout = max(.01, min(float((bounds or {}).get("timeout_seconds", 60)), 300))
++        deadline = time.monotonic() + timeout + 5
++        try:
++            while not receiving.poll(0.5):
++                self._progress(job_id, 20, "Synthesising recovery-aware policy")
++                if time.monotonic() >= deadline:
++                    return _policy_synthesis_unknown(
++                        "Worker time limit; no completed verification", "synthesis")
++                if not process.is_alive():
++                    raise RuntimeError("Policy synthesis process stopped")
++            success, result = receiving.recv()
++            if not success:
++                raise RuntimeError("Policy synthesis process failed")
++            return result
++        finally:
++            receiving.close()
++            if process.is_alive():
++                process.terminate()
++            process.join(timeout=2)
++            if process.is_alive():
++                process.kill()
++                process.join(timeout=1)
++
++    def _run_p8_rerun_bounded(self, job_id, action, inputs, *, _runner=None):
++        """One P8 re-run action in a spawned child with a hard bound.
++        Solver-touching actions only; the caller routes the pure
++        actions direct. Timeout -> outcome unknown (the module's own
++        rule: a re-run that cannot produce a verdict returns unknown).
++        Child failure -> RuntimeError, exactly as _analyze."""
++        if action == "recrosscheck":
++            timeout = float(inputs.get("timeout", 30))
++        else:
++            timeout = float((inputs.get("bounds") or {}).get("timeout_seconds", 60))
++        timeout = max(.01, min(timeout, 300))
++        context = multiprocessing.get_context("spawn")
++        receiving, sending = context.Pipe(duplex=False)
++        payload = {"action": action, "inputs": inputs}
++        if _runner is not None:  # test-only seam
++            payload["runner"] = _runner
++        process = context.Process(target=_p8_rerun_entry,
++                                  args=(sending, payload), daemon=True)
++        process.start()
++        sending.close()
++        deadline = time.monotonic() + timeout + 5
++        try:
++            while not receiving.poll(0.5):
++                self._progress(job_id, 20, f"Re-running {action}")
++                if time.monotonic() >= deadline:
++                    return {"verdict": "unknown",
++                            "output": {"reason": "Worker time limit; no completed verification",
++                                       "action": action}}
++                if not process.is_alive():
++                    raise RuntimeError("Requalification process stopped")
++            success, outcome = receiving.recv()
++            if not success:
++                raise RuntimeError("Requalification process failed")
++            return outcome
++        finally:
++            receiving.close()
++            if process.is_alive():
++                process.terminate()
++            process.join(timeout=2)
++            if process.is_alive():
++                process.kill()
++                process.join(timeout=1)
++
+     def run_once(self) -> bool:
+         if self.stopping.is_set():
+             return False
+@@ -888,6 +1080,9 @@
+                 outcome = run_p8_requalification(
+                     self.session_factory, user, params, job_id=job_id,
+                     guard=guard_requalification_write,
++                    rerun_runner=lambda action, inputs: self._run_p8_rerun_bounded(
++                        job_id, action, inputs),
++                    job_deadline=time.monotonic() + 300,
+                     verification_checkpoint=self._verification_checkpoint(
+                         job_id, 40, "Verifying affected results"))
+                 self._progress(job_id, 90, "Recording requalification history")
+@@ -1005,17 +1200,7 @@
+             elif kind == "policy_synthesis":
+                 # The result and any proposal are admitted together at job completion.
+                 self._progress(job_id, 15, "Synthesizing recovery-aware policy proposals")
+-                from .verification_deadline import VerificationLimit, run_with_deadline
+-
+-                try:
+-                    result = run_with_deadline(
+-                        _policy_synthesis_compute, (params,),
+-                        timeout_seconds=(params.get("bounds") or {}).get("timeout_seconds", 60),
+-                        checkpoint=self._verification_checkpoint(
+-                            job_id, 15, "Synthesizing recovery-aware policy proposals"),
+-                        private_args=(self.settings.database_url,))
+-                except VerificationLimit as exc:
+-                    result = _policy_synthesis_unknown(str(exc), "verification")
++                result = self._run_policy_synthesis_bounded(job_id, params)
+                 self._progress(job_id, 90, "Saving the synthesis result")
+                 with self.session_factory.begin() as db:
+                     from .gaps_retry import retry_parent_cancelled
+diff -ruN '--exclude=__pycache__' '--exclude=.pytest_cache' mac-fresh-run/backend/tests/test_hard_bound_m5.py mac-fresh-impl/backend/tests/test_hard_bound_m5.py
+--- mac-fresh-run/backend/tests/test_hard_bound_m5.py	1970-01-01 00:00:00.000000000 +0000
++++ mac-fresh-impl/backend/tests/test_hard_bound_m5.py	2026-12-08 01:53:02.561165176 +0000
+@@ -0,0 +1,228 @@
++"""Hard-bound Mechanism 5 tests: the ``hard_bound`` flag on
++``_minimum_cost_killing_set`` (and threaded through
++``verify_recoverability`` / ``harden_recoverability``).
++
++THESE TESTS WILL FAIL UNTIL THE FLAG EXISTS -- that is expected.
++They are written against the plan in
++``hard-bound-implementation-plan.md`` section 1, not against the
++current code. Do not "fix" them by weakening the assertions; implement
++the flag.
++
++Hard instance: the seeded family from ``o2p2_measure_timeout.py``
++(seed 20261207; 100 atoms, 200 clauses of size 4-6, costs 1-10).
++Control deadline +30 s -> ``z3_optimal``, cost 97, ~15.3 s.
++The soft path on a 50 ms deadline usually trips in ~52 ms but
++sometimes takes 9-15 s (once 300 s) -- the tail overshoot is inside
++``check()``. The hard-bound call must be ~ms: the solver is never
++invoked, so the return time is bounded by construction.
++
++Run from the repo root with the backend on PYTHONPATH, e.g.:
++    PYTHONPATH=. python -m pytest backend/tests/test_hard_bound_m5.py -v
++Expected runtime ~25 s (the control run dominates).
++"""
++
++import random
++import time
++
++import pytest
++
++from backend.app.engine import recoverability as rec
++from backend.app.engine.recoverability import (
++    _minimal_hitting_sets,
++    _minimum_cost_killing_set,
++    harden_recoverability,
++    verify_recoverability,
++)
++# Fixture modules, imported as top-level test modules exactly as the
++# rest of the suite does (pytest inserts backend/tests on sys.path
++# during collection). The holds fixture is test_engine.configuration():
++# test_o3_findings.configuration() is identical except for the
++# validation description string (verified by direct comparison), and
++# test_o3_findings itself cannot be imported on the fresh tree -- it
++# imports the deleted worker._analysis_entry, and adapting it is out
++# of scope for this change (separate ruling). The engine only checks
++# the description for truthiness, so the verdicts are identical.
++from test_engine import BOUNDS, configuration
++
++
++def hard_family(seed=20261207, n_atoms=100, n_clauses=200):
++    rng = random.Random(seed)
++    atoms = [f"a{i:03d}" for i in range(n_atoms)]
++    costs = {a: rng.randint(1, 10) for a in atoms}
++    family = []
++    for _ in range(n_clauses):
++        k = rng.randint(4, 6)
++        family.append(set(rng.sample(atoms, k)))
++    return family, costs
++
++
++def hits_every_clause(hitting_set, family):
++    return all(hitting_set & clause for clause in family)
++
++
++def violation_configuration():
++    """Attacker can delete the recovery point and the vault lock,
++    and the lock is not yet in effect -- a real, replay-verified
++    violation (test_engine.py:112-123)."""
++    from test_engine import configuration as engine_configuration
++    snapshot, contract = engine_configuration(
++        ["backup:DeleteRecoveryPoint",
++         "backup:DeleteBackupVaultLockConfiguration"],
++        lock_date="2026-10-20T00:00:00Z")
++    return snapshot, contract
++
++
++@pytest.fixture(scope="module")
++def hard_instance():
++    family, costs = hard_family()
++    candidates = _minimal_hitting_sets(family, deadline=time.monotonic() + 30)
++    assert candidates, "no candidates enumerated"
++    assert all(hits_every_clause(c, family) for c in candidates)
++    return family, costs, candidates
++
++
++def test_hard_bound_returns_fallback_within_grace(hard_instance):
++    """M5 core: hard_bound=True returns the existing fallback at once,
++    inside the deadline plus a small grace -- on the instance where
++    the soft path sometimes takes seconds."""
++    family, costs, candidates = hard_instance
++    t0 = time.monotonic()
++    result, method = _minimum_cost_killing_set(
++        family, costs, candidates,
++        deadline=time.monotonic() + 0.05, hard_bound=True)
++    dt = time.monotonic() - t0
++    assert method == "bounded_enumeration", method
++    assert hits_every_clause(result, family)
++    assert sum(costs[a] for a in result) >= 97, "fallback cheaper than the optimum?!"
++    assert dt < 0.5, f"hard-bound call took {dt:.3f}s -- the solver was invoked"
++
++
++def test_hard_bound_never_invokes_the_solver(hard_instance, monkeypatch):
++    """Proof the solver is skipped, not merely fast: with z3.Optimize
++    rigged to raise, the hard-bound call must still return the
++    fallback."""
++    family, costs, candidates = hard_instance
++
++    class _ExplodingOptimize:
++        def __init__(self, *args, **kwargs):
++            raise AssertionError("solver invoked under hard_bound=True")
++
++    monkeypatch.setattr(rec.z3, "Optimize", _ExplodingOptimize)
++    result, method = _minimum_cost_killing_set(
++        family, costs, candidates,
++        deadline=time.monotonic() + 0.05, hard_bound=True)
++    assert method == "bounded_enumeration", method
++    assert hits_every_clause(result, family)
++
++
++def test_soft_path_unchanged(hard_instance):
++    """Pin the behaviour M5 must not change: generous deadline proves
++    the optimum; a 50 ms deadline trips the soft guard to the
++    fallback. Wall time is NOT asserted for the forced run -- the
++    soft tail overshoots (that is the defect M5 exists to route
++    around). Slow (~20 s); the control run dominates. The control
++    deadline is +120 s, not +30 s: the solver normally finishes in
++    ~15 s, but under load it can exceed a 30 s deadline and return
++    the fallback instead of z3_optimal -- a timing flake, not a
++    behaviour change (Addendum 380a). The wider deadline is
++    headroom only; the solver still returns when it finishes, so
++    the passing runtime is unchanged."""
++    family, costs, candidates = hard_instance
++    best, method = _minimum_cost_killing_set(
++        family, costs, candidates, deadline=time.monotonic() + 120)
++    assert method == "z3_optimal", method
++    assert sum(costs[a] for a in best) == 97
++    assert hits_every_clause(best, family)
++    result, method = _minimum_cost_killing_set(
++        family, costs, candidates, deadline=time.monotonic() + 0.05)
++    assert method == "bounded_enumeration", method
++    assert hits_every_clause(result, family)
++    assert sum(costs[a] for a in result) >= 97
++
++
++def test_verdict_identical_with_hard_bound():
++    """The flag can only change the advisory minimum_block, never the
++    verdict: holds and violation fixtures must agree between
++    hard_bound=True and False, and the violation fixture must still
++    carry a composed witness. A holds fixture has no falsifiable
++    atoms, so it has no killing sets at all (minimum_killing_set
++    None under both settings -- verified on the stale and fresh
++    trees alike); the flag then changes nothing, which is itself
++    the identity property. The violation fixture exercises the
++    flag: its block must be present with method
++    bounded_enumeration."""
++    snapshot, contract = configuration()
++    for label, snap, cont in [
++            ("holds fixture", snapshot, contract),
++            ("violation fixture", *violation_configuration())]:
++        forced = verify_recoverability(
++            snap, cont, {**BOUNDS, "timeout_seconds": 10}, hard_bound=True)
++        control = verify_recoverability(
++            snap, cont, {**BOUNDS, "timeout_seconds": 10}, hard_bound=False)
++        assert forced["verdict"] == control["verdict"], (
++            f"{label}: hard_bound verdict {forced['verdict']} != "
++            f"control {control['verdict']}")
++        assert (forced["minimum_killing_set"] is None) == (
++            control["minimum_killing_set"] is None), (
++            f"{label}: hard_bound changed whether a killing set exists")
++        if forced["minimum_killing_set"] is not None:
++            assert forced["minimum_killing_set"]["method"] == "bounded_enumeration", (
++                f"{label}: hard_bound minimum_block method "
++                f"{forced['minimum_killing_set']['method']}")
++        if label == "violation fixture":
++            assert forced["minimum_killing_set"] is not None, (
++                "violation fixture produced no killing sets -- "
++                "it cannot exercise the flag")
++            assert forced["witness"] is not None, "violation lost its witness"
++            assert control["witness"] is not None
++
++
++def test_harden_threads_hard_bound():
++    """harden_recoverability(..., hard_bound=True) must pass the flag
++    to both internal verify_recoverability calls (baseline + CEGIS
++    re-verification): the baseline's minimum_block is the fallback,
++    and the baseline verdict is still violation_found.
++
++    The controls are restricted to the key-protection control, which
++    cannot close this violation: with the default controls a
++    vault-lock candidate verifies and harden returns the hardened
++    result (verdict holds_within_bounds, no minimum block), so the
++    baseline is only observable when no candidate verifies. The
++    CEGIS loop still runs its re-verifications (both violation_found
++    here), so the re-verify path executes under the flag too."""
++    from backend.app.engine.hardening import candidate_controls
++
++    snapshot, contract = violation_configuration()
++    key_control = next(
++        c["id"] for c in candidate_controls(snapshot, contract)
++        if c["id"].startswith("protect-key:"))
++    result = harden_recoverability(
++        snapshot, contract, {**BOUNDS, "timeout_seconds": 10},
++        controls=[key_control], hard_bound=True)
++    assert result["verdict"] == "violation_found", result["verdict"]
++    assert result["minimum_killing_set"] is not None, (
++        "violation fixture produced no killing sets")
++    assert result["minimum_killing_set"]["method"] == "bounded_enumeration", (
++        result["minimum_killing_set"]["method"])
++    assert result["hardening"]["status"] in {
++        "verified_candidate", "no_feasible_candidate", "unknown",
++        "not_applicable"}, result["hardening"]
++    assert result["hardening"]["baseline_verdict"] == "violation_found"
++    assert result["hardening"]["iterations"], "CEGIS loop never re-verified"
++    assert all(entry["verification"] == "violation_found"
++               for entry in result["hardening"]["iterations"]), (
++        "a CEGIS re-verification did not run under the flag")
++
++
++def test_past_deadline_with_hard_bound(hard_instance):
++    """A past deadline plus hard_bound=True returns the fallback at
++    once, as the past-deadline path does today."""
++    family, costs, candidates = hard_instance
++    t0 = time.monotonic()
++    result, method = _minimum_cost_killing_set(
++        family, costs, candidates,
++        deadline=time.monotonic() - 1, hard_bound=True)
++    dt = time.monotonic() - t0
++    assert method == "bounded_enumeration"
++    assert hits_every_clause(result, family)
++    assert dt < 0.5, f"past-deadline hard-bound call took {dt:.3f}s"
+diff -ruN '--exclude=__pycache__' '--exclude=.pytest_cache' mac-fresh-run/backend/tests/test_hard_bound_m6.py mac-fresh-impl/backend/tests/test_hard_bound_m6.py
+--- mac-fresh-run/backend/tests/test_hard_bound_m6.py	1970-01-01 00:00:00.000000000 +0000
++++ mac-fresh-impl/backend/tests/test_hard_bound_m6.py	2026-12-08 01:55:14.626955856 +0000
+@@ -0,0 +1,274 @@
++"""Hard-bound Mechanism 6 tests: the P5 and P8 in-process paths routed
++through the spawned-child + watchdog pattern.
++
++THESE TESTS WILL FAIL UNTIL THE ROUTING EXISTS -- that is expected.
++They are written against the plan in
++``hard-bound-implementation-plan.md`` section 2, not against the
++current code. Do not "fix" them by weakening the assertions; implement
++the routing.
++
++Deterministic slowness comes from the test-only dotted-path seams
++(``_compute`` / ``_runner``): the slow helpers below are module-level
++functions, so the spawn child can import them by dotted path. The
++dotted path is built from ``__name__`` so it stays correct however
++pytest collects this file (``backend.tests.test_hard_bound_m6`` from
++the repo root, as the existing suite is collected). If the dotted
++import fails in the child, the child reports the failure through the
++pipe and the test fails loudly -- never silently passes.
++
++Run from the repo root with the backend on PYTHONPATH, e.g.:
++    PYTHONPATH=. python -m pytest backend/tests/test_hard_bound_m6.py -v
++Expected runtime ~25 s (the two timeout tests dominate: each waits
++out its 1 s timeout + 5 s grace before the kill).
++"""
++
++import multiprocessing
++import time
++from types import SimpleNamespace
++
++import pytest
++
++from backend.app.database import make_database, migrate_database
++from backend.app.requalification import (
++    frozen_inputs_sha256,
++    run_p8_requalification,
++)
++from backend.app.worker import Worker
++import backend.app.worker as worker_module
++
++
++# ---------------------------------------------------------------------------
++# Module-level helpers: the child imports these by dotted path under
++# spawn, so they must stay module-level (never closures, never
++# monkeypatched -- spawn re-imports the module fresh).
++# ---------------------------------------------------------------------------
++
++SLOW_SECONDS = 30
++
++
++def slow_compute(snapshot, contracts, graph, findings_output, bounds):
++    time.sleep(SLOW_SECONDS)
++    return {"status": "synthesized", "echo": "slow"}
++
++
++def fast_compute(snapshot, contracts, graph, findings_output, bounds):
++    return {"status": "synthesized", "echo": "fast",
++            "contracts": [c.id for c in contracts]}
++
++
++def failing_compute(snapshot, contracts, graph, findings_output, bounds):
++    raise RuntimeError("boom in compute")
++
++
++def slow_runner(action, *, inputs):
++    time.sleep(SLOW_SECONDS)
++    return {"verdict": "holds", "output": {"action": action}}
++
++
++def fast_runner(action, *, inputs):
++    return {"verdict": "matched", "output": {"action": action}}
++
++
++def failing_runner(action, *, inputs):
++    raise RuntimeError("boom in runner")
++
++
++# ---------------------------------------------------------------------------
++# Harness
++# ---------------------------------------------------------------------------
++
++SYNTHETIC_BOUNDS = {"timeout_seconds": 1}
++
++
++def _make_worker(monkeypatch):
++    """A Worker whose _progress is a no-op and whose session_factory
++    raises if touched (the P5 tests monkeypatch the inputs phase, so
++    the factory is never used; the P8 runner tests never touch it)."""
++    monkeypatch.setattr(
++        Worker, "_progress",
++        lambda self, job_id, progress, message: None)
++    factory = lambda: (_ for _ in ()).throw(  # noqa: E731
++        RuntimeError("session_factory must not be called in this test"))
++    return Worker(factory, None)
++
++
++def _synthetic_inputs(monkeypatch):
++    """Monkeypatch the P5 parent phase to return plain synthetic data
++    (no DB): one contract row, an empty graph, empty findings."""
++    contracts = [SimpleNamespace(id="contract-1",
++                                 body={"workload_id": "workload-1"})]
++    monkeypatch.setattr(
++        worker_module, "_policy_synthesis_inputs",
++        lambda session_factory, params: (
++            {"resources": []}, contracts, {"nodes": [], "edges": []},
++            {"findings": []}, dict(SYNTHETIC_BOUNDS)))
++
++
++def _no_children_left():
++    assert not multiprocessing.active_children(), (
++        "a spawned child process was left behind")
++
++
++# ---------------------------------------------------------------------------
++# P5: _run_policy_synthesis_bounded
++# ---------------------------------------------------------------------------
++
++def test_p5_slow_compute_returns_unknown_within_bound(monkeypatch):
++    """A slow solver call inside the P5 compute phase returns the
++    unknown shape within timeout_seconds + 5 + kill latency, and no
++    process is left behind."""
++    worker = _make_worker(monkeypatch)
++    _synthetic_inputs(monkeypatch)
++    t0 = time.monotonic()
++    result = worker._run_policy_synthesis_bounded(
++        "job-1", {"bounds": dict(SYNTHETIC_BOUNDS)},
++        _compute=f"{__name__}.slow_compute")
++    dt = time.monotonic() - t0
++    assert result["status"] == "unknown", result
++    assert result["reason"] == "Worker time limit; no completed verification"
++    assert result["stage"] == "synthesis"
++    assert dt < 9, f"P5 bounded run took {dt:.2f}s (bound 1 + 5 + kill)"
++    _no_children_left()
++
++
++def test_p5_fast_compute_passes_through(monkeypatch):
++    """A compute phase that finishes inside the bound passes its
++    result through unchanged."""
++    worker = _make_worker(monkeypatch)
++    _synthetic_inputs(monkeypatch)
++    result = worker._run_policy_synthesis_bounded(
++        "job-1", {"bounds": dict(SYNTHETIC_BOUNDS)},
++        _compute=f"{__name__}.fast_compute")
++    assert result["status"] == "synthesized", result
++    assert result["echo"] == "fast"
++    assert result["contracts"] == ["contract-1"]
++    _no_children_left()
++
++
++def test_p5_child_failure_raises(monkeypatch):
++    """A child that fails mirrors _analyze: the parent raises
++    RuntimeError, it does not invent an unknown result."""
++    worker = _make_worker(monkeypatch)
++    _synthetic_inputs(monkeypatch)
++    with pytest.raises(RuntimeError):
++        worker._run_policy_synthesis_bounded(
++            "job-1", {"bounds": dict(SYNTHETIC_BOUNDS)},
++            _compute=f"{__name__}.failing_compute")
++    _no_children_left()
++
++
++# ---------------------------------------------------------------------------
++# P8: _run_p8_rerun_bounded
++# ---------------------------------------------------------------------------
++
++def test_p8_slow_rerun_returns_unknown_within_bound(monkeypatch):
++    """A slow solver call inside a P8 re-run returns outcome unknown
++    within the per-action timeout + 5 + kill latency, and no process
++    is left behind. The unknown outcome maps to state_after 'stale'
++    in the loop (tested end-to-end by the job-cap test below)."""
++    worker = _make_worker(monkeypatch)
++    t0 = time.monotonic()
++    outcome = worker._run_p8_rerun_bounded(
++        "job-1", "reverify_recoverability",
++        {"snapshot": {}, "contract": {},
++         "bounds": {"timeout_seconds": 1}},
++        _runner=f"{__name__}.slow_runner")
++    dt = time.monotonic() - t0
++    assert outcome["verdict"] == "unknown", outcome
++    assert outcome["output"]["reason"] == (
++        "Worker time limit; no completed verification")
++    assert outcome["output"]["action"] == "reverify_recoverability"
++    assert dt < 9, f"P8 bounded re-run took {dt:.2f}s (bound 1 + 5 + kill)"
++    _no_children_left()
++
++
++def test_p8_fast_rerun_passes_through(monkeypatch):
++    """A re-run that finishes inside the bound passes its outcome
++    through unchanged."""
++    worker = _make_worker(monkeypatch)
++    outcome = worker._run_p8_rerun_bounded(
++        "job-1", "recrosscheck", {"timeout": 1, "scenarios": []},
++        _runner=f"{__name__}.fast_runner")
++    assert outcome == {"verdict": "matched",
++                       "output": {"action": "recrosscheck"}}, outcome
++    _no_children_left()
++
++
++def test_p8_child_failure_raises(monkeypatch):
++    """A child that fails mirrors _analyze: the parent raises
++    RuntimeError, exactly as a direct execute_rerun raise does
++    today."""
++    worker = _make_worker(monkeypatch)
++    with pytest.raises(RuntimeError):
++        worker._run_p8_rerun_bounded(
++            "job-1", "reverify_recoverability",
++            {"snapshot": {}, "contract": {},
++             "bounds": {"timeout_seconds": 1}},
++            _runner=f"{__name__}.failing_runner")
++    _no_children_left()
++
++
++# ---------------------------------------------------------------------------
++# P8: job-level cap in run_p8_requalification
++# ---------------------------------------------------------------------------
++
++def _cap_fixture(tmp_path):
++    """A disposable SQLite DB (migrated to head) and a minimal frozen
++    job whose plan has exactly one rerun: manifest rec-1
++    (recovery_dependency) affected by a change to dep-1, so the
++    planned action is reverify_recoverability. The fetch_hashes stub
++    reports the dependency hash unchanged, so preservation holds and
++    the plan is incremental (not full_rerun). The run rows reference
++    their job and actor by foreign key, so the disposable DB also
++    seeds the user + job rows the worker would have claimed in
++    production."""
++    db_path = tmp_path / "p8-cap.db"
++    url = f"sqlite:///{db_path}"
++    _, factory = make_database(url)
++    migrate_database(url)
++    manifest = {"record": "rec-1", "record_kind": "recovery_dependency",
++                "dependencies": {"dep-1": {"sha256": "a" * 64}}}
++    change_set = [{"dependency_id": "dep-1", "family": "S1",
++                   "change": "modified"}]
++    params = {"change_set": change_set, "manifests": [manifest],
++              "inputs_sha256": frozen_inputs_sha256(change_set, [manifest])}
++    fetch_hashes = lambda factory, manifests: {"dep-1": "a" * 64}  # noqa: E731
++    from backend.app.database import Job, User
++    with factory() as db:
++        db.add(User(id="test-user", email="test-user@example.invalid",
++                    name="Test User", password_hash="not-a-real-hash"))
++        db.flush()  # the Job insert below references this user; flush
++        # first (a same-flush add of both trips the FK in this tree).
++        db.add(Job(id="job-cap-1", kind="p8_requalification",
++                   status="running", created_by="test-user", params=params))
++        db.commit()
++    return factory, params, fetch_hashes
++
++
++def test_p8_job_cap_stops_further_reruns(tmp_path):
++    """With the job deadline already passed, no rerun is executed:
++    the counting runner is never called, and the planned rerun is
++    recorded unknown (state_after 'stale') with the job-limit reason.
++    The pre-loop pending-row writes still happen, so this test needs
++    a real disposable DB -- see _cap_fixture."""
++    factory, params, fetch_hashes = _cap_fixture(tmp_path)
++    calls = []
++
++    def counting_runner(action, inputs):
++        calls.append(action)
++        return {"verdict": "matched", "output": {}}
++
++    outcome = run_p8_requalification(
++        factory, "test-user", params, job_id="job-cap-1",
++        now=1700000000.0, fetch_hashes=fetch_hashes,
++        rerun_runner=counting_runner,
++        job_deadline=time.monotonic() - 1)
++    assert calls == [], f"reruns executed after the cap tripped: {calls}"
++    assert outcome["decision"] == "incremental", outcome
++    assert len(outcome["rows"]) == 1, outcome
++    row = outcome["rows"][0]
++    assert row["state_after"] == "stale", row
++    assert row["re_run_output"]["verdict"] == "unknown", row
++    assert row["re_run_output"]["output"]["reason"] == (
++        "Job time limit; no completed verification"), row
++    _no_children_left()
+diff -ruN '--exclude=__pycache__' '--exclude=.pytest_cache' mac-fresh-run/backend/validation/refinement_scope.py mac-fresh-impl/backend/validation/refinement_scope.py
+--- mac-fresh-run/backend/validation/refinement_scope.py	2026-12-08 01:25:22.406019065 +0000
++++ mac-fresh-impl/backend/validation/refinement_scope.py	2026-12-08 01:56:54.887056190 +0000
+@@ -166,7 +166,7 @@
+ # (120 declarations, MAX_STATES / MAX_TRANSITIONS included) is
+ # the reviewed pin from here on.
+ REVIEWED_EXTENDED_FINGERPRINT = "a951bc8f13957f9efb4850c121c11e7f5ca0d089db3b7a54d746d38cfcc01adf"
+-PROPOSED_EXTENDED_FINGERPRINT = "d4983de3dba57e492c8d794005dd41eb47653de125c4dec3b99d0d269625b1cd"
++PROPOSED_EXTENDED_FINGERPRINT = "ec54e7ea34d9b56e67d92d0856cc71a360d7d85d1a0976cd3573d1c725465caa"
+ 
+ 
+ def _fingerprint(backend_dir: Path, semantics: dict) -> str:
+diff -ruN '--exclude=__pycache__' '--exclude=.pytest_cache' mac-fresh-run/backend/validation/test_refinement_scope.py mac-fresh-impl/backend/validation/test_refinement_scope.py
+--- mac-fresh-run/backend/validation/test_refinement_scope.py	2026-12-08 01:25:22.491628178 +0000
++++ mac-fresh-impl/backend/validation/test_refinement_scope.py	2026-12-08 01:56:54.887056190 +0000
+@@ -44,7 +44,7 @@
+ # (2026-12-07), corrected per MacBook Addendum 333 (120 decls).
+ # See the module docstring: regression pin, not reviewed.
+ PREVIOUS_REVIEWED_EXTENDED_PIN = "a951bc8f13957f9efb4850c121c11e7f5ca0d089db3b7a54d746d38cfcc01adf"
+-CANDIDATE_EXTENDED_PIN = "d4983de3dba57e492c8d794005dd41eb47653de125c4dec3b99d0d269625b1cd"
++CANDIDATE_EXTENDED_PIN = "ec54e7ea34d9b56e67d92d0856cc71a360d7d85d1a0976cd3573d1c725465caa"
+ 
+ 
+ def test_current_refinement_fragment_matches_reviewed_pin():
+diff -ruN '--exclude=__pycache__' '--exclude=.pytest_cache' mac-fresh-run/next-increments/SHA256SUMS mac-fresh-impl/next-increments/SHA256SUMS
+--- mac-fresh-run/next-increments/SHA256SUMS	2026-12-08 01:25:22.494969890 +0000
++++ mac-fresh-impl/next-increments/SHA256SUMS	2026-12-08 01:56:58.133056050 +0000
+@@ -14,3 +14,5 @@
+ c11579234163f1ef698ae6f09cadbb5c3f08361b410d3f0440462e7fdadd9fad  formal/recovery_properties.py
+ c17c8d8f573bdd078e054df6e4a35232d7f9fa33a51e9540a03aeae494430861  formal/test_recovery_properties.py
+ f56959e29b7e6cce61af20cb732b4b8b27f5ede69dc2cc92b8eb0d6e07ad3dea  formal/validate_recovery_properties.py
++1df9d97900eb6daaa2e67e22e962589a88d6bdc8b7a216eceda52506f4b32a83  backend/tests/test_hard_bound_m5.py
++a5b299d748f95af811af9e5cd5bc0ed1aef6f2c79b9a3ed97ca63bc2214fa724  backend/tests/test_hard_bound_m6.py

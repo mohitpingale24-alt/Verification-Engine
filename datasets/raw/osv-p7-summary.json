@@ -1,0 +1,277 @@
+{
+  "GHSA-8q59-q68h-6hv4": {
+    "vuln_id": "GHSA-8q59-q68h-6hv4",
+    "id": "GHSA-8q59-q68h-6hv4",
+    "aliases": [
+      "CVE-2020-14343",
+      "PYSEC-2021-142"
+    ],
+    "summary": "Improper Input Validation in PyYAML",
+    "severity": [
+      {
+        "type": "CVSS_V3",
+        "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+      },
+      {
+        "type": "CVSS_V4",
+        "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"
+      }
+    ],
+    "affected": [
+      {
+        "package": {
+          "name": "pyyaml",
+          "ecosystem": "PyPI",
+          "purl": "pkg:pypi/pyyaml"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "5.4"
+              }
+            ]
+          }
+        ],
+        "versions": [
+          "3.01",
+          "3.02",
+          "3.03",
+          "3.04",
+          "3.05",
+          "3.06",
+          "3.07",
+          "3.08",
+          "3.09",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13",
+          "3.13b1",
+          "3.13rc1",
+          "4.2b1",
+          "4.2b2",
+          "4.2b4",
+          "5.1",
+          "5.1.1",
+          "5.1.2",
+          "5.1b1",
+          "5.1b3",
+          "5.1b5",
+          "5.1b7",
+          "5.2",
+          "5.2b1",
+          "5.3",
+          "5.3.1",
+          "5.3b1",
+          "5.4b1",
+          "5.4b2"
+        ],
+        "database_specific": {
+          "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2021/03/GHSA-8q59-q68h-6hv4/GHSA-8q59-q68h-6hv4.json"
+        }
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-14343"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/SeldonIO/seldon-core/issues/2252"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/yaml/pyyaml/issues/420"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/yaml/pyyaml/issues/420#issuecomment-663673966"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/yaml/pyyaml/commit/a001f2782501ad2d24986959f0239a354675f9dc"
+      },
+      {
+        "type": "WEB",
+        "url": "https://bugzilla.redhat.com/show_bug.cgi?id=1860466"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-8q59-q68h-6hv4"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/pypa/advisory-database/tree/main/vulns/pyyaml/PYSEC-2021-142.yaml"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://github.com/yaml/pyyaml"
+      },
+      {
+        "type": "WEB",
+        "url": "https://pypi.org/project/PyYAML"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.oracle.com/security-alerts/cpuapr2022.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.oracle.com/security-alerts/cpujul2022.html"
+      }
+    ],
+    "published": "2021-03-25T21:26:26Z",
+    "modified": "2026-02-04T03:33:10.792778Z",
+    "bytes": 2647,
+    "sha256": "cf388f2307852dd03104ea89cc2dd66aae00bede0f54c81215923b0051040f73",
+    "fetched_at": "2026-12-07T12:12:42.834222+00:00",
+    "license": "Per OSV source table \u2014 GHSA (GitHub Advisory Database) CC BY 4.0; PyPI Advisory Database CC BY 4.0. Each record remains under its source database's licence; no single OSV licence exists.",
+    "license_url": "https://google.github.io/osv.dev/data/"
+  },
+  "PYSEC-2023-74": {
+    "vuln_id": "PYSEC-2023-74",
+    "id": "PYSEC-2023-74",
+    "aliases": [
+      "CVE-2023-32681",
+      "GHSA-j8r2-6x86-q33q"
+    ],
+    "summary": "",
+    "severity": [],
+    "affected": [
+      {
+        "package": {
+          "name": "requests",
+          "ecosystem": "PyPI",
+          "purl": "pkg:pypi/requests"
+        },
+        "ranges": [
+          {
+            "type": "GIT",
+            "repo": "https://github.com/psf/requests",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "74ea7cf7a6a27a4eeb2ae24e162bcc942a6706d5"
+              }
+            ]
+          },
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "2.3.0"
+              },
+              {
+                "fixed": "2.31.0"
+              }
+            ]
+          }
+        ],
+        "versions": [
+          "2.10.0",
+          "2.11.0",
+          "2.11.1",
+          "2.12.0",
+          "2.12.1",
+          "2.12.2",
+          "2.12.3",
+          "2.12.4",
+          "2.12.5",
+          "2.13.0",
+          "2.14.0",
+          "2.14.1",
+          "2.14.2",
+          "2.15.0",
+          "2.15.1",
+          "2.16.0",
+          "2.16.1",
+          "2.16.2",
+          "2.16.3",
+          "2.16.4",
+          "2.16.5",
+          "2.17.0",
+          "2.17.1",
+          "2.17.2",
+          "2.17.3",
+          "2.18.0",
+          "2.18.1",
+          "2.18.2",
+          "2.18.3",
+          "2.18.4",
+          "2.19.0",
+          "2.19.1",
+          "2.20.0",
+          "2.20.1",
+          "2.21.0",
+          "2.22.0",
+          "2.23.0",
+          "2.24.0",
+          "2.25.0",
+          "2.25.1",
+          "2.26.0",
+          "2.27.0",
+          "2.27.1",
+          "2.28.0",
+          "2.28.1",
+          "2.28.2",
+          "2.29.0",
+          "2.3.0",
+          "2.30.0",
+          "2.4.0",
+          "2.4.1",
+          "2.4.2",
+          "2.4.3",
+          "2.5.0",
+          "2.5.1",
+          "2.5.2",
+          "2.5.3",
+          "2.6.0",
+          "2.6.1",
+          "2.6.2",
+          "2.7.0",
+          "2.8.0",
+          "2.8.1",
+          "2.9.0",
+          "2.9.1",
+          "2.9.2"
+        ],
+        "database_specific": {
+          "source": "https://github.com/pypa/advisory-database/blob/main/vulns/requests/PYSEC-2023-74.yaml"
+        }
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/psf/requests/security/advisories/GHSA-j8r2-6x86-q33q"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/psf/requests/releases/tag/v2.31.0"
+      },
+      {
+        "type": "FIX",
+        "url": "https://github.com/psf/requests/commit/74ea7cf7a6a27a4eeb2ae24e162bcc942a6706d5"
+      },
+      {
+        "type": "WEB",
+        "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/AW7HNFGYP44RT3DUDQXG2QT3OEV2PJ7Y/"
+      }
+    ],
+    "published": "2023-05-26T18:15:00Z",
+    "modified": "2023-11-08T04:12:35.436175Z",
+    "bytes": 2473,
+    "sha256": "a8cf62be7bef83ee3f45b601756932152c5f8f050c3ad74a07a8b275a97a5913",
+    "fetched_at": "2026-12-07T12:12:43.156555+00:00",
+    "license": "Per OSV source table \u2014 GHSA (GitHub Advisory Database) CC BY 4.0; PyPI Advisory Database CC BY 4.0. Each record remains under its source database's licence; no single OSV licence exists.",
+    "license_url": "https://google.github.io/osv.dev/data/"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "source": "FIRST EPSS bulk scores",
+  "url": "https://epss.cyentia.com/epss_scores-current.csv.gz",
+  "fetched_at": "2026-12-07T12:11:45.857242+00:00",
+  "model_version": "v2026.06.15",
+  "score_date": "2026-12-06T12:03:03Z",
+  "rows": 419895,
+  "gz_bytes": 2941349,
+  "sha256": "df26a880402215cd48a2fc63ec9c0e2b542173019d361bd56bc47a3a61aca581",
+  "license": "FIRST EPSS Usage Agreement (scores granted freely to the public; attribution requested)",
+  "license_url": "https://www.first.org/epss/#Usage-Agreement",
+  "attribution": "See EPSS at https://www.first.org/epss",
+  "note": "EPSS is a model probability, not an exploitation observation and not a risk score. The full decompressed CSV is NOT stored here; the gz file is the artifact and adapters read it on demand."
+}

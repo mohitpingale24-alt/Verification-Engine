@@ -12,11 +12,13 @@ const compiled = await build({
     contents: `
       import { createElement } from 'react';
       import { renderToStaticMarkup } from 'react-dom/server';
-      import { EvidenceMonitoring, EvidenceMonitorRunResult, EvidenceMonitorSummary } from './src/EvidenceMonitoring';
+      import { EvidenceMonitoring, EvidenceMonitorRunResult, EvidenceMonitorSummary, MonitorRecord } from './src/EvidenceMonitoring';
       export { evidenceSourceRequest, evidenceSubmissionRequest, evidenceMonitorRequest, evidenceMonitorUpdate } from './src/EvidenceMonitoring';
       export const renderWorkspace = analysisId => renderToStaticMarkup(createElement(EvidenceMonitoring, { analysisId }));
+      export const renderWorkspaceReadOnly = analysisId => renderToStaticMarkup(createElement(EvidenceMonitoring, { analysisId, readOnly: true }));
       export const renderRun = (run, analysisId) => renderToStaticMarkup(createElement(EvidenceMonitorRunResult, { run, analysisId }));
       export const renderSummary = (monitor, source) => renderToStaticMarkup(createElement(EvidenceMonitorSummary, { monitor, source }));
+      export const renderMonitorRecord = (monitor, source, readOnly) => renderToStaticMarkup(createElement(MonitorRecord, { monitor, source, onSaved: async () => {}, readOnly }));
     `,
     resolveDir: fileURLToPath(new URL('..', import.meta.url)), loader: 'tsx',
   },
@@ -27,7 +29,7 @@ const directory = await mkdtemp(join(tmpdir(), 'csx-evidence-monitor-ui-'));
 after(() => rm(directory, { recursive: true, force: true }));
 const compiledPath = join(directory, 'components.cjs');
 await writeFile(compiledPath, compiled.outputFiles[0].contents);
-const { renderWorkspace, renderRun, renderSummary, evidenceSourceRequest, evidenceSubmissionRequest, evidenceMonitorRequest, evidenceMonitorUpdate } = createRequire(import.meta.url)(compiledPath);
+const { renderWorkspace, renderWorkspaceReadOnly, renderRun, renderSummary, renderMonitorRecord, evidenceSourceRequest, evidenceSubmissionRequest, evidenceMonitorRequest, evidenceMonitorUpdate } = createRequire(import.meta.url)(compiledPath);
 
 const inventory = { id: 'actual-inventory', name: 'Saved inventory', account_id: '123456789012', regions: ['eu-west-1', 'ap-south-1'], source: 'import', created_at: '2026-10-19T09:00:00Z', resource_count: 3, gap_count: 0 };
 const source = { id: 'chosen-source', name: 'Declared source', account_id: inventory.account_id, regions: ['ap-south-1', 'eu-west-1'], latest_sequence: 7, created_at: '2026-10-19T09:00:00Z' };
@@ -150,4 +152,30 @@ test('saved monitor summary shows actual source head and scheduling impediments 
   assert.match(blocked, /Latest Accepted Sequence<\/dt><dd><span>7<\/span>/);
   assert.match(blocked, /The review job queue is full/);
   assert.doesNotMatch(renderSummary(monitor, source), /Last scheduling message/);
+});
+
+test('read-only monitor settings disable the saved monitor form', () => {
+  const html = renderMonitorRecord(monitor, source, true);
+  assert.match(html, /<button class="button" disabled="">Save monitor settings<\/button>/);
+  assert.match(html, /type="number"[^>]*disabled=""[^>]*value="80"/);
+  assert.match(html, /type="number"[^>]*disabled=""[^>]*value="190"/);
+  assert.match(html, /type="checkbox"[^>]*disabled=""/);
+  assert.match(html, /Saved revision 4/);
+});
+
+test('owner monitor settings keep the saved monitor form enabled', () => {
+  const html = renderMonitorRecord(monitor, source, false);
+  assert.match(html, /<button class="button">Save monitor settings<\/button>/);
+  assert.doesNotMatch(html, /<button class="button" disabled="">Save monitor settings<\/button>/);
+  assert.match(html, /type="number"[^>]*value="80"/);
+  assert.match(html, /type="number"[^>]*value="190"/);
+  assert.doesNotMatch(html, /type="number"[^>]*disabled=""/);
+  assert.doesNotMatch(html, /type="checkbox"[^>]*disabled=""/);
+  assert.match(html, /Saved revision 4/);
+});
+
+test('read-only workspace accepts the read-only flag without changing its loading render', () => {
+  const html = renderWorkspaceReadOnly('saved-assessment');
+  assert.match(html, /Evidence monitoring/);
+  assert.match(html, /Loading complete source, inventory and monitor lists/);
 });

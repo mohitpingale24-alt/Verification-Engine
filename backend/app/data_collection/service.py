@@ -21,7 +21,7 @@ from ..database import (AdvisoryCache, Analysis, CollectedResource, CollectionRu
                         VulnerabilityFindingReview, Workspace, audit, iso)
 from ..job_admission import reserve_job_admission
 from ..gaps_notify import notify
-from ..relationships import (canonical_component_id, canonical_resource_id as _canonical_resource_id,
+from ..relationships import (canonical_component_id, is_service_identity, canonical_resource_id as _canonical_resource_id,
                              impact_for as _impact_for)
 from ..relationships import (invalidate_edges_by_evidence, restore_invalidated_edges,
                              supersede_edges_for_resource, write_relationships)
@@ -33,7 +33,8 @@ from .boundaries import validate_filesystem_path
 from .limits import MAX_TELEMETRY_EVENTS_PER_RUN
 from .redact import redact_dsn, redact_obj, redact_text
 
-KINDS = {"local_directory", "git_repo", "sqlite_db", "postgres_db", "container_env", "app_logs",
+KINDS = {"local_directory", "git_repo", "sqlite_db", "postgres_db", "container_env", "app_logs", "mac_listeners",
+         "mac_process_identity", "mac_docker_network", "mac_interfaces", "mac_local_directory", "mac_service_identity",
          "release_artifacts", "backup_repo", "sbom_import", "cloud_import", "vuln_intel"}
 ADVISORY_MAX_AGE_SECONDS = sbom_module.ADVISORY_MAX_AGE_SECONDS
 
@@ -165,6 +166,8 @@ def create_data_source(factory, body, user_id: str, secret: str, settings=None) 
             raise
         config = redact_dsn(body.dsn or "")
         sealed = seal(body.dsn or "", secret)
+    elif body.kind == "mac_docker_network":
+        config = {"docker_network_id": body.docker_network_id}
     elif path:
         validate_filesystem_path(path, settings=settings, factory=factory)
         # F5: follow the DSN precedent — if the path carries a detectable
@@ -424,7 +427,7 @@ def _promote_inventory(factory, source_id, run_id, result, user_id, db=None):
         raise ValueError("Data source was removed")
     record = Inventory(name=f"{source.name} · {datetime.now(timezone.utc).date().isoformat()}",
                        account_id=payload["account_id"], regions=payload["regions"], source="collection",
-                       payload=payload, resource_count=len(payload["resources"]),
+                       collector_kind=source.kind, payload=payload, resource_count=len(payload["resources"]),
                        gap_count=len(payload["gaps"]), created_by=user_id)
     db.add(record)
     db.flush()
@@ -755,7 +758,8 @@ def run_collection(factory, source_id: str, user_id: str, secret: str, progress=
             # edges for every observed resource and for the run itself,
             # in the same transaction as the persistence loop.
             collected_edges = [
-                {"source_type": "RESOURCE", "source_id": cid, "rel_type": "COLLECTED_FROM",
+                {"source_type": "SERVICE_IDENTITY" if is_service_identity(cid, source.kind) else "RESOURCE",
+                 "source_id": cid, "rel_type": "COLLECTED_FROM",
                  "target_type": "DATA_SOURCE", "target_id": source_id}
                 for cid in sorted(known_resource_ids)]
             collected_edges.append({"source_type": "COLLECTION_RUN", "source_id": run_id,
@@ -768,7 +772,9 @@ def run_collection(factory, source_id: str, user_id: str, secret: str, progress=
                                     known_resource_ids=known_resource_ids, actor=user_id)
             # Removed resources: their active edges end by supersession.
             for removed_id in sorted(removed_resource_ids):
-                supersede_edges_for_resource(db, removed_id, reason="resource_removed")
+                service_source = source_id if is_service_identity(removed_id, source.kind) else None
+                supersede_edges_for_resource(db, removed_id, reason="resource_removed",
+                                             service_source_id=service_source)
             run.discovered = len(result["resources"])
             run.new_count = new_count
             run.changed_count = changed_count
@@ -1674,7 +1680,7 @@ def _run_sbom_scan_inner(factory, scan_id: str, user_id: str, target: str, sourc
                 findings, fetched_at = sbom_module.run_external_scan(tool, sbom_path, target, on_cancel=on_cancel)
             finally:
                 sbom_path.unlink(missing_ok=True)
-            stale = fetched_at is None or fetched_at < _now() - ADVISORY_MAX_AGE_SECONDS
+            stale = not sbom_module.external_advisory_is_fresh(fetched_at, now=_now())
             status = "completed" if not stale else "unknown"
         except Cancelled:
             raise
@@ -1767,14 +1773,22 @@ def _run_sbom_scan_inner(factory, scan_id: str, user_id: str, target: str, sourc
             # same-scan component matches on exact (name, version)
             # equality; ecosystem comes from that component row), HAS_SCAN
             # release -> scan (only on an exact target match against a
-            # collected release_artifact). Prior scans for the same
-            # target have their CONTAINS / AFFECTS / HAS_SCAN edges
-            # superseded (NF4: HAS_SCAN was missing from this set, so
-            # every prior scan's release -> scan edge stayed active and
-            # impact queries listed several scans for one release).
+            # collected release_artifact), HAS_SCAN non-release resource
+            # -> scan (only when that resource has a stored active
+            # CONTAINS edge to a release artifact — the followed-hop leg
+            # the slice-1b correlator follows; the CONTAINS edge is
+            # pre-existing stored evidence, read here, never created).
+            # Prior scans for the same target have their CONTAINS /
+            # AFFECTS / HAS_SCAN edges superseded (NF4: HAS_SCAN was
+            # missing from this set, so every prior scan's release ->
+            # scan edge stayed active and impact queries listed several
+            # scans for one release).
             from ..relationships import canonical_advisory_id, RelationshipError
+            external = tool in ("grype", "trivy", "pip-audit")
+            advisory_edge_ttl = None
+            if external and not stale:
+                advisory_edge_ttl = max(0, int(fetched_at + ADVISORY_MAX_AGE_SECONDS - _now()))
             scan_edges = []
-            by_name_version = {(c["name"], c["version"]): c for c in components}
             for component in components:
                 scan_edges.append({"source_type": "SBOM_SCAN", "source_id": scan_id,
                                    "rel_type": "CONTAINS", "target_type": "COMPONENT",
@@ -1783,9 +1797,9 @@ def _run_sbom_scan_inner(factory, scan_id: str, user_id: str, target: str, sourc
                                        component["version"], component.get("purl")),
                                    "stale_after_seconds": None})
             skipped_advisories = []
-            for finding in findings:
-                matched = by_name_version.get(
-                    (finding["component_name"], finding["component_version"]))
+            component_index = sbom_module.index_finding_components(components)
+            for finding in findings if not (external and stale) else ():
+                matched = sbom_module.component_for_finding(component_index, finding)
                 if matched is None:
                     skipped_advisories.append(finding["advisory_id"])
                     continue
@@ -1799,6 +1813,7 @@ def _run_sbom_scan_inner(factory, scan_id: str, user_id: str, target: str, sourc
                                    "target_id": canonical_component_id(
                                        matched["ecosystem"], matched["name"],
                                        matched["version"], matched.get("purl")),
+                                   **({"stale_after_seconds": advisory_edge_ttl} if external else {}),
                                    "detail": {"fixed_version": finding.get("fixed_version")}
                                    if finding.get("fixed_version") else {}})
             release = db.scalars(select(CollectedResource).where(
@@ -1810,6 +1825,45 @@ def _run_sbom_scan_inner(factory, scan_id: str, user_id: str, target: str, sourc
                                        "release_artifact", release.external_id),
                                    "rel_type": "HAS_SCAN", "target_type": "SBOM_SCAN",
                                    "target_id": scan_id})
+            else:
+                # Followed-hop producer leg (P5 gap, Addendum 336 ruling
+                # 1): a scan whose target is a collected non-release
+                # resource that CONTAINS a release artifact writes the
+                # same-shaped HAS_SCAN edge from that resource, so the
+                # slice-1b correlator can follow the one stored CONTAINS
+                # hop onto the release. One hop, CONTAINS only, to a
+                # release artifact; no second hop, no workload hop, no
+                # inferred edge. The gate is a stored ACTIVE CONTAINS
+                # edge whose target is the canonical id of a collected
+                # release_artifact row (a row check, not a string-prefix
+                # check); a scanned resource with no such edge writes
+                # nothing new, exactly as before.
+                from ..database import DomainRelationship
+                scanned_resources = db.scalars(select(CollectedResource).where(
+                    CollectedResource.external_id == target,
+                    CollectedResource.kind != "release_artifact")).all()
+                release_ids = None
+                for scanned in scanned_resources:
+                    scanned_id = canonical_resource_id(scanned.kind, scanned.external_id)
+                    contains_targets = [row.target_id for row in db.scalars(
+                        select(DomainRelationship).where(
+                            DomainRelationship.source_type == "RESOURCE",
+                            DomainRelationship.source_id == scanned_id,
+                            DomainRelationship.rel_type == "CONTAINS",
+                            DomainRelationship.status == "active")).all()]
+                    if not contains_targets:
+                        continue
+                    if release_ids is None:
+                        release_ids = {canonical_resource_id(
+                            "release_artifact", row.external_id) for row in db.scalars(
+                            select(CollectedResource).where(
+                                CollectedResource.kind == "release_artifact")).all()}
+                    if not set(contains_targets) & release_ids:
+                        continue
+                    scan_edges.append({"source_type": "RESOURCE",
+                                       "source_id": scanned_id,
+                                       "rel_type": "HAS_SCAN", "target_type": "SBOM_SCAN",
+                                       "target_id": scan_id})
             if scan_edges:
                 write_relationships(db, producer="scan_completion", producer_ref=scan_id,
                                     evidence_id=scan_id, evidence_kind="sbom_scan",
@@ -1871,9 +1925,11 @@ def _run_sbom_scan_inner(factory, scan_id: str, user_id: str, target: str, sourc
                 SbomScan.status.in_(("completed", "unknown")))).all()]
             if prior_scan_ids:
                 from ..database import DomainRelationship
+                superseded_types = ("CONTAINS", "HAS_SCAN") if external and stale else (
+                    "CONTAINS", "AFFECTS", "HAS_SCAN")
                 for edge in db.scalars(select(DomainRelationship).where(
                         DomainRelationship.evidence_id.in_(prior_scan_ids),
-                        DomainRelationship.rel_type.in_(("CONTAINS", "AFFECTS", "HAS_SCAN")),
+                        DomainRelationship.rel_type.in_(superseded_types),
                         DomainRelationship.status == "active")).all():
                     edge.status = "superseded"
                     edge.updated_at = _now()

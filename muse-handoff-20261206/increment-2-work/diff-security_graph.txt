@@ -1,0 +1,168 @@
+--- /home/hatch/workspace/v4-work/increment-2-work/orig/security_graph.py	2026-12-06 16:03:31.992505732 +0000
++++ backend/app/security_graph.py	2026-12-06 16:19:14.068158989 +0000
+@@ -9,6 +9,7 @@
+ from .database import (
+     Analysis,
+     CollectionRun,
++    DataSource,
+     DomainRelationship,
+     Inventory,
+     RecoveryContract,
+@@ -33,12 +34,16 @@
+ 
+ # F1: fixed byte allowances for the build-time byte budget (see
+ # _item_bytes / _charge below). The envelope allowance (2,048 bytes)
+-# comfortably exceeds the real response envelope (schema_version, scope,
+-# inventory block, as_of, coverage, coverage_notes — a few hundred bytes
+-# in practice); the per-item allowance (2 bytes) covers the array comma
+-# after each item. Both are over-estimates by design: the budget must
+-# trip before the true serialized size reaches MAX_RESPONSE_BYTES, never
+-# after. The route's post-serialization check stays as a backstop.
++# exceeds the real response envelope (schema_version, scope, inventory
++# block, as_of, coverage, coverage_notes, provenance_notes) — measured
++# at 1,793 bytes with empty nodes/edges, the maximum the constant text
++# and bounded fields can reach, so 255 bytes of margin remain. A future
++# increment that adds a response field must re-measure the envelope
++# against this allowance. The per-item allowance (2 bytes) covers the
++# array comma after each item. Both are over-estimates by design: the
++# budget must trip before the true serialized size reaches
++# MAX_RESPONSE_BYTES, never after. The route's post-serialization check
++# stays as a backstop.
+ _ENVELOPE_OVERHEAD_BYTES = 2_048
+ _ITEM_OVERHEAD_BYTES = 2
+ 
+@@ -65,6 +70,90 @@
+ )
+ 
+ 
++# Increment 2: provenance classes (plan §2.3). Read-time classification
++# from (producer, inventory source) — no writer change, no backfill.
++_DERIVED_PRODUCERS = frozenset({
++    "scan_completion", "advisory_refresh", "contract_creation",
++    "analysis_completion", "evidence_review_creation", "monitor_creation",
++})
++
++# Increment 2: the closed domain of provenance classes (plan §2.3).
++# "assumption" is in the domain but no producer maps to it today — no
++# edge in the store carries it and no producer writes it; it must never
++# be backfilled by guessing. "unknown" is a query-time answer only and
++# is never written onto an edge.
++PROVENANCE_CLASSES = frozenset({
++    "observed", "imported_declaration", "derived_fact", "assumption", "unknown",
++})
++
++# Increment 2: the response documents the classification rule. Note the
++# deviation from the plan §2.3 table (see classify_provenance): the
++# writer uses producer cloud_import for EVERY promotion — real
++# collections included — so origin is the promoting run's data source
++# kind, not the producer alone.
++PROVENANCE_NOTES = (
++    "Provenance classes are read-time classifications from (producer, "
++    "origin) per plan §2.3: observed = a fact a live collector run saw; "
++    "imported_declaration = a fact supplied by file import; derived_fact "
++    "= a fact the application computed (scan, contract, analysis, review "
++    "or monitor). Origin is the promoting run's data source kind: the "
++    "writer uses producer cloud_import for every promotion, so the "
++    "producer alone cannot distinguish a live observation from a file "
++    "declaration. assumption is unpopulated today and never returned; "
++    "unknown is a query-time answer only and is never written onto an edge."
++)
++
++
++def classify_provenance(row, inventory, *, run_source_kind=None) -> str:
++    """Increment 2: the §2.3 mapping, with ONE corrected branch — see
++    the deviation note below. Computed at read time from the row's
++    producer, the inventory's source, and the promoting run's data
++    source kind. Pure: no DB access, no guessing from edge shape.
++
++    - derived_fact: the producer computed the fact from stored evidence.
++    - imported_declaration: producer cloud_import on a file import, or
++      discovery_promotion on an import inventory.
++    - observed: a live collector saw the fact — discovery_promotion or
++      collection_persistence on a collection inventory, or cloud_import
++      on a live-collector run (see deviation).
++    - observed / imported_declaration (fallback): any other producer
++      (today only the enum-only "requalification", which no call site
++      writes) — the row cannot distinguish observed from declared, so
++      the class follows the inventory source alone: imported_declaration
++      only when the source is "import", else observed.
++    "assumption" is never returned (no producer maps to it); "unknown"
++    is never written onto an edge.
++
++    DEVIATION from the brief's §2.3 table (flagged for GPT 2's ruling):
++    the table maps producer cloud_import -> imported_declaration, on the
++    assumption that the writer uses discovery_promotion for collections.
++    The code does not: _build_inventory_payload hardcodes payload source
++    "import" (service.py:402), so _promote_inventory writes producer
++    cloud_import for EVERY promotion (service.py:470-471) — real
++    collections included — and Inventory.source is "collection" for
++    every promoted inventory (service.py:426), so neither the producer
++    nor the inventory source distinguishes a live observation from a
++    file declaration. The literal mapping would classify every observed
++    collection fact as imported_declaration, and the brief's own test
++    (a) (collection CONTAINS -> observed) cannot pass under it. The
++    stored signal that DOES distinguish them is the promoting run's
++    data source kind (CollectionRun.inventory_id -> DataSource.kind):
++    a live collector kind means the fact was observed; kind
++    "cloud_import" means the payload came from a file. The caller
++    resolves it once per graph call (one exact-equality lookup) and
++    passes it in; None (no promoting run — e.g. a direct import, which
++    has no edges to classify) falls back to imported_declaration,
++    fail-closed toward not claiming an observation."""
++    producer = row.producer
++    if producer in _DERIVED_PRODUCERS:
++        return "derived_fact"
++    if producer == "cloud_import":
++        if run_source_kind is not None and run_source_kind != "cloud_import":
++            return "observed"
++        return "imported_declaration"
++    return "imported_declaration" if getattr(inventory, "source", None) == "import" else "observed"
++
++
+ class GraphLimitError(ValueError):
+     """The inventory cannot be projected completely within the API budget."""
+ 
+@@ -380,6 +469,19 @@
+         _charge(node)
+         return node
+ 
++    # Increment 2 (deviation — see classify_provenance): resolve the
++    # promoting run's data source kind once per graph call. One
++    # exact-equality lookup; None when the inventory has no promoting
++    # run (a direct import has none — and no edges to classify).
++    run_source_kind = None
++    promoting_run = db.scalar(
++        select(CollectionRun).where(CollectionRun.inventory_id == inventory.id)
++        .order_by(CollectionRun.created_at.desc()).limit(1)
++    )
++    if promoting_run is not None:
++        run_source = db.get(DataSource, promoting_run.source_id)
++        run_source_kind = run_source.kind if run_source is not None else None
++
+     edges = []
+     unresolved = 0
+     outside_scope = 0
+@@ -404,7 +506,7 @@
+             "status": row.status,
+             "freshness": edge_freshness(row, now),
+             "provenance": {
+-                "classification": "derived_relationship",
++                "classification": classify_provenance(row, inventory, run_source_kind=run_source_kind),
+                 "producer": row.producer,
+                 "producer_ref": row.producer_ref,
+                 "evidence_kind": row.evidence_kind,
+@@ -430,7 +532,7 @@
+     unpromoted = max(0, declared - promoted_declared)
+ 
+     return {
+-        "schema_version": 3,
++        "schema_version": 4,
+         "scope": "saved_inventory_evidence",
+         "inventory": {
+             "id": inventory.id,
+@@ -451,4 +553,5 @@
+             "unpromoted_relationships": unpromoted,
+         },
+         "coverage_notes": COVERAGE_NOTES,
++        "provenance_notes": PROVENANCE_NOTES,
+     }

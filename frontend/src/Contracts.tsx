@@ -21,7 +21,7 @@ function ContractInputReadiness({ contract }: { contract: Contract }) {
     const controller = new AbortController();
     const snapshotId = contract.snapshot_id;
     setEvidence(undefined);
-    void api<Snapshot>(`/inventories/${encodeURIComponent(snapshotId)}`, { signal: controller.signal })
+    void api<Snapshot>(`/inventories/${encodeURIComponent(snapshotId)}?summary=true`, { signal: controller.signal })
       .then(snapshot => { if (!controller.signal.aborted) setEvidence({ snapshotId, snapshot }); })
       .catch(error => { if (!controller.signal.aborted) setEvidence({ snapshotId, error: (error as Error).message }); });
     return () => controller.abort();
@@ -72,7 +72,7 @@ export function ContractEditor({ snapshots, initial, snapshotId, onClose, onSave
   useEffect(() => {
     setSnapshot(undefined); if (!draft.snapshot_id) return;
     const controller = new AbortController(); setLoading(true); setError('');
-    api<Snapshot>(`/inventories/${draft.snapshot_id}`, { signal: controller.signal }).then(s => { setSnapshot(s); setDraft(d => ({ ...d, account: d.account || s.account_id, region: d.region || s.regions[0] || '' })); }).catch(e => { if (e.name !== 'AbortError') setError(e.message); }).finally(() => setLoading(false));
+    api<Snapshot>(`/inventories/${draft.snapshot_id}?summary=true`, { signal: controller.signal }).then(s => { setSnapshot(s); setDraft(d => ({ ...d, account: d.account || s.account_id, region: d.region || s.regions[0] || '' })); }).catch(e => { if (e.name !== 'AbortError') setError(e.message); }).finally(() => setLoading(false));
     return () => controller.abort();
   }, [draft.snapshot_id]);
   const resources = snapshot?.payload?.resources ?? [], principals = snapshot?.payload?.principals ?? [];

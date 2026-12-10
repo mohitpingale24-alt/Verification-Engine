@@ -443,21 +443,35 @@ def test_gaps_owner_can_queue_live_aws_scan_job_collaborator_denied(workspace):
 
 def test_gaps_collaborator_operable_rows_still_allowed(workspace):
     """Matrix §6.1/§6.2, §8.1 (missing-row 404, not 403), §11.2, §14.2:
-    routine collaborator work is unchanged."""
+    routine collaborator work is unchanged — except evidence intake,
+    which is owner-only since Addendum 401 (a collaborator could
+    otherwise create an evidence source)."""
     client, app, settings, _ = workspace
     sign_in(client)
     imported = _import_payload(client)
     add_collaborator(client)
     _as_collab(client)
-    # Evidence intake stays collaborator-operable (fix-round accepted scope).
-    source = client.post("/api/evidence-sources", json={
+    # Evidence intake is owner-only (Addendum 401): the collaborator
+    # is denied at creation, the owner creates and submits, and the
+    # collaborator is denied at submission too.
+    denied = client.post("/api/evidence-sources", json={
         "name": "Collab feed", "account_id": "123456789012",
+        "regions": ["ap-south-1"]})
+    assert denied.status_code == 403, denied.text
+    _as_owner(client)
+    source = client.post("/api/evidence-sources", json={
+        "name": "Owner feed", "account_id": "123456789012",
         "regions": ["ap-south-1"]})
     assert source.status_code == 201, source.text
     submitted = client.post(
         f"/api/evidence-sources/{source.json()['id']}/submissions",
         json={"inventory_id": imported["id"], "idempotency_key": "gaps-allow-1"})
     assert submitted.status_code == 201, submitted.text
+    _as_collab(client)
+    blocked = client.post(
+        f"/api/evidence-sources/{source.json()['id']}/submissions",
+        json={"inventory_id": imported["id"], "idempotency_key": "gaps-allow-2"})
+    assert blocked.status_code == 403, blocked.text
     # Vulnerability review on a missing finding is 404, not 403: the
     # collaborator is not gated out of triage.
     assert client.post("/api/vulnerabilities/missing/review",

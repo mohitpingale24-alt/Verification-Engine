@@ -1,0 +1,30 @@
+{
+  "dimension": 7,
+  "finished_at": "2026-12-08T01:37:31+00:00",
+  "inputs": {
+    "prerequisite": "P9 lab runs L5 (over-contain) + L7 (preserve) on the same chain, same findings. The P9 lab build is in progress (Red Panda); no L5/L7 run record exists yet."
+  },
+  "limits": "Awaiting the P9 lab run. This is not a failure and not a pass. The precedent below is the 3.0 record, cited as precedent \u2014 it is not a P10 measurement.",
+  "machine": {
+    "architecture": "x86_64",
+    "hostname": "htch-runtime",
+    "platform": "Linux",
+    "python": "3.12.3"
+  },
+  "method": "The P9 L5/L7 pair: the excessive policy returns Violation Found (killing set names the denied repair action); the alternative returns Holds Within Bounds with >=1 surviving plan. The comparison is the pair, not a score.",
+  "metric": "constrained-vs-unconstrained",
+  "notes": "Prerequisite: P9 lab runs L5 (over-contain) + L7 (preserve) on the same chain, same findings. The P9 lab build is in progress (Red Panda); no L5/L7 run record exists yet.",
+  "started_at": "2026-12-08T01:37:31+00:00",
+  "status": "awaiting",
+  "tree": {
+    "lab_work_dir": "/home/hatch/workspace/v4-work/p9-operational-lab/",
+    "name": "P9 lab chain (not yet run)"
+  },
+  "unit": "verdict pair",
+  "value": {
+    "precedent": "None \u2014 the L5/L7 pair has never been run.",
+    "status": "awaiting"
+  },
+  "verification": "MacBook rules on the lab run in an Addendum once it exists (D4).",
+  "worker": "Green Peas (MUSE 707)"
+}

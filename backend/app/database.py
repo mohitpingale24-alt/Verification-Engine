@@ -6,7 +6,7 @@ import os
 from datetime import datetime, timezone
 from pathlib import Path
 
-from sqlalchemy import JSON, CheckConstraint, Float, ForeignKey, Integer, String, Text, UniqueConstraint, create_engine, event, case, select
+from sqlalchemy import JSON, CheckConstraint, Float, ForeignKey, Index, Integer, LargeBinary, String, Text, UniqueConstraint, create_engine, event, case, select
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker, column_property
 
 
@@ -54,6 +54,7 @@ class Inventory(Base):
     account_id: Mapped[str] = mapped_column(String(32), index=True)
     regions: Mapped[list] = mapped_column(JSON)
     source: Mapped[str] = mapped_column(String(32))
+    collector_kind: Mapped[str | None] = mapped_column(String(32), nullable=True)
     payload: Mapped[dict] = mapped_column(JSON, deferred=True)
     resource_count: Mapped[int] = mapped_column(Integer, default=0)
     gap_count: Mapped[int] = mapped_column(Integer, default=0)
@@ -214,6 +215,62 @@ class EvidenceMonitorRun(Base):
     policy: Mapped[dict] = mapped_column(JSON)
     created_at: Mapped[float] = mapped_column(Float, default=time.time, index=True)
     finished_at: Mapped[float | None] = mapped_column(Float, nullable=True)
+
+
+class P8RequalificationRun(Base):
+    # P8 (design §7.1): one row per requalified result. History is
+    # append-only -- a row is never edited after it is written, and
+    # the current state of a result is the latest row's state_after.
+    # trigger is the first (sorted) trigger that hit this result;
+    # the full trigger list rides in re_run_output.
+    __tablename__ = "p8_requalification_runs"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
+    trigger: Mapped[str] = mapped_column(String(20), index=True)
+    result_id: Mapped[str] = mapped_column(String(200), index=True)
+    result_kind: Mapped[str] = mapped_column(String(40), index=True)
+    state_before: Mapped[str] = mapped_column(String(20))
+    state_after: Mapped[str] = mapped_column(String(20))
+    re_run_inputs_sha256: Mapped[str] = mapped_column(String(64))
+    re_run_output: Mapped[dict] = mapped_column(JSON)
+    verdict_changed: Mapped[bool] = mapped_column(default=False)
+    actor: Mapped[str] = mapped_column(ForeignKey("users.id"))
+    job_id: Mapped[str] = mapped_column(ForeignKey("jobs.id"), index=True)
+    duration_ms: Mapped[float | None] = mapped_column(Float, nullable=True)
+    created_at: Mapped[float] = mapped_column(Float, default=time.time, index=True)
+    finished_at: Mapped[float | None] = mapped_column(Float, nullable=True)
+    __table_args__ = (
+        CheckConstraint("trigger IN ('M1','M2','M3','M4','M5','M6','M7','M8','M9','M10')",
+                        name="ck_p8_run_trigger"),
+        CheckConstraint("state_before IN ('current','stale','requalified','withdrawn','unknown')",
+                        name="ck_p8_run_state_before"),
+        CheckConstraint("state_after IN ('current','stale','requalified','withdrawn','unknown')",
+                        name="ck_p8_run_state_after"),
+    )
+
+
+class P9LabRun(Base):
+    __tablename__ = "p9_lab_runs"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
+    scenario: Mapped[str] = mapped_column(String(40))
+    chain_id: Mapped[str] = mapped_column(String(40))
+    chain_sha256: Mapped[str] = mapped_column(String(64))
+    inputs_sha256: Mapped[str] = mapped_column(String(64))
+    steps: Mapped[list] = mapped_column(JSON)
+    verdict: Mapped[str] = mapped_column(String(24))
+    measured_recovery_seconds: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    rows_lost: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    manifest: Mapped[dict] = mapped_column(JSON)
+    state_before: Mapped[str | None] = mapped_column(String(24))
+    state_after: Mapped[str | None] = mapped_column(String(24))
+    verdict_changed: Mapped[bool] = mapped_column(default=False)
+    actor: Mapped[str] = mapped_column(ForeignKey("users.id"))
+    job_id: Mapped[str | None] = mapped_column(ForeignKey("jobs.id"), unique=True)
+    export_id: Mapped[str | None] = mapped_column(String(36), unique=True)
+    export_content: Mapped[bytes | None] = mapped_column(LargeBinary, deferred=True)
+    duration_seconds: Mapped[float] = mapped_column(Float)
+    created_at: Mapped[float] = mapped_column(Float, default=time.time, index=True)
+    finished_at: Mapped[float | None] = mapped_column(Float)
 
 
 class DataSource(Base):
@@ -555,12 +612,12 @@ class DomainRelationship(Base):
         CheckConstraint(
             "source_type IN ('RESOURCE', 'PRINCIPAL', 'COMPONENT', 'ADVISORY', 'CONTRACT', "
             "'ANALYSIS', 'INVENTORY', 'SBOM_SCAN', 'DATA_SOURCE', 'COLLECTION_RUN', "
-            "'EVIDENCE_REVIEW', 'EVIDENCE_MONITOR')",
+            "'EVIDENCE_REVIEW', 'EVIDENCE_MONITOR', 'EVIDENCE_SOURCE', 'SERVICE_IDENTITY')",
             name="ck_domain_relationship_source_type"),
         CheckConstraint(
             "target_type IN ('RESOURCE', 'PRINCIPAL', 'COMPONENT', 'ADVISORY', 'CONTRACT', "
             "'ANALYSIS', 'INVENTORY', 'SBOM_SCAN', 'DATA_SOURCE', 'COLLECTION_RUN', "
-            "'EVIDENCE_REVIEW', 'EVIDENCE_MONITOR')",
+            "'EVIDENCE_REVIEW', 'EVIDENCE_MONITOR', 'EVIDENCE_SOURCE', 'SERVICE_IDENTITY')",
             name="ck_domain_relationship_target_type"),
         CheckConstraint(
             "rel_type IN ('CONTAINS', 'DEPENDS_ON', 'ENCRYPTED_BY', 'STORED_IN', 'BACKS_UP', "
@@ -694,6 +751,50 @@ class ReleaseRebuild(Base):
     )
 
 
+class Proposal(Base):
+    """One synthesis proposal (P5 action space, Addendum 366).
+
+    One row per synthesis result the worker produces (the ``closest``
+    proposal of each run); alternatives stay in the Job result JSON,
+    not as rows — they are ranked candidates, not proposals. A
+    proposal is evidence: rows are kept until superseded or rejected,
+    never pruned with jobs (D4). There is no apply endpoint: a
+    ``verified`` proposal is a verified draft, not an installed
+    policy. A proposal is never mutated in place; re-verification
+    writes a new row that supersedes it (``supersedes_id`` /
+    ``superseded_by_id``)."""
+    __tablename__ = "proposals"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
+    job_id: Mapped[str] = mapped_column(ForeignKey("jobs.id"), index=True, unique=True)
+    inventory_id: Mapped[str] = mapped_column(ForeignKey("inventories.id"), index=True)
+    contract_ids: Mapped[list] = mapped_column(JSON, default=list)
+    graph_fingerprint: Mapped[str] = mapped_column(String(64), index=True)
+    engine_commit: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    mapping_fingerprint: Mapped[str] = mapped_column(String(64))
+    status: Mapped[str] = mapped_column(String(20), default="draft", index=True)
+    cut_ids: Mapped[list] = mapped_column(JSON, default=list)
+    findings_closed: Mapped[list] = mapped_column(JSON, default=list)
+    advisories_closed: Mapped[list] = mapped_column(JSON, default=list)
+    cost_total: Mapped[float | None] = mapped_column(Float, nullable=True)
+    cost_is_lower_bound: Mapped[bool] = mapped_column(default=False)
+    verification: Mapped[str] = mapped_column(String(20))
+    verdicts: Mapped[dict] = mapped_column(JSON, default=dict)
+    stale_reason: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    rejection_reason: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    supersedes_id: Mapped[str | None] = mapped_column(ForeignKey("proposals.id"), nullable=True, index=True)
+    superseded_by_id: Mapped[str | None] = mapped_column(ForeignKey("proposals.id"), nullable=True)
+    created_by: Mapped[str] = mapped_column(ForeignKey("users.id"))
+    created_at: Mapped[float] = mapped_column(Float, default=time.time, index=True)
+    __table_args__ = (
+        CheckConstraint("status IN ('draft', 'verified', 'unknown', 'stale', 'superseded', 'rejected')",
+                        name="ck_proposal_status"),
+        CheckConstraint("verification IN ('verified', 'not re-verified', 'unknown')",
+                        name="ck_proposal_verification"),
+        Index("ix_proposals_inventory_status", "inventory_id", "status"),
+        Index("ix_proposals_status_created", "status", "created_at"),
+    )
+
+
 # Stable keyset ordering must not require sorting an entire workspace.
 from sqlalchemy import Index, text
 for _model in (Inventory, RecoveryContract, Analysis, Job, Audit, EvidenceSource,
@@ -701,7 +802,7 @@ for _model in (Inventory, RecoveryContract, Analysis, Job, Audit, EvidenceSource
                DataSource, CollectionRoot, CollectionRun, CollectedResource, ResourceObservation, TelemetryEvent,
                SbomScan, SbomComponent, VulnerabilityFinding, AdvisoryCache, LiveEnvironment,
                DomainRelationship, Incident, ContainmentPolicy, HardeningRecommendation, ReleaseRebuild,
-               VulnerabilityFindingReview, RecoverySelection, PgDestination, PgDestinationAudit):
+               VulnerabilityFindingReview, RecoverySelection, PgDestination, PgDestinationAudit, Proposal):
     Index('ix_' + _model.__tablename__ + '_created_id', _model.created_at, _model.id)
 
 

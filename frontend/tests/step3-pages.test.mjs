@@ -14,11 +14,11 @@ const compiled = await build({
       import { renderToStaticMarkup } from 'react-dom/server';
       import SoftwareReleases, { releaseRejectRequest } from './src/SoftwareReleases';
       import Dependencies from './src/Dependencies';
-      import Vulnerabilities, { vulnerabilityReviewRequest, vulnerabilityIncidentRequest } from './src/Vulnerabilities';
+      import Vulnerabilities, { compareRescan, vulnerabilityReviewRequest, vulnerabilityIncidentRequest } from './src/Vulnerabilities';
       import Incidents, { INCIDENT_STATUSES, incidentReportRequest, incidentStatusRequest, incidentEvidenceRequest, incidentRecoveryDecisionRequest } from './src/Incidents';
       import RecoverySelection, { labAlternativeId, recoverySelectionRequest } from './src/RecoverySelection';
       import { NAV_GROUPS } from './src/App';
-      export { releaseRejectRequest, vulnerabilityReviewRequest, vulnerabilityIncidentRequest, INCIDENT_STATUSES, incidentReportRequest, incidentStatusRequest, incidentEvidenceRequest, incidentRecoveryDecisionRequest, labAlternativeId, recoverySelectionRequest, NAV_GROUPS };
+      export { releaseRejectRequest, compareRescan, vulnerabilityReviewRequest, vulnerabilityIncidentRequest, INCIDENT_STATUSES, incidentReportRequest, incidentStatusRequest, incidentEvidenceRequest, incidentRecoveryDecisionRequest, labAlternativeId, recoverySelectionRequest, NAV_GROUPS };
       export const renderReleases = () => renderToStaticMarkup(createElement(SoftwareReleases, {}));
       export const renderDependencies = () => renderToStaticMarkup(createElement(Dependencies, {}));
       export const renderVulnerabilities = () => renderToStaticMarkup(createElement(Vulnerabilities, {}));
@@ -103,4 +103,24 @@ test('recovery selection page renders heading, selection sources and request bui
   assert.deepEqual(pages.recoverySelectionRequest('lab', '', 'r1', '1.0@point-a', ''), { source: 'lab', lab_run_id: 'r1', alternative_id: '1.0@point-a', rationale: '' });
   assert.throws(() => pages.recoverySelectionRequest('analysis', '', '', 'backup-a', ''), /analysis/);
   assert.throws(() => pages.recoverySelectionRequest('bogus', '', '', 'x', ''), /analysis or a lab run/);
+});
+
+
+test('rescan comparison distinguishes observations from an incomplete scan', () => {
+  const finding = (id, component, version) => ({ advisory_id: id, component_name: component, component_version: version });
+  const scan = findings => ({ status: 'completed', target: 'same-release', advisory_stale: false,
+    advisory_fetched_at: '2026-12-07T00:00:00Z', findings, finding_count: findings.length });
+  const shared = finding('CVE-2026-10000', 'alpha', '1'),
+    previous = finding('CVE-2026-20000', 'beta', '1'),
+    latest = finding('CVE-2026-30000', 'gamma', '2');
+  const before = scan([shared, previous]), after = scan([shared, latest]);
+  assert.deepEqual(pages.compareRescan(before, after), { status: 'complete', rows: [
+    { finding: shared, observation: 'Still observed' },
+    { finding: previous, observation: 'Not observed in rescan' },
+    { finding: latest, observation: 'New observation' },
+  ] });
+  for (const invalid of [{ advisory_stale: true }, { status: 'failed' }, { finding_count: 3 }, { target: 'different-release' }]) {
+    assert.deepEqual(pages.compareRescan(before, { ...after, ...invalid }), { status: 'unknown', rows: [] });
+  }
+  assert.deepEqual(pages.compareRescan(before, { ...after, status: 'running' }), { status: 'waiting', rows: [] });
 });

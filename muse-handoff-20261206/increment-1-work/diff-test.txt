@@ -1,0 +1,316 @@
+--- /home/hatch/workspace/v4-work/increment-1-work/orig/test_v4_security_graph.py	2026-12-06 15:01:44.530626524 +0000
++++ backend/tests/test_v4_security_graph.py	2026-12-06 15:32:02.322989462 +0000
+@@ -1,8 +1,14 @@
++import json
++
++import pytest
+ from fastapi.testclient import TestClient
+ from sqlalchemy import select
+ 
+ from backend.app import security_graph
+-from backend.app.database import DomainRelationship, Inventory
++from backend.app.data_collection import sbom as sbom_module
++from backend.app.data_collection.service import _run_sbom_scan
++from backend.app.database import Analysis, DomainRelationship, Inventory, VulnerabilityFinding
++from backend.app.worker import Worker
+ from backend.tests.gate_helpers import (
+     FAKE_GHP,
+     add_collaborator,
+@@ -12,6 +18,10 @@
+     sync_and_drain,
+     workspace,
+ )
++from backend.tests.test_data_collection_g2_osv_correctness import (
++    detail_fetcher_factory,
++    minimal_batch,
++)
+ 
+ 
+ def _res(rid, name="Res", typ="ec2_instance"):
+@@ -79,7 +89,11 @@
+     assert graph["inventory"]["id"] == inventory_id
+     assert graph["inventory"]["collected_at"]
+     nodes = {(item["type"], item["id"]) for item in graph["nodes"]}
+-    assert {item["kind"] for item in graph["nodes"]} == {"local_directory", "local_file"}
++    # Increment 1: the DERIVED_FROM leg now projects, so the graph also
++    # carries the root INVENTORY node and the COLLECTION_RUN node it was
++    # promoted from. The payload-resource kinds are unchanged.
++    assert {item["kind"] for item in graph["nodes"]} == {
++        "local_directory", "local_file", "inventory", "collection_run"}
+     assert graph["edges"]
+     for edge in graph["edges"]:
+         for endpoint_name in ("source", "target"):
+@@ -305,7 +319,8 @@
+                      relationships=[{"source": "i-1", "target": "i-2", "kind": "teleports_to"}])
+     graph = _graph(client, inv_id)
+     cov = graph["coverage"]
+-    assert graph["schema_version"] == 2, graph
++    # Increment 1: schema_version 2 -> 3 (new node types).
++    assert graph["schema_version"] == 3, graph
+     assert cov["declared_relationships"] == 1, cov
+     assert cov["projected_relationships"] == 0, cov
+     assert cov["unpromoted_relationships"] == 1, cov
+@@ -337,3 +352,263 @@
+     node = graph["nodes"][0]
+     assert node["label"] == "Second", node
+     assert node["source_record_id"] == "local://ec2_instance/x", node
++
++
++# ---------------------------------------------------------------------------
++# Increment 1 — cross-domain nodes on the existing route.
++# ---------------------------------------------------------------------------
++
++DEVOPS = "arn:aws:iam::123456789012:role/DevOpsRole"
++RECOVERY = "arn:aws:iam::123456789012:role/RecoveryRole"
++
++
++@pytest.fixture(autouse=True)
++def _pin_osv_branch(monkeypatch):
++    """Pin the OSV branch — a present grype/trivy/pip-audit must not
++    hijack stubbed OSV scans (detect_scanner prefers a real scanner).
++    Same fixture as test_step2a_invalidation_requalify.py."""
++    monkeypatch.setattr(sbom_module, "detect_scanner", lambda: (None, None))
++
++
++def _cloud_payload(release_path=None):
++    """Cloud inventory: workload + backup + key (+ an optional release
++    artifact whose id is the absolute path of a real scannable
++    directory). Same shape as _cloud_with_release in
++    test_step2a_invalidation_requalify.py."""
++    resources = [
++        {"id": "i-payments", "type": "ec2_instance", "account_id": "123456789012",
++         "region": "ap-south-1", "name": "i-payments", "properties": {}, "tags": {}, "evidence": {}},
++        {"id": "rp-a", "type": "recovery_point", "account_id": "123456789012",
++         "region": "ap-south-1", "name": "rp-a", "properties": {}, "tags": {}, "evidence": {}},
++        {"id": "key-x", "type": "kms_key", "account_id": "123456789012",
++         "region": "ap-south-1", "name": "key-x", "properties": {}, "tags": {}, "evidence": {}}]
++    if release_path is not None:
++        resources.append(
++            {"id": release_path, "type": "release_artifact", "account_id": "123456789012",
++             "region": "local", "name": "release", "properties": {}, "tags": {}, "evidence": {}})
++    return {
++        "account_id": "123456789012", "regions": ["ap-south-1"],
++        "collected_at": "2026-11-29T00:00:00Z", "source": "import",
++        "resources": resources,
++        "principals": [
++            {"arn": DEVOPS, "account_id": "123456789012", "name": "DevOpsRole"},
++            {"arn": RECOVERY, "account_id": "123456789012", "name": "RecoveryRole"}],
++        "relationships": [
++            {"source": "rp-a", "target": "key-x", "kind": "encrypted_by"},
++            {"source": "i-payments", "target": "rp-a", "kind": "teleports_to"}],
++        "gaps": []}
++
++
++def _cloud_import(client, app, tmp_path, release_path=None):
++    path = tmp_path / "cloud-inventory.json"
++    path.write_text(json.dumps(_cloud_payload(release_path)))
++    source = make_source(client, "cloud_import", "Cloud", path=str(path))
++    run = sync_and_drain(client, app, source["id"])
++    assert run["status"] == "succeeded", run
++    return run["inventory_id"]
++
++
++def _make_contract(client, snapshot_id):
++    """Contract over the cloud payload (same body as create_contract in
++    test_data_collection_g3_reassessment.py)."""
++    body = {"name": "Gate reassessment contract", "snapshot_id": snapshot_id,
++            "workload_id": "i-payments", "compromised_principal_arn": DEVOPS,
++            "recovery_principal_arn": RECOVERY, "backup_ids": ["rp-a"],
++            "required_key_ids": ["key-x"], "rpo_minutes": 60,
++            "incident_at": "2026-11-29T10:00:00Z",
++            "destination": {"account_id": "123456789012", "region": "ap-south-1",
++                            "restore_role_arn": RECOVERY},
++            "validation": {"description": "Restore i-payments from rp-a and validate",
++                           "evidence_status": "declared"}}
++    result = client.post("/api/contracts", json=body)
++    assert result.status_code == 201, result.text
++    return result.json()
++
++
++def _run_analysis(client, app, settings, contract_id):
++    """Run a real 1.0 analyze job through the worker. Returns the
++    analysis id."""
++    queued = client.post("/api/jobs/analyze", json={"contract_id": contract_id})
++    assert queued.status_code == 202, queued.text
++    assert Worker(app.state.session_factory, settings).run_once() is True
++    job = client.get(f"/api/jobs/{queued.json()['id']}").json()
++    assert job["status"] == "succeeded", job
++    return job["result_id"]
++
++
++def _user_id(app):
++    from backend.app.database import User
++    with app.state.session_factory() as db:
++        return db.scalars(select(User)).first().id
++
++
++def _run_scan(client, app, settings, target):
++    """Create an SBOM scan through the route and run it through the real
++    scan worker with a stubbed OSV fetcher (one fixed advisory, as in
++    test_step2a_invalidation_requalify.py). Returns the scan id."""
++    created = client.post("/api/sbom-scans", json={"target": target})
++    assert created.status_code == 201, created.text
++    scan_id = created.json()["id"]
++    # settings= must be passed, as the production worker does: without
++    # it the approved roots shrink to the repo root only and a tmp_path
++    # target fails as "outside the approved collection roots".
++    _run_sbom_scan(app.state.session_factory, scan_id, _user_id(app),
++                   fetcher=lambda payload: minimal_batch(["GHSA-9hjg-9r4m-mvj7"]),
++                   detail_fetcher=detail_fetcher_factory(),
++                   settings=settings, secret="test-secret-" * 4)
++    scan = client.get(f"/api/sbom-scans/{scan_id}").json()
++    assert scan["status"] == "completed", scan
++    assert scan["finding_count"] == 1, scan
++    return scan_id
++
++
++def _node_by_type(graph, node_type):
++    return [n for n in graph["nodes"] if n["type"] == node_type]
++
++
++def test_cross_domain_chain_projects_all_types(workspace, tmp_path):
++    """(a) import -> contract -> analysis -> scan, projected in one call:
++    every node type the chain produces is present and every edge's
++    endpoints are in the node set."""
++    client, app, settings, directory = workspace
++    sign_in(client)
++    release_dir = tmp_path / "release"
++    release_dir.mkdir()
++    (release_dir / "requirements.txt").write_text("requests==2.28.0\n")
++    inv_id = _cloud_import(client, app, tmp_path, str(release_dir))
++    contract = _make_contract(client, inv_id)
++    analysis_id = _run_analysis(client, app, settings, contract["id"])
++    scan_id = _run_scan(client, app, settings, str(release_dir))
++
++    graph = _graph(client, inv_id)
++    assert graph["schema_version"] == 3, graph
++    assert {n["type"] for n in graph["nodes"]} == {
++        "RESOURCE", "PRINCIPAL", "CONTRACT", "ANALYSIS", "INVENTORY",
++        "SBOM_SCAN", "COMPONENT", "ADVISORY", "COLLECTION_RUN"}, graph["nodes"]
++    assert len(graph["nodes"]) == 13, graph["nodes"]
++    nodes = {(n["type"], n["id"]) for n in graph["nodes"]}
++    for edge in graph["edges"]:
++        assert (edge["source"]["type"], edge["source"]["id"]) in nodes, edge
++        assert (edge["target"]["type"], edge["target"]["id"]) in nodes, edge
++    from collections import Counter
++    assert Counter(e["type"] for e in graph["edges"]) == Counter({
++        "ENCRYPTED_BY": 1, "DERIVED_FROM": 1, "PROTECTS": 1, "BACKS_UP": 1,
++        "RECOVERS_VIA": 1, "ASSESSES": 1, "EVIDENCES": 1, "HAS_SCAN": 1,
++        "CONTAINS": 1, "AFFECTS": 1}), graph["edges"]
++    cov = graph["coverage"]
++    assert cov["declared_relationships"] == 2, cov
++    assert cov["projected_relationships"] == 10, cov
++    assert cov["out_of_scope_relationships"] == 0, cov
++    assert cov["unresolved_relationships"] == 0, cov
++    assert cov["unprojectable_nodes"] == 0, cov
++    assert cov["duplicate_node_records"] == 0, cov
++    # F4: the scan's CONTAINS edge shares the rel_type but is NOT a
++    # promoted declaration — declared == promoted + unpromoted still
++    # holds with the scan present (2 == 1 + 1).
++    assert cov["unpromoted_relationships"] == 1, cov
++    assert cov["declared_relationships"] == cov["unpromoted_relationships"] + 1, cov
++
++    # Node labels / attributes come from the backing rows (plan §2.1).
++    with app.state.session_factory() as db:
++        inventory = db.get(Inventory, inv_id)
++        analysis = db.get(Analysis, analysis_id)
++        finding = db.scalars(select(VulnerabilityFinding).where(
++            VulnerabilityFinding.scan_id == scan_id)).first()
++    assert _node_by_type(graph, "CONTRACT")[0]["label"] == "Gate reassessment contract"
++    assert _node_by_type(graph, "CONTRACT")[0]["attributes"]["version"] == 1
++    analysis_node = _node_by_type(graph, "ANALYSIS")[0]
++    assert analysis_node["id"] == analysis_id
++    assert analysis_node["label"] == (analysis.summary or {}).get("label") or analysis.status
++    assert analysis_node["attributes"]["status"] == analysis.status
++    assert _node_by_type(graph, "INVENTORY")[0]["id"] == inv_id
++    assert _node_by_type(graph, "INVENTORY")[0]["label"] == inventory.name
++    scan_node = _node_by_type(graph, "SBOM_SCAN")[0]
++    assert scan_node["id"] == scan_id
++    assert scan_node["attributes"]["status"] == "completed"
++    component = _node_by_type(graph, "COMPONENT")[0]
++    assert component["id"] == "pkg:pypi/requests@2.28.0", component
++    assert component["attributes"]["name"] == "requests"
++    assert component["attributes"]["version"] == "2.28.0"
++    advisory = _node_by_type(graph, "ADVISORY")[0]
++    assert advisory["id"] == "GHSA-9hjg-9r4m-mvj7", advisory
++    assert advisory["attributes"]["severity"] == finding.severity
++    assert advisory["attributes"]["fixed_version"] == finding.fixed_version
++    run_node = _node_by_type(graph, "COLLECTION_RUN")[0]
++    assert run_node["attributes"]["status"] == "succeeded"
++    assert run_node["attributes"]["discovered"] == 4
++
++
++def test_scan_with_non_payload_target_not_projected(workspace, tmp_path):
++    """(b) A scan whose target is NOT a payload resource: its HAS_SCAN
++    leg does not exist, its nodes do not appear, and its edges are not
++    projected. The scan's edges are out of scope for this inventory —
++    they are never fetched, so they are counted nowhere, not even as
++    unresolved: unresolved counts fetched rows whose endpoint is
++    missing, and these rows are never fetched. (The brief's 'counted
++    unresolved' parenthetical does not hold under the brief's own
++    fixed-FK-lookup rule; this assertion pins the actual behaviour.)"""
++    client, app, settings, directory = workspace
++    sign_in(client)
++    release_dir = tmp_path / "release"
++    release_dir.mkdir()
++    (release_dir / "requirements.txt").write_text("requests==2.28.0\n")
++    other_dir = tmp_path / "other"
++    other_dir.mkdir()
++    (other_dir / "requirements.txt").write_text("requests==2.28.0\n")
++    inv_id = _cloud_import(client, app, tmp_path, str(release_dir))
++    contract = _make_contract(client, inv_id)
++    _run_analysis(client, app, settings, contract["id"])
++    scan_id = _run_scan(client, app, settings, str(other_dir))
++
++    # The scan ran and its edges exist in the store — they are just not
++    # attributed to this inventory.
++    assert client.get("/api/relationships", params={"rel_type": "CONTAINS"}).json()["items"]
++    graph = _graph(client, inv_id)
++    assert graph["schema_version"] == 3, graph
++    assert _node_by_type(graph, "SBOM_SCAN") == [], graph["nodes"]
++    assert _node_by_type(graph, "COMPONENT") == [], graph["nodes"]
++    assert _node_by_type(graph, "ADVISORY") == [], graph["nodes"]
++    assert [e for e in graph["edges"] if e["type"] in ("HAS_SCAN", "CONTAINS", "AFFECTS")] == [], graph["edges"]
++    assert graph["coverage"]["unresolved_relationships"] == 0, graph["coverage"]
++    # The chain's own legs still project.
++    assert {e["type"] for e in graph["edges"]} >= {
++        "ENCRYPTED_BY", "DERIVED_FROM", "PROTECTS", "BACKS_UP",
++        "RECOVERS_VIA", "ASSESSES", "EVIDENCES"}, graph["edges"]
++
++
++def test_superseded_analysis_chain(workspace, tmp_path):
++    """(c) Two analyses of the same contract: the newer analysis's
++    SUPERSEDES edge to the older one projects, and both ANALYSIS nodes
++    are present. A SUPERSEDES edge whose status later flips to
++    superseded is still projected as history (same _mutate pattern the
++    collection test uses for its superseded edge) — no app path
++    supersedes an ANALYSIS SUPERSEDES edge, so the status flip is the
++    file's established way to exercise history projection."""
++    client, app, settings, directory = workspace
++    sign_in(client)
++    inv_id = _cloud_import(client, app, tmp_path)
++    contract = _make_contract(client, inv_id)
++    first_id = _run_analysis(client, app, settings, contract["id"])
++    second_id = _run_analysis(client, app, settings, contract["id"])
++    assert first_id != second_id
++
++    graph = _graph(client, inv_id)
++    supersedes = [e for e in graph["edges"] if e["type"] == "SUPERSEDES"]
++    assert len(supersedes) == 1, graph["edges"]
++    assert supersedes[0]["source"]["id"] == second_id, supersedes
++    assert supersedes[0]["target"]["id"] == first_id, supersedes
++    assert supersedes[0]["status"] == "active", supersedes
++    assert {n["id"] for n in _node_by_type(graph, "ANALYSIS")} == {first_id, second_id}
++
++    with app.state.session_factory() as db:
++        stored = db.get(DomainRelationship, supersedes[0]["id"])
++        stored.status = "superseded"
++        db.commit()
++    historical = _graph(client, inv_id)
++    superseded = [e for e in historical["edges"] if e["type"] == "SUPERSEDES"]
++    assert len(superseded) == 1, historical["edges"]
++    assert superseded[0]["status"] == superseded[0]["freshness"] == "superseded", superseded
++    assert {n["id"] for n in _node_by_type(historical, "ANALYSIS")} == {first_id, second_id}
++    # The older analysis's own legs are still history, not dropped.
++    assert [e for e in historical["edges"] if e["type"] == "ASSESSES"
++            and e["source"]["id"] == first_id], historical["edges"]

@@ -1,0 +1,67 @@
+--- a/backend/validation/manifest.py
++++ b/backend/validation/manifest.py
+@@ -15,6 +15,13 @@
+ the candidate's P5 pin) is kept as an optional field for
+ compatibility, and an ``extended_fingerprint`` field is added for
+ the R2 extended pin (§A.1 non-engine files), verified the same way.
++The app pin is now integrated into ``refinement_scope`` as a
++PROPOSED pin (``APP_SEMANTICS`` + ``APP_PROPOSED_FINGERPRINT``),
++so ``check_manifest`` verifies it too when the backend dir holds
++``app/policy_synthesis.py``: ``current`` when the entry's recorded
++app pin matches the computed one, ``stale`` when it differs or the
++module cannot be read, ``not_recorded`` when the entry records no
++app pin, ``unchecked`` when no backend dir is supplied.
+ """
+ 
+ import hashlib
+@@ -59,12 +66,15 @@
+     ``backend_dir`` is the backend dir the extended pin is computed
+     over (``app/`` + ``validation/``); the engine pin is checked from
+     ``engine_dir``. When the entry carries an ``app_fingerprint``
+-    (the P5 candidate's pin), it is reported under that key but NOT
+-    verified here — the app pin lives in the candidate's
+-    refinement_scope, not in the patched module, so this checker has
+-    no function to recompute it; it reports ``unchecked``.
++    (the P5 app pin, proposed), it is verified against
++    ``app_refinement_fingerprint(backend_dir)`` the same way: a
++    backend dir without ``app/policy_synthesis.py`` cannot recompute
++    it, so a recorded app pin is ``stale`` there and an unrecorded
++    one is ``not_recorded``. ``not_recorded`` never makes the record
++    stale on its own — the record simply claims no app pin.
+     """
+     from refinement_scope import (
++        app_refinement_fingerprint,
+         extended_refinement_fingerprint,
+         refinement_fingerprint,
+     )
+@@ -93,10 +103,20 @@
+         except (OSError, SyntaxError, ValueError, UnicodeError):
+             actual = None
+         extended_state = "current" if actual == entry.get("extended_fingerprint") else "stale"
++    app_state = "unchecked"
++    if backend_dir is not None:
++        if entry.get("app_fingerprint") is None:
++            app_state = "not_recorded"
++        else:
++            try:
++                actual = app_refinement_fingerprint(Path(backend_dir))
++            except (OSError, SyntaxError, ValueError, UnicodeError):
++                actual = None
++            app_state = "current" if actual == entry.get("app_fingerprint") else "stale"
+     if "missing" in per_dependency.values():
+         state = "missing"
+     elif ("stale" in per_dependency.values() or engine_state == "stale"
+-          or extended_state == "stale"):
++          or extended_state == "stale" or app_state == "stale"):
+         state = "stale"
+     else:
+         state = "current"
+@@ -106,7 +126,7 @@
+         "dependencies": per_dependency,
+         "engine_fingerprint": engine_state,
+         "extended_fingerprint": extended_state,
+-        "app_fingerprint": "unchecked",
++        "app_fingerprint": app_state,
+     }
+ 
+ 

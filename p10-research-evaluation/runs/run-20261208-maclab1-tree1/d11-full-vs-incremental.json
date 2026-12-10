@@ -1,0 +1,110 @@
+{
+  "dimension": 11,
+  "finished_at": "2026-12-08T01:37:25+00:00",
+  "inputs": {
+    "change_detection_sha256": "44616450f906602b0a295531edf504d97624f29c44abad685ea6785552866052",
+    "experiment": "backend/tests/test_p8_soundness.py (P8 \u00a78.3, adapted schema 6 -> 7 in _graph)",
+    "experiment_sha256": "8538b0382538f62175f40dbb10cb9c8cef7b7c407863fe0ddeae5926a2fb3d24",
+    "manifests_sha256": "fba76b7f5e677dab4c7b6693651ad631fe4f8ce815c4000b6ad4512caffccd3f",
+    "requalification": "backend/app/requalification.py",
+    "requalification_sha256": "ec56fac77679adbe02e88c2265baeb2e04c1b139f8636488596bbbc383a958d7"
+  },
+  "limits": "The experiment runs on the seeded chain in this eval tree, not yet on the P9 lab chain \u2014 the lab chain run is the follow-up once the lab exists. The seeded chain is small, so the T_i / T_c ratios are reported as measured, with their sizes, not as a speedup claim \u2014 the equality V_i == V_c' is the measurement.",
+  "machine": {
+    "architecture": "x86_64",
+    "hostname": "htch-runtime",
+    "platform": "Linux",
+    "python": "3.12.3"
+  },
+  "method": "pytest on the P8 \u00a78.3 soundness experiment in the eval tree (the experiment's own assertions), plus a timing driver calling the same helpers: T_i is detect_changes + incremental requalification, T_c is complete verification on the post-drift inputs, timed per drift case with change-set and affected-set sizes.",
+  "metric": "full-vs-incremental",
+  "notes": "All six experiment cases pass, including the negative control: a broken detector is caught (decision full_rerun, reason preservation_failed_without_change). V_i == V_c' holds exactly in every drift case.",
+  "started_at": "2026-12-08T01:37:25+00:00",
+  "status": "measured",
+  "tree": {
+    "name": "eval-tree (disposable, see provenance.json)",
+    "provenance": "/home/hatch/workspace/v4-work/p10-research-evaluation/eval-tree/provenance.json"
+  },
+  "unit": "boolean + ratio",
+  "value": {
+    "negative_control": {
+      "decision": "full_rerun",
+      "reason": "preservation_failed_without_change",
+      "would_be_verdicts_differ_from_complete": true
+    },
+    "noop_drift": {
+      "change_set_size": 0,
+      "noise": true
+    },
+    "per_case": [
+      {
+        "affected_set_size": 1,
+        "case": "S3 fixed-version drift",
+        "change_families": [
+          "S3"
+        ],
+        "change_set_size": 1,
+        "equality": "V_i == V_c'",
+        "preserved": [
+          "prop-1"
+        ],
+        "ratio_ti_over_tc": 0.002,
+        "t_complete_seconds": 0.411082,
+        "t_incremental_seconds": 0.000683
+      },
+      {
+        "affected_set_size": 1,
+        "case": "S3 edge invalidation",
+        "change_families": [
+          "S5"
+        ],
+        "change_set_size": 1,
+        "equality": "V_i == V_c'",
+        "preserved": [
+          "prop-1"
+        ],
+        "ratio_ti_over_tc": 0.029,
+        "t_complete_seconds": 0.075545,
+        "t_incremental_seconds": 0.002175
+      },
+      {
+        "affected_set_size": 1,
+        "case": "S6 fingerprint drift",
+        "change_families": [
+          "S6"
+        ],
+        "change_set_size": 1,
+        "equality": "V_i == V_c'",
+        "preserved": [
+          "25e35a89758672eca88553a30256777355a3f05120ba366b4cc11bc635ab753b"
+        ],
+        "ratio_ti_over_tc": 2.533,
+        "t_complete_seconds": 0.009174,
+        "t_incremental_seconds": 0.023241
+      },
+      {
+        "affected_set_size": 2,
+        "case": "multi-family drift",
+        "change_families": [
+          "S3",
+          "S6"
+        ],
+        "change_set_size": 2,
+        "equality": "V_i == V_c'",
+        "preserved": [],
+        "ratio_ti_over_tc": 4.279,
+        "t_complete_seconds": 0.015435,
+        "t_incremental_seconds": 0.066048
+      }
+    ],
+    "pytest_exit": 0,
+    "pytest_stdout_tail": [
+      "......                                                                   [100%]",
+      "6 passed in 0.99s"
+    ],
+    "verdict_set_equality": "V_i == V_c' in every drift case (asserted by the test file itself and re-checked by the timing driver)",
+    "wall_seconds": 4.882
+  },
+  "verification": "MacBook re-runs the same experiment on the Mac checkout and rules in an Addendum (D4).",
+  "worker": "Green Peas (MUSE 707)"
+}

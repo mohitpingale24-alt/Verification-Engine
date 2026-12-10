@@ -1,0 +1,41 @@
+{
+  "dimension": 2,
+  "finished_at": "2026-12-08T09:27:00+00:00",
+  "inputs": {
+    "checker": "backend/validation/recovery_properties.py",
+    "checker_sha256": "c11579234163f1ef698ae6f09cadbb5c3f08361b410d3f0440462e7fdadd9fad",
+    "models_33": "backend/validation/extended_recovery_models.py",
+    "models_33_sha256": "4bcafcbe740de8be643b3b81be0a4e934e2a4e696e4dd6fa7096024e66ffb7e4",
+    "models_42": "backend/validation/external_recovery_model.py",
+    "models_42_sha256": "9c8d8e402ec5c479869c30a0ed1d81cad54e00fddaae3c921b4e8c9bf25d114a",
+    "z3": null
+  },
+  "limits": "A path difference is not a disagreement (Z3 returns any satisfying model; BFS returns the shortest). Only status + replay-validity are evidence. Prior record: path difference in 13 of 24 counterexample cases on the Mac records, 10 on the VM rerun.",
+  "machine": {
+    "architecture": "x86_64",
+    "hostname": "htch-runtime",
+    "platform": "Linux",
+    "python": "3.12.3"
+  },
+  "method": "For each of the 42 generated cases and the 33 hand-built cases: run check_recovery_properties (explicit) and bounded_failure_check (symbolic) with the case's own deadline; compare against the case's analytical / hand-computed expectation; replay every returned lasso and failure path.",
+  "metric": "explicit-vs-symbolic",
+  "notes": "Path-length differences are the expected Z3-any-model vs BFS-shortest difference, recorded here, not a defect.",
+  "started_at": "2026-12-08T09:27:00+00:00",
+  "status": "measured",
+  "tree": {
+    "name": "eval-tree (disposable, see provenance.json)",
+    "provenance": "/home/hatch/workspace/v4-work/p10-research-evaluation/eval-tree/provenance.json"
+  },
+  "unit": "percent",
+  "value": {
+    "agreement_denominator_note": "The 3 expected-error cases in the 33 produce no explicit/symbolic verdict and are excluded from D2's denominator; D1's denominator is still 75.",
+    "path_length_differs": 10,
+    "path_pairs_compared": 24,
+    "status_agreement": "72/72",
+    "status_agreement_percent": 100.0,
+    "wall_seconds_per_case_33_median": 0.011732,
+    "wall_seconds_per_case_42_median": 0.083712
+  },
+  "verification": "The reference drivers' own matched counts (from the CSX-SRB run record) must equal this script's counts; MacBook re-runs and rules in an Addendum (D4).",
+  "worker": "Green Peas (MUSE 707)"
+}

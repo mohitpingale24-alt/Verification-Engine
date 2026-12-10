@@ -1,3 +1,4 @@
+import OperationalLab from './OperationalLab';
 import { useCallback, useEffect, useState } from 'react';
 import { api, send } from './api';
 import { useCollectionPage, PageControls } from './pagination';
@@ -91,7 +92,7 @@ export function LabEvidence({ bundle }: { bundle: Bundle }) {
   </>;
 }
 
-export default function ResilienceLab({ id, readOnly = false }: { id?: string; readOnly?: boolean }) {
+export default function ResilienceLab({ id, readOnly = false, owner = false }: { id?: string; readOnly?: boolean; owner?: boolean }) {
   type Finding = {id: string; severity: string; component: string; installed: string; fixed_versions: string[]; source_url?: string};
   type Release = {version: string; integrity: string; schemas: number[]; imports: string[]; expected: string | null; observed: string; runtime_comparison?: RuntimeComparison[]; advisory?: {findings: Finding[]; version?: string; collected_at?: string} | null};
   const [software, setSoftware] = useState<{releases: Release[]; manifest_sha256: string; advisory_status: string; local_postgres_lab?: boolean}>();
@@ -127,7 +128,8 @@ export default function ResilienceLab({ id, readOnly = false }: { id?: string; r
   }
   const activeJob = jobs.find(j => ['queued', 'running'].includes(j.status));
   return <>
-    <PageHeading title="Resilience Lab" description="Owned SQLite payments workload." />
+    <PageHeading title="Resilience Lab" />
+    {owner && <OperationalLab postgres={Boolean(software?.local_postgres_lab)} />}
     <ErrorBanner message={error} />
     {software && <><Panel title="Payments releases" subtitle={`Advisory coverage: ${software.advisory_status}`}>
       <div className="table-scroll"><table><thead><tr><th>Version</th><th>Artifact integrity</th><th>Approved schema</th><th>Inspection</th></tr></thead><tbody>

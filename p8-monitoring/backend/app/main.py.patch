@@ -1,0 +1,68 @@
+--- mac-current/main.py	2026-12-07 08:02:26.638252725 +0000
++++ verify-tree/backend/app/main.py	2026-12-07 08:10:01.480868047 +0000
+@@ -26,7 +26,7 @@
+ from . import auth
+ from . import gaps_recovery
+ from .config import Settings
+-from .database import CollectionRun, LabRun, Analysis, Audit, ContainmentPolicy, DomainRelationship, EvidenceReview, EvidenceSource, EvidenceSubmission, EvidenceMonitor, EvidenceMonitorRun, HardeningRecommendation, Incident, Inventory, Job, LoginSession, RecoveryContract, RecoverySelection, ReleaseRebuild, User, Workspace, audit, iso, make_database, migrate_database
++from .database import CollectionRun, LabRun, Analysis, Audit, ContainmentPolicy, DomainRelationship, EvidenceReview, EvidenceSource, EvidenceSubmission, EvidenceMonitor, EvidenceMonitorRun, HardeningRecommendation, Incident, Inventory, Job, LoginSession, P8RequalificationRun, RecoveryContract, RecoverySelection, ReleaseRebuild, User, Workspace, audit, iso, make_database, migrate_database
+ from .database import CollectedResource, CollectionRoot, CollectionRun, DataSource, LiveEnvironment, SbomScan, SbomComponent, TelemetryEvent, VulnerabilityFinding, VulnerabilityFindingReview
+ from .database import PgDestination, PgDestinationAudit
+ from .schemas import LocalLabJob, TeamMemberCreate, ChangePassword, ResetMemberPassword, Analyze, RecoverabilityJob, PolicyRecheck, CertificateVerification, ContractBody, EvidenceReviewRequest, EvidenceSourceCreate, EvidenceSubmissionRequest, EvidenceMonitorCreate, EvidenceMonitorPolicy, Harden, ImportInventory, Login, Scan, Setup
+@@ -2058,6 +2058,56 @@
+             raise HTTPException(422, "Security graph exceeds the response size limit")
+         return response
+ 
++    @app.get("/api/v4/requalification/history/{result_id}")
++    def requalification_history(result_id: str, user=Depends(auth.require_user)):
++        # P8 (design §7.3): append-only verification history for one
++        # result, oldest first. Read-only; the same role gate as the
++        # graph routes (any authenticated user). A stale result is
++        # excluded from current counts by the reader, never by this
++        # route -- the history shows every state, including stale.
++        with factory() as db:
++            rows = db.scalars(select(P8RequalificationRun).where(
++                P8RequalificationRun.result_id == result_id).order_by(
++                P8RequalificationRun.created_at)).all()
++            return {"result_id": result_id,
++                    "history": [{
++                        "id": row.id, "trigger": row.trigger,
++                        "result_kind": row.result_kind,
++                        "state_before": row.state_before,
++                        "state_after": row.state_after,
++                        "re_run_inputs_sha256": row.re_run_inputs_sha256,
++                        "re_run_output": row.re_run_output,
++                        "verdict_changed": row.verdict_changed,
++                        "job_id": row.job_id,
++                        "duration_ms": row.duration_ms,
++                        "created_at": row.created_at,
++                        "finished_at": row.finished_at} for row in rows]}
++
++    @app.get("/api/v4/requalification/runs")
++    def requalification_runs(trigger: str | None = Query(None, max_length=20),
++                            state: str | None = Query(None, max_length=20),
++                            user=Depends(auth.require_user)):
++        # P8 (design §7.3): list run rows, optionally filtered by
++        # trigger and/or state_after. Read-only, same role gate as
++        # the history route.
++        with factory() as db:
++            query = select(P8RequalificationRun).order_by(
++                P8RequalificationRun.created_at.desc())
++            if trigger:
++                query = query.where(P8RequalificationRun.trigger == trigger)
++            if state:
++                query = query.where(P8RequalificationRun.state_after == state)
++            rows = db.scalars(query.limit(500)).all()
++            return {"runs": [{
++                "id": row.id, "trigger": row.trigger,
++                "result_id": row.result_id,
++                "result_kind": row.result_kind,
++                "state_before": row.state_before,
++                "state_after": row.state_after,
++                "verdict_changed": row.verdict_changed,
++                "job_id": row.job_id,
++                "created_at": row.created_at} for row in rows]}
++
+     @app.get("/api/inventories/{record_id}/twin")
+     def inventory_twin(record_id: str, user=Depends(auth.require_user)):
+         """Digital Twin data from stored relationships (Step 2a follow-up).

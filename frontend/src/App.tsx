@@ -1,6 +1,6 @@
 import { useCollectionPage, PageControls } from './pagination';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Activity, AlertTriangle, ArrowRight, Bell, Boxes, Bug, ChevronDown, ChevronRight, ChevronsLeft, ChevronsRight, ClipboardCheck, Cloud, Database, FileCheck2, FileText, FlaskConical, LayoutDashboard, LifeBuoy, LogOut, Menu, Moon, Network, Package, RefreshCw, ScrollText, Search, Settings2, ShieldCheck, Sun, Wrench, X } from 'lucide-react';
+import { Activity, AlertTriangle, ArrowRight, Bell, Boxes, Bug, ChevronDown, ChevronRight, ChevronsLeft, ChevronsRight, ClipboardCheck, Cloud, Crosshair, Database, FileCheck2, FileText, FlaskConical, Gauge, KeyRound, LayoutDashboard, Layers, LifeBuoy, LogOut, Menu, Moon, Network, Package, RefreshCw, ScrollText, Search, Settings2, Share2, ShieldAlert, ShieldCheck, Sun, Target, Wrench, X } from 'lucide-react';
 import { api, collection, onUnauthorized, send, setSession } from './api';
 import Auth from './Auth';
 import ResilienceLab from './ResilienceLab';
@@ -13,6 +13,15 @@ import { RecoveryDependencies } from './RecoveryDependencies';
 import SoftwareReleases from './SoftwareReleases';
 import Dependencies from './Dependencies';
 import Vulnerabilities from './Vulnerabilities';
+import ExposureManagement from './ExposureManagement';
+import ExposureChains from './ExposureChains';
+import NetworkTopology from './NetworkTopology';
+import Microsegmentation from './Microsegmentation';
+import SecurityPosture from './SecurityPosture';
+import BlastRadius from './BlastRadius';
+import IdentitySecurity from './IdentitySecurity';
+import FormalVerification from './FormalVerification';
+import ThreatIntelligence from './ThreatIntelligence';
 import Incidents from './Incidents';
 import RecoverySelection from './RecoverySelection';
 import { CloudCostSummary, Inventories, InventoryDetail, isFreeMetadataPolicy, type CloudCostPolicy } from './Inventory';
@@ -34,6 +43,14 @@ export const NAV_GROUPS: { name: string; items: NavItem[] }[] = [
     { key: 'releases', name: 'Software Releases', icon: Package },
     { key: 'dependencies', name: 'Dependencies', icon: Boxes },
     { key: 'vulnerabilities', name: 'Vulnerabilities', icon: Bug },
+    { key: 'exposure', name: 'Exposure Management', icon: ShieldAlert },
+    { key: 'exposure-chains', name: 'Exposure Chains', icon: Share2 },
+    { key: 'topology', name: 'Network Topology', icon: Share2 },
+    { key: 'microsegmentation', name: 'Microsegmentation', icon: Layers },
+    { key: 'security-posture', name: 'Security Posture', icon: Gauge },
+    { key: 'blast-radius', name: 'Blast Radius', icon: Target },
+    { key: 'threat-intel', name: 'Threat Intelligence', icon: Crosshair },
+    { key: 'identity', name: 'Identity Security', icon: KeyRound },
   ] },
   { name: 'Recovery', items: [
     { key: 'contracts', name: 'Recovery Contracts', icon: ClipboardCheck },
@@ -45,6 +62,7 @@ export const NAV_GROUPS: { name: string; items: NavItem[] }[] = [
   ] },
   { name: 'Assurance', items: [
     { key: 'monitoring', name: 'Monitoring', icon: Activity },
+    { key: 'formal-verification', name: 'Formal Verification', icon: FileCheck2 },
     { key: 'evidence', name: 'Evidence', icon: FileText },
     { key: 'incidents', name: 'Incidents', icon: AlertTriangle },
     { key: 'activity', name: 'Audit Logs', icon: ScrollText },
@@ -131,7 +149,7 @@ export default function App() {
   useEffect(() => { try { window.localStorage.setItem('csx-nav-groups', JSON.stringify(closedGroups)); } catch { /* best-effort */ } }, [closedGroups]);
   const [overview, setOverview] = useState<Overview>({}), [snapshots, setSnapshots] = useState<Snapshot[]>([]), [contracts, setContracts] = useState<Contract[]>([]), [analyses, setAnalyses] = useState<Analysis[]>([]), [jobs, setJobs] = useState<Job[]>([]);
   const [ready, setReady] = useState(false);
-  const [loading, setLoading] = useState(true), [refreshing, setRefreshing] = useState(false), [loadError, setLoadError] = useState(''), [updated, setUpdated] = useState(''), [notice, setNotice] = useState('');
+  const [loading, setLoading] = useState(true), [refreshing, setRefreshing] = useState(false), [loadError, setLoadError] = useState(''), [updated, setUpdated] = useState(''), [notice, setNotice] = useState(''), [sessionExpired, setSessionExpired] = useState(false);
   const [editor, setEditor] = useState<{ initial?: Contract; snapshotId?: string }>(), [analyze, setAnalyze] = useState<{ contractId?: string }>();
   const [detailVersion, setDetailVersion] = useState(0), [loggingOut, setLoggingOut] = useState(false);
   const requestActive = useRef(false), noticeTimeout = useRef<ReturnType<typeof window.setTimeout>>();
@@ -160,7 +178,7 @@ export default function App() {
     try { await send('/notifications/read-all', 'POST'); setNotifications(xs => xs.map(n => ({ ...n, is_read: true }))); } catch (e) { notify((e as Error).message); }
   }
   const loadSession = useCallback(async () => { setSessionError(''); try { const value = await api<Session>('/auth/session'); setSession(value); setSessionState(value); } catch (e) { setSessionError((e as Error).message); } }, []);
-  useEffect(() => { void loadSession(); onUnauthorized(() => { setSession({ authenticated: false, setup_required: false }); setSessionState({ authenticated: false, setup_required: false }); setLoadError('Your session expired. Sign in again to continue.'); }); }, [loadSession]);
+  useEffect(() => { void loadSession(); onUnauthorized(() => { setSession({ authenticated: false, setup_required: false }); setSessionState({ authenticated: false, setup_required: false }); setLoadError('Your session expired. Sign in again to continue.'); setSessionExpired(true); }); }, [loadSession]);
   useEffect(() => { if (!session?.authenticated) { setCanManageTeam(false); return; } void api<{ can_manage_team: boolean }>('/team/access').then(a => setCanManageTeam(a.can_manage_team)).catch(() => undefined); }, [session?.authenticated]);
   useEffect(() => { const listener = () => setRoute(currentRoute()); window.addEventListener('hashchange', listener); return () => window.removeEventListener('hashchange', listener); }, []);
   useEffect(() => { document.title = `${NAV_BY_KEY.get(route.page)?.name ?? 'Overview'} | CloudSentinel-X`; }, [route.page]);
@@ -241,7 +259,7 @@ export default function App() {
     return out.slice(0, 8);
   }, [palette, snapshots, contracts, analyses, jobs, serverResults]);
   if (!session) return <div className="startup"><span className="brand-symbol"><ShieldCheck size={26} /></span><h1>CloudSentinel-X</h1>{sessionError ? <div className="startup-error"><ErrorBanner message={sessionError} onRetry={() => void loadSession()} /></div> : <Spinner text="Opening your workspace" />}</div>;
-  if (!session.authenticated) return <Auth session={session} onLogin={s => { setSessionState(s); setLoadError(''); }} />;
+  if (!session.authenticated) return <Auth session={session} notice={sessionExpired ? 'Your session expired. Sign in again to continue.' : ''} onLogin={s => { setSessionState(s); setLoadError(''); setSessionExpired(false); }} />;
   const activeJobs = overview.counts?.active_jobs ?? 0;
   const user = session.user;
   const currentName = NAV_BY_KEY.get(route.page)?.name ?? 'Overview';
@@ -285,11 +303,20 @@ export default function App() {
       {route.page === 'releases' && <SoftwareReleases readOnly={user?.role === 'reviewer'} />}
       {route.page === 'dependencies' && <Dependencies readOnly={user?.role === 'reviewer'} />}
       {route.page === 'vulnerabilities' && <Vulnerabilities readOnly={user?.role === 'reviewer'} onOpenIncidents={() => navigate('incidents')} />}
+      {route.page === 'exposure' && <ExposureManagement id={route.id} notify={notify} />}
+      {route.page === 'topology' && <NetworkTopology id={route.id} notify={notify} />}
+      {route.page === 'microsegmentation' && <Microsegmentation id={route.id} notify={notify} readOnly={user?.role === 'reviewer'} />}
+      {route.page === 'security-posture' && <SecurityPosture id={route.id} notify={notify} readOnly={user?.role === 'reviewer'} />}
+      {route.page === 'exposure-chains' && <ExposureChains key={route.id} inventories={snapshots} initialInventory={route.id} owner={canManageTeam} />}
+      {route.page === 'blast-radius' && <BlastRadius id={route.id} notify={notify} />}
+      {route.page === 'formal-verification' && <FormalVerification readOnly={user?.role === 'reviewer'} />}
+      {route.page === 'threat-intel' && <ThreatIntelligence id={route.id} notify={notify} readOnly={user?.role === 'reviewer'} />}
+      {route.page === 'identity' && <IdentitySecurity id={route.id} notify={notify} />}
       {route.page === 'incidents' && <Incidents readOnly={user?.role === 'reviewer'} />}
       {route.page === 'hardening' && <HardeningPage analyses={analyses} contracts={contracts} snapshots={snapshots} navigate={navigate} />}
-      {route.page === 'monitoring' && <MonitoringPage analyses={analyses} contracts={contracts} />}
+      {route.page === 'monitoring' && <MonitoringPage analyses={analyses} contracts={contracts} readOnly={user?.role === 'reviewer'} />}
       {route.page === 'evidence' && <EvidencePage analyses={analyses} contracts={contracts} readOnly={user?.role === 'reviewer'} />}
-      {route.page === 'lab' && <ResilienceLab id={route.id} readOnly={user?.role === 'reviewer'} />}
+      {route.page === 'lab' && <ResilienceLab id={route.id} readOnly={user?.role === 'reviewer'} owner={canManageTeam} />}
       {route.page === 'data-sources' && <DataSources id={route.id} notify={notify} readOnly={user?.role === 'reviewer'} />}
       {route.page === 'activity' && <ActivityPage />}
       {route.page === 'settings' && <SettingsPage session={session} onLogout={logout} loggingOut={loggingOut} />}</>}</main><footer className="workspace-footer"><span>CloudSentinel-X</span><span>Local workspace</span></footer></div>{editor && <EditorCatalog path="/inventories" onClose={closeEditor}>{items => <ContractEditor snapshots={items as Snapshot[]} initial={editor.initial} snapshotId={editor.snapshotId} onClose={closeEditor} onSaved={saveContract} />}</EditorCatalog>}{analyze && <EditorCatalog path="/contracts" onClose={closeAnalyze}>{items => <AnalyzeDialog contracts={items as Contract[]} contractId={analyze.contractId} onClose={closeAnalyze} onCreated={job => { onJob(job); notify('Assessment queued. Results will be saved when the job completes.'); }} />}</EditorCatalog>}{notice && <div className="toast" role="status"><ShieldCheck size={18} /><span>{notice}</span><button className="icon-button" aria-label="Dismiss notification" onClick={() => setNotice('')}><X size={16} /></button></div>}</div>;
@@ -356,8 +383,10 @@ function HardeningPage({ analyses, contracts, snapshots, navigate }: { analyses:
     </Panel></>;
 }
 
-function MonitoringPage({ analyses, contracts }: { analyses: Analysis[]; contracts: Contract[] }) {
+function MonitoringPage({ analyses, contracts, readOnly = false }: { analyses: Analysis[]; contracts: Contract[]; readOnly?: boolean }) {
   const [selected, setSelected] = useState<string>(analyses[0]?.id ?? '');
+  const [isOwner, setIsOwner] = useState(false);
+  useEffect(() => { void api<{ can_manage_team: boolean }>('/team/access').then(a => setIsOwner(a.can_manage_team)).catch(() => undefined); }, []);
   useEffect(() => { if (!analyses.some(a => a.id === selected) && analyses.length) setSelected(analyses[0].id); }, [analyses, selected]);
   return <><PageHeading title="Monitoring" />
     <div className="detail-grid"><Panel title="Assessments">
@@ -366,7 +395,7 @@ function MonitoringPage({ analyses, contracts }: { analyses: Analysis[]; contrac
         { key: 'verdict', header: 'Verdict', render: a => <Badge value={a.status} /> },
         { key: 'date', header: 'Completed', render: a => date(a.created_at) },
       ]} rows={analyses} emptyTitle="No assessments to monitor" emptyDescription="Run an assessment first; monitors attach to a saved assessment." onRowClick={a => setSelected(a.id)} />
-    </Panel><div>{selected ? <EvidenceMonitoring key={selected} analysisId={selected} /> : <Empty title="No assessment selected" description="Select an assessment to inspect its evidence monitors." />}</div></div></>;
+    </Panel><div>{selected ? <EvidenceMonitoring key={selected} analysisId={selected} readOnly={readOnly || !isOwner} /> : <Empty title="No assessment selected" description="Select an assessment to inspect its evidence monitors." />}</div></div></>;
 }
 
 function EvidencePage({ analyses, contracts, readOnly = false }: { analyses: Analysis[]; contracts: Contract[]; readOnly?: boolean }) {
@@ -395,7 +424,7 @@ function TwinPage({ snapshots }: { snapshots: Snapshot[] }) {
     if (!selectedId) { setPayload(undefined); setStoredEdges([]); return; }
     const controller = new AbortController();
     setLoading(true); setError('');
-    void api<Snapshot>(`/inventories/${encodeURIComponent(selectedId)}`, { signal: controller.signal }).then(s => { if (!controller.signal.aborted) setPayload(s.payload); }).catch(e => { if (!controller.signal.aborted && (e as Error).name !== 'AbortError') setError((e as Error).message); }).finally(() => { if (!controller.signal.aborted) setLoading(false); });
+    void api<Snapshot>(`/inventories/${encodeURIComponent(selectedId)}?summary=true`, { signal: controller.signal }).then(s => { if (!controller.signal.aborted) setPayload(s.payload); }).catch(e => { if (!controller.signal.aborted && (e as Error).name !== 'AbortError') setError((e as Error).message); }).finally(() => { if (!controller.signal.aborted) setLoading(false); });
     // Step 2a: stored relationships for this inventory (written by the
     // discovery run that promoted it), merged into the Twin graph below.
     void api<{ edges: { source: { id: string }; target: { id: string }; kind: string; freshness: string }[] }>(`/inventories/${encodeURIComponent(selectedId)}/twin`, { signal: controller.signal }).then(t => { if (!controller.signal.aborted) setStoredEdges(t.edges ?? []); }).catch(() => { if (!controller.signal.aborted) setStoredEdges([]); });

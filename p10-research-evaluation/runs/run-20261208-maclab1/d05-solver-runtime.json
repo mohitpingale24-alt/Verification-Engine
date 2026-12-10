@@ -1,0 +1,158 @@
+{
+  "dimension": 5,
+  "finished_at": "2026-12-08T09:28:16+00:00",
+  "inputs": {
+    "checker": "backend/validation/recovery_properties.py",
+    "checker_sha256": "c11579234163f1ef698ae6f09cadbb5c3f08361b410d3f0440462e7fdadd9fad",
+    "engine": "backend/app/engine/recoverability.py",
+    "engine_sha256": "dba90e9d4cf8008a344848227d79223b032b2f7402c82ce6ca367fdddb82ce70",
+    "fixtures": "demo-inventory.json, demo-inventory-safe.json, demo-inventory-shared-role.json (completed by the test file's own helpers, as in test_recoverability.py)"
+  },
+  "limits": "A fast solver is not a correct solver. Runtime is reported next to the verdict it produced, never alone. The killing-set cap (30,000 ms) is the design's constant; no call approached it in this run.",
+  "machine": {
+    "architecture": "x86_64",
+    "hostname": "htch-runtime",
+    "platform": "Linux",
+    "python": "3.12.3"
+  },
+  "method": "Per-call wall time for every Z3 bounded-failure call (42 cases) and every killing-set solver call inside real verify_recoverability / harden_recoverability runs on the three demo inventories (timing wrapper around _minimum_cost_killing_set).",
+  "metric": "solver-runtime",
+  "notes": "The killing-set solver is Z3 Optimize; the wrapper records the method it returned (proven optimum vs bounded-enumeration fallback). All three demo verdicts reproduced the test file's expectations (trap violation, safe holds, shared-role violation).",
+  "started_at": "2026-12-08T09:28:16+00:00",
+  "status": "measured",
+  "tree": {
+    "name": "eval-tree (disposable, see provenance.json)",
+    "provenance": "/home/hatch/workspace/v4-work/p10-research-evaluation/eval-tree/provenance.json"
+  },
+  "unit": "milliseconds",
+  "value": {
+    "budgets": {
+      "killing_set_per_call_cap_ms": 30000,
+      "r1_deadline_guard": "engine/recoverability.py:498-501"
+    },
+    "explicit_per_call_ms": {
+      "max": 3.902,
+      "median": 0.074
+    },
+    "fallback_calls": 8,
+    "fallback_note": "A fallback is a bounded-enumeration return: the solver did not prove an optimum. A timeout is a fallback that consumed its whole budget (deadline passed at exit).",
+    "hardening": {
+      "selected_controls": [
+        "protect-key:key-x"
+      ],
+      "status": "verified_candidate",
+      "total_cost": 4.0
+    },
+    "killing_set_calls": [
+      {
+        "allow_soft_optimizer": false,
+        "atoms": 2,
+        "candidates": 1,
+        "deadline_passed_at_entry": false,
+        "deadline_passed_at_exit": false,
+        "family_size": 3,
+        "hard_bound": false,
+        "method": "bounded_enumeration",
+        "seconds": 9e-06,
+        "timeout": false
+      },
+      {
+        "allow_soft_optimizer": false,
+        "atoms": 5,
+        "candidates": 3,
+        "deadline_passed_at_entry": false,
+        "deadline_passed_at_exit": false,
+        "family_size": 3,
+        "hard_bound": false,
+        "method": "bounded_enumeration",
+        "seconds": 1.4e-05,
+        "timeout": false
+      },
+      {
+        "allow_soft_optimizer": false,
+        "atoms": 2,
+        "candidates": 1,
+        "deadline_passed_at_entry": false,
+        "deadline_passed_at_exit": false,
+        "family_size": 3,
+        "hard_bound": false,
+        "method": "bounded_enumeration",
+        "seconds": 7e-06,
+        "timeout": false
+      },
+      {
+        "allow_soft_optimizer": false,
+        "atoms": 2,
+        "candidates": 1,
+        "deadline_passed_at_entry": false,
+        "deadline_passed_at_exit": false,
+        "family_size": 3,
+        "hard_bound": false,
+        "method": "bounded_enumeration",
+        "seconds": 1e-05,
+        "timeout": false
+      },
+      {
+        "allow_soft_optimizer": false,
+        "atoms": 2,
+        "candidates": 1,
+        "deadline_passed_at_entry": false,
+        "deadline_passed_at_exit": false,
+        "family_size": 3,
+        "hard_bound": false,
+        "method": "bounded_enumeration",
+        "seconds": 1e-05,
+        "timeout": false
+      },
+      {
+        "allow_soft_optimizer": false,
+        "atoms": 2,
+        "candidates": 1,
+        "deadline_passed_at_entry": false,
+        "deadline_passed_at_exit": false,
+        "family_size": 3,
+        "hard_bound": false,
+        "method": "bounded_enumeration",
+        "seconds": 1e-05,
+        "timeout": false
+      },
+      {
+        "allow_soft_optimizer": false,
+        "atoms": 2,
+        "candidates": 1,
+        "deadline_passed_at_entry": false,
+        "deadline_passed_at_exit": false,
+        "family_size": 3,
+        "hard_bound": false,
+        "method": "bounded_enumeration",
+        "seconds": 7e-06,
+        "timeout": false
+      },
+      {
+        "allow_soft_optimizer": false,
+        "atoms": 1,
+        "candidates": 1,
+        "deadline_passed_at_entry": false,
+        "deadline_passed_at_exit": false,
+        "family_size": 3,
+        "hard_bound": false,
+        "method": "bounded_enumeration",
+        "seconds": 9e-06,
+        "timeout": false
+      }
+    ],
+    "timeouts_hit": 0,
+    "verify_recoverability_verdicts": {
+      "demo-inventory-safe.json": "holds_within_bounds",
+      "demo-inventory-shared-role.json": "violation_found",
+      "demo-inventory.json": "violation_found"
+    },
+    "z3_bounded_failure_calls": 42,
+    "z3_per_call_ms": {
+      "max": 6600.058,
+      "median": 83.651
+    }
+  },
+  "verification": "MacBook re-runs the same calls on the Mac checkout and rules in an Addendum (D4).",
+  "worker": "Green Peas (MUSE 707)"
+}

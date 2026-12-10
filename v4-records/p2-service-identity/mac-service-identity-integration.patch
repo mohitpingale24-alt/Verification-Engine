@@ -1,0 +1,110 @@
+--- a/backend/app/data_collection/adapters.py
++++ b/backend/app/data_collection/adapters.py
+@@ -564,7 +564,8 @@
+                "vuln_intel": _vuln_intel, "mac_listeners": _mac_listeners,
+                "mac_process_identity": _mac_process_identity, "mac_docker_network": _mac_docker_network,
+                "mac_interfaces": _mac_interfaces,
+-               "mac_local_directory": _mac_local_directory}.get(kind)
++               "mac_local_directory": _mac_local_directory,
++               "mac_service_identity": _mac_service_identity}.get(kind)
+     if handler is None:
+         return _result("unsupported", f"Unsupported data source kind: {kind}")
+     path = config.get("path") if isinstance(config, dict) else None
+@@ -1029,6 +1030,48 @@
+     return _result("ok", "Observed local directory accounts and direct memberships", resources, gaps)
+ 
+ 
++def _mac_service_identity(config, probe, settings=None, factory=None, on_cancel=None):
++    from .mac_service_identity import ServiceIdentityError, parse_service_list, parse_service_record
++
++    if sys.platform != "darwin":
++        return _result("unsupported", "Mac service identity collection requires macOS")
++    # Enumeration is one `launchctl print system` call. `launchctl list`
++    # reads the caller's own domain, not the system domain, so it cannot
++    # enumerate system daemons; reading the system domain needs no root
++    # (man launchctl), and the domain dump carries a `services = {`
++    # block, one job per line. Per-job records come from
++    # `launchctl print system/<label>`, which likewise needs no sudo.
++    # N+1 calls, each bounded by timeout=5; no global deadline is
++    # imposed by _run, so a large service set takes proportionally
++    # longer -- MAX_SERVICES bounds the count, not the wall time.
++    output, _, _ = _run(["/usr/bin/launchctl", "print", "system"], timeout=5, on_cancel=on_cancel)
++    if output is None:
++        return _result("failed", "Could not read local launchd service records")
++    try:
++        labels = parse_service_list(output)
++    except ServiceIdentityError as exc:
++        return _result("failed", str(exc))
++    resources = []
++    for label in labels:
++        record_output, _, _ = _run(
++            ["/usr/bin/launchctl", "print", f"system/{label}"], timeout=5, on_cancel=on_cancel)
++        if record_output is None:
++            return _result("failed", f"Could not read launchd service record for {label}")
++        try:
++            record = parse_service_record(record_output)
++        except ServiceIdentityError as exc:
++            return _result("failed", str(exc))
++        if record["label"] != label:
++            return _result("failed", "Launchd service record does not match its label")
++        # No relationships: there is no user resource in this inventory
++        # to point at; the account is recorded as username/group
++        # properties on the service itself.
++        resources.append(_resource("service", f"mac-collector/{label}", label,
++                                   {**record, "scope": "local_configuration",
++                                    "evidence_source": "system_launchctl"}))
++    return _result("ok", "Observed launchd service records in the system domain", resources)
++
++
+ def _mac_interfaces(config, probe, settings=None, factory=None, on_cancel=None):
+     from .mac_interfaces import InterfaceEvidenceError, parse_interfaces
+ 
+--- a/backend/app/data_collection/service.py
++++ b/backend/app/data_collection/service.py
+@@ -34,7 +34,7 @@
+ from .redact import redact_dsn, redact_obj, redact_text
+ 
+ KINDS = {"local_directory", "git_repo", "sqlite_db", "postgres_db", "container_env", "app_logs", "mac_listeners",
+-         "mac_process_identity", "mac_docker_network", "mac_interfaces", "mac_local_directory",
++         "mac_process_identity", "mac_docker_network", "mac_interfaces", "mac_local_directory", "mac_service_identity",
+          "release_artifacts", "backup_repo", "sbom_import", "cloud_import", "vuln_intel"}
+ ADVISORY_MAX_AGE_SECONDS = sbom_module.ADVISORY_MAX_AGE_SECONDS
+ 
+--- a/backend/app/schemas.py
++++ b/backend/app/schemas.py
+@@ -386,7 +386,7 @@
+ 
+ DataSourceKind = Literal["local_directory", "git_repo", "sqlite_db", "postgres_db", "container_env",
+                          "app_logs", "release_artifacts", "backup_repo", "sbom_import",
+-                         "cloud_import", "vuln_intel", "mac_listeners", "mac_process_identity", "mac_docker_network", "mac_interfaces", "mac_local_directory"]
++                         "cloud_import", "vuln_intel", "mac_listeners", "mac_process_identity", "mac_docker_network", "mac_interfaces", "mac_local_directory", "mac_service_identity"]
+ 
+ 
+ class DataSourceCreate(Strict):
+@@ -408,7 +408,7 @@
+             raise ValueError("A connection string is required for a PostgreSQL data source")
+         if (self.kind == "mac_docker_network") != (self.docker_network_id is not None):
+             raise ValueError("Supply a full network ID only for a Mac Docker network source")
+-        pathless = {"container_env", "vuln_intel", "mac_listeners", "mac_process_identity", "mac_docker_network", "mac_interfaces", "mac_local_directory"}
++        pathless = {"container_env", "vuln_intel", "mac_listeners", "mac_process_identity", "mac_docker_network", "mac_interfaces", "mac_local_directory", "mac_service_identity"}
+         if self.kind in pathless and (self.path or self.dsn):
+             raise ValueError("This data source kind takes no path or connection string")
+         if self.schedule_seconds != 0 and self.schedule_seconds < 60:
+--- a/frontend/src/DataSources.tsx
++++ b/frontend/src/DataSources.tsx
+@@ -16,6 +16,7 @@
+   mac_docker_network: 'Mac Docker network',
+   mac_interfaces: 'Mac network interfaces',
+   mac_local_directory: 'Mac local users and groups',
++  mac_service_identity: 'Mac service identities',
+ };
+ const PATH_KINDS = new Set(['local_directory', 'git_repo', 'sqlite_db', 'app_logs', 'release_artifacts', 'backup_repo', 'sbom_import', 'cloud_import']);
+ const MAX_SCHEDULE_SECONDS = 31536000;
+@@ -258,6 +259,7 @@
+       {kind === 'postgres_db' && <Field label="Connection string" hint="PostgreSQL connection string. Credentials are stored encrypted and never displayed."><input value={dsn} required maxLength={1000} placeholder="postgresql://…" onChange={e => setDsn(e.target.value)} /></Field>}
+       {kind === 'mac_docker_network' && <Field label="Docker network ID" hint="Full ID of an internal bridge network you own."><input value={networkId} required pattern="[0-9a-f]{64}" maxLength={64} onChange={e => setNetworkId(e.target.value)} /></Field>}
+       {kind === 'mac_local_directory' && <p className="muted small">Reads local user and group records and direct memberships.</p>}
++      {kind === 'mac_service_identity' && <p className="muted small">Reads launchd service records in the system domain: label, program, and the user and group each service runs as.</p>}
+       {kind === 'mac_interfaces' && <p className="muted small">Reads local interface addresses and prefix lengths.</p>}
+       {kind === 'mac_process_identity' && <p className="muted small">Observes the collection process’s user and group IDs.</p>}
+       {kind === 'mac_listeners' && <p className="muted small">Observes TCP listening sockets in the collection process.</p>}

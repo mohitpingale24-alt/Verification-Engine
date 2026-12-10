@@ -17,13 +17,13 @@ from __future__ import annotations
 import re
 import time
 
-from sqlalchemy import or_, select
+from sqlalchemy import and_, or_, select
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 from sqlalchemy.exc import IntegrityError
 
 from .database import (AdvisoryCache, Analysis, CollectionRun, DataSource, DomainRelationship,
-                       EvidenceMonitor, EvidenceReview, Inventory, RecoveryContract, SbomScan,
+                       EvidenceMonitor, EvidenceReview, EvidenceSource, Inventory, RecoveryContract, SbomScan,
                        Workspace, audit)
 
 WORKSPACE_ID = "primary"
@@ -31,7 +31,7 @@ WORKSPACE_ID = "primary"
 ENTITY_TYPES = frozenset({
     "RESOURCE", "PRINCIPAL", "COMPONENT", "ADVISORY", "CONTRACT", "ANALYSIS",
     "INVENTORY", "SBOM_SCAN", "DATA_SOURCE", "COLLECTION_RUN",
-    "EVIDENCE_REVIEW", "EVIDENCE_MONITOR",
+    "EVIDENCE_REVIEW", "EVIDENCE_MONITOR", "EVIDENCE_SOURCE", "SERVICE_IDENTITY",
 })
 
 REL_TYPES = frozenset({
@@ -59,7 +59,9 @@ ALLOWED_TRIPLES = frozenset({
     ("INVENTORY", "SUPERSEDES", "INVENTORY"),
     ("EVIDENCE_MONITOR", "MONITORS", "ANALYSIS"),
     ("EVIDENCE_MONITOR", "MONITORS", "DATA_SOURCE"),
+    ("EVIDENCE_MONITOR", "MONITORS", "EVIDENCE_SOURCE"),
     ("RESOURCE", "COLLECTED_FROM", "DATA_SOURCE"),
+    ("SERVICE_IDENTITY", "COLLECTED_FROM", "DATA_SOURCE"),
     ("COLLECTION_RUN", "COLLECTED_FROM", "DATA_SOURCE"),
     ("INVENTORY", "DERIVED_FROM", "COLLECTION_RUN"),
 })
@@ -98,6 +100,7 @@ _UUID_MODELS = {
     "COLLECTION_RUN": CollectionRun,
     "EVIDENCE_REVIEW": EvidenceReview,
     "EVIDENCE_MONITOR": EvidenceMonitor,
+    "EVIDENCE_SOURCE": EvidenceSource,
 }
 
 # Per-type staleness TTL in seconds (design doc §3.6). None = lifecycle only.
@@ -196,6 +199,13 @@ def canonical_principal_id(arn: str) -> str:
     return value
 
 
+_SERVICE_IDENTITY_ID = re.compile(r"local://service/mac-collector/[A-Za-z0-9][A-Za-z0-9._-]{0,255}")
+
+
+def is_service_identity(identity: str, collector_kind: str | None) -> bool:
+    return collector_kind == "mac_service_identity" and _SERVICE_IDENTITY_ID.fullmatch(identity) is not None
+
+
 def canonical_id(entity_type: str, entity_id: str, *, kind: str | None = None) -> str:
     """Canonicalize an endpoint id for its entity type.
 
@@ -210,6 +220,10 @@ def canonical_id(entity_type: str, entity_id: str, *, kind: str | None = None) -
             return str(entity_id)
         raise RelationshipError(
             "A native resource id needs its kind to canonicalize; pass kind=")
+    if entity_type == "SERVICE_IDENTITY":
+        if not isinstance(entity_id, str) or not _SERVICE_IDENTITY_ID.fullmatch(entity_id):
+            raise RelationshipError("Invalid local service identity")
+        return entity_id
     if entity_type == "PRINCIPAL":
         return canonical_principal_id(entity_id)
     if entity_type == "ADVISORY":
@@ -275,7 +289,7 @@ def _resolve_resource(db, canonical: str, known_resource_ids=None) -> bool:
 
 
 def _resolve_endpoint(db, entity_type: str, entity_id: str, known_resource_ids=None) -> bool:
-    if entity_type == "RESOURCE":
+    if entity_type in ("RESOURCE", "SERVICE_IDENTITY"):
         return _resolve_resource(db, entity_id, known_resource_ids)
     if entity_type in ("PRINCIPAL", "COMPONENT", "ADVISORY"):
         # Canonical strings with no row of their own: a principal resolves
@@ -649,12 +663,12 @@ def restore_invalidated_edges(db, *, workspace_id: str = WORKSPACE_ID, producer:
                        f"{target_type}:{target_id}")
         try:
             with db.begin_nested():
-                result = db.execute(insert.values(**values))
+                # The returned primary key confirms the insert on both
+                # dialects, even when the driver cannot report rowcount.
+                db.execute(insert.values(**values).returning(DomainRelationship.id)).scalar_one()
         except IntegrityError as exc:
             if not _is_unique_violation(exc):
                 raise
-            continue
-        if result.rowcount != 1:
             continue
         restored.append(edge_string)
         audit(db, actor, "relationship.restored", evidence_id,
@@ -710,18 +724,26 @@ def supersede_edges(db, *, workspace_id: str = WORKSPACE_ID, source_type: str,
 
 
 def supersede_edges_for_resource(db, canonical: str, *, reason: str,
-                                 workspace_id: str = WORKSPACE_ID) -> int:
+                                 workspace_id: str = WORKSPACE_ID,
+                                 service_source_id: str | None = None) -> int:
     """Supersede every active edge with this canonical resource id as
     either endpoint (a removed resource's links end by supersession)."""
     now = _now()
     count = 0
-    for edge in db.scalars(select(DomainRelationship).where(
-            DomainRelationship.workspace_id == workspace_id,
-            DomainRelationship.status == "active",
-            or_(DomainRelationship.source_type == "RESOURCE",
-                DomainRelationship.target_type == "RESOURCE"),
-            or_(DomainRelationship.source_id == canonical,
-                DomainRelationship.target_id == canonical))).all():
+    if service_source_id is None:
+        endpoints = or_(and_(DomainRelationship.source_type == "RESOURCE",
+                             DomainRelationship.source_id == canonical),
+                        and_(DomainRelationship.target_type == "RESOURCE",
+                             DomainRelationship.target_id == canonical))
+    else:
+        endpoints = and_(DomainRelationship.source_type == "SERVICE_IDENTITY",
+                         DomainRelationship.source_id == canonical,
+                         DomainRelationship.target_type == "DATA_SOURCE",
+                         DomainRelationship.target_id == service_source_id)
+    rows = select(DomainRelationship).where(
+        DomainRelationship.workspace_id == workspace_id,
+        DomainRelationship.status == "active", endpoints)
+    for edge in db.scalars(rows):
         edge.status = "superseded"
         edge.updated_at = now
         edge.invalidation_reason = reason
@@ -759,6 +781,8 @@ def invalidate_edges_by_evidence(db, *, evidence_ids, reason: str,
 # For each entity type, the neighbour types a question about it implies,
 # and the missing-link text reported when no edge to that neighbour exists.
 _IMPLIED_NEIGHBOURS = {
+    "SERVICE_IDENTITY": [("DATA_SOURCE", "COLLECTED_FROM", "service identity -> data source",
+                          "A retained Mac service identity collection run")],
     "ADVISORY": [("COMPONENT", "AFFECTS", "advisory -> component",
                   "CONTAINS edge from a scan to this component, via an AFFECTS edge")],
     "COMPONENT": [("ADVISORY", "AFFECTS", "component -> advisory",
@@ -790,7 +814,11 @@ _IMPLIED_NEIGHBOURS = {
     "COLLECTION_RUN": [("INVENTORY", "DERIVED_FROM", "collection run -> inventory",
                         "DERIVED_FROM edge from an inventory promoted from this run")],
     "EVIDENCE_MONITOR": [("ANALYSIS", "MONITORS", "monitor -> analysis",
-                          "MONITORS edge from this monitor to an analysis")],
+                          "MONITORS edge from this monitor to an analysis"),
+                         ("EVIDENCE_SOURCE", "MONITORS", "monitor -> evidence source",
+                          "MONITORS edge recorded when the monitor is created")],
+    "EVIDENCE_SOURCE": [("EVIDENCE_MONITOR", "MONITORS", "evidence source -> monitor",
+                         "MONITORS edge recorded when the monitor is created")],
     "EVIDENCE_REVIEW": [("INVENTORY", "EVIDENCES", "review -> inventory",
                          "EVIDENCES edge from an inventory to this review")],
     "PRINCIPAL": [("CONTRACT", "RECOVERS_VIA", "principal -> contract",

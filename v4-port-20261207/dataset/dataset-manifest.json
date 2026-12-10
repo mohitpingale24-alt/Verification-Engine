@@ -1,0 +1,240 @@
+{
+  "manifest": "csx-srb-dataset",
+  "manifest_id": "csx-srb-dataset-v1",
+  "version": 1,
+  "built_at": "2026-12-07T12:17:29.214769+00:00",
+  "scope": "Real-world public datasets only. No locally collected data, no laboratory observations, no generated models, and no reference verdicts are in this manifest \u2014 those classes are pinned elsewhere (Beta's benchmark manifests; backend/validation).",
+  "sources": [
+    {
+      "source": "cisa-kev",
+      "verdict": "incorporate",
+      "reason": "CC0 1.0 bulk catalog; fetched, hashed, normalized.",
+      "artifacts": [
+        "raw/kev.json"
+      ]
+    },
+    {
+      "source": "first-epss",
+      "verdict": "incorporate",
+      "reason": "FIRST EPSS Usage Agreement, attribution requested; bulk scores fetched, hashed, normalized.",
+      "artifacts": [
+        "raw/epss_scores-current.csv.gz"
+      ]
+    },
+    {
+      "source": "mitre-attack",
+      "verdict": "incorporate",
+      "reason": "MITRE ATT&CK Terms of Use (royalty-free, attribution required); STIX bundle fetched, hashed, normalized.",
+      "artifacts": [
+        "raw/enterprise-attack.json"
+      ]
+    },
+    {
+      "source": "osv",
+      "verdict": "incorporate",
+      "reason": "Per-record API; each record carries its source database's licence; the P7 exposure case ground truth.",
+      "artifacts": [
+        "raw/osv-GHSA-8q59-q68h-6hv4.json",
+        "raw/osv-PYSEC-2023-74.json"
+      ]
+    },
+    {
+      "source": "nvd",
+      "verdict": "incorporate",
+      "reason": "Public domain (17 U.S.C. \u00a7105); per-record API; CVE enrichment.",
+      "artifacts": [
+        "raw/nvd-CVE-2020-14343.json",
+        "raw/nvd-CVE-2023-32681.json"
+      ]
+    },
+    {
+      "source": "cve-org",
+      "verdict": "incorporate",
+      "reason": "CVE Program Terms of Use; CNA-assigned affected ranges. Not in the directive's 10-source list; kept as a first-class P6 source.",
+      "artifacts": [
+        "raw/cveorg-CVE-2020-14343.json",
+        "raw/cveorg-CVE-2023-32681.json"
+      ]
+    },
+    {
+      "source": "internet-topology-zoo",
+      "verdict": "incorporate",
+      "reason": "CC BY 4.0; three named real backbone graphs for structural scale tests only.",
+      "artifacts": [
+        "raw/zoo-Noel.gml",
+        "raw/zoo-Cernet.gml",
+        "raw/zoo-Cogentco.gml"
+      ]
+    },
+    {
+      "source": "snap",
+      "verdict": "reference_only",
+      "reason": "Terms review complete 2026-12-07 (snap-terms-review.md): no explicit licence on the collection or the candidate datasets; the BSD licence covers the SNAP software library only; the sole explicit licence in the collection is per-dataset (telecom-graph, CC BY-NC-SA 4.0). Without a licence grant, no fetch.",
+      "artifacts": []
+    },
+    {
+      "source": "prism-benchmarks",
+      "verdict": "reference_only",
+      "reason": "CC BY 4.0; comparison reference only, no third-party models copied in.",
+      "artifacts": []
+    },
+    {
+      "source": "beem",
+      "verdict": "reference_only",
+      "reason": "No licence statement found for the models; database discontinued; no DVE toolchain in the project.",
+      "artifacts": []
+    },
+    {
+      "source": "qcomp",
+      "verdict": "reference_only",
+      "reason": "CC-BY 4.0; comparison reference only, no models copied in.",
+      "artifacts": []
+    }
+  ],
+  "artifacts": [
+    {
+      "file": "raw/kev.json",
+      "bytes": 1915270,
+      "sha256": "ae395f250f83324e35fc64c4622d654a16646d6e0de9db652c7c74efc796d7e6",
+      "source": "cisa-kev",
+      "source_version": "catalog 2026.12.04, released 2026-12-04T18:49:17.5459Z, 1814 entries",
+      "fetched_at": "2026-12-07T12:11:42.143132+00:00",
+      "license": "CC0 1.0",
+      "license_url": "https://www.cisa.gov/sites/default/files/licenses/kev/license.txt",
+      "attribution": "Credit CISA (not required by CC0, done anyway). No CISA logo or DHS seal; no implied endorsement.",
+      "input_class": "real_public_dataset"
+    },
+    {
+      "file": "raw/epss_scores-current.csv.gz",
+      "bytes": 2941349,
+      "sha256": "df26a880402215cd48a2fc63ec9c0e2b542173019d361bd56bc47a3a61aca581",
+      "source": "first-epss",
+      "source_version": "model v2026.06.15, score_date 2026-12-06T12:03:03Z, 419895 rows",
+      "fetched_at": "2026-12-07T12:11:45.857242+00:00",
+      "license": "FIRST EPSS Usage Agreement (scores granted freely to the public; attribution requested)",
+      "license_url": "https://www.first.org/epss/#Usage-Agreement",
+      "attribution": "See EPSS at https://www.first.org/epss",
+      "input_class": "real_public_dataset"
+    },
+    {
+      "file": "raw/enterprise-attack.json",
+      "bytes": 49257997,
+      "sha256": "f92e8ec8b0e6f56fa310063332ba8f7524330ef51286c1b7e5315f4d2ee0b042",
+      "source": "mitre-attack",
+      "source_version": "STIX 2.0, 26698 objects",
+      "fetched_at": "2026-12-07T12:11:54.294378+00:00",
+      "license": "MITRE ATT&CK Terms of Use (non-exclusive, royalty-free, research/development/commercial; reproduce MITRE copyright designation + license in each copy)",
+      "license_url": "https://attack.mitre.org/resources/legal-and-branding/terms-of-use/",
+      "attribution": "\u00a9 <year> The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation. First reference must read 'MITRE ATT&CK\u00ae'. Never use ATT&CK in a product/company name; nothing may imply MITRE endorsement.",
+      "input_class": "real_public_dataset"
+    },
+    {
+      "file": "raw/osv-GHSA-8q59-q68h-6hv4.json",
+      "bytes": 2647,
+      "sha256": "cf388f2307852dd03104ea89cc2dd66aae00bede0f54c81215923b0051040f73",
+      "source": "osv",
+      "source_version": "published 2021-03-25T21:26:26Z, modified 2026-02-04T03:33:10.792778Z, aliases ['CVE-2020-14343', 'PYSEC-2021-142']",
+      "fetched_at": "2026-12-07T12:12:42.834222+00:00",
+      "license": "Per OSV source table \u2014 GHSA (GitHub Advisory Database) CC BY 4.0; PyPI Advisory Database CC BY 4.0. Each record remains under its source database's licence; no single OSV licence exists.",
+      "license_url": "https://google.github.io/osv.dev/data/",
+      "attribution": "OSV record GHSA-8q59-q68h-6hv4; per-source licence carried in the record.",
+      "input_class": "real_public_dataset"
+    },
+    {
+      "file": "raw/osv-PYSEC-2023-74.json",
+      "bytes": 2473,
+      "sha256": "a8cf62be7bef83ee3f45b601756932152c5f8f050c3ad74a07a8b275a97a5913",
+      "source": "osv",
+      "source_version": "published 2023-05-26T18:15:00Z, modified 2023-11-08T04:12:35.436175Z, aliases ['CVE-2023-32681', 'GHSA-j8r2-6x86-q33q']",
+      "fetched_at": "2026-12-07T12:12:43.156555+00:00",
+      "license": "Per OSV source table \u2014 GHSA (GitHub Advisory Database) CC BY 4.0; PyPI Advisory Database CC BY 4.0. Each record remains under its source database's licence; no single OSV licence exists.",
+      "license_url": "https://google.github.io/osv.dev/data/",
+      "attribution": "OSV record PYSEC-2023-74; per-source licence carried in the record.",
+      "input_class": "real_public_dataset"
+    },
+    {
+      "file": "raw/nvd-CVE-2020-14343.json",
+      "bytes": 4823,
+      "sha256": "4816394903b2a4664dd1bddb8963cddc8d5a0d2e7c9b1a2cfc0c948c8c97e77f",
+      "source": "nvd",
+      "source_version": "published 2021-02-09T21:15:12.707, last_modified 2026-06-17T02:54:34.453, CVSS cvssMetricV31 base 9.8",
+      "fetched_at": "2026-12-07T12:12:49.161189+00:00",
+      "license": "US Government work, public domain (17 U.S.C. \u00a7105). NVD API terms ask to display: 'This product uses the NVD API but is not endorsed or certified by the NVD.'",
+      "license_url": "https://www.nist.gov/open/license",
+      "attribution": "This product uses the NVD API but is not endorsed or certified by the NVD.",
+      "input_class": "real_public_dataset"
+    },
+    {
+      "file": "raw/nvd-CVE-2023-32681.json",
+      "bytes": 6344,
+      "sha256": "5bfdced134ae54612a7478e062df7323b2eec595440e5c84b9470787f7806ad2",
+      "source": "nvd",
+      "source_version": "published 2023-05-26T18:15:14.147, last_modified 2026-06-17T05:59:22.687, CVSS cvssMetricV31 base 6.1",
+      "fetched_at": "2026-12-07T12:17:10.964856+00:00",
+      "license": "US Government work, public domain (17 U.S.C. \u00a7105). NVD API terms ask to display: 'This product uses the NVD API but is not endorsed or certified by the NVD.'",
+      "license_url": "https://www.nist.gov/open/license",
+      "attribution": "This product uses the NVD API but is not endorsed or certified by the NVD.",
+      "input_class": "real_public_dataset"
+    },
+    {
+      "file": "raw/cveorg-CVE-2020-14343.json",
+      "bytes": 2149,
+      "sha256": "ba6e00fc759836b6c85cc56582000b58481162e8f5303001ec9064f4fbedcc3d",
+      "source": "cve-org",
+      "source_version": "state PUBLISHED, assigner redhat, published 2021-02-09T00:00:00.000Z",
+      "fetched_at": "2026-12-07T12:12:49.601375+00:00",
+      "license": "CVE Program Terms of Use: perpetual, worldwide, irrevocable licence to reproduce, prepare derivative works of, sublicense and distribute CVE content, provided every copy reproduces MITRE's copyright designation and the licence itself.",
+      "license_url": "https://www.cve.org/Legal/TermsOfUse",
+      "attribution": "CVE\u00ae records \u00a9 The MITRE Corporation, reproduced under the CVE Program Terms of Use.",
+      "input_class": "real_public_dataset"
+    },
+    {
+      "file": "raw/cveorg-CVE-2023-32681.json",
+      "bytes": 4782,
+      "sha256": "bb91581dac8f8b2fbac99df983e98454143f9c7d6a4ba9526a04eb66aef41d99",
+      "source": "cve-org",
+      "source_version": "state PUBLISHED, assigner GitHub_M, published 2023-05-26T17:02:52.899Z",
+      "fetched_at": "2026-12-07T12:17:11.449362+00:00",
+      "license": "CVE Program Terms of Use: perpetual, worldwide, irrevocable licence to reproduce, prepare derivative works of, sublicense and distribute CVE content, provided every copy reproduces MITRE's copyright designation and the licence itself.",
+      "license_url": "https://www.cve.org/Legal/TermsOfUse",
+      "attribution": "CVE\u00ae records \u00a9 The MITRE Corporation, reproduced under the CVE Program Terms of Use.",
+      "input_class": "real_public_dataset"
+    },
+    {
+      "file": "raw/zoo-Noel.gml",
+      "bytes": 4460,
+      "sha256": "5e917850c07cdf6674af67f3b4b67cf52a6e6e9a10e0f7c5c952bbdb8ab0ffbd",
+      "source": "internet-topology-zoo",
+      "source_version": "DOI 10.25909/30153949.v1, 19 nodes, 25 edges, tier small",
+      "fetched_at": "2026-12-07T12:17:29.214769+00:00",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Cite Knight, Nguyen, Falkner, Bowden & Roughan, 'The Internet Topology Zoo', IEEE Journal on Selected Areas in Communications 29(9):1765-1775, 2011 (doi:10.1109/JSAC.2011.111002).",
+      "input_class": "real_public_dataset"
+    },
+    {
+      "file": "raw/zoo-Cernet.gml",
+      "bytes": 13486,
+      "sha256": "80d08006bf0b05518fc43e9e8070e999d7f5928b86a4e9aa02fe633a2a9a6a4a",
+      "source": "internet-topology-zoo",
+      "source_version": "DOI 10.25909/30153949.v1, 41 nodes, 59 edges, tier medium",
+      "fetched_at": "2026-12-07T12:17:29.214769+00:00",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Cite Knight, Nguyen, Falkner, Bowden & Roughan, 'The Internet Topology Zoo', IEEE Journal on Selected Areas in Communications 29(9):1765-1775, 2011 (doi:10.1109/JSAC.2011.111002).",
+      "input_class": "real_public_dataset"
+    },
+    {
+      "file": "raw/zoo-Cogentco.gml",
+      "bytes": 46885,
+      "sha256": "7bb74d02a384ecc0eb9702a7d819c83e51c5ea2a3b7b09ed4b8157ee47877e95",
+      "source": "internet-topology-zoo",
+      "source_version": "DOI 10.25909/30153949.v1, 197 nodes, 245 edges, tier large",
+      "fetched_at": "2026-12-07T12:17:29.214769+00:00",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Cite Knight, Nguyen, Falkner, Bowden & Roughan, 'The Internet Topology Zoo', IEEE Journal on Selected Areas in Communications 29(9):1765-1775, 2011 (doi:10.1109/JSAC.2011.111002).",
+      "input_class": "real_public_dataset"
+    }
+  ]
+}

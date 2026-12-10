@@ -1,0 +1,194 @@
+{
+  "dimension": 0,
+  "finished_at": "2026-12-08T01:32:06+00:00",
+  "inputs": {
+    "reference": "reference-benchmark.json",
+    "reference_sha256": "d88aa83e0b19d6e64c6dfec29ee5e4b1202425bd222aa733228291b515df1094",
+    "runner": "scripts/benchmark_csx_srb.py",
+    "runner_sha256": "14c2553a2917ef79981fff92b8ef2caf7f475000b014e90a19edba72ef903de5"
+  },
+  "limits": "Graph controls measure input scaling with an empty finding set, not populated exposure chains. Memory is Python tracemalloc only, excludes native Z3 allocations. The 42+33 agreement is finite evidence, not general correctness.",
+  "machine": {
+    "architecture": "x86_64",
+    "hostname": "htch-runtime",
+    "platform": "Linux",
+    "python": "3.12.3"
+  },
+  "method": "python -m scripts.benchmark_csx_srb, run from the eval-tree root with the dev venv python; the runner itself runs each reference driver as a subprocess with --timeout 60, and measures state/graph controls as medians of 3 runs with a separate tracemalloc run.",
+  "metric": "csx-srb-run",
+  "notes": "Reference agreement matches the Mac reference exactly (42/42 + 33/33). Timings differ by machine, as expected: 42-case runner 19.676s here vs 1.850s on the Mac reference; graph control at 2,000 nodes 0.009706s here vs 0.000861s there. Compare counts and structure, never bytes.",
+  "started_at": "2026-12-08T01:31:35+00:00",
+  "status": "measured",
+  "tree": {
+    "name": "eval-tree (disposable, see provenance.json)",
+    "provenance": "/home/hatch/workspace/v4-work/p10-research-evaluation/eval-tree/provenance.json"
+  },
+  "unit": "json",
+  "value": {
+    "environment": {
+      "architecture": "x86_64",
+      "platform": "Linux",
+      "python": "3.12.3",
+      "z3": "5.5.0"
+    },
+    "graph_controls": [
+      {
+        "edges": 9,
+        "exposures": 0,
+        "median_seconds": 4.238400015310617e-05,
+        "nodes": 10,
+        "python_traced_peak_bytes": 3384,
+        "runs": 3
+      },
+      {
+        "edges": 99,
+        "exposures": 0,
+        "median_seconds": 0.00012559899960251641,
+        "nodes": 100,
+        "python_traced_peak_bytes": 8456,
+        "runs": 3
+      },
+      {
+        "edges": 499,
+        "exposures": 0,
+        "median_seconds": 0.0006039360000613669,
+        "nodes": 500,
+        "python_traced_peak_bytes": 28096,
+        "runs": 3
+      },
+      {
+        "edges": 999,
+        "exposures": 0,
+        "median_seconds": 0.004481472000406939,
+        "nodes": 1000,
+        "python_traced_peak_bytes": 55744,
+        "runs": 3
+      },
+      {
+        "edges": 1999,
+        "exposures": 0,
+        "median_seconds": 0.009705759000098624,
+        "nodes": 2000,
+        "python_traced_peak_bytes": 111040,
+        "runs": 3
+      }
+    ],
+    "mac_reference": {
+      "extended_finite_recovery_models": [
+        33,
+        33
+      ],
+      "independent_finite_recovery_model": [
+        42,
+        42
+      ]
+    },
+    "mac_reference_environment": {
+      "architecture": "arm64",
+      "platform": "Darwin",
+      "python": "3.12.10",
+      "z3": "5.1.0"
+    },
+    "reference_agreement": {
+      "extended_finite_recovery_models": [
+        33,
+        33
+      ],
+      "independent_finite_recovery_model": [
+        42,
+        42
+      ]
+    },
+    "reference_agreement_matches_mac_reference": true,
+    "runner_peak_rss_mib": 64.6,
+    "runner_wall_seconds": 31.211,
+    "state_controls": [
+      {
+        "explicit": {
+          "median_seconds": 4.865300024903263e-05,
+          "python_traced_peak_bytes": 4144,
+          "runs": 3
+        },
+        "explicit_status": "complete",
+        "states": 16
+      },
+      {
+        "explicit": {
+          "median_seconds": 0.00012517799996203394,
+          "python_traced_peak_bytes": 12848,
+          "runs": 3
+        },
+        "explicit_status": "complete",
+        "states": 64
+      },
+      {
+        "explicit": {
+          "median_seconds": 0.0026934600000458886,
+          "python_traced_peak_bytes": 59336,
+          "runs": 3
+        },
+        "explicit_status": "complete",
+        "states": 256
+      },
+      {
+        "explicit": {
+          "median_seconds": 0.013747260999934952,
+          "python_traced_peak_bytes": 247296,
+          "runs": 3
+        },
+        "explicit_status": "complete",
+        "states": 1024
+      },
+      {
+        "explicit": {
+          "median_seconds": 0.07510662999993656,
+          "python_traced_peak_bytes": 996480,
+          "runs": 3
+        },
+        "explicit_status": "complete",
+        "states": 4096
+      },
+      {
+        "explicit": {
+          "median_seconds": 1.9829999473586213e-06,
+          "python_traced_peak_bytes": 108,
+          "runs": 3
+        },
+        "explicit_status": "unknown",
+        "states": 4097
+      },
+      {
+        "bounded_smt": {
+          "median_seconds": 0.08467091500006063,
+          "python_traced_peak_bytes": 4944,
+          "runs": 3
+        },
+        "bounded_status": "counterexample",
+        "states": 4,
+        "transition_bound": 3
+      },
+      {
+        "bounded_smt": {
+          "median_seconds": 0.28096791000007215,
+          "python_traced_peak_bytes": 12056,
+          "runs": 3
+        },
+        "bounded_status": "counterexample",
+        "states": 16,
+        "transition_bound": 15
+      },
+      {
+        "bounded_smt": {
+          "median_seconds": 0.5865811969997594,
+          "python_traced_peak_bytes": 16856,
+          "runs": 3
+        },
+        "bounded_status": "counterexample",
+        "states": 32,
+        "transition_bound": 31
+      }
+    ]
+  },
+  "verification": "Independent re-run: MacBook re-runs the same runner on the Mac checkout and rules in an Addendum (D4). The Mac reference run is already recorded (csx-srb-results.json, pinned 093ce9bf\u2026).",
+  "worker": "Green Peas (MUSE 707)"
+}

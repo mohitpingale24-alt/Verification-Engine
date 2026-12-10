@@ -1,0 +1,210 @@
+--- /home/hatch/workspace/v4-work/increment-2-work/orig/test_v4_security_graph.py	2026-12-06 16:03:31.994789519 +0000
++++ backend/tests/test_v4_security_graph.py	2026-12-06 16:25:43.560174105 +0000
+@@ -100,7 +100,13 @@
+             ref = edge[endpoint_name]
+             assert (ref["type"], ref["id"]) in nodes
+         assert edge["provenance"]["evidence_id"] == inventory_id
+-        assert edge["provenance"]["classification"] == "derived_relationship"
++        # Increment 2: this is a genuine collection inventory (source
++        # "collection") and every edge here comes from the promotion call
++        # with producer cloud_import — the writer uses it for every
++        # promotion — and classifies as observed because the promoting
++        # run's data source kind is a live collector kind, not the old
++        # constant "derived_relationship".
++        assert edge["provenance"]["classification"] == "observed"
+         assert edge["freshness"] == "fresh"
+ 
+     edge_id = graph["edges"][0]["id"]
+@@ -320,7 +326,8 @@
+     graph = _graph(client, inv_id)
+     cov = graph["coverage"]
+     # Increment 1: schema_version 2 -> 3 (new node types).
+-    assert graph["schema_version"] == 3, graph
++    # Increment 2: schema_version 3 -> 4 (provenance classes).
++    assert graph["schema_version"] == 4, graph
+     assert cov["declared_relationships"] == 1, cov
+     assert cov["projected_relationships"] == 0, cov
+     assert cov["unpromoted_relationships"] == 1, cov
+@@ -481,7 +488,8 @@
+     scan_id = _run_scan(client, app, settings, str(release_dir))
+ 
+     graph = _graph(client, inv_id)
+-    assert graph["schema_version"] == 3, graph
++    # Increment 2: schema_version 3 -> 4 (provenance classes).
++    assert graph["schema_version"] == 4, graph
+     assert {n["type"] for n in graph["nodes"]} == {
+         "RESOURCE", "PRINCIPAL", "CONTRACT", "ANALYSIS", "INVENTORY",
+         "SBOM_SCAN", "COMPONENT", "ADVISORY", "COLLECTION_RUN"}, graph["nodes"]
+@@ -564,7 +572,8 @@
+     # attributed to this inventory.
+     assert client.get("/api/relationships", params={"rel_type": "CONTAINS"}).json()["items"]
+     graph = _graph(client, inv_id)
+-    assert graph["schema_version"] == 3, graph
++    # Increment 2: schema_version 3 -> 4 (provenance classes).
++    assert graph["schema_version"] == 4, graph
+     assert _node_by_type(graph, "SBOM_SCAN") == [], graph["nodes"]
+     assert _node_by_type(graph, "COMPONENT") == [], graph["nodes"]
+     assert _node_by_type(graph, "ADVISORY") == [], graph["nodes"]
+@@ -612,3 +621,162 @@
+     # The older analysis's own legs are still history, not dropped.
+     assert [e for e in historical["edges"] if e["type"] == "ASSESSES"
+             and e["source"]["id"] == first_id], historical["edges"]
++
++
++# ---------------------------------------------------------------------------
++# Increment 2 — provenance classes on every edge (plan §2.3).
++# ---------------------------------------------------------------------------
++
++def test_provenance_collection_contains_is_observed(workspace):
++    """(a) A genuine collection inventory projects CONTAINS as observed:
++    the collector saw the fact in a live run. The promotion wrote it
++    with producer cloud_import (as for every promotion); the observation
++    is established by the promoting run's data source kind, not the
++    producer — see classify_provenance's deviation note."""
++    client, app, _, directory = workspace
++    sign_in(client)
++    root = directory / "project"
++    root.mkdir()
++    (root / "workload.txt").write_text("Disposable workload observation")
++    source = make_source(client, "local_directory", "Graph qualification", path=str(root))
++    collected = sync_and_drain(client, app, source["id"])
++    assert collected["status"] == "succeeded", collected
++    graph = _graph(client, collected["inventory_id"])
++    assert graph["schema_version"] == 4, graph
++    contains = [e for e in graph["edges"] if e["type"] == "CONTAINS"]
++    assert contains, graph["edges"]
++    assert all(e["provenance"]["classification"] == "observed" for e in contains), contains
++    # The producer is cloud_import even here: the writer uses it for
++    # EVERY promotion (service.py:470-471 — _build_inventory_payload
++    # hardcodes payload source "import"). The observation is established
++    # by the promoting run's data source kind, not the producer — see
++    # classify_provenance's deviation note.
++    assert all(e["provenance"]["producer"] == "cloud_import" for e in contains), contains
++
++
++def test_provenance_import_contains_is_imported_declaration(workspace, tmp_path):
++    """(b) An import inventory projects the same rel type as
++    imported_declaration: the same CONTAINS shape, but the fact was
++    supplied by import (producer cloud_import), not observed in a run."""
++    client, app, _, _ = workspace
++    sign_in(client)
++    payload = _cloud_payload()
++    payload["relationships"].append(
++        {"source": "i-payments", "target": "rp-a", "kind": "contains"})
++    path = tmp_path / "cloud-inventory.json"
++    path.write_text(json.dumps(payload))
++    source = make_source(client, "cloud_import", "Cloud", path=str(path))
++    run = sync_and_drain(client, app, source["id"])
++    assert run["status"] == "succeeded", run
++    graph = _graph(client, run["inventory_id"])
++    assert graph["schema_version"] == 4, graph
++    contains = [e for e in graph["edges"] if e["type"] == "CONTAINS"]
++    assert contains, graph["edges"]
++    assert all(e["provenance"]["classification"] == "imported_declaration" for e in contains), contains
++    assert all(e["provenance"]["producer"] == "cloud_import" for e in contains), contains
++
++
++def test_provenance_scan_affects_is_derived_fact(workspace, tmp_path):
++    """(c) A scan's AFFECTS projects as derived_fact: the application
++    computed it from scan + OSV data (producer scan_completion). The
++    scan target IS a payload resource and is NOT secret-bearing, so the
++    edge projects (Addendum 315 corner: a secret-bearing target would
++    be stored redacted and the lookup would miss the scan)."""
++    client, app, settings, directory = workspace
++    sign_in(client)
++    release_dir = tmp_path / "release"
++    release_dir.mkdir()
++    (release_dir / "requirements.txt").write_text("requests==2.28.0\n")
++    inv_id = _cloud_import(client, app, tmp_path, str(release_dir))
++    scan_id = _run_scan(client, app, settings, str(release_dir))
++    graph = _graph(client, inv_id)
++    assert graph["schema_version"] == 4, graph
++    affects = [e for e in graph["edges"] if e["type"] == "AFFECTS"]
++    assert affects, graph["edges"]
++    assert all(e["provenance"]["classification"] == "derived_fact" for e in affects), affects
++    assert all(e["provenance"]["producer"] == "scan_completion" for e in affects), affects
++
++
++def test_provenance_contract_protects_is_derived_fact(workspace, tmp_path):
++    """(d) A contract's PROTECTS projects as derived_fact: the
++    application computed it from the contract body (producer
++    contract_creation)."""
++    client, app, settings, directory = workspace
++    sign_in(client)
++    inv_id = _cloud_import(client, app, tmp_path)
++    contract = _make_contract(client, inv_id)
++    graph = _graph(client, inv_id)
++    assert graph["schema_version"] == 4, graph
++    protects = [e for e in graph["edges"] if e["type"] == "PROTECTS"]
++    assert protects, graph["edges"]
++    assert all(e["provenance"]["classification"] == "derived_fact" for e in protects), protects
++    assert all(e["provenance"]["producer"] == "contract_creation" for e in protects), protects
++
++
++def test_provenance_assumption_never_returned(workspace, tmp_path):
++    """(e) No edge on current data classifies as assumption: the class
++    exists in the schema but no producer writes it. Across a full chain
++    (import -> contract -> analysis -> scan) and a genuine collection,
++    every edge classifies as observed, imported_declaration or
++    derived_fact — and all three classes are populated."""
++    client, app, settings, directory = workspace
++    sign_in(client)
++    release_dir = tmp_path / "release"
++    release_dir.mkdir()
++    (release_dir / "requirements.txt").write_text("requests==2.28.0\n")
++    inv_id = _cloud_import(client, app, tmp_path, str(release_dir))
++    contract = _make_contract(client, inv_id)
++    _run_analysis(client, app, settings, contract["id"])
++    _run_scan(client, app, settings, str(release_dir))
++    chain_graph = _graph(client, inv_id)
++
++    root = directory / "project"
++    root.mkdir()
++    (root / "workload.txt").write_text("Disposable workload observation")
++    source = make_source(client, "local_directory", "Graph qualification", path=str(root))
++    collected = sync_and_drain(client, app, source["id"])
++    assert collected["status"] == "succeeded", collected
++    collection_graph = _graph(client, collected["inventory_id"])
++
++    classes = {e["provenance"]["classification"]
++               for g in (chain_graph, collection_graph) for e in g["edges"]}
++    assert classes, "expected edges in both graphs"
++    assert "assumption" not in classes, classes
++    assert "unknown" not in classes, classes
++    assert classes == {"observed", "imported_declaration", "derived_fact"}, classes
++    assert "provenance_notes" in chain_graph, chain_graph.keys()
++    # The notes document the deviation: the writer uses cloud_import for
++    # every promotion, so origin is the promoting run's data source kind.
++    assert "cloud_import" in chain_graph["provenance_notes"], chain_graph["provenance_notes"]
++    assert "data source kind" in chain_graph["provenance_notes"], chain_graph["provenance_notes"]
++
++
++def test_provenance_superseded_edge_keeps_classification(workspace, tmp_path):
++    """(f) A superseded edge keeps its classification: classification is
++    about evidence origin, not lifecycle. The SUPERSEDES edge is written
++    by analysis_completion (derived_fact) and stays derived_fact after
++    its status flips to superseded."""
++    client, app, settings, directory = workspace
++    sign_in(client)
++    inv_id = _cloud_import(client, app, tmp_path)
++    contract = _make_contract(client, inv_id)
++    first_id = _run_analysis(client, app, settings, contract["id"])
++    second_id = _run_analysis(client, app, settings, contract["id"])
++    assert first_id != second_id
++
++    graph = _graph(client, inv_id)
++    supersedes = [e for e in graph["edges"] if e["type"] == "SUPERSEDES"]
++    assert len(supersedes) == 1, graph["edges"]
++    assert supersedes[0]["provenance"]["classification"] == "derived_fact", supersedes
++    assert supersedes[0]["provenance"]["producer"] == "analysis_completion", supersedes
++
++    with app.state.session_factory() as db:
++        stored = db.get(DomainRelationship, supersedes[0]["id"])
++        stored.status = "superseded"
++        db.commit()
++    historical = _graph(client, inv_id)
++    superseded = [e for e in historical["edges"] if e["type"] == "SUPERSEDES"]
++    assert len(superseded) == 1, historical["edges"]
++    assert superseded[0]["status"] == superseded[0]["freshness"] == "superseded", superseded
++    assert superseded[0]["provenance"]["classification"] == "derived_fact", superseded
++    assert superseded[0]["provenance"]["producer"] == "analysis_completion", superseded

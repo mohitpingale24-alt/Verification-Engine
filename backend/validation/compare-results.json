@@ -1,0 +1,1610 @@
+{
+ "provisional": false,
+ "engine": "/home/hatch/workspace/v4-work/p4-extend/gate17-takeover/mac-fresh-run/backend",
+ "layer1": {
+  "scenarios42": [
+   {
+    "id": "synchronous_before",
+    "ok": true,
+    "notes": [],
+    "bounded_ok": true
+   },
+   {
+    "id": "synchronous_at",
+    "ok": true,
+    "notes": [],
+    "bounded_ok": true
+   },
+   {
+    "id": "synchronous_after",
+    "ok": true,
+    "notes": [],
+    "bounded_ok": true
+   },
+   {
+    "id": "synchronous_restore_failure",
+    "ok": true,
+    "notes": [],
+    "bounded_ok": true
+   },
+   {
+    "id": "synchronous_restore_abort",
+    "ok": true,
+    "notes": [],
+    "bounded_ok": true
+   },
+   {
+    "id": "synchronous_validation_failure",
+    "ok": true,
+    "notes": [],
+    "bounded_ok": true
+   },
+   {
+    "id": "synchronous_failure_only",
+    "ok": true,
+    "notes": [],
+    "bounded_ok": true
+   },
+   {
+    "id": "narrow_before",
+    "ok": true,
+    "notes": [],
+    "bounded_ok": true
+   },
+   {
+    "id": "narrow_at",
+    "ok": true,
+    "notes": [],
+    "bounded_ok": true
+   },
+   {
+    "id": "narrow_after",
+    "ok": true,
+    "notes": [],
+    "bounded_ok": true
+   },
+   {
+    "id": "narrow_restore_failure",
+    "ok": true,
+    "notes": [
+     "bounded paths differ but both replay (engine=[0, 1, 4, 7] checker=[0, 1, 3])"
+    ],
+    "bounded_ok": true
+   },
+   {
+    "id": "narrow_restore_abort",
+    "ok": true,
+    "notes": [
+     "bounded paths differ but both replay (engine=[0, 1, 4, 6] checker=[0, 1, 2])"
+    ],
+    "bounded_ok": true
+   },
+   {
+    "id": "narrow_validation_failure",
+    "ok": true,
+    "notes": [],
+    "bounded_ok": true
+   },
+   {
+    "id": "narrow_failure_only",
+    "ok": true,
+    "notes": [],
+    "bounded_ok": true
+   },
+   {
+    "id": "delayed_start_before",
+    "ok": true,
+    "notes": [],
+    "bounded_ok": true
+   },
+   {
+    "id": "delayed_start_at",
+    "ok": true,
+    "notes": [],
+    "bounded_ok": true
+   },
+   {
+    "id": "delayed_start_after",
+    "ok": true,
+    "notes": [],
+    "bounded_ok": true
+   },
+   {
+    "id": "delayed_start_restore_failure",
+    "ok": true,
+    "notes": [],
+    "bounded_ok": true
+   },
+   {
+    "id": "delayed_start_restore_abort",
+    "ok": true,
+    "notes": [],
+    "bounded_ok": true
+   },
+   {
+    "id": "delayed_start_validation_failure",
+    "ok": true,
+    "notes": [
+     "bounded paths differ but both replay (engine=[0, 1, 4, 12, 25, 40, 53] checker=[0, 1, 2, 5])"
+    ],
+    "bounded_ok": true
+   },
+   {
+    "id": "delayed_start_failure_only",
+    "ok": true,
+    "notes": [
+     "bounded paths differ but both replay (engine=[0, 1, 4, 8] checker=[0, 1, 2])"
+    ],
+    "bounded_ok": true
+   },
+   {
+    "id": "delayed_completion_before",
+    "ok": true,
+    "notes": [],
+    "bounded_ok": true
+   },
+   {
+    "id": "delayed_completion_at",
+    "ok": true,
+    "notes": [],
+    "bounded_ok": true
+   },
+   {
+    "id": "delayed_completion_after",
+    "ok": true,
+    "notes": [],
+    "bounded_ok": true
+   },
+   {
+    "id": "delayed_completion_restore_failure",
+    "ok": true,
+    "notes": [],
+    "bounded_ok": true
+   },
+   {
+    "id": "delayed_completion_restore_abort",
+    "ok": true,
+    "notes": [
+     "bounded paths differ but both replay (engine=[0, 1, 4, 8, 12, 14] checker=[0, 1, 2])"
+    ],
+    "bounded_ok": true
+   },
+   {
+    "id": "delayed_completion_validation_failure",
+    "ok": true,
+    "notes": [
+     "bounded paths differ but both replay (engine=[0, 1, 3, 7, 10, 12] checker=[0, 1, 2, 4])"
+    ],
+    "bounded_ok": true
+   },
+   {
+    "id": "delayed_completion_failure_only",
+    "ok": true,
+    "notes": [],
+    "bounded_ok": true
+   },
+   {
+    "id": "delayed_validation_before",
+    "ok": true,
+    "notes": [],
+    "bounded_ok": true
+   },
+   {
+    "id": "delayed_validation_at",
+    "ok": true,
+    "notes": [],
+    "bounded_ok": true
+   },
+   {
+    "id": "delayed_validation_after",
+    "ok": true,
+    "notes": [],
+    "bounded_ok": true
+   },
+   {
+    "id": "delayed_validation_restore_failure",
+    "ok": true,
+    "notes": [],
+    "bounded_ok": true
+   },
+   {
+    "id": "delayed_validation_restore_abort",
+    "ok": true,
+    "notes": [],
+    "bounded_ok": true
+   },
+   {
+    "id": "delayed_validation_validation_failure",
+    "ok": true,
+    "notes": [
+     "bounded paths differ but both replay (engine=[0, 1, 2, 4, 7, 10] checker=[0, 1, 2, 4, 6])"
+    ],
+    "bounded_ok": true
+   },
+   {
+    "id": "delayed_validation_failure_only",
+    "ok": true,
+    "notes": [],
+    "bounded_ok": true
+   },
+   {
+    "id": "widest_before",
+    "ok": true,
+    "notes": [],
+    "bounded_ok": true
+   },
+   {
+    "id": "widest_at",
+    "ok": true,
+    "notes": [],
+    "bounded_ok": true
+   },
+   {
+    "id": "widest_after",
+    "ok": true,
+    "notes": [],
+    "bounded_ok": true
+   },
+   {
+    "id": "widest_restore_failure",
+    "ok": true,
+    "notes": [],
+    "bounded_ok": true
+   },
+   {
+    "id": "widest_restore_abort",
+    "ok": true,
+    "notes": [
+     "bounded paths differ but both replay (engine=[0, 1, 4, 10, 21, 37] checker=[0, 1, 2])"
+    ],
+    "bounded_ok": true
+   },
+   {
+    "id": "widest_validation_failure",
+    "ok": true,
+    "notes": [
+     "bounded paths differ but both replay (engine=[0, 1, 3, 8, 16] checker=[0, 1, 2, 5])"
+    ],
+    "bounded_ok": true
+   },
+   {
+    "id": "widest_failure_only",
+    "ok": true,
+    "notes": [
+     "bounded paths differ but both replay (engine=[0, 1, 4, 9, 15] checker=[0, 1, 2])"
+    ],
+    "bounded_ok": true
+   }
+  ],
+  "extended33": [
+   {
+    "id": "B1_single_state_goal",
+    "ok": true,
+    "notes": [],
+    "symbolic_ok": true
+   },
+   {
+    "id": "B2_single_state_failure",
+    "ok": true,
+    "notes": [],
+    "symbolic_ok": true
+   },
+   {
+    "id": "B3_single_state_neither",
+    "ok": true,
+    "notes": [],
+    "symbolic_ok": true
+   },
+   {
+    "id": "B4_goal_and_failure_one_step",
+    "ok": true,
+    "notes": [],
+    "symbolic_ok": true
+   },
+   {
+    "id": "B5_failure_at_distance_three",
+    "ok": true,
+    "notes": [],
+    "symbolic_ok": true
+   },
+   {
+    "id": "B6a_zero_steps_initial_is_failure",
+    "ok": true,
+    "notes": [],
+    "symbolic_ok": true
+   },
+   {
+    "id": "B6b_zero_steps_initial_is_not_failure",
+    "ok": true,
+    "notes": [],
+    "symbolic_ok": true
+   },
+   {
+    "id": "B7_chain_to_deadlock_no_labels",
+    "ok": true,
+    "notes": [],
+    "symbolic_ok": true
+   },
+   {
+    "id": "C1_self_loop_at_initial_with_goal_exit",
+    "ok": true,
+    "notes": [],
+    "symbolic_ok": true
+   },
+   {
+    "id": "C2_two_state_cycle_no_goal",
+    "ok": true,
+    "notes": [],
+    "symbolic_ok": true
+   },
+   {
+    "id": "C3_cycle_with_goal_exit",
+    "ok": true,
+    "notes": [],
+    "symbolic_ok": true
+   },
+   {
+    "id": "C4_cycle_through_failure",
+    "ok": true,
+    "notes": [],
+    "symbolic_ok": true
+   },
+   {
+    "id": "C5_goal_state_leads_to_failure",
+    "ok": true,
+    "notes": [],
+    "symbolic_ok": true
+   },
+   {
+    "id": "D1_deadlock_at_initial_unreachable_rest",
+    "ok": true,
+    "notes": [],
+    "symbolic_ok": true
+   },
+   {
+    "id": "D2_two_deadlocks_on_two_branches",
+    "ok": true,
+    "notes": [],
+    "symbolic_ok": true
+   },
+   {
+    "id": "D3_goal_deadlock_vs_plain_deadlock",
+    "ok": true,
+    "notes": [],
+    "symbolic_ok": true
+   },
+   {
+    "id": "P1_two_independent_clean_plans",
+    "ok": true,
+    "notes": [],
+    "symbolic_ok": true
+   },
+   {
+    "id": "P2_one_plan_clean_one_dead_ends",
+    "ok": true,
+    "notes": [],
+    "symbolic_ok": true
+   },
+   {
+    "id": "P3_shared_key_single_point_of_failure",
+    "ok": true,
+    "notes": [],
+    "symbolic_ok": true
+   },
+   {
+    "id": "X1_state_is_both_goal_and_failure",
+    "ok": true,
+    "notes": [],
+    "symbolic_ok": true
+   },
+   {
+    "id": "X2_only_recovery_path_crosses_failure",
+    "ok": true,
+    "notes": [],
+    "symbolic_ok": true
+   },
+   {
+    "id": "X3_only_recovery_action_denied",
+    "ok": true,
+    "notes": [],
+    "symbolic_ok": true
+   },
+   {
+    "id": "I1_transition_outside_state_space",
+    "ok": true,
+    "notes": [],
+    "symbolic_ok": true
+   },
+   {
+    "id": "I2_initial_state_outside_state_space",
+    "ok": true,
+    "notes": [],
+    "symbolic_ok": true
+   },
+   {
+    "id": "I3_goal_label_outside_state_space",
+    "ok": true,
+    "notes": [],
+    "symbolic_ok": true
+   },
+   {
+    "id": "I4_empty_transition_system",
+    "ok": true,
+    "notes": [],
+    "symbolic_ok": true
+   },
+   {
+    "id": "I5_evidence_stops_mid_graph",
+    "ok": true,
+    "notes": [],
+    "symbolic_ok": true
+   },
+   {
+    "id": "I6_symbolic_bound_out_of_range",
+    "ok": true,
+    "notes": [],
+    "symbolic_ok": true
+   },
+   {
+    "id": "T1_deadline_already_passed_explicit",
+    "ok": true,
+    "notes": [],
+    "symbolic_ok": true
+   },
+   {
+    "id": "T2_more_states_than_max_states",
+    "ok": true,
+    "notes": [],
+    "symbolic_ok": true
+   },
+   {
+    "id": "T3_more_transitions_than_max_transitions",
+    "ok": true,
+    "notes": [],
+    "symbolic_ok": true
+   },
+   {
+    "id": "T4_symbolic_transition_limit_only",
+    "ok": true,
+    "notes": [],
+    "symbolic_ok": true
+   },
+   {
+    "id": "T5_deadline_already_passed_symbolic",
+    "ok": true,
+    "notes": [],
+    "symbolic_ok": true
+   }
+  ],
+  "replay_tamper": [
+   {
+    "id": "synchronous_before",
+    "kind": "lasso",
+    "checker": false,
+    "engine": false,
+    "ok": true
+   },
+   {
+    "id": "synchronous_restore_failure",
+    "kind": "lasso",
+    "checker": false,
+    "engine": false,
+    "ok": true
+   },
+   {
+    "id": "synchronous_restore_abort",
+    "kind": "lasso",
+    "checker": false,
+    "engine": false,
+    "ok": true
+   }
+  ],
+  "summary": {
+   "total": 75,
+   "agree": 75
+  }
+ },
+ "layer2": {
+  "cases": [
+   {
+    "name": "trap",
+    "agree": true,
+    "diffs": [],
+    "notes": [
+     "min method: engine='bounded_enumeration' checker='brute_force'"
+    ],
+    "exp_diffs": {
+     "engine": [],
+     "checker": []
+    },
+    "engine_verdict": "violation_found",
+    "checker_verdict": "violation_found",
+    "engine_mode_a": {
+     "status": "violation",
+     "agreement": true
+    },
+    "note": "acceptance test 1"
+   },
+   {
+    "name": "safe",
+    "agree": true,
+    "diffs": [],
+    "notes": [],
+    "exp_diffs": {
+     "engine": [],
+     "checker": []
+    },
+    "engine_verdict": "holds_within_bounds",
+    "checker_verdict": "holds_within_bounds",
+    "engine_mode_a": {
+     "status": "holds_within_bounds",
+     "agreement": true
+    },
+    "note": "acceptance test 2"
+   },
+   {
+    "name": "shared",
+    "agree": true,
+    "diffs": [],
+    "notes": [
+     "killing_sets list order differs only (engine=[['key:key-c'], ['key:key-x'], ['recovery_point:rp-a', 'recovery_point:rp-b', 'recovery_point:rp-c']] checker=[['recovery_point:rp-a', 'recovery_point:rp-b', 'recovery_point:rp-c'], ['key:key-x'], ['key:key-c']])",
+     "min method: engine='bounded_enumeration' checker='brute_force'"
+    ],
+    "exp_diffs": {
+     "engine": [],
+     "checker": []
+    },
+    "engine_verdict": "violation_found",
+    "checker_verdict": "violation_found",
+    "engine_mode_a": {
+     "status": "violation",
+     "agreement": true
+    },
+    "note": "acceptance test 3"
+   },
+   {
+    "name": "raw-trap",
+    "agree": true,
+    "diffs": [],
+    "notes": [],
+    "exp_diffs": {
+     "engine": [],
+     "checker": []
+    },
+    "engine_verdict": "unknown",
+    "checker_verdict": "unknown",
+    "engine_mode_a": {
+     "status": "unknown",
+     "agreement": true
+    },
+    "note": "acceptance test 5: incomplete evidence; true raw reasons are the unsupported-key-type reasons, not the double-wrap 'not collected' list"
+   },
+   {
+    "name": "trap-maxstates1",
+    "agree": true,
+    "diffs": [],
+    "notes": [],
+    "exp_diffs": {
+     "engine": [],
+     "checker": []
+    },
+    "engine_verdict": "unknown",
+    "checker_verdict": "unknown",
+    "engine_mode_a": {
+     "status": "unknown",
+     "agreement": true
+    },
+    "note": "test_state_budget_returns_unknown_with_reason"
+   },
+   {
+    "name": "trap-maxstates1-cost0",
+    "agree": true,
+    "diffs": [],
+    "notes": [
+     "min method: engine='bounded_enumeration' checker='brute_force'"
+    ],
+    "exp_diffs": {
+     "engine": [],
+     "checker": []
+    },
+    "engine_verdict": "violation_found",
+    "checker_verdict": "violation_found",
+    "engine_mode_a": {
+     "status": "unknown",
+     "agreement": false
+    },
+    "note": "cost-0 violation beats the state budget (probed precedence)"
+   },
+   {
+    "name": "trap-depth0",
+    "agree": true,
+    "diffs": [],
+    "notes": [],
+    "exp_diffs": {
+     "engine": [],
+     "checker": []
+    },
+    "engine_verdict": "holds_within_bounds",
+    "checker_verdict": "holds_within_bounds",
+    "engine_mode_a": {
+     "status": "holds_within_bounds",
+     "agreement": true
+    },
+    "note": "no falsification within a zero bound; plans initially satisfied"
+   },
+   {
+    "name": "trap-no-srj",
+    "agree": true,
+    "diffs": [],
+    "notes": [
+     "killing_sets list order differs only (engine=[['key:key-x'], ['recovery_authority:rp-a', 'recovery_authority:rp-b', 'recovery_authority:rp-c'], ['recovery_authority:rp-b', 'recovery_authority:rp-c', 'recovery_point:rp-a']] checker=[['recovery_authority:rp-b', 'recovery_authority:rp-c', 'recovery_point:rp-a'], ['recovery_authority:rp-a', 'recovery_authority:rp-b', 'recovery_authority:rp-c'], ['key:key-x']])",
+     "min method: engine='bounded_enumeration' checker='brute_force'"
+    ],
+    "exp_diffs": {
+     "engine": [],
+     "checker": []
+    },
+    "engine_verdict": "violation_found",
+    "checker_verdict": "violation_found",
+    "engine_mode_a": {
+     "status": "violation",
+     "agreement": true
+    },
+    "note": "authority falsified in the initial state"
+   },
+   {
+    "name": "trap-no-passrole",
+    "agree": true,
+    "diffs": [],
+    "notes": [
+     "killing_sets list order differs only (engine=[['key:key-x'], ['recovery_authority:rp-a', 'recovery_authority:rp-b', 'recovery_authority:rp-c'], ['recovery_authority:rp-b', 'recovery_authority:rp-c', 'recovery_point:rp-a']] checker=[['recovery_authority:rp-b', 'recovery_authority:rp-c', 'recovery_point:rp-a'], ['recovery_authority:rp-a', 'recovery_authority:rp-b', 'recovery_authority:rp-c'], ['key:key-x']])",
+     "min method: engine='bounded_enumeration' checker='brute_force'"
+    ],
+    "exp_diffs": {
+     "engine": [],
+     "checker": []
+    },
+    "engine_verdict": "violation_found",
+    "checker_verdict": "violation_found",
+    "engine_mode_a": {
+     "status": "violation",
+     "agreement": true
+    },
+    "note": "authority falsified in the initial state"
+   },
+   {
+    "name": "trap-dest-untrusted",
+    "agree": true,
+    "diffs": [],
+    "notes": [
+     "killing_sets list order differs only (engine=[['destination:arn:aws:iam::123456789012:role/RecoveryRole'], ['key:key-x']] checker=[['key:key-x'], ['destination:arn:aws:iam::123456789012:role/RecoveryRole']])",
+     "min method: engine='bounded_enumeration' checker='brute_force'"
+    ],
+    "exp_diffs": {
+     "engine": [],
+     "checker": []
+    },
+    "engine_verdict": "violation_found",
+    "checker_verdict": "violation_found",
+    "engine_mode_a": {
+     "status": "violation",
+     "agreement": true
+    },
+    "note": "destination falsified in the initial state (empty trust)"
+   },
+   {
+    "name": "trap-validation-deny-x",
+    "agree": true,
+    "diffs": [],
+    "notes": [
+     "killing_sets list order differs only (engine=[['key:key-x'], ['validation_contract:i-payments']] checker=[['validation_contract:i-payments'], ['key:key-x']])",
+     "min method: engine='bounded_enumeration' checker='brute_force'"
+    ],
+    "exp_diffs": {
+     "engine": [],
+     "checker": []
+    },
+    "engine_verdict": "violation_found",
+    "checker_verdict": "violation_found",
+    "engine_mode_a": {
+     "status": "violation",
+     "agreement": true
+    },
+    "note": "validation falsified in the initial state; 1 denied action"
+   },
+   {
+    "name": "trap-validation-deny-xy",
+    "agree": true,
+    "diffs": [],
+    "notes": [
+     "killing_sets list order differs only (engine=[['key:key-x'], ['validation_contract:i-payments']] checker=[['validation_contract:i-payments'], ['key:key-x']])",
+     "min method: engine='bounded_enumeration' checker='brute_force'"
+    ],
+    "exp_diffs": {
+     "engine": [],
+     "checker": []
+    },
+    "engine_verdict": "violation_found",
+    "checker_verdict": "violation_found",
+    "engine_mode_a": {
+     "status": "violation",
+     "agreement": true
+    },
+    "note": "validation falsified in the initial state; 2 denied actions"
+   },
+   {
+    "name": "trap-putkeypolicy",
+    "agree": true,
+    "diffs": [],
+    "notes": [
+     "killing_sets list order differs only (engine=[['key:key-x'], ['validation_contract:i-payments']] checker=[['validation_contract:i-payments'], ['key:key-x']])",
+     "min atoms differ on a tie (cost 1): engine=['key:key-x'] checker=['validation_contract:i-payments']",
+     "min method: engine='bounded_enumeration' checker='brute_force'",
+     "witnesses realize different min-cost sets (tie); each realizes a min-cost set"
+    ],
+    "exp_diffs": {
+     "engine": [],
+     "checker": []
+    },
+    "engine_verdict": "violation_found",
+    "checker_verdict": "violation_found",
+    "engine_mode_a": {
+     "status": "violation",
+     "agreement": true
+    },
+    "note": "PutKeyPolicy falsifies validation at cost 1; ties key:key-x at cost 1"
+   },
+   {
+    "name": "trap-rds-all-depth0",
+    "agree": true,
+    "diffs": [],
+    "notes": [],
+    "exp_diffs": {
+     "engine": [],
+     "checker": []
+    },
+    "engine_verdict": "unknown",
+    "checker_verdict": "unknown",
+    "engine_mode_a": {
+     "status": "unknown",
+     "agreement": true
+    },
+    "note": "all plans unknown, none falsifiable within the bound"
+   },
+   {
+    "name": "trap-rds-all-depth4",
+    "agree": true,
+    "diffs": [],
+    "notes": [
+     "min method: engine='bounded_enumeration' checker='brute_force'"
+    ],
+    "exp_diffs": {
+     "engine": [],
+     "checker": []
+    },
+    "engine_verdict": "violation_found",
+    "checker_verdict": "violation_found",
+    "engine_mode_a": {
+     "status": "unknown",
+     "agreement": false
+    },
+    "note": "unknown recovery-point atoms do not block a real witness"
+   },
+   {
+    "name": "trap-rds-single",
+    "agree": true,
+    "diffs": [],
+    "notes": [
+     "min method: engine='bounded_enumeration' checker='brute_force'"
+    ],
+    "exp_diffs": {
+     "engine": [],
+     "checker": []
+    },
+    "engine_verdict": "violation_found",
+    "checker_verdict": "violation_found",
+    "engine_mode_a": {
+     "status": "violation",
+     "agreement": true
+    },
+    "note": "one unknown plan does not block the shared-key witness"
+   },
+   {
+    "name": "trap-single-rp-rds-depth0",
+    "agree": true,
+    "diffs": [],
+    "notes": [],
+    "exp_diffs": {
+     "engine": [],
+     "checker": []
+    },
+    "engine_verdict": "unknown",
+    "checker_verdict": "unknown",
+    "engine_mode_a": {
+     "status": "unknown",
+     "agreement": true
+    },
+    "note": "single unknown plan, no satisfied plan, no killing set -> unknown (rule e': unknown needs BOTH no killing set and no satisfied plan)"
+   },
+   {
+    "name": "trap-single-rp-other-rds-depth0",
+    "agree": true,
+    "diffs": [],
+    "notes": [],
+    "exp_diffs": {
+     "engine": [],
+     "checker": []
+    },
+    "engine_verdict": "holds_within_bounds",
+    "checker_verdict": "holds_within_bounds",
+    "engine_mode_a": {
+     "status": "holds_within_bounds",
+     "agreement": true
+    },
+    "note": "unknown atoms on non-contract RPs do not poison the verdict"
+   },
+   {
+    "name": "safe-rds-rpb",
+    "agree": true,
+    "diffs": [],
+    "notes": [],
+    "exp_diffs": {
+     "engine": [],
+     "checker": []
+    },
+    "engine_verdict": "holds_within_bounds",
+    "checker_verdict": "holds_within_bounds",
+    "engine_mode_a": {
+     "status": "holds_within_bounds",
+     "agreement": true
+    },
+    "note": "one unknown plan, another plan satisfied with no falsifiable atoms"
+   },
+   {
+    "name": "trap-missing-rp",
+    "agree": true,
+    "diffs": [],
+    "notes": [
+     "killing_sets list order differs only (engine=[['association:rp-b', 'key:key-x'], ['key:key-x', 'recovery_authority:rp-b'], ['key:key-x', 'recovery_point:rp-b']] checker=[['key:key-x', 'recovery_point:rp-b'], ['key:key-x', 'recovery_authority:rp-b'], ['association:rp-b', 'key:key-x']])",
+     "min atoms differ on a tie (cost 1): engine=['association:rp-b', 'key:key-x'] checker=['key:key-x', 'recovery_point:rp-b']",
+     "min method: engine='bounded_enumeration' checker='brute_force'",
+     "witnesses realize different min-cost sets (tie); each realizes a min-cost set"
+    ],
+    "exp_diffs": {
+     "engine": [],
+     "checker": []
+    },
+    "engine_verdict": "violation_found",
+    "checker_verdict": "violation_found",
+    "engine_mode_a": {
+     "status": "unknown",
+     "agreement": false
+    },
+    "note": "missing RP falsifies its plan's recovery-point, authority and association atoms at cost 0, but the plan carries no key atoms, so every killing set pairs one of those with key:key-x"
+   },
+   {
+    "name": "trap-assoc-wrong",
+    "agree": true,
+    "diffs": [],
+    "notes": [
+     "min method: engine='bounded_enumeration' checker='brute_force'"
+    ],
+    "exp_diffs": {
+     "engine": [],
+     "checker": []
+    },
+    "engine_verdict": "violation_found",
+    "checker_verdict": "violation_found",
+    "engine_mode_a": {
+     "status": "unknown",
+     "agreement": false
+    },
+    "note": "association atoms unknown, shared-key witness still realizes"
+   },
+   {
+    "name": "trap-missing-workload",
+    "agree": true,
+    "diffs": [],
+    "notes": [
+     "min method: engine='bounded_enumeration' checker='brute_force'"
+    ],
+    "exp_diffs": {
+     "engine": [],
+     "checker": []
+    },
+    "engine_verdict": "unknown",
+    "checker_verdict": "unknown",
+    "engine_mode_a": {
+     "status": "unknown",
+     "agreement": true
+    },
+    "note": "structural gap dominates even a verified witness"
+   },
+   {
+    "name": "trap-missing-recovery",
+    "agree": true,
+    "diffs": [],
+    "notes": [],
+    "exp_diffs": {
+     "engine": [],
+     "checker": []
+    },
+    "engine_verdict": "unknown",
+    "checker_verdict": "unknown",
+    "engine_mode_a": {
+     "status": "unknown",
+     "agreement": true
+    },
+    "note": "structural gap"
+   },
+   {
+    "name": "trap-missing-compromised",
+    "agree": true,
+    "diffs": [],
+    "notes": [],
+    "exp_diffs": {
+     "engine": [],
+     "checker": []
+    },
+    "engine_verdict": "unknown",
+    "checker_verdict": "unknown",
+    "engine_mode_a": {
+     "status": "unknown",
+     "agreement": true
+    },
+    "note": "structural gap"
+   },
+   {
+    "name": "trap-missing-key",
+    "agree": true,
+    "diffs": [],
+    "notes": [],
+    "exp_diffs": {
+     "engine": [],
+     "checker": []
+    },
+    "engine_verdict": "unknown",
+    "checker_verdict": "unknown",
+    "engine_mode_a": {
+     "status": "unknown",
+     "agreement": true
+    },
+    "note": "structural gap"
+   },
+   {
+    "name": "trap-no-collected-at",
+    "agree": true,
+    "diffs": [],
+    "notes": [
+     "min method: engine='bounded_enumeration' checker='brute_force'"
+    ],
+    "exp_diffs": {
+     "engine": [],
+     "checker": []
+    },
+    "engine_verdict": "unknown",
+    "checker_verdict": "unknown",
+    "engine_mode_a": {
+     "status": "unknown",
+     "agreement": true
+    },
+    "note": "structural gap"
+   },
+   {
+    "name": "trap-key-no-state",
+    "agree": true,
+    "diffs": [],
+    "notes": [],
+    "exp_diffs": {
+     "engine": [],
+     "checker": []
+    },
+    "engine_verdict": "unknown",
+    "checker_verdict": "unknown",
+    "engine_mode_a": {
+     "status": "unknown",
+     "agreement": true
+    },
+    "note": "key state missing -> key atom unknown, no satisfied plan"
+   },
+   {
+    "name": "trap-dest-flags",
+    "agree": true,
+    "diffs": [],
+    "notes": [
+     "killing_sets list order differs only (engine=[['destination:arn:aws:iam::123456789012:role/RecoveryRole'], ['key:key-x']] checker=[['key:key-x'], ['destination:arn:aws:iam::123456789012:role/RecoveryRole']])",
+     "min method: engine='bounded_enumeration' checker='brute_force'"
+    ],
+    "exp_diffs": {
+     "engine": [],
+     "checker": []
+    },
+    "engine_verdict": "violation_found",
+    "checker_verdict": "violation_found",
+    "engine_mode_a": {
+     "status": "violation",
+     "agreement": true
+    },
+    "note": "CORRECTED 2026-12-07: destination flags DO falsify (each false flag is a cost-0 falsification); the earlier 'no effect' probe reading was wrong"
+   },
+   {
+    "name": "trap-vault-coverage",
+    "agree": true,
+    "diffs": [],
+    "notes": [
+     "min method: engine='bounded_enumeration' checker='brute_force'"
+    ],
+    "exp_diffs": {
+     "engine": [],
+     "checker": []
+    },
+    "engine_verdict": "violation_found",
+    "checker_verdict": "violation_found",
+    "engine_mode_a": {
+     "status": "unknown",
+     "agreement": false
+    },
+    "note": "violation with attack-unknown reasons listed (probed)"
+   },
+   {
+    "name": "trap-attacker-coverage",
+    "agree": true,
+    "diffs": [],
+    "notes": [],
+    "exp_diffs": {
+     "engine": [],
+     "checker": []
+    },
+    "engine_verdict": "unknown",
+    "checker_verdict": "unknown",
+    "engine_mode_a": {
+     "status": "unknown",
+     "agreement": true
+    },
+    "note": "attacker actions unverifiable -> no witness, unknown"
+   },
+   {
+    "name": "safe-recovery-coverage",
+    "agree": true,
+    "diffs": [],
+    "notes": [],
+    "exp_diffs": {
+     "engine": [],
+     "checker": []
+    },
+    "engine_verdict": "unknown",
+    "checker_verdict": "unknown",
+    "engine_mode_a": {
+     "status": "unknown",
+     "agreement": true
+    },
+    "note": "recovery authorizations unverifiable, no satisfied plan"
+   },
+   {
+    "name": "trap-recovery-coverage",
+    "agree": true,
+    "diffs": [],
+    "notes": [],
+    "exp_diffs": {
+     "engine": [],
+     "checker": []
+    },
+    "engine_verdict": "unknown",
+    "checker_verdict": "unknown",
+    "engine_mode_a": {
+     "status": "unknown",
+     "agreement": true
+    },
+    "note": "CORRECTED 2026-12-07: with recovery identity coverage incomplete the post-attack key repair is unknown, so key:key-x is NOT falsifiable and no killing set exists -- both sides agree unknown. The earlier 'witness beats atom-unknowns' reading was wrong for this shape: the witness never forms."
+   },
+   {
+    "name": "o3-holds",
+    "agree": true,
+    "diffs": [],
+    "notes": [],
+    "exp_diffs": {
+     "engine": [],
+     "checker": []
+    },
+    "engine_verdict": "holds_within_bounds",
+    "checker_verdict": "holds_within_bounds",
+    "engine_mode_a": {
+     "status": "holds_within_bounds",
+     "agreement": true
+    },
+    "note": "O3 holds fixture: 1 plan, 6 atoms, no attacks"
+   },
+   {
+    "name": "o3-key-disabled",
+    "agree": true,
+    "diffs": [],
+    "notes": [],
+    "exp_diffs": {
+     "engine": [],
+     "checker": []
+    },
+    "engine_verdict": "holds_within_bounds",
+    "checker_verdict": "holds_within_bounds",
+    "engine_mode_a": {
+     "status": "holds_within_bounds",
+     "agreement": true
+    },
+    "note": "initially-Disabled key is repairable (test_engine.py:129)"
+   },
+   {
+    "name": "o3-attacker-disablekey",
+    "agree": true,
+    "diffs": [],
+    "notes": [],
+    "exp_diffs": {
+     "engine": [],
+     "checker": []
+    },
+    "engine_verdict": "holds_within_bounds",
+    "checker_verdict": "holds_within_bounds",
+    "engine_mode_a": {
+     "status": "holds_within_bounds",
+     "agreement": true
+    },
+    "note": "identity allow alone cannot bypass the key policy (probed)"
+   },
+   {
+    "name": "o3-grace",
+    "agree": true,
+    "diffs": [],
+    "notes": [
+     "min method: engine='bounded_enumeration' checker='brute_force'"
+    ],
+    "exp_diffs": {
+     "engine": [],
+     "checker": []
+    },
+    "engine_verdict": "violation_found",
+    "checker_verdict": "violation_found",
+    "engine_mode_a": {
+     "status": "violation",
+     "agreement": true
+    },
+    "note": "grace period: lock removal then deletion (test_engine.py:119)"
+   },
+   {
+    "name": "o3-grace-depth1",
+    "agree": true,
+    "diffs": [],
+    "notes": [],
+    "exp_diffs": {
+     "engine": [],
+     "checker": []
+    },
+    "engine_verdict": "holds_within_bounds",
+    "checker_verdict": "holds_within_bounds",
+    "engine_mode_a": {
+     "status": "holds_within_bounds",
+     "agreement": true
+    },
+    "note": "2-step sequence does not fit in a depth-1 bound"
+   },
+   {
+    "name": "o3-immutable",
+    "agree": true,
+    "diffs": [],
+    "notes": [],
+    "exp_diffs": {
+     "engine": [],
+     "checker": []
+    },
+    "engine_verdict": "holds_within_bounds",
+    "checker_verdict": "holds_within_bounds",
+    "engine_mode_a": {
+     "status": "holds_within_bounds",
+     "agreement": true
+    },
+    "note": "immutable vault blocks deletion (test_engine.py:111)"
+   },
+   {
+    "name": "o3-pending-no-enable",
+    "agree": true,
+    "diffs": [],
+    "notes": [
+     "min method: engine='bounded_enumeration' checker='brute_force'"
+    ],
+    "exp_diffs": {
+     "engine": [],
+     "checker": []
+    },
+    "engine_verdict": "violation_found",
+    "checker_verdict": "violation_found",
+    "engine_mode_a": {
+     "status": "violation",
+     "agreement": true
+    },
+    "note": "cancel without enable falsifies the key at cost 0 (test_engine.py:136-142)"
+   },
+   {
+    "name": "comp-2plan-depth1",
+    "agree": true,
+    "diffs": [],
+    "notes": [
+     "min method: engine='bounded_enumeration' checker='brute_force'"
+    ],
+    "exp_diffs": {
+     "engine": [],
+     "checker": []
+    },
+    "engine_verdict": "holds_within_bounds",
+    "checker_verdict": "holds_within_bounds",
+    "engine_mode_a": {
+     "status": "holds_within_bounds",
+     "agreement": true
+    },
+    "note": "killing set exists but composition needs 2 steps > depth 1"
+   },
+   {
+    "name": "comp-2plan-depth2",
+    "agree": true,
+    "diffs": [],
+    "notes": [
+     "min method: engine='bounded_enumeration' checker='brute_force'"
+    ],
+    "exp_diffs": {
+     "engine": [],
+     "checker": []
+    },
+    "engine_verdict": "violation_found",
+    "checker_verdict": "violation_found",
+    "engine_mode_a": {
+     "status": "violation",
+     "agreement": true
+    },
+    "note": "same fixture at depth 2: 2-step witness"
+   },
+   {
+    "name": "comp-3plan-depth3",
+    "agree": true,
+    "diffs": [],
+    "notes": [
+     "min method: engine='bounded_enumeration' checker='brute_force'"
+    ],
+    "exp_diffs": {
+     "engine": [],
+     "checker": []
+    },
+    "engine_verdict": "violation_found",
+    "checker_verdict": "violation_found",
+    "engine_mode_a": {
+     "status": "violation",
+     "agreement": true
+    },
+    "note": "composition order: 3 independent keys, 3-step witness"
+   },
+   {
+    "name": "comp-1falsified-2unknown",
+    "agree": true,
+    "diffs": [],
+    "notes": [],
+    "exp_diffs": {
+     "engine": [],
+     "checker": []
+    },
+    "engine_verdict": "unknown",
+    "checker_verdict": "unknown",
+    "engine_mode_a": {
+     "status": "unknown",
+     "agreement": true
+    },
+    "note": "1 falsifiable plan + 2 unknown plans with no falsifiable atoms: no hitting set, no satisfied plan -> unknown"
+   }
+  ],
+  "atom_leg": [
+   {
+    "name": "trap",
+    "states": 6,
+    "plan_status_checks": 18,
+    "mismatches": [],
+    "n_mismatches": 0
+   },
+   {
+    "name": "safe",
+    "states": 6,
+    "plan_status_checks": 18,
+    "mismatches": [],
+    "n_mismatches": 0
+   },
+   {
+    "name": "shared",
+    "states": 58,
+    "plan_status_checks": 174,
+    "mismatches": [],
+    "n_mismatches": 0
+   },
+   {
+    "name": "raw-trap",
+    "states": 1,
+    "plan_status_checks": 3,
+    "mismatches": [],
+    "n_mismatches": 0
+   },
+   {
+    "name": "trap-maxstates1",
+    "states": 1,
+    "plan_status_checks": 3,
+    "mismatches": [],
+    "n_mismatches": 0
+   },
+   {
+    "name": "trap-maxstates1-cost0",
+    "states": 1,
+    "plan_status_checks": 3,
+    "mismatches": [],
+    "n_mismatches": 0
+   },
+   {
+    "name": "trap-depth0",
+    "states": 1,
+    "plan_status_checks": 3,
+    "mismatches": [],
+    "n_mismatches": 0
+   },
+   {
+    "name": "trap-no-srj",
+    "states": 6,
+    "plan_status_checks": 18,
+    "mismatches": [],
+    "n_mismatches": 0
+   },
+   {
+    "name": "trap-no-passrole",
+    "states": 6,
+    "plan_status_checks": 18,
+    "mismatches": [],
+    "n_mismatches": 0
+   },
+   {
+    "name": "trap-dest-untrusted",
+    "states": 6,
+    "plan_status_checks": 18,
+    "mismatches": [],
+    "n_mismatches": 0
+   },
+   {
+    "name": "trap-validation-deny-x",
+    "states": 6,
+    "plan_status_checks": 18,
+    "mismatches": [],
+    "n_mismatches": 0
+   },
+   {
+    "name": "trap-validation-deny-xy",
+    "states": 6,
+    "plan_status_checks": 18,
+    "mismatches": [],
+    "n_mismatches": 0
+   },
+   {
+    "name": "trap-putkeypolicy",
+    "states": 12,
+    "plan_status_checks": 36,
+    "mismatches": [],
+    "n_mismatches": 0
+   },
+   {
+    "name": "trap-rds-all-depth0",
+    "states": 1,
+    "plan_status_checks": 3,
+    "mismatches": [],
+    "n_mismatches": 0
+   },
+   {
+    "name": "trap-rds-all-depth4",
+    "states": 6,
+    "plan_status_checks": 18,
+    "mismatches": [],
+    "n_mismatches": 0
+   },
+   {
+    "name": "trap-rds-single",
+    "states": 6,
+    "plan_status_checks": 18,
+    "mismatches": [],
+    "n_mismatches": 0
+   },
+   {
+    "name": "trap-single-rp-rds-depth0",
+    "states": 1,
+    "plan_status_checks": 1,
+    "mismatches": [],
+    "n_mismatches": 0
+   },
+   {
+    "name": "trap-single-rp-other-rds-depth0",
+    "states": 1,
+    "plan_status_checks": 1,
+    "mismatches": [],
+    "n_mismatches": 0
+   },
+   {
+    "name": "safe-rds-rpb",
+    "states": 6,
+    "plan_status_checks": 18,
+    "mismatches": [],
+    "n_mismatches": 0
+   },
+   {
+    "name": "trap-missing-rp",
+    "states": 6,
+    "plan_status_checks": 18,
+    "mismatches": [],
+    "n_mismatches": 0
+   },
+   {
+    "name": "trap-assoc-wrong",
+    "states": 6,
+    "plan_status_checks": 18,
+    "mismatches": [],
+    "n_mismatches": 0
+   },
+   {
+    "name": "trap-missing-workload",
+    "states": 6,
+    "plan_status_checks": 18,
+    "mismatches": [],
+    "n_mismatches": 0
+   },
+   {
+    "name": "trap-missing-recovery",
+    "states": 6,
+    "plan_status_checks": 18,
+    "mismatches": [],
+    "n_mismatches": 0
+   },
+   {
+    "name": "trap-missing-compromised",
+    "states": 1,
+    "plan_status_checks": 3,
+    "mismatches": [],
+    "n_mismatches": 0
+   },
+   {
+    "name": "trap-missing-key",
+    "states": 2,
+    "plan_status_checks": 6,
+    "mismatches": [],
+    "n_mismatches": 0
+   },
+   {
+    "name": "trap-no-collected-at",
+    "states": 6,
+    "plan_status_checks": 18,
+    "mismatches": [],
+    "n_mismatches": 0
+   },
+   {
+    "name": "trap-key-no-state",
+    "states": 2,
+    "plan_status_checks": 6,
+    "mismatches": [],
+    "n_mismatches": 0
+   },
+   {
+    "name": "trap-dest-flags",
+    "states": 6,
+    "plan_status_checks": 18,
+    "mismatches": [],
+    "n_mismatches": 0
+   },
+   {
+    "name": "trap-vault-coverage",
+    "states": 3,
+    "plan_status_checks": 9,
+    "mismatches": [],
+    "n_mismatches": 0
+   },
+   {
+    "name": "trap-attacker-coverage",
+    "states": 1,
+    "plan_status_checks": 3,
+    "mismatches": [],
+    "n_mismatches": 0
+   },
+   {
+    "name": "safe-recovery-coverage",
+    "states": 6,
+    "plan_status_checks": 18,
+    "mismatches": [],
+    "n_mismatches": 0
+   },
+   {
+    "name": "trap-recovery-coverage",
+    "states": 6,
+    "plan_status_checks": 18,
+    "mismatches": [],
+    "n_mismatches": 0
+   },
+   {
+    "name": "o3-holds",
+    "states": 1,
+    "plan_status_checks": 1,
+    "mismatches": [],
+    "n_mismatches": 0
+   },
+   {
+    "name": "o3-key-disabled",
+    "states": 1,
+    "plan_status_checks": 1,
+    "mismatches": [],
+    "n_mismatches": 0
+   },
+   {
+    "name": "o3-attacker-disablekey",
+    "states": 2,
+    "plan_status_checks": 2,
+    "mismatches": [],
+    "n_mismatches": 0
+   },
+   {
+    "name": "o3-grace",
+    "states": 3,
+    "plan_status_checks": 3,
+    "mismatches": [],
+    "n_mismatches": 0
+   },
+   {
+    "name": "o3-grace-depth1",
+    "states": 2,
+    "plan_status_checks": 2,
+    "mismatches": [],
+    "n_mismatches": 0
+   },
+   {
+    "name": "o3-immutable",
+    "states": 1,
+    "plan_status_checks": 1,
+    "mismatches": [],
+    "n_mismatches": 0
+   },
+   {
+    "name": "o3-pending-no-enable",
+    "states": 1,
+    "plan_status_checks": 1,
+    "mismatches": [],
+    "n_mismatches": 0
+   },
+   {
+    "name": "comp-2plan-depth1",
+    "states": 3,
+    "plan_status_checks": 6,
+    "mismatches": [],
+    "n_mismatches": 0
+   },
+   {
+    "name": "comp-2plan-depth2",
+    "states": 4,
+    "plan_status_checks": 8,
+    "mismatches": [],
+    "n_mismatches": 0
+   },
+   {
+    "name": "comp-3plan-depth3",
+    "states": 8,
+    "plan_status_checks": 24,
+    "mismatches": [],
+    "n_mismatches": 0
+   },
+   {
+    "name": "comp-1falsified-2unknown",
+    "states": 2,
+    "plan_status_checks": 6,
+    "mismatches": [],
+    "n_mismatches": 0
+   }
+  ],
+  "summary": {
+   "cases": 43,
+   "checker_engine_agree": 43,
+   "engine_meets_hand_expectations": 43,
+   "checker_meets_hand_expectations": 43,
+   "atom_plan_status_checks": 633,
+   "atom_mismatches": 0
+  }
+ }
+}

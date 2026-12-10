@@ -1,0 +1,48 @@
+--- a/frontend/src/App.tsx
++++ b/frontend/src/App.tsx
+@@ -147,7 +147,7 @@
+   useEffect(() => { try { window.localStorage.setItem('csx-nav-groups', JSON.stringify(closedGroups)); } catch { /* best-effort */ } }, [closedGroups]);
+   const [overview, setOverview] = useState<Overview>({}), [snapshots, setSnapshots] = useState<Snapshot[]>([]), [contracts, setContracts] = useState<Contract[]>([]), [analyses, setAnalyses] = useState<Analysis[]>([]), [jobs, setJobs] = useState<Job[]>([]);
+   const [ready, setReady] = useState(false);
+-  const [loading, setLoading] = useState(true), [refreshing, setRefreshing] = useState(false), [loadError, setLoadError] = useState(''), [updated, setUpdated] = useState(''), [notice, setNotice] = useState('');
++  const [loading, setLoading] = useState(true), [refreshing, setRefreshing] = useState(false), [loadError, setLoadError] = useState(''), [updated, setUpdated] = useState(''), [notice, setNotice] = useState(''), [sessionExpired, setSessionExpired] = useState(false);
+   const [editor, setEditor] = useState<{ initial?: Contract; snapshotId?: string }>(), [analyze, setAnalyze] = useState<{ contractId?: string }>();
+   const [detailVersion, setDetailVersion] = useState(0), [loggingOut, setLoggingOut] = useState(false);
+   const requestActive = useRef(false), noticeTimeout = useRef<ReturnType<typeof window.setTimeout>>();
+@@ -176,7 +176,7 @@
+     try { await send('/notifications/read-all', 'POST'); setNotifications(xs => xs.map(n => ({ ...n, is_read: true }))); } catch (e) { notify((e as Error).message); }
+   }
+   const loadSession = useCallback(async () => { setSessionError(''); try { const value = await api<Session>('/auth/session'); setSession(value); setSessionState(value); } catch (e) { setSessionError((e as Error).message); } }, []);
+-  useEffect(() => { void loadSession(); onUnauthorized(() => { setSession({ authenticated: false, setup_required: false }); setSessionState({ authenticated: false, setup_required: false }); setLoadError('Your session expired. Sign in again to continue.'); }); }, [loadSession]);
++  useEffect(() => { void loadSession(); onUnauthorized(() => { setSession({ authenticated: false, setup_required: false }); setSessionState({ authenticated: false, setup_required: false }); setLoadError('Your session expired. Sign in again to continue.'); setSessionExpired(true); }); }, [loadSession]);
+   useEffect(() => { if (!session?.authenticated) { setCanManageTeam(false); return; } void api<{ can_manage_team: boolean }>('/team/access').then(a => setCanManageTeam(a.can_manage_team)).catch(() => undefined); }, [session?.authenticated]);
+   useEffect(() => { const listener = () => setRoute(currentRoute()); window.addEventListener('hashchange', listener); return () => window.removeEventListener('hashchange', listener); }, []);
+   useEffect(() => { document.title = `${NAV_BY_KEY.get(route.page)?.name ?? 'Overview'} | CloudSentinel-X`; }, [route.page]);
+@@ -257,7 +257,7 @@
+     return out.slice(0, 8);
+   }, [palette, snapshots, contracts, analyses, jobs, serverResults]);
+   if (!session) return <div className="startup"><span className="brand-symbol"><ShieldCheck size={26} /></span><h1>CloudSentinel-X</h1>{sessionError ? <div className="startup-error"><ErrorBanner message={sessionError} onRetry={() => void loadSession()} /></div> : <Spinner text="Opening your workspace" />}</div>;
+-  if (!session.authenticated) return <Auth session={session} onLogin={s => { setSessionState(s); setLoadError(''); }} />;
++  if (!session.authenticated) return <Auth session={session} notice={sessionExpired ? 'Your session expired. Sign in again to continue.' : ''} onLogin={s => { setSessionState(s); setLoadError(''); setSessionExpired(false); }} />;
+   const activeJobs = overview.counts?.active_jobs ?? 0;
+   const user = session.user;
+   const currentName = NAV_BY_KEY.get(route.page)?.name ?? 'Overview';
+--- a/frontend/src/Auth.tsx
++++ b/frontend/src/Auth.tsx
+@@ -4,7 +4,7 @@
+ import { ErrorBanner, Field, Spinner } from './components';
+ import type { Session } from './types';
+ 
+-export default function Auth({ session, onLogin }: { session: Session; onLogin: (s: Session) => void }) {
++export default function Auth({ session, onLogin, notice }: { session: Session; onLogin: (s: Session) => void; notice?: string }) {
+   const [email, setEmail] = useState(''), [name, setName] = useState(''), [password, setPassword] = useState('');
+   const [busy, setBusy] = useState(false), [error, setError] = useState('');
+   async function submit(e: FormEvent) {
+@@ -18,6 +18,7 @@
+     <div className="brand"><span className="brand-symbol"><ShieldCheck size={20} /></span><span>CloudSentinel-X<small>LOCAL WORKSPACE</small></span></div>
+     <h2>{session.setup_required ? 'Create your administrator' : 'Sign in'}</h2>
+     {session.setup_required && <p>Set up the first local account.</p>}
++    <ErrorBanner message={notice} />
+     <ErrorBanner message={error} />
+     <form onSubmit={submit}>{session.setup_required && <Field label="Full name"><input autoComplete="name" value={name} required maxLength={120} onChange={e => setName(e.target.value)} /></Field>}<Field label="Email address"><input type="email" autoComplete="username" value={email} required maxLength={254} onChange={e => setEmail(e.target.value)} /></Field><Field label="Password" hint={session.setup_required ? 'Use at least 12 characters.' : undefined}><input type="password" maxLength={128} autoComplete={session.setup_required ? 'new-password' : 'current-password'} minLength={session.setup_required ? 12 : undefined} required value={password} onChange={e => setPassword(e.target.value)} /></Field><button className="button primary auth-submit" disabled={busy}>{busy ? <Spinner text="Signing in" /> : <>{session.setup_required ? 'Create workspace' : 'Sign in'}<ArrowRight size={17} /></>}</button></form>
+     <div className="auth-security"><KeyRound size={16} /><p>Your session uses a secure, server-managed cookie. Cloud credentials stay on the server.</p></div>

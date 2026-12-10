@@ -1,0 +1,40 @@
+{
+  "source": "Internet Topology Zoo",
+  "fetched_at": "2026-12-07T12:17:29.214769+00:00",
+  "dataset_doi": "10.25909/30153949.v1",
+  "dataset_url": "https://topology-zoo.org/",
+  "mirror": "https://github.com/mroughan/InternetTopologyZoo",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Cite Knight, Nguyen, Falkner, Bowden & Roughan, 'The Internet Topology Zoo', IEEE Journal on Selected Areas in Communications 29(9):1765-1775, 2011 (doi:10.1109/JSAC.2011.111002).",
+  "note": "Real backbone topologies for structural scale tests ONLY. No security semantics: no reachability, no permissions, no recovery. A case using them measures input scaling and must say so.",
+  "networks": {
+    "Noel": {
+      "file": "zoo-Noel.gml",
+      "tier": "small",
+      "nodes": 19,
+      "edges": 25,
+      "bytes": 4460,
+      "sha256": "5e917850c07cdf6674af67f3b4b67cf52a6e6e9a10e0f7c5c952bbdb8ab0ffbd",
+      "url": "https://raw.githubusercontent.com/mroughan/InternetTopologyZoo/master/gml/Noel.gml"
+    },
+    "Cernet": {
+      "file": "zoo-Cernet.gml",
+      "tier": "medium",
+      "nodes": 41,
+      "edges": 59,
+      "bytes": 13486,
+      "sha256": "80d08006bf0b05518fc43e9e8070e999d7f5928b86a4e9aa02fe633a2a9a6a4a",
+      "url": "https://raw.githubusercontent.com/mroughan/InternetTopologyZoo/master/gml/Cernet.gml"
+    },
+    "Cogentco": {
+      "file": "zoo-Cogentco.gml",
+      "tier": "large",
+      "nodes": 197,
+      "edges": 245,
+      "bytes": 46885,
+      "sha256": "7bb74d02a384ecc0eb9702a7d819c83e51c5ea2a3b7b09ed4b8157ee47877e95",
+      "url": "https://raw.githubusercontent.com/mroughan/InternetTopologyZoo/master/gml/Cogentco.gml"
+    }
+  }
+}

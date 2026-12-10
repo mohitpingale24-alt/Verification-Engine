@@ -1,0 +1,142 @@
+--- a/backend/validation/refinement_scope.py
++++ b/backend/validation/refinement_scope.py
+@@ -19,6 +19,14 @@
+ - ``EXTENDED_REVIEWED_FINGERPRINT`` — the extended pin:
+   ``EXTENDED_SEMANTICS`` over a backend dir (4 files, 28
+   declarations). PROPOSED value ``c2365767…``.
++- ``APP_PROPOSED_FINGERPRINT`` — the app pin: ``APP_SEMANTICS``
++  over a backend dir (2 files, 67 declarations: the P5 synthesis
++  module plus the temporal checker). PROPOSED value ``e3743acc…``,
++  carried from the P5 candidate. It is deliberately NOT named
++  ``APP_REVIEWED_FINGERPRINT``: P5 is with MacBook for verification
++  and nothing in this file is reviewed. If the verdict changes the
++  module, the pin moves; rename it only after MacBook confirms the
++  P5 app pin.
+ 
+ Design-vs-file corrections recorded here (the Mac files win):
+ - §A.1 names several methods bare (``_point_status``,
+@@ -42,15 +50,17 @@
+ - The P5 candidate (unlanded VM work,
+   ``resume-243bd37/next-increments/refinement/``) already pins
+   ``recoverability.py`` (qualified form) and the temporal checker
+-  under an app pin. This patch is written against the Mac's current
+-  five-file file and subsumes the candidate's ``recoverability.py``
+-  portion verbatim; the candidate's app pin (``policy_synthesis.py``)
+-  is NOT included here — that is P5's own landing. Note the overlap:
+-  ``recovery_properties.py`` is pinned here in
+-  ``EXTENDED_SEMANTICS`` and in the candidate's ``APP_SEMANTICS``;
+-  if the candidate lands, reconcile the two tables at rebase (the
+-  pin values will change either way and must be recomputed, never
+-  carried forward silently).
++  under an app pin. This file subsumes the candidate's
++  ``recoverability.py`` portion verbatim. The candidate's app pin is
++  integrated below as PROPOSED (``APP_SEMANTICS`` +
++  ``APP_PROPOSED_FINGERPRINT``) — that integration IS the
++  reconciliation the R2 note owed: ``recovery_properties.py`` now
++  carries the identical 7 declarations in both ``EXTENDED_SEMANTICS``
++  and ``APP_SEMANTICS`` (same file, same declarations, two tables
++  with different scopes; both pins are computed over the same file
++  content, so there is no conflict to resolve, only duplication by
++  design). Adding the app table moves neither R2 pin: their tables
++  are untouched, and the tests prove both still recompute unchanged.
+ """
+ 
+ import ast
+@@ -167,6 +177,55 @@
+ # schemas copy: Bounds/ContainmentTiming do not differ between them.
+ EXTENDED_REVIEWED_FINGERPRINT = "c2365767c4abd5ef08f102ea757d6648bb513ce6c97af823d9486474ad328077"
+ 
++# P5 app pin (design section 9.1, integrated here from the P5
++# candidate): the new synthesis module and the temporal checker it
++# consumes. Every top-level name of policy_synthesis.py is pinned —
++# the whole module is the artifact, including the mapping table
++# (MAPPING_TABLE) and the named bound constants, so a bound change
++# (a T3 trigger) is a fingerprint change. recovery_properties.py is
++# pinned as the Mac file stands (it does not exist in dev-v4's
++# backend/validation/); the app pin is computed over a backend dir
++# holding both files. The 7 recovery_properties.py declarations are
++# identical to the EXTENDED_SEMANTICS entry for the same file.
++APP_SEMANTICS = {
++    "app/policy_synthesis.py": (
++        "SOLVER_PER_CALL_TIMEOUT_MS", "SYNTHESIS_DEADLINE_CAP_SECONDS",
++        "REVERIFY_CAP", "ALTERNATIVES_RETURNED", "PREVIEW_DEADLINE_SECONDS",
++        "MAX_GRAPH_NODES", "MAX_GRAPH_EDGES", "MAX_FINDINGS", "MAX_KILLING_SETS",
++        "MAX_FALLBACK_SUBSETS", "STAGE2_RESERVE_SECONDS",
++        "SUPPORTED_GRAPH_SCHEMA_VERSION", "SUPPORTED_GRAPH_SCOPE",
++        "SUPPORTED_EXPOSURE_SCHEMA_VERSION", "SUPPORTED_EXPOSURE_SCOPE",
++        "REPAIR_ACTIONS", "SHARED_ATOM_KINDS", "CHAIN_ROLES",
++        "COST_NOTE", "MODELED_STATEMENT", "_WOULD_NEED_WORKLOAD",
++        "SynthesisError", "SynthesisLimitError", "_Unknown",
++        "_require_str", "_require_list",
++        "validate_graph", "validate_findings", "validate_plan_sets", "validate_controls",
++        "MAPPING_TABLE", "mapping_table_fingerprint",
++        "_denies_repair_action", "classify_control", "_classified",
++        "_ranking_key", "_candidate_record", "_evaluate_subset", "_fallback_enumeration",
++        "_solve_with_z3", "_optimise_levels", "_NoMoreCandidates", "_lex_smallest_cut_ids",
++        "_Unsat", "explain_conflict", "_exclusion_words", "_exclusion_detail",
++        "estimate_cost", "rank_candidates", "build_workspace", "check_stale",
++        "temporal_fields", "_deadline_seconds", "_classify_all", "_stage1_result",
++        "synthesize_stage1", "synthesize", "_preserves", "_partly_closed", "_coverage",
++    ),
++    "validation/recovery_properties.py": (
++        "MAX_STATES", "MAX_TRANSITIONS", "_path",
++        "check_recovery_properties", "replay_liveness_counterexample",
++        "bounded_failure_check", "replay_failure",
++    ),
++}
++# PROPOSED app pin (67 declarations: 60 + 7), computed over an
++# assembled backend dir holding the P5-delivered module (the dev-v4
++# copy is byte-identical to the P5 stage copy) and the temporal
++# checker as the Mac file stands. The value is carried from the P5
++# candidate, whose constant is named APP_REVIEWED_FINGERPRINT —
++# that name is NOT used here: P5 is with MacBook for verification
++# and nothing in this file is reviewed. If the verdict changes the
++# module, this pin moves; rename to APP_REVIEWED_FINGERPRINT only
++# after MacBook confirms the P5 app pin.
++APP_PROPOSED_FINGERPRINT = "e3743accbe52f92c084b95daef61fbfe41bed958e539eba05aee7a86920dcb00"
++
+ # Call-closure exclusions (§A.1): calls a pinned declaration makes
+ # that the same-file analysis cannot resolve are listed here
+ # explicitly, never silently skipped. ``cross_file`` names the
+@@ -252,6 +311,11 @@
+         "cross_file": ("collections", "time", "z3"),
+         "same_file": {},
+     },
++    "app/policy_synthesis.py": {
++        # P5 app file: only the stdlib, time, and z3.
++        "cross_file": ("hashlib", "json", "time", "z3"),
++        "same_file": {},
++    },
+ }
+ 
+ 
+@@ -321,3 +385,29 @@
+         "state": "conditional_review" if actual == EXTENDED_REVIEWED_FINGERPRINT else "requalification_required",
+         "open_obligations": list(OPEN_OBLIGATIONS),
+     }
++
++
++def app_refinement_fingerprint(backend_dir: Path) -> str:
++    """The app pin: the synthesis module plus the temporal checker,
++    over a backend dir holding both (``app/policy_synthesis.py`` and
++    ``validation/recovery_properties.py``)."""
++    return _fingerprint(backend_dir, APP_SEMANTICS)
++
++
++def app_refinement_review_scope(backend_dir: Path) -> dict:
++    """The app pin's scope. Deliberately NOT ``conditional_review``:
++    the pin is PROPOSED, not reviewed — P5 is with MacBook for
++    verification. ``state`` is ``proposed`` while the computed pin
++    matches the proposed value, ``requalification_required`` otherwise
++    (or when the files are missing). Rename the state and the
++    constant only after MacBook confirms the P5 app pin."""
++    try:
++        actual = app_refinement_fingerprint(backend_dir)
++    except (OSError, SyntaxError, ValueError, UnicodeError):
++        actual = None
++    return {
++        "fingerprint": actual,
++        "proposed_fingerprint": APP_PROPOSED_FINGERPRINT,
++        "state": "proposed" if actual == APP_PROPOSED_FINGERPRINT else "requalification_required",
++        "open_obligations": list(OPEN_OBLIGATIONS),
++    }

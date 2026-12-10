@@ -1,0 +1,152 @@
+{
+  "dataset": "CSX-SRB",
+  "environment": {
+    "architecture": "arm64",
+    "platform": "Darwin",
+    "python": "3.12.10",
+    "z3": "5.1.0"
+  },
+  "graph_controls": [
+    {
+      "edges": 9,
+      "exposures": 0,
+      "median_seconds": 1.537497155368328e-05,
+      "nodes": 10,
+      "python_traced_peak_bytes": 3384,
+      "runs": 3
+    },
+    {
+      "edges": 99,
+      "exposures": 0,
+      "median_seconds": 5.0749978981912136e-05,
+      "nodes": 100,
+      "python_traced_peak_bytes": 8456,
+      "runs": 3
+    },
+    {
+      "edges": 499,
+      "exposures": 0,
+      "median_seconds": 0.00021345901768654585,
+      "nodes": 500,
+      "python_traced_peak_bytes": 28096,
+      "runs": 3
+    },
+    {
+      "edges": 999,
+      "exposures": 0,
+      "median_seconds": 0.00042749999556690454,
+      "nodes": 1000,
+      "python_traced_peak_bytes": 55744,
+      "runs": 3
+    },
+    {
+      "edges": 1999,
+      "exposures": 0,
+      "median_seconds": 0.0008605410112068057,
+      "nodes": 2000,
+      "python_traced_peak_bytes": 111040,
+      "runs": 3
+    }
+  ],
+  "input_classification": "generated_finite_models_and_graph_controls",
+  "reference_agreement": [
+    {
+      "cases": 42,
+      "matched": 42,
+      "runner_seconds": 1.850149,
+      "scope": "independent_finite_recovery_model"
+    },
+    {
+      "cases": 33,
+      "matched": 33,
+      "runner_seconds": 0.076898,
+      "scope": "extended_finite_recovery_models"
+    }
+  ],
+  "state_controls": [
+    {
+      "explicit": {
+        "median_seconds": 1.5332945622503757e-05,
+        "python_traced_peak_bytes": 4144,
+        "runs": 3
+      },
+      "explicit_status": "complete",
+      "states": 16
+    },
+    {
+      "explicit": {
+        "median_seconds": 3.574998117983341e-05,
+        "python_traced_peak_bytes": 12848,
+        "runs": 3
+      },
+      "explicit_status": "complete",
+      "states": 64
+    },
+    {
+      "explicit": {
+        "median_seconds": 0.00014420796651393175,
+        "python_traced_peak_bytes": 59336,
+        "runs": 3
+      },
+      "explicit_status": "complete",
+      "states": 256
+    },
+    {
+      "explicit": {
+        "median_seconds": 0.0005994999082759023,
+        "python_traced_peak_bytes": 247296,
+        "runs": 3
+      },
+      "explicit_status": "complete",
+      "states": 1024
+    },
+    {
+      "explicit": {
+        "median_seconds": 0.0023248340003192425,
+        "python_traced_peak_bytes": 996480,
+        "runs": 3
+      },
+      "explicit_status": "complete",
+      "states": 4096
+    },
+    {
+      "explicit": {
+        "median_seconds": 5.830079317092896e-07,
+        "python_traced_peak_bytes": 108,
+        "runs": 3
+      },
+      "explicit_status": "unknown",
+      "states": 4097
+    },
+    {
+      "bounded_smt": {
+        "median_seconds": 0.0018915410619229078,
+        "python_traced_peak_bytes": 4776,
+        "runs": 3
+      },
+      "bounded_status": "counterexample",
+      "states": 4,
+      "transition_bound": 3
+    },
+    {
+      "bounded_smt": {
+        "median_seconds": 0.012574292020872235,
+        "python_traced_peak_bytes": 11696,
+        "runs": 3
+      },
+      "bounded_status": "counterexample",
+      "states": 16,
+      "transition_bound": 15
+    },
+    {
+      "bounded_smt": {
+        "median_seconds": 0.049171125050634146,
+        "python_traced_peak_bytes": 16240,
+        "runs": 3
+      },
+      "bounded_status": "counterexample",
+      "states": 32,
+      "transition_bound": 31
+    }
+  ]
+}

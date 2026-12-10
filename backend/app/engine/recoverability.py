@@ -440,11 +440,12 @@ def _explore(rmodel: RecoverabilityModel, max_depth: int) -> dict:
 # -- backward pass: killing sets over the AND/OR graph -------------------------
 
 
-def _minimal_hitting_sets(family: list[set], cap: int = MAX_KILLING_SETS) -> list[frozenset]:
+def _minimal_hitting_sets(family: list[set], *, deadline: float,
+                          cap: int = MAX_KILLING_SETS) -> list[frozenset]:
     results: list[frozenset] = []
 
     def recurse(remaining: list[set], chosen: frozenset):
-        if len(results) >= cap:
+        if len(results) >= cap or monotonic() >= deadline:
             return
         if not remaining:
             results.append(chosen)
@@ -452,9 +453,9 @@ def _minimal_hitting_sets(family: list[set], cap: int = MAX_KILLING_SETS) -> lis
         first = min(remaining, key=len)
         rest = [s for s in remaining if s is not first]
         for atom_id in sorted(first):
-            recurse([s for s in rest if atom_id not in s], chosen | {atom_id})
-            if len(results) >= cap:
+            if len(results) >= cap or monotonic() >= deadline:
                 return
+            recurse([s for s in rest if atom_id not in s], chosen | {atom_id})
 
     recurse([set(s) for s in family], frozenset())
     return [s for s in results if not any(other < s for other in results)]
@@ -467,37 +468,53 @@ def _killing_sets(rmodel: RecoverabilityModel, falsifiable: set[str]) -> tuple[l
         if not options:
             return [], plan["backup_id"]
         family.append(options)
-    return _minimal_hitting_sets(family), None
+    return _minimal_hitting_sets(family, deadline=rmodel.model.deadline), None
 
 
-def _minimum_cost_killing_set(family: list[set],
-                              atom_costs: dict[str, int]) -> frozenset | None:
-    """Cheapest set of falsifiable atoms hitting every plan.
+def _minimum_cost_killing_set(family: list[set], atom_costs: dict[str, int],
+                              candidates: list[frozenset], *, deadline: float,
+                              allow_soft_optimizer: bool = True,
+                              hard_bound: bool = False) -> tuple[frozenset, str]:
+    """Use a found estimate, or opt in to the soft-deadline benchmark solver.
 
-    Exact Z3 optimization over the AND/OR graph: one Boolean per atom,
-    one clause per plan (at least one of its atoms must be chosen), and
-    the objective is the summed bounded-model-checking cost of falsifying
-    the chosen atoms. Without Z3, bounded enumeration provides only a candidate estimate.
+    With ``hard_bound`` set, the solver is never invoked: the
+    bounded-enumeration fallback is returned at once, so the call
+    returns within the deadline by construction (the fallback is
+    O(candidates)). The verdict is unaffected -- the caller computes
+    it from the exploration before the killing-set pass.
     """
-    if not family or any(not options for options in family):
-        return None
-    if z3 is None:
-        enumerated = _minimal_hitting_sets(family)
-        if not enumerated:
-            return None
-        return min(enumerated,
-                   key=lambda s: (sum(atom_costs.get(a, 0) for a in s), len(s), sorted(s)))
-    atoms = sorted({a for options in family for a in options})
+    fallback = (min(candidates, key=lambda s: (sum(atom_costs[a] for a in s), len(s), sorted(s))),
+                "bounded_enumeration")
+    if hard_bound or not allow_soft_optimizer or z3 is None or monotonic() >= deadline:
+        return fallback
+
     optimizer = z3.Optimize()
-    variables = {a: z3.Bool(f"kill_{i}") for i, a in enumerate(atoms)}
+    atoms = sorted(atom_costs)
+    variables = {}
+    terms = []
+    for i, atom in enumerate(atoms):
+        if monotonic() >= deadline:
+            return fallback
+        variable = z3.Bool(f"kill_{i}")
+        variables[atom] = variable
+        terms.append(z3.If(variable, atom_costs[atom], 0))
     for options in family:
-        optimizer.add(z3.Or([variables[a] for a in sorted(options)]))
-    optimizer.minimize(z3.Sum([z3.If(variables[a], int(atom_costs.get(a, 0)), 0) for a in atoms]))
-    if optimizer.check() != z3.sat:
-        return None
+        if monotonic() >= deadline:
+            return fallback
+        optimizer.add(z3.Or([variables[atom] for atom in sorted(options)]))
+    objective = optimizer.minimize(z3.Sum(terms))
+    timeout_ms = int((deadline - monotonic()) * 1000)
+    if timeout_ms < 1:
+        return fallback
+    optimizer.set(timeout=timeout_ms)
+    if optimizer.check() != z3.sat or monotonic() >= deadline:
+        return fallback
+    if not objective.lower().eq(objective.upper()):
+        return fallback
     solution = optimizer.model()
-    return frozenset(a for a in atoms
-                     if z3.is_true(solution.eval(variables[a], model_completion=True)))
+    selected = frozenset(atom for atom in atoms
+                         if z3.is_true(solution.eval(variables[atom], model_completion=True)))
+    return selected, "z3_optimal"
 
 
 def _replay(rmodel: RecoverabilityModel, steps: list[dict]) -> State | None:
@@ -574,7 +591,8 @@ def _plans_export(rmodel: RecoverabilityModel, exploration: dict) -> list[dict]:
 
 
 def verify_recoverability(snapshot: dict, contract: dict, bounds: dict | None = None,
-                          *, harden: bool = False, _mode_a_agreement: bool = True) -> dict:
+                          *, harden: bool = False, _mode_a_agreement: bool = True,
+                          hard_bound: bool = False) -> dict:
     """Verify the 2.0 property for one snapshot/contract pair.
 
     Returns the three-valued verdict with the AND/OR plan structure, the
@@ -616,15 +634,19 @@ def verify_recoverability(snapshot: dict, contract: dict, bounds: dict | None = 
     killing_sets, unkillable_plan = _killing_sets(rmodel, falsifiable)
     atom_costs = {a: len(t) for a, t in exploration["atom_witnesses"].items()}
     family = [{a["id"] for a in plan["atoms"]} & falsifiable for plan in rmodel.plans]
-    minimum = _minimum_cost_killing_set(family, atom_costs) if killing_sets else None
     minimum_block = None
-    if minimum is not None:
+    if killing_sets:
+        minimum, method = _minimum_cost_killing_set(family, atom_costs, killing_sets,
+                                                    deadline=model.deadline,
+                                                    allow_soft_optimizer=False,
+                                                    hard_bound=hard_bound)
         try:
             composed, _final = _compose_witness(rmodel, minimum, exploration["atom_witnesses"])
         except LimitReached:
             composed = None
         minimum_block = {"atoms": sorted(minimum),
-                         "estimated_cost": sum(atom_costs.get(a, 0) for a in minimum),
+                         "estimated_cost": sum(atom_costs[a] for a in minimum),
+                         "method": method,
                          "composed_witness": composed,
                          "composed_witness_verified": composed is not None}
 
@@ -633,7 +655,7 @@ def verify_recoverability(snapshot: dict, contract: dict, bounds: dict | None = 
         _status, results = rmodel.recovery_status(witness_final)
         falsified_family = [{atom_id for atom_id, (s, _r) in r["atoms"].items() if s == FALSIFIED}
                             for r in results]
-        minimal = _minimal_hitting_sets(falsified_family, cap=1)
+        minimal = _minimal_hitting_sets(falsified_family, deadline=model.deadline, cap=1)
         realized = sorted(minimal[0]) if minimal else None
 
     mode_a_status = None
@@ -679,13 +701,15 @@ def verify_recoverability(snapshot: dict, contract: dict, bounds: dict | None = 
     }
     if harden:
         result["hardening"] = harden_recoverability(
-            snapshot, contract, bounds, _baseline=result)["hardening"]
+            snapshot, contract, bounds, _baseline=result,
+            hard_bound=hard_bound)["hardening"]
     return result
 
 
 def harden_recoverability(snapshot: dict, contract: dict, bounds: dict | None = None,
                           controls: list[str] | None = None,
-                          weights: dict | None = None, *, _baseline: dict | None = None) -> dict:
+                          weights: dict | None = None, *, _baseline: dict | None = None,
+                          hard_bound: bool = False) -> dict:
     """Weighted MaxSMT/CEGIS hardening re-verified by the 2.0 verifier.
 
     Candidate controls and their application are the 1.5.0 permissions-
@@ -705,7 +729,8 @@ def harden_recoverability(snapshot: dict, contract: dict, bounds: dict | None = 
         return max(.01, deadline - monotonic())
 
     baseline = _baseline or verify_recoverability(
-        snapshot, contract, {**bounds, "timeout_seconds": remaining()}, _mode_a_agreement=False)
+        snapshot, contract, {**bounds, "timeout_seconds": remaining()}, _mode_a_agreement=False,
+        hard_bound=hard_bound)
     if baseline["verdict"] != "violation_found":
         baseline["hardening"] = {"status": "not_applicable",
                                  "reason": "Baseline does not exhibit a 2.0 violation to harden against",
@@ -787,7 +812,7 @@ def harden_recoverability(snapshot: dict, contract: dict, bounds: dict | None = 
         else:
             result = verify_recoverability(
                 proposed, contract, {**bounds, "timeout_seconds": remaining()},
-                _mode_a_agreement=False)
+                _mode_a_agreement=False, hard_bound=hard_bound)
             outcome = result["verdict"] if operation_status == "holds" else "required_operations_unknown"
         history.append({"iteration": iteration + 1,
                         "selected_control_ids": [c["id"] for c in selection],

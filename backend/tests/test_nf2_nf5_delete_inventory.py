@@ -499,12 +499,13 @@ def test_sameclass_live_environment_owner_only(workspace):
     assert client.post("/api/live-environment/stop").status_code == 200
 
 
-def test_sameclass_evidence_source_and_submission_stay_collaborator_operable(workspace):
-    """Accepted collaborator scope (pinned, not gated): evidence intake
-    is the collaborator's normal contribution path — sources carry no
-    credentials or access, submissions are idempotent, reference only
-    existing inventories, and are audited. The dangerous source kind
-    (postgres data sources) is already owner-gated elsewhere."""
+def test_sameclass_evidence_source_and_submission_owner_only(workspace):
+    """Owner-only evidence intake (Addendum 401): a collaborator could
+    otherwise create an evidence source or submit an inventory — a
+    recorded declaration. The dangerous source kind (postgres data
+    sources) was already owner-gated elsewhere; this closes the
+    evidence-source path the same way. Submissions stay idempotent
+    and bounded: they reference only existing inventories."""
     client, app, settings, tmp_path = workspace
     sign_in(client)
     imported = client.post("/api/inventories/import",
@@ -514,8 +515,13 @@ def test_sameclass_evidence_source_and_submission_stay_collaborator_operable(wor
     inventory_id = imported.json()["id"]
     add_collaborator(client)
     _as_collab(client)
-    source = client.post("/api/evidence-sources", json={
+    denied = client.post("/api/evidence-sources", json={
         "name": "Collab source", "account_id": "123456789012",
+        "regions": ["ap-south-1"]})
+    assert denied.status_code == 403, denied.text
+    _as_owner(client)
+    source = client.post("/api/evidence-sources", json={
+        "name": "Owner source", "account_id": "123456789012",
         "regions": ["ap-south-1"]})
     assert source.status_code == 201, source.text
     submitted = client.post(
@@ -533,6 +539,12 @@ def test_sameclass_evidence_source_and_submission_stay_collaborator_operable(wor
         f"/api/evidence-sources/{source.json()['id']}/submissions",
         json={"inventory_id": "no-such-inventory", "idempotency_key": "nf2-key-2"})
     assert missing.status_code in (404, 422), missing.text
+    # A collaborator may not submit against an existing source either.
+    _as_collab(client)
+    blocked = client.post(
+        f"/api/evidence-sources/{source.json()['id']}/submissions",
+        json={"inventory_id": inventory_id, "idempotency_key": "nf2-key-3"})
+    assert blocked.status_code == 403, blocked.text
 
 
 # --- NF5: create-scan gate ordering -------------------------------------------

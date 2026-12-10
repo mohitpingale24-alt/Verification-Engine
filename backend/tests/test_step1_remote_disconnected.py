@@ -49,7 +49,7 @@ def _drop_connection(request, timeout=None):
 
 
 def test_osv_query_converts_remote_disconnected_to_connection_error(monkeypatch):
-    monkeypatch.setattr(sbom_module.urllib.request, "urlopen", _drop_connection)
+    monkeypatch.setattr(sbom_module, "_open_osv_response", _drop_connection)
     with pytest.raises(ConnectionError) as excinfo:
         sbom_module.osv_query([REQUESTS])
     # Exact type: the documented contract is that the OSV layer raises
@@ -61,7 +61,7 @@ def test_osv_query_converts_remote_disconnected_to_connection_error(monkeypatch)
 
 
 def test_osv_vuln_detail_converts_remote_disconnected_to_connection_error(monkeypatch):
-    monkeypatch.setattr(sbom_module.urllib.request, "urlopen", _drop_connection)
+    monkeypatch.setattr(sbom_module, "_open_osv_response", _drop_connection)
     with pytest.raises(ConnectionError) as excinfo:
         sbom_module._osv_vuln_detail("GHSA-9hjg-9r4m-mvj7")
     assert type(excinfo.value) is ConnectionError
@@ -79,9 +79,29 @@ def test_refresh_advisories_falls_back_to_cache_on_remote_disconnected(workspace
     assert stale is False
     assert [f["advisory_id"] for f in findings] == ["GHSA-9hjg-9r4m-mvj7"]
     # Now the network drops mid-response on the real urlopen path.
-    monkeypatch.setattr(sbom_module.urllib.request, "urlopen", _drop_connection)
+    monkeypatch.setattr(sbom_module, "_open_osv_response", _drop_connection)
     cached, _fetched_at, stale = refresh_advisories(
         app.state.session_factory, [REQUESTS],
         detail_fetcher=detail_fetcher_factory())
     assert [f["advisory_id"] for f in cached] == ["GHSA-9hjg-9r4m-mvj7"]
     assert stale is False
+
+
+def test_osv_advisory_transport_refuses_redirects():
+    import urllib.error
+    import urllib.request
+
+    request = urllib.request.Request(sbom_module.OSV_URL)
+    with pytest.raises(urllib.error.HTTPError, match="OSV redirect denied"):
+        sbom_module._RejectOsvRedirects().redirect_request(
+            request, None, 302, "Found", {}, "https://example.invalid/other"
+        )
+
+
+def test_invalid_osv_identifier_never_opens_transport(monkeypatch):
+    def unexpected(*args, **kwargs):
+        pytest.fail("The invalid identifier reached the transport")
+
+    monkeypatch.setattr(sbom_module, "_open_osv_response", unexpected)
+    with pytest.raises(ConnectionError, match="identifier is invalid"):
+        sbom_module._osv_vuln_detail("invalid/id")

@@ -4,10 +4,12 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import shutil
 import sqlite3
 import subprocess
+import sys
 import time
 from pathlib import Path
 from urllib.parse import parse_qsl, urlparse
@@ -60,88 +62,72 @@ def _telemetry(kind, message, resource_id=None, details=None):
             "details": redact_obj(details or {})}
 
 
-def _run(command, timeout=20, env=None):
-    """Run a subprocess with a wall-clock timeout and a bounded output.
-
-    D2: the old implementation used subprocess.run(capture_output=True),
-    which buffers stdout/stderr without limit — a repository with a huge
-    `git status`, a database with a huge psql dump, or a host with
-    thousands of containers could grow memory without bound before any
-    cap was checked. Here both streams are read in 64 KiB chunks under a
-    selector with a hard deadline, and the process is killed as soon as
-    either exceeds MAX_SUBPROCESS_OUTPUT_BYTES (1 MiB); the caller gets
-    an honest "over the output limit" failure instead of a truncated
-    result. Returns (stdout, error, latency_ms); stdout is None on
-    failure. Output is decoded as UTF-8 with replacement, as before.
-    `env`, when given, is a dict of extra environment variables merged
-    over the parent environment for the child only. Callers that must
-    not inherit parent variables (the psql fallback — a parent PGHOST
-    or PGSERVICE must not redirect the connection) scrub the parent
-    environment around the call instead of changing this contract; see
-    _postgres_query.
-    """
-    import os
+def _run(command, timeout=20, env=None, *, on_cancel=None,
+         max_output_bytes=MAX_SUBPROCESS_OUTPUT_BYTES, decode_errors="replace"):
+    """Drain both subprocess pipes under independent byte limits and a deadline."""
     import selectors
 
+    _check_cancel(on_cancel)
     started = time.monotonic()
+    deadline = started + timeout
     try:
-        process = subprocess.Popen(command, stdout=subprocess.PIPE,
-                                   stderr=subprocess.PIPE,
+        process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                    env={**os.environ, **env} if env is not None else None)
     except OSError as exc:
         return None, f"Command failed: {type(exc).__name__}", int((time.monotonic() - started) * 1000)
-    selector = selectors.DefaultSelector()
-    selector.register(process.stdout, selectors.EVENT_READ, "stdout")
-    selector.register(process.stderr, selectors.EVENT_READ, "stderr")
     buffers = {"stdout": bytearray(), "stderr": bytearray()}
-    over_limit = False
-    timed_out = False
+    error = None
     try:
-        while selector.get_map():
-            remaining = timeout - (time.monotonic() - started)
-            if remaining <= 0:
-                timed_out = True
-                break
-            events = selector.select(remaining)
-            if not events:
-                timed_out = True
-                break
-            for key, _ in events:
-                try:
-                    chunk = os.read(key.fd, 65536)
-                except OSError:
-                    chunk = b""
-                if not chunk:
-                    selector.unregister(key.fd)
-                    continue
-                buffer = buffers[key.data]
-                buffer.extend(chunk)
-                if len(buffer) > MAX_SUBPROCESS_OUTPUT_BYTES:
-                    over_limit = True
+        with selectors.DefaultSelector() as selector:
+            selector.register(process.stdout, selectors.EVENT_READ, "stdout")
+            selector.register(process.stderr, selectors.EVENT_READ, "stderr")
+            while selector.get_map() or process.poll() is None:
+                _check_cancel(on_cancel)
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    error = "Command failed: TimeoutExpired"
                     break
-            if over_limit:
-                break
-            if process.poll() is not None and not selector.get_map():
-                break
+                interval = min(remaining, 0.2) if on_cancel is not None else remaining
+                if not selector.get_map():
+                    try:
+                        process.wait(timeout=interval)
+                    except subprocess.TimeoutExpired:
+                        continue
+                    continue
+                for key, _ in selector.select(interval):
+                    buffer = buffers[key.data]
+                    try:
+                        chunk = os.read(key.fd, min(65536, max_output_bytes + 1 - len(buffer)))
+                    except OSError:
+                        error = "Command output could not be read"
+                        break
+                    if not chunk:
+                        selector.unregister(key.fd)
+                        continue
+                    buffer.extend(chunk)
+                    if len(buffer) > max_output_bytes:
+                        error = f"Command output over the {max_output_bytes} byte output limit"
+                        break
+                if error:
+                    break
     finally:
-        selector.close()
-        if timed_out or over_limit:
+        if process.poll() is None:
             try:
                 process.kill()
-            except OSError:
+            except ProcessLookupError:
                 pass
-        try:
-            process.wait(timeout=5)
-        except subprocess.TimeoutExpired:
-            process.kill()
-            process.wait()
+        process.wait()
+        process.stdout.close()
+        process.stderr.close()
+    _check_cancel(on_cancel)
     latency = int((time.monotonic() - started) * 1000)
-    if timed_out:
-        return None, "Command failed: TimeoutExpired", latency
-    if over_limit:
-        return None, f"Command output over the {MAX_SUBPROCESS_OUTPUT_BYTES} byte output limit", latency
-    stdout = bytes(buffers["stdout"]).decode("utf-8", errors="replace")
-    stderr = bytes(buffers["stderr"]).decode("utf-8", errors="replace")
+    if error:
+        return None, error, latency
+    try:
+        stdout = buffers["stdout"].decode("utf-8", errors=decode_errors)
+        stderr = buffers["stderr"].decode("utf-8", errors=decode_errors)
+    except UnicodeDecodeError:
+        return None, "Command returned invalid UTF-8", latency
     if process.returncode != 0:
         return None, redact_text((stderr or stdout or "command failed").strip()[:500]), latency
     return stdout, "", latency
@@ -575,7 +561,11 @@ def discover(kind: str, config: dict, probe: bool = False, settings=None, factor
                "postgres_db": _postgres_db, "container_env": _container_env, "app_logs": _app_logs,
                "release_artifacts": _release_artifacts, "backup_repo": _backup_repo,
                "sbom_import": _sbom_import, "cloud_import": _cloud_import,
-               "vuln_intel": _vuln_intel}.get(kind)
+               "vuln_intel": _vuln_intel, "mac_listeners": _mac_listeners,
+               "mac_process_identity": _mac_process_identity, "mac_docker_network": _mac_docker_network,
+               "mac_interfaces": _mac_interfaces,
+               "mac_local_directory": _mac_local_directory,
+               "mac_service_identity": _mac_service_identity}.get(kind)
     if handler is None:
         return _result("unsupported", f"Unsupported data source kind: {kind}")
     path = config.get("path") if isinstance(config, dict) else None
@@ -978,6 +968,183 @@ def _postgres_query(dsn, queries, allowlist=None, resolver=None):
     if not out_rows or not out_rows[0] or out_rows[0][0][0].strip() != "1":
         return None, "PostgreSQL probe did not return the expected result"
     return out_rows, ""
+
+
+def _mac_docker_network(config, probe, settings=None, factory=None, on_cancel=None):
+    from .mac_docker_network import DockerNetworkError, inspect_internal_network
+
+    if sys.platform != "darwin":
+        return _result("unsupported", "Mac Docker network collection requires macOS")
+    try:
+        network, endpoints = inspect_internal_network(config.get("docker_network_id"), on_cancel=on_cancel)
+    except DockerNetworkError as exc:
+        return _result("failed", str(exc))
+    network_id = network["id"]
+    resources = [_resource("docker_network", network_id, network["name"],
+                           {"driver": "bridge", "internal": True, "scope": "local_docker_desktop",
+                            "evidence_source": "docker_network_inspect"})]
+    for endpoint in endpoints:
+        resources.append(_resource(
+            "docker_endpoint", f"{network_id}/{endpoint['container_id']}", endpoint["name"],
+            {"network_id": network_id, "container_id": endpoint["container_id"],
+             "ipv4": endpoint["ipv4"], "ipv6": endpoint["ipv6"],
+             "evidence_source": "docker_network_inspect"},
+            [{"kind": "contains", "target_kind": "docker_network", "target_external_id": network_id}],
+        ))
+    return _result("ok", "Observed one internal Docker network and its recorded attachments", resources)
+
+
+def _mac_local_directory(config, probe, settings=None, factory=None, on_cancel=None):
+    from .mac_local_directory import DirectoryEvidenceError, parse_local_directory
+
+    if sys.platform != "darwin":
+        return _result("unsupported", "Mac local directory collection requires macOS")
+    directory = ["/usr/bin/dscl", "-plist", "/Local/Default", "-readall"]
+    users_text, _, _ = _run(directory + ["/Users", "RecordName", "UniqueID", "PrimaryGroupID"],
+                            timeout=5, on_cancel=on_cancel, decode_errors="strict")
+    groups_text, _, _ = _run(directory + ["/Groups", "RecordName", "PrimaryGroupID", "GroupMembership"],
+                             timeout=5, on_cancel=on_cancel, decode_errors="strict")
+    if users_text is None or groups_text is None:
+        return _result("failed", "Could not read local user and group records")
+    try:
+        users, groups, unresolved = parse_local_directory(users_text, groups_text)
+    except DirectoryEvidenceError as exc:
+        return _result("failed", str(exc))
+    group_ids = {group["gid"] for group in groups}
+    resources = [
+        _resource("local_group", f"mac-local/{group['gid']}", group["name"],
+                  {"gid": group["gid"], "directory": "mac_local"})
+        for group in groups
+    ]
+    for user in users:
+        memberships = sorted(({user["primary_gid"]} | set(user["listed_group_ids"])) & group_ids)
+        resources.append(_resource(
+            "local_user", f"mac-local/{user['uid']}", user["name"],
+            {"uid": user["uid"], "primary_gid": user["primary_gid"],
+             "listed_group_ids": user["listed_group_ids"], "directory": "mac_local"},
+            [{"kind": "contains", "target_kind": "local_group", "target_external_id": f"mac-local/{gid}"}
+             for gid in memberships],
+        ))
+    gaps = [_gap("mac_local_directory", "membership", f"{unresolved} directory memberships could not be resolved")
+            ] if unresolved else []
+    return _result("ok", "Observed local directory accounts and direct memberships", resources, gaps)
+
+
+# Global wall-clock budget for the whole launchctl N+1 loop in
+# _mac_service_identity. The per-call timeout=5 bounds one `launchctl
+# print` call, but MAX_SERVICES (512) labels x 5 s is ~43 min with no
+# bound on the loop itself. A healthy run is a few hundred prints at
+# tens of ms each (seconds), so 60 s is ~10x headroom; when it trips
+# the collection fails closed. The check runs before each per-label
+# call, so the worst case is the deadline plus one in-flight 5 s call.
+MAC_SERVICE_IDENTITY_DEADLINE_SECONDS = 60
+
+
+def _mac_service_identity(config, probe, settings=None, factory=None, on_cancel=None):
+    from .mac_service_identity import ServiceIdentityError, parse_service_list, parse_service_record
+
+    if sys.platform != "darwin":
+        return _result("unsupported", "Mac service identity collection requires macOS")
+    # Enumeration is one `launchctl print system` call. `launchctl list`
+    # reads the caller's own domain, not the system domain, so it cannot
+    # enumerate system daemons; reading the system domain needs no root
+    # (man launchctl), and the domain dump carries a `services = {`
+    # block, one job per line. Per-job records come from
+    # `launchctl print system/<label>`, which likewise needs no sudo.
+    # N+1 calls, each bounded by timeout=5; the loop itself is bounded
+    # by MAC_SERVICE_IDENTITY_DEADLINE_SECONDS below, so a large or
+    # stalled service set fails the collection closed instead of running
+    # up to MAX_SERVICES x 5 s (~43 min) with the heartbeat renewing
+    # the lease.
+    output, _, _ = _run(["/bin/launchctl", "print", "system"], timeout=5, on_cancel=on_cancel)
+    if output is None:
+        return _result("failed", "Could not read local launchd service records")
+    try:
+        labels = parse_service_list(output)
+    except ServiceIdentityError as exc:
+        return _result("failed", str(exc))
+    resources = []
+    deadline = time.monotonic() + MAC_SERVICE_IDENTITY_DEADLINE_SECONDS
+    for label in labels:
+        if time.monotonic() >= deadline:
+            return _result("failed", "Launchd service collection exceeded its global deadline "
+                                     f"({MAC_SERVICE_IDENTITY_DEADLINE_SECONDS}s)")
+        record_output, _, _ = _run(
+            ["/bin/launchctl", "print", f"system/{label}"], timeout=5, on_cancel=on_cancel)
+        if record_output is None:
+            return _result("failed", f"Could not read launchd service record for {label}")
+        try:
+            record = parse_service_record(record_output)
+        except ServiceIdentityError as exc:
+            return _result("failed", str(exc))
+        if record["label"] != label:
+            return _result("failed", "Launchd service record does not match its label")
+        # No relationships: there is no user resource in this inventory
+        # to point at; the account is recorded as username/group
+        # properties on the service itself.
+        resources.append(_resource("service", f"mac-collector/{label}", label,
+                                   {**record, "scope": "local_configuration",
+                                    "evidence_source": "system_launchctl"}))
+    return _result("ok", "Observed launchd service records in the system domain", resources)
+
+
+def _mac_interfaces(config, probe, settings=None, factory=None, on_cancel=None):
+    from .mac_interfaces import InterfaceEvidenceError, parse_interfaces
+
+    if sys.platform != "darwin":
+        return _result("unsupported", "Mac network interfaces require macOS")
+    output, _, _ = _run(["/sbin/ifconfig", "-a"], timeout=5, on_cancel=on_cancel)
+    if output is None:
+        return _result("failed", "Could not read local network interface metadata")
+    try:
+        records = parse_interfaces(output)
+    except InterfaceEvidenceError as exc:
+        return _result("failed", str(exc))
+    resources = [_resource("network_interface", f"mac-collector/{record['name']}",
+                           record["name"], {**record, "scope": "local_configuration",
+                                            "evidence_source": "system_ifconfig"})
+                 for record in records]
+    return _result("ok", "Observed local network interface configuration", resources)
+
+
+def _mac_process_identity(config, probe, settings=None, factory=None, on_cancel=None):
+    if sys.platform != "darwin":
+        return _result("unsupported", "Mac process identity collection requires macOS")
+    _check_cancel(on_cancel)
+    resource = _resource("local_process_identity", "mac-collector/credentials", "Mac collector identity", {
+        "real_uid": os.getuid(),
+        "effective_uid": os.geteuid(),
+        "real_gid": os.getgid(),
+        "effective_gid": os.getegid(),
+        "scope": "collection_process",
+        "evidence_source": "posix_process_credentials",
+    })
+    return _result("ok", "Observed real and effective collector user and group IDs", [resource])
+
+
+def _mac_listeners(config, probe, settings=None, factory=None, on_cancel=None):
+    from .mac_listeners import ListenerCollectionError, collect_mac_listeners
+
+    if sys.platform != "darwin":
+        return _result("unsupported", "Mac application listeners require macOS")
+    try:
+        observation = collect_mac_listeners([os.getpid()], on_cancel=on_cancel)
+    except ListenerCollectionError as exc:
+        return _result("failed", str(exc))
+    if not observation["listeners"]:
+        return _result("failed", "Could not establish listener evidence for the collection process")
+    resources = []
+    for listener in observation["listeners"]:
+        address = listener["address"]
+        port = listener["port"]
+        endpoint = f"[{address}]:{port}" if ":" in address else f"{address}:{port}"
+        resources.append(_resource(
+            "service", f"mac-collector/tcp/{endpoint}", f"TCP listener {endpoint}",
+            {"address": address, "port": port, "protocol": "tcp",
+             "binding": listener["binding"], "scope": "collection_process",
+             "evidence_source": observation["source"]},
+        ))
+    return _result("ok", "Observed TCP listeners in the collection process", resources)
 
 
 def _container_env(config, probe, settings=None, factory=None, on_cancel=None):

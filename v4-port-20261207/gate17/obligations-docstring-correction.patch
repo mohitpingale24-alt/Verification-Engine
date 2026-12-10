@@ -1,0 +1,50 @@
+--- a/backend/validation/refinement_obligations.py
++++ b/backend/validation/refinement_obligations.py
+@@ -3,8 +3,8 @@
+ Design: p4-r2-r3-design.md section A (R2). This file is the Mac
+ version of the obligations checker: it is written against the
+ Mac's landed refinement file (``backend/validation/refinement_scope.py``,
+-383 lines: original five-file table + P8 extended table, 120
+-declarations, reviewed pin ``a951bc8f...``, plus the app pin as
++515 lines: original five-file table + P8 extended table, 127
++declarations, reviewed pin ``9c818f48...``, plus the app pin as
+ REVIEWED ``c7c727d1...`` (re-pinned from ``657eec52...`` after the
+ ``validate_graph`` docstring fix moved the pin) and the Mac's manifest checker
+ (``backend/validation/qualification_manifest.py``). It replaces the
+@@ -27,7 +27,12 @@
+ 
+ What it uses (nothing re-implemented): the Mac's own call-closure
+ checker (``check_call_closure`` -- O1-P2 calls it and requires zero
+-violations, zero unresolvable, zero exclusions used) and the Mac's
++violations, zero unresolvable, zero exclusions used; T2 is closed
++(2026-12-07, Gate 17 discharge work): the live oracle-calling
++effect ``synthesize_containment`` and its helpers ``node_id`` and
++``state_evidence`` are pinned in the extended table, so the closure
++is clean -- zero violations, zero unresolvable, zero exclusions
++used) and the Mac's
+ own manifest checker (``qualification_manifest.check_manifest`` --
+ O2-P3 calls it on the two rebased crosscheck manifests). The
+ obligations module only wires those existing checks into the
+@@ -40,15 +45,13 @@
+ identical to the VM copy, md5 ``fa43f1dc...``). Any change to either
+ declaration -- a template added, removed, or renamed -- makes the
+ library stale and reopens all three obligations, because the library
+-is the closed case basis all three are stated over. The counting is
+-unresolved and recorded honestly: ``Model.attacks`` enumerates 9
+-attack operations inline while ``OPERATION_SCOPE`` lists 14
+-operations (the 9 attacks + restore, pass-role, cancel/enable key,
+-assume-role); the likely reading is 9 enumerated attacks + the
+-always-available wait move (the synthesis docstring: "an attacker
+-can always wait"). The checker pins the library as it stands and
+-trips on any change; it does not resolve the counting. That belongs
+-to the Lemma 3 re-analysis the tripwire forces.
++is the closed case basis all three are stated over. The counting is resolved (Lemma 3 re-analysis, 2026-12-07):
++``Model.attacks`` emits exactly 10 attack templates, and
++``OPERATION_SCOPE`` lists 14 scope entries (the 10 attack
++templates + 4 repair operations: CancelKeyDeletion, EnableKey,
++StartRestoreJob, PassRole). Wait is attacker stuttering, not a
++request template. The checker pins the library as it stands and
++trips on any change.
+ 
+ Limits, stated in the code so no reader has to guess: AST analysis
+ cannot see higher-order use except where listed (``world_order`` is

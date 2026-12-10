@@ -22,6 +22,7 @@ class Settings:
     # backends). Opt-in while Docker is absent in some environments;
     # POST /api/jobs/local-lab with adapter="postgres" 409s without it.
     local_postgres_lab: bool = False
+    p8_requalification_schedule: bool = False
 
     @classmethod
     def from_environment(cls) -> "Settings":
@@ -42,17 +43,27 @@ class Settings:
                 except FileExistsError:
                     pass
             secret = key.read_text().strip()
+        port = os.getenv("CSX_PORT", "8020")
+        allowed_origins = os.getenv("CSX_ALLOWED_ORIGINS")
+        if allowed_origins is None:
+            # The served dashboard posts from the app's own origin, so the
+            # default follows the runtime port: a 4.0 app on 8021 must
+            # accept its own 8021 origin without an env var set at launch.
+            allowed_origins = (
+                f"http://127.0.0.1:{port},http://localhost:{port},"
+                "http://127.0.0.1:5173,http://localhost:5173"
+            )
         return cls(
             data_dir=data,
             database_url=os.getenv("CSX_DATABASE_URL", f"sqlite:///{data / 'cloudsentinel.db'}"),
             secret=secret,
-            allowed_origins=tuple(x.strip() for x in os.getenv(
-                "CSX_ALLOWED_ORIGINS", "http://127.0.0.1:8020,http://localhost:8020,http://127.0.0.1:5173,http://localhost:5173"
-            ).split(",") if x.strip()),
+            allowed_origins=tuple(x.strip() for x in allowed_origins.split(",") if x.strip()),
             secure_cookies=os.getenv("CSX_SECURE_COOKIES", "true" if production else "false").lower() == "true",
             embedded_worker=os.getenv("CSX_EMBEDDED_WORKER", "true").lower() == "true",
             frontend_dist=Path(os.getenv("CSX_FRONTEND_DIST", str(root / "frontend" / "dist"))),
             auto_create_schema=os.getenv("CSX_AUTO_CREATE_SCHEMA", "false" if production else "true").lower() == "true",
             cloud_access_enabled=os.getenv("CSX_CLOUD_ACCESS_ENABLED", "false").lower() == "true",
             local_postgres_lab=os.getenv("CSX_LOCAL_POSTGRES_LAB", "false").lower() == "true",
+            p8_requalification_schedule=os.getenv(
+                "CSX_P8_REQUALIFICATION_SCHEDULE", "false").lower() == "true",
         )

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import { AlertTriangle, ChevronDown, Search, X, ZoomIn, ZoomOut } from 'lucide-react';
 
 /* ---------- Status ---------- */
@@ -180,6 +180,7 @@ export function DependencyGraph({ nodes, edges, selectedId, onSelect, title }: {
   nodes: GraphNode[]; edges: GraphEdge[]; selectedId?: string | null;
   onSelect?: (node: GraphNode) => void; title?: string;
 }) {
+  const graphId = useId();
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const drag = useRef<{ x: number; y: number; px: number; py: number } | null>(null);
@@ -241,13 +242,24 @@ export function DependencyGraph({ nodes, edges, selectedId, onSelect, title }: {
           const dy = (slot - (coincident.length - 1) / 2) * 14;
           return <g key={i}><line x1={a.x + 150} y1={a.y + 16} x2={b.x} y2={b.y + 16} className="ds-graph-edge" /><text x={mx} y={my + dy} className="ds-graph-edge-label">{e.kind}</text></g>;
         })}
-        {nodes.map(n => {
+        {nodes.map((n, index) => {
           const p = positions.get(n.id)!;
           const isSelected = selectedId === n.id;
-          return <g key={n.id} className={`ds-graph-node ${isSelected ? 'selected' : ''}`} transform={`translate(${p.x}, ${p.y})`} tabIndex={0} role="button" aria-label={`${n.label}, ${n.kind}${n.detail ? `. ${n.detail}` : ''}`} onClick={() => onSelect?.(n)} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSelect?.(n); } }}>
+          const labelId = `${graphId}-node-${index}-label`;
+          const visible = n.label.length > 24 ? `${n.label.slice(0, 23)}…` : n.label;
+          const description = [visible !== n.label ? n.label : '', n.detail].filter(Boolean).join('. ');
+          return <g key={n.id} className={`ds-graph-node ${isSelected ? 'selected' : ''}`} transform={`translate(${p.x}, ${p.y})`}
+            tabIndex={onSelect ? 0 : undefined} role={onSelect ? 'button' : 'group'}
+            aria-labelledby={labelId} aria-description={description || undefined}
+            onClick={onSelect ? () => onSelect(n) : undefined}
+            onKeyDown={onSelect ? e => {
+              if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSelect(n); }
+            } : undefined}>
             <rect width="150" height="32" rx="4" className={`ds-graph-node-rect tone-${n.tone ?? 'neutral'}`} />
-            <text x="8" y="13" className="ds-graph-node-label">{n.label.length > 24 ? `${n.label.slice(0, 23)}…` : n.label}</text>
-            <text x="8" y="26" className="ds-graph-node-kind">{n.kind}</text>
+            <text id={labelId}>
+              <tspan x="8" y="13" className="ds-graph-node-label">{visible}</tspan>{' '}
+              <tspan x="8" y="26" className="ds-graph-node-kind">{n.kind}</tspan>
+            </text>
           </g>;
         })}
       </svg>

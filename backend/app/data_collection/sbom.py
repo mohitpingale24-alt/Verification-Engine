@@ -40,6 +40,7 @@ from .boundaries import (MAX_MANIFEST_BYTES, MAX_SBOM_FILE_BYTES, MAX_SCAN_OUTPU
 from .limits import (MAX_FIELD_CHARS, MAX_MANIFEST_COMPONENTS,
                      MAX_SBOM_COMPONENTS, DocumentLimitError, cap_list,
                      safe_json_loads, truncate_field, validate_sbom_document)
+from .osv_http import _RejectOsvRedirects, open_osv_response as _open_osv_response
 from .redact import redact_text
 
 _SEVERITY_BANDS = [(9.0, "critical"), (7.0, "high"), (4.0, "medium"), (0.1, "low")]
@@ -447,14 +448,19 @@ def _osv_vuln_detail(vuln_id: str, detail_fetcher=None):
             raise
         except Exception as exc:
             raise ConnectionError(f"OSV advisory detail fetch failed for {vuln_id}: {exc}") from exc
+    if not isinstance(vuln_id, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}", vuln_id):
+        raise ConnectionError("OSV advisory identifier is invalid")
     request = urllib.request.Request(OSV_VULN_URL.format(vuln_id=vuln_id))
     try:
-        with urllib.request.urlopen(request, timeout=15) as handle:
+        with _open_osv_response(request, timeout=15) as handle:
             raw = handle.read(MAX_SCAN_OUTPUT_BYTES + 1)
             if len(raw) > MAX_SCAN_OUTPUT_BYTES:
                 raise ConnectionError(
                     f"OSV advisory detail response over the {MAX_SCAN_OUTPUT_BYTES} byte limit")
-            return safe_json_loads(raw.decode(), what="OSV advisory detail")
+            detail = safe_json_loads(raw.decode(), what="OSV advisory detail")
+            if not isinstance(detail, dict) or detail.get("id") != vuln_id:
+                raise ConnectionError("OSV advisory detail identifier does not match the request")
+            return detail
     except http.client.RemoteDisconnected as exc:
         # V1 (Step 1): same subclass-first ordering — handle.read() raises
         # this raw on a dropped connection (URLError wrapping happens only
@@ -718,7 +724,7 @@ def osv_query(components, fetcher=None, detail_fetcher=None):
             request = urllib.request.Request(OSV_URL, data=json.dumps(payload).encode(),
                                              headers={"Content-Type": "application/json"})
             try:
-                with urllib.request.urlopen(request, timeout=15) as handle:
+                with _open_osv_response(request, timeout=15) as handle:
                     raw = handle.read(MAX_SCAN_OUTPUT_BYTES + 1)
             # V1 (Step 1): see _osv_vuln_detail — RemoteDisconnected from
             # handle.read() must convert to the documented ConnectionError.
@@ -743,11 +749,35 @@ def osv_probe():
         request = urllib.request.Request(OSV_URL, data=json.dumps(
             {"queries": [{"package": {"name": "requests", "ecosystem": "PyPI"}}]}).encode(),
             headers={"Content-Type": "application/json"})
-        with urllib.request.urlopen(request, timeout=10) as handle:
+        with _open_osv_response(request, timeout=10) as handle:
             handle.read(64)
         return True, "OSV advisory service reachable"
     except Exception as exc:
         return False, f"OSV advisory service unreachable: {type(exc).__name__}"
+
+
+def external_advisory_is_fresh(timestamp, *, now):
+    return timestamp is not None and 0 <= now - timestamp <= ADVISORY_MAX_AGE_SECONDS
+
+
+def index_finding_components(components):
+    """Index exact evidence. Repeated identities are ambiguous and stay unlinked."""
+    index = {}
+    for component in components:
+        identity = (component["name"], component["version"])
+        purl = component.get("purl")
+        keys = (identity, (purl, component["version"], "purl")) if purl else (identity,)
+        for key in keys:
+            index[key] = None if key in index else component
+    return index
+
+
+def component_for_finding(component_index, finding):
+    key = (finding["component_name"], finding["component_version"])
+    purl = finding.get("component_purl")
+    if purl is not None and not isinstance(purl, str):
+        return None
+    return component_index.get((purl, key[1], "purl") if purl else key)
 
 
 def _grype_findings(document: dict):
@@ -763,14 +793,23 @@ def _grype_findings(document: dict):
                          "component_version": str(artifact.get("version") or ""),
                          "severity": severity if severity in ("critical", "high", "medium", "low", "negligible") else "unknown",
                          "fixed_version": str(versions[0]) if versions else None,
+                         "component_purl": artifact.get("purl"),
                          "summary": redact_text(str(vulnerability.get("description") or "")[:500])})
-    built = (((document.get("descriptor") or {}).get("db") or {}).get("built"))
+    descriptor = document.get("descriptor")
+    database = descriptor.get("db") if isinstance(descriptor, dict) else None
+    status = database.get("status") if isinstance(database, dict) else None
+    if isinstance(status, dict):
+        built = status.get("built") if status.get("valid", True) is True else None
+    else:
+        built = database.get("built") if isinstance(database, dict) else None
     fetched_at = None
-    if built:
+    if isinstance(built, str):
         try:
-            fetched_at = datetime.fromisoformat(str(built).replace("Z", "+00:00")).timestamp()
-        except ValueError:
-            fetched_at = None
+            parsed = datetime.fromisoformat(built.replace("Z", "+00:00"))
+            if parsed.tzinfo is not None:
+                fetched_at = parsed.timestamp()
+        except (ValueError, OverflowError, OSError):
+            pass
     return findings, fetched_at
 
 
@@ -788,11 +827,7 @@ def _trivy_findings(document: dict):
 
 
 def run_external_scan(tool, sbom_path: Path, target: str, on_cancel=None, timeout_seconds: int = 300):
-    from ..worker import Cancelled
-
-    def _check_cancelled():
-        if on_cancel is not None and on_cancel():
-            raise Cancelled()
+    from .adapters import _run
 
     if tool == "grype":
         command = ["grype", f"sbom:{sbom_path}", "-o", "json"]
@@ -808,29 +843,12 @@ def run_external_scan(tool, sbom_path: Path, target: str, on_cancel=None, timeou
         parser = None
     else:
         raise ValueError(f"Unsupported scanner: {tool}")
-    _check_cancelled()
-    deadline = time.monotonic() + timeout_seconds
-    try:
-        process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
-    except OSError as exc:
-        raise RuntimeError(f"Scanner {tool} failed to run: {type(exc).__name__}") from exc
-    try:
-        while process.poll() is None:
-            _check_cancelled()
-            if time.monotonic() >= deadline:
-                process.kill()
-                raise RuntimeError(f"Scanner {tool} timed out after {timeout_seconds}s and was killed")
-            time.sleep(0.2)
-        stdout, stderr = process.communicate()
-    except Cancelled:
-        process.kill()
-        process.wait()
-        raise
-    if process.returncode != 0:
-        raise RuntimeError(f"Scanner {tool} exited {process.returncode}: {(stderr or '').strip()[:400]}")
-    if len(stdout) > MAX_SCAN_OUTPUT_BYTES:
-        raise RuntimeError(f"Scanner {tool} returned {len(stdout)} bytes, over the "
-                           f"{MAX_SCAN_OUTPUT_BYTES} byte output limit")
+    stdout, error, _ = _run(command, timeout=timeout_seconds, on_cancel=on_cancel,
+                            max_output_bytes=MAX_SCAN_OUTPUT_BYTES, decode_errors="strict")
+    if error == "Command failed: TimeoutExpired":
+        raise RuntimeError(f"Scanner {tool} timed out after {timeout_seconds}s and was killed")
+    if stdout is None:
+        raise RuntimeError(f"Scanner {tool} failed: {error}")
     try:
         document = safe_json_loads(stdout, what=f"Scanner {tool} output")
     except ValueError as exc:

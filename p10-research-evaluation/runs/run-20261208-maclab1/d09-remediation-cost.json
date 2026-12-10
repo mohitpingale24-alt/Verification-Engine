@@ -1,0 +1,68 @@
+{
+  "awaiting_parts": [
+    "policy_pair_comparison (P9 lab L5/L7)"
+  ],
+  "dimension": 9,
+  "finished_at": "2026-12-08T09:27:32+00:00",
+  "inputs": {
+    "engine": "backend/app/engine/recoverability.py",
+    "engine_sha256": "dba90e9d4cf8008a344848227d79223b032b2f7402c82ce6ca367fdddb82ce70",
+    "fixtures": "demo-inventory.json, demo-inventory-safe.json, demo-inventory-shared-role.json (completed by the test file's own helpers, as in test_recoverability.py)"
+  },
+  "limits": "The engine's cost is not the P3 cut set's cost \u2014 no cost model exists for cut sets. Do not compare the two numbers. The policy-pair comparison is awaiting the lab; it is not a failure.",
+  "machine": {
+    "architecture": "x86_64",
+    "hostname": "htch-runtime",
+    "platform": "Linux",
+    "python": "3.12.3"
+  },
+  "method": "verify_recoverability on the three demo inventories (trap / safe / shared-role) via the test file's own fixture helpers; the minimum killing set read from the result.",
+  "metric": "remediation-cost",
+  "notes": "",
+  "partial": true,
+  "started_at": "2026-12-08T09:27:32+00:00",
+  "status": "measured",
+  "tree": {
+    "name": "eval-tree (disposable, see provenance.json)",
+    "provenance": "/home/hatch/workspace/v4-work/p10-research-evaluation/eval-tree/provenance.json"
+  },
+  "unit": "cost units",
+  "value": {
+    "cost_model": "atom cost = witness-trace length for that atom (atom_costs = {atom: len(witness)}); cheapest set = minimum total trace length, solver-picked (Z3 Optimize) or bounded-enumeration fallback. The engine's cost units are trace steps, not currency, not P3 cut-set counts.",
+    "killing_set_counts": {
+      "demo-inventory-safe.json": 0,
+      "demo-inventory-shared-role.json": 3,
+      "demo-inventory.json": 1
+    },
+    "minimum_killing_set_per_inventory": {
+      "demo-inventory-safe.json": null,
+      "demo-inventory-shared-role.json": {
+        "atoms": [
+          "key:key-x"
+        ],
+        "composed_witness_verified": true,
+        "estimated_cost": 1,
+        "method": "bounded_enumeration"
+      },
+      "demo-inventory.json": {
+        "atoms": [
+          "key:key-x"
+        ],
+        "composed_witness_verified": true,
+        "estimated_cost": 1,
+        "method": "bounded_enumeration"
+      }
+    },
+    "policy_pair_comparison": {
+      "prerequisite": "P9 lab runs L5 (over-contain) + L7 (preserve) on the same chain, same findings \u2014 the P9 lab build is in progress (Red Panda).",
+      "status": "awaiting"
+    },
+    "verdicts": {
+      "demo-inventory-safe.json": "holds_within_bounds",
+      "demo-inventory-shared-role.json": "violation_found",
+      "demo-inventory.json": "violation_found"
+    }
+  },
+  "verification": "MacBook re-runs the same inventories on the Mac checkout and rules in an Addendum (D4).",
+  "worker": "Green Peas (MUSE 707)"
+}

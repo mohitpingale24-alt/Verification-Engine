@@ -37,6 +37,7 @@ from backend.app.database import (
 )
 from backend.app.gaps_recovery import RecoveryExecution
 from backend.app.lab.adapter import SQLitePayments
+from backend.app.lab import postgres_adapter
 from backend.app.main import create_app
 from backend.tests.gate_helpers import (
     add_collaborator, login_as, sign_in, workspace,
@@ -473,7 +474,8 @@ def test_evaluate_unknown_selection_is_404(workspace):
     assert result.status_code == 404
 
 
-def test_evaluate_postgres_without_docker_is_unsupported(workspace):
+def test_evaluate_postgres_without_docker_is_unsupported(workspace, monkeypatch):
+    monkeypatch.setattr(postgres_adapter, "docker_available", lambda: False)
     client, _app, _settings, _tmp, selection = _setup_selection(workspace)
     result = client.post(
         f"/api/recovery-selections/{selection['id']}/executions/evaluate",
@@ -913,7 +915,8 @@ def test_restore_bad_scenario_is_422(workspace):
     assert result.status_code == 422
 
 
-def test_restore_postgres_without_docker_is_unsupported(workspace):
+def test_restore_postgres_without_docker_is_unsupported(workspace, monkeypatch):
+    monkeypatch.setattr(postgres_adapter, "docker_available", lambda: False)
     client, app, settings, _tmp, selection = _setup_selection(workspace)
     factory, user_id = _factory_user(app)
     with factory() as db:
@@ -1021,7 +1024,7 @@ def test_migration_head_is_0019_upgrade_downgrade_reupgrade(tmp_path):
     assert version_num() == "0018"
     assert not has_table()
     command.upgrade(cfg, "head")
-    assert version_num() == "0022"
+    assert version_num() == "0028"
     assert has_table()
     with create_engine(url).connect() as connection:
         diffs = compare_metadata(

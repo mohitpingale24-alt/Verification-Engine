@@ -186,11 +186,11 @@ def test_b6_migration_head_is_0009_upgrade_downgrade_reupgrade(workspace):
             return connection.execute(
                 text("SELECT version_num FROM alembic_version")).scalar_one()
 
-    assert version_num() == "0022"
+    assert version_num() == "0028"
     command.downgrade(cfg, "0014")
     assert version_num() == "0014"
     command.upgrade(cfg, "head")
-    assert version_num() == "0022"
+    assert version_num() == "0028"
 
     with create_engine(settings.database_url).connect() as connection:
         diffs = compare_metadata(
@@ -201,7 +201,7 @@ def test_b6_migration_head_is_0009_upgrade_downgrade_reupgrade(workspace):
 
 def test_b6_migration_tests_expect_0009(workspace):
     """B.6: the five migration tests that hardcode the head revision now
-    expect "0022" — checked by grepping the test sources."""
+    expect "0028" — checked by grepping the test sources."""
     import re
 
     for name in ("test_evidence_monitoring_migration.py",
@@ -211,6 +211,6 @@ def test_b6_migration_tests_expect_0009(workspace):
                  "test_step2a_relationships.py"):
         path = Path("backend/tests") / name
         text = path.read_text()
-        assert '"0022"' in text or "'0022'" in text, name
+        assert '"0028"' in text or "'0028'" in text, name
         assert '"0014"' not in text and "'0014'" not in text, name
         assert '"0006"' not in text and "'0006'" not in text, name

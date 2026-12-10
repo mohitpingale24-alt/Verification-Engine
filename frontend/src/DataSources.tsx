@@ -11,6 +11,12 @@ export const DATA_SOURCE_KIND_LABELS: Record<string, string> = {
   postgres_db: 'PostgreSQL database', container_env: 'Container environment', app_logs: 'Application logs',
   release_artifacts: 'Release artifacts', backup_repo: 'Backup repository', sbom_import: 'SBOM import',
   cloud_import: 'Cloud inventory import', vuln_intel: 'Vulnerability intelligence',
+  mac_listeners: 'Mac application listeners',
+  mac_process_identity: 'Mac collector identity',
+  mac_docker_network: 'Mac Docker network',
+  mac_interfaces: 'Mac network interfaces',
+  mac_local_directory: 'Mac local users and groups',
+  mac_service_identity: 'Mac service identities',
 };
 const PATH_KINDS = new Set(['local_directory', 'git_repo', 'sqlite_db', 'app_logs', 'release_artifacts', 'backup_repo', 'sbom_import', 'cloud_import']);
 const MAX_SCHEDULE_SECONDS = 31536000;
@@ -114,11 +120,13 @@ export function LiveEnvironmentCard({ env, busy, readOnly, onStart, onStop }: { 
 
 export function SbomScanDetail({ scan }: { scan: SbomScan }) {
   const stale = scan.status === 'unknown' || scan.advisory_stale;
+  const pending = scan.status === 'queued' || scan.status === 'running';
   const findings = Array.isArray(scan.findings) ? scan.findings : [];
   return <>
-    {stale && <div className="error-banner" role="alert">Advisory data unavailable or stale — findings are not reported as clean.</div>}
+    {pending && <p role="status">Waiting for scan results</p>}
+    {!pending && stale && <div className="error-banner" role="alert">Advisory data unavailable or stale — findings are not reported as clean.</div>}
     <div className="panel-padding"><p className="muted small">Target {safeText(scan.target)} · Tool {safeText(scan.tool)}{scan.tool_version ? ` ${scan.tool_version}` : ''} · {formatNullableCount(scan.component_count)} components · {formatNullableCount(scan.finding_count)} findings{scan.advisory_fetched_at ? ` · Advisory data fetched ${date(scan.advisory_fetched_at)}` : ' · Advisory data never fetched'}{scan.sbom_sha256 ? ` · SBOM ${safeShort(scan.sbom_sha256, 22)}` : ''}</p></div>
-    {!findings.length ? <EmptyState title="No findings recorded" description="This scan recorded no advisory findings. A scan with unavailable or stale advisory data is not reported as clean." /> : <div className="table-scroll"><table><thead><tr><th>Advisory</th><th>Component</th><th>Severity</th><th>Fixed version</th><th>Summary</th></tr></thead><tbody>{findings.map((f, i) => <tr key={`${safeText(f.advisory_id, 'finding')}-${i}`}><td className="mono">{safeText(f.advisory_id)}</td><td>{safeText(f.component_name)}<small>{safeText(f.component_version, '')}</small></td><td><StatusBadge value={safeText(f.severity, 'unknown')} /></td><td>{safeText(f.fixed_version)}</td><td><span title={safeText(f.summary, '')}>{safeShort(f.summary, 80)}</span></td></tr>)}</tbody></table></div>}
+    {pending ? null : !findings.length ? <EmptyState title="No findings recorded" description="This scan recorded no advisory findings. A scan with unavailable or stale advisory data is not reported as clean." /> : <div className="table-scroll"><table><thead><tr><th>Advisory</th><th>Component</th><th>Severity</th><th>Fixed version</th><th>Summary</th></tr></thead><tbody>{findings.map((f, i) => <tr key={`${safeText(f.advisory_id, 'finding')}-${i}`}><td className="mono">{safeText(f.advisory_id)}</td><td>{safeText(f.component_name)}<small>{safeText(f.component_version, '')}</small></td><td><StatusBadge value={safeText(f.severity, 'unknown')} /></td><td>{safeText(f.fixed_version)}</td><td><span title={safeText(f.summary, '')}>{safeShort(f.summary, 80)}</span></td></tr>)}</tbody></table></div>}
   </>;
 }
 
@@ -222,6 +230,7 @@ export default function DataSources({ id, notify, readOnly = false }: { id?: str
 function AddSourceDialog({ onClose, onCreated }: { onClose: () => void; onCreated: (source: DataSource | null) => void }) {
   const [kind, setKind] = useState('local_directory'), [name, setName] = useState('');
   const [path, setPath] = useState(''), [dsn, setDsn] = useState('');
+  const [networkId, setNetworkId] = useState('');
   const [schedule, setSchedule] = useState(''), [enabled, setEnabled] = useState(true);
   const [busy, setBusy] = useState(false), [error, setError] = useState('');
   async function submit(e: FormEvent) {
@@ -237,6 +246,7 @@ function AddSourceDialog({ onClose, onCreated }: { onClose: () => void; onCreate
         kind, name: name.trim(),
         ...(needsPath(kind) ? { path: path.trim() } : {}),
         ...(kind === 'postgres_db' ? { dsn: dsn.trim() } : {}),
+        ...(kind === 'mac_docker_network' ? { docker_network_id: networkId.trim() } : {}),
         ...(scheduleSeconds !== undefined ? { schedule_seconds: scheduleSeconds } : {}),
         enabled,
       });
@@ -245,10 +255,16 @@ function AddSourceDialog({ onClose, onCreated }: { onClose: () => void; onCreate
   }
   return <Modal title="Add data source" subtitle="Discovery is read-only. Credentials are stored encrypted and never displayed." onClose={onClose}>
     <form onSubmit={submit} className="modal-body"><ErrorBanner message={error} />
-      <Field label="Kind"><select value={kind} onChange={e => { setKind(e.target.value); setPath(''); setDsn(''); }}>{Object.entries(DATA_SOURCE_KIND_LABELS).map(([value, text]) => <option key={value} value={value}>{text}</option>)}</select></Field>
+      <Field label="Kind"><select value={kind} onChange={e => { setKind(e.target.value); setPath(''); setDsn(''); setNetworkId(''); }}>{Object.entries(DATA_SOURCE_KIND_LABELS).map(([value, text]) => <option key={value} value={value}>{text}</option>)}</select></Field>
       <Field label="Name"><input value={name} required maxLength={200} placeholder="A name for this source" onChange={e => setName(e.target.value)} /></Field>
       {needsPath(kind) && <Field label="Path" hint="Path must be under an approved collection root (see Approved collection roots below)."><input value={path} required maxLength={1000} placeholder="/path/to/source" onChange={e => setPath(e.target.value)} /></Field>}
       {kind === 'postgres_db' && <Field label="Connection string" hint="PostgreSQL connection string. Credentials are stored encrypted and never displayed."><input value={dsn} required maxLength={1000} placeholder="postgresql://…" onChange={e => setDsn(e.target.value)} /></Field>}
+      {kind === 'mac_docker_network' && <Field label="Docker network ID" hint="Full ID of an internal bridge network you own."><input value={networkId} required pattern="[0-9a-f]{64}" maxLength={64} onChange={e => setNetworkId(e.target.value)} /></Field>}
+      {kind === 'mac_local_directory' && <p className="muted small">Reads local user and group records and direct memberships.</p>}
+      {kind === 'mac_service_identity' && <p className="muted small">Reads launchd service records in the system domain: label, program, and the user and group each service runs as.</p>}
+      {kind === 'mac_interfaces' && <p className="muted small">Reads local interface addresses and prefix lengths.</p>}
+      {kind === 'mac_process_identity' && <p className="muted small">Observes the collection process’s user and group IDs.</p>}
+      {kind === 'mac_listeners' && <p className="muted small">Observes TCP listening sockets in the collection process.</p>}
       {(kind === 'vuln_intel' || kind === 'container_env') && <p className="muted small">This kind needs no path or connection string.</p>}
       <Field label="Schedule (seconds)" hint="0 means manual only; otherwise 60 to 31536000 seconds."><input type="number" min={0} max={MAX_SCHEDULE_SECONDS} value={schedule} placeholder="0 for manual only" onChange={e => setSchedule(e.target.value)} /></Field>
       <label className="check-row"><input type="checkbox" checked={enabled} onChange={e => setEnabled(e.target.checked)} />Enabled</label>
@@ -418,12 +434,31 @@ function DataSourceDetail({ id, notify, readOnly, isOwner, testResult, syncJob, 
   }, [id]);
   useEffect(() => { void loadScans(); }, [loadScans]);
   useEffect(() => {
-    if (!selectedScanId) { setSelectedScan(null); return; }
+    setSelectedScan(null);
+    if (!selectedScanId) return;
+    const scanId = selectedScanId;
     const controller = new AbortController();
-    api<SbomScan>(`/sbom-scans/${selectedScanId}`, { signal: controller.signal })
-      .then(s => { if (!controller.signal.aborted) setSelectedScan(s); })
-      .catch(e => { if (!controller.signal.aborted && (e as Error).name !== 'AbortError') setScanError((e as Error).message); });
-    return () => controller.abort();
+    let timer: number | undefined;
+    async function refreshScan() {
+      try {
+        const scan = await api<SbomScan>(`/sbom-scans/${encodeURIComponent(scanId)}`, {
+          signal: controller.signal,
+        });
+        if (controller.signal.aborted) return;
+        setSelectedScan(scan);
+        setScans(previous => previous.map(item => item.id === scan.id ? scan : item));
+        if (scan.status === 'queued' || scan.status === 'running') {
+          timer = window.setTimeout(() => void refreshScan(), 1000);
+        }
+      } catch (error) {
+        if (!controller.signal.aborted) setScanError((error as Error).message);
+      }
+    }
+    void refreshScan();
+    return () => {
+      controller.abort();
+      if (timer !== undefined) window.clearTimeout(timer);
+    };
   }, [selectedScanId]);
 
   const resourceKinds = useMemo(() => [...new Set(resourcesPage.items.map(r => r.kind).filter((k): k is string => typeof k === 'string'))].sort(), [resourcesPage.items]);

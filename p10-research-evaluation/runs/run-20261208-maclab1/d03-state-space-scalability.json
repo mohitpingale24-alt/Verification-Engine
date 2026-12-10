@@ -1,0 +1,95 @@
+{
+  "dimension": 3,
+  "finished_at": "2026-12-08T09:27:02+00:00",
+  "inputs": {
+    "checker": "backend/validation/recovery_properties.py",
+    "checker_sha256": "c11579234163f1ef698ae6f09cadbb5c3f08361b410d3f0440462e7fdadd9fad",
+    "source": "CSX-SRB state controls (scripts/benchmark_csx_srb.py)",
+    "z3": null
+  },
+  "limits": "The curve stops at the fragment's limits (4,096 / 32,768) by design; `unknown` past them is a resource verdict, not a truth value. No extrapolation past the limits.",
+  "machine": {
+    "architecture": "x86_64",
+    "hostname": "htch-runtime",
+    "platform": "Linux",
+    "python": "3.12.3"
+  },
+  "method": "Chain models of increasing size through check_recovery_properties (explicit) and bounded_failure_check (bounded SMT), medians of 3 runs; peak RSS measured in a separate process at 4,096 states.",
+  "metric": "state-space-scalability",
+  "notes": "Explicit checks complete to 4,096 states and return `unknown` at 4,097, exactly at the fragment limit. Peak RSS is the process peak (ru_maxrss), not tracemalloc \u2014 it includes native Z3 allocations, unlike the runner's python_traced_peak_bytes.",
+  "started_at": "2026-12-08T09:27:02+00:00",
+  "status": "measured",
+  "tree": {
+    "name": "eval-tree (disposable, see provenance.json)",
+    "provenance": "/home/hatch/workspace/v4-work/p10-research-evaluation/eval-tree/provenance.json"
+  },
+  "unit": "seconds",
+  "value": {
+    "bounded_smt": [
+      {
+        "median_seconds": 0.22710530499989545,
+        "states": 4,
+        "status": "counterexample",
+        "transition_bound": 3
+      },
+      {
+        "median_seconds": 0.20980346200030908,
+        "states": 16,
+        "status": "counterexample",
+        "transition_bound": 15
+      },
+      {
+        "median_seconds": 0.9982094629999665,
+        "states": 32,
+        "status": "counterexample",
+        "transition_bound": 31
+      }
+    ],
+    "explicit": [
+      {
+        "median_seconds": 4.749100025946973e-05,
+        "python_traced_peak_bytes": 4144,
+        "states": 16,
+        "status": "complete"
+      },
+      {
+        "median_seconds": 0.00011458199969638372,
+        "python_traced_peak_bytes": 12848,
+        "states": 64,
+        "status": "complete"
+      },
+      {
+        "median_seconds": 0.00048393499992016586,
+        "python_traced_peak_bytes": 59336,
+        "states": 256,
+        "status": "complete"
+      },
+      {
+        "median_seconds": 0.004386867999983224,
+        "python_traced_peak_bytes": 247296,
+        "states": 1024,
+        "status": "complete"
+      },
+      {
+        "median_seconds": 0.03635988699988957,
+        "python_traced_peak_bytes": 996480,
+        "states": 4096,
+        "status": "complete"
+      },
+      {
+        "median_seconds": 1.5729997357993852e-06,
+        "python_traced_peak_bytes": 108,
+        "states": 4097,
+        "status": "unknown"
+      }
+    ],
+    "fragment_limits": {
+      "states": 4096,
+      "transitions": 32768
+    },
+    "peak_rss_mib_at_4096_states": 15.41015625,
+    "unknown_first_appears_at_states": 4097
+  },
+  "verification": "MacBook re-runs the same state controls on the Mac checkout and rules in an Addendum (D4). The Mac reference state controls are in reference-benchmark.json.",
+  "worker": "Green Peas (MUSE 707)"
+}

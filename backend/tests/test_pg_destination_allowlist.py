@@ -9,12 +9,11 @@ credentials.
 """
 import json
 import os
-import shutil
-import subprocess
 import sys
 
 import pytest
 from sqlalchemy import func, select
+from sqlalchemy.engine import make_url
 
 from backend.app.data_collection import adapters
 from backend.app.data_collection.adapters import (
@@ -34,29 +33,6 @@ from backend.tests.gate_helpers import (
 )
 
 FAKE_PG_PASSWORD = "allowlist-fake-pg-password-7"
-
-# Live-test credential for the LOCAL lab cluster only (fabricated test
-# value, never a real credential). The lab cluster's pg_hba requires
-# scram-sha-256 password auth on TCP connections, so the live test sets
-# this password on the local postgres role first and uses it in the DSN.
-LIVE_PG_PASSWORD = "allowlist-live-test-pg-password-7"
-
-
-def _ensure_local_pg_password():
-    """Set LIVE_PG_PASSWORD on the local postgres role (lab cluster).
-
-    Skips when the cluster tooling is unavailable (no psql/sudo or the
-    ALTER fails) — the live test is environment-gated, not a code path.
-    """
-    if not shutil.which("sudo") or not shutil.which("psql"):
-        pytest.skip("no sudo/psql: live local Postgres unavailable")
-    proc = subprocess.run(
-        ["sudo", "-n", "-u", "postgres", "psql", "-c",
-         f"ALTER USER postgres PASSWORD '{LIVE_PG_PASSWORD}'"],
-        capture_output=True, text=True, timeout=30)
-    if proc.returncode != 0:
-        pytest.skip(f"cannot set local postgres password: {proc.stderr.strip()}")
-
 
 def _entry(host, port=5432, kind="localhost", addresses=None, entry_id="dest-1"):
     return {"id": entry_id, "host": host, "port": port, "kind": kind,
@@ -516,19 +492,19 @@ def test_allowlist_no_credential_in_audit_or_responses(workspace):
 # --- Live: authorized localhost discovery against the real cluster ----------
 
 def test_allowlist_localhost_discovery_end_to_end(workspace):
-    """Authorized localhost discovery against the real local PostgreSQL
-    16 cluster on :5432. The lab cluster must be online (pg_ctlcluster
-    16 main start); TCP connections require scram-sha-256 password auth,
-    so the test sets a throwaway password on the local postgres role
-    first (see _ensure_local_pg_password) and uses it in the DSN.
-    """
-    _ensure_local_pg_password()
+    """Discover a database through the allowlist on an explicitly supplied lab."""
+    dsn = os.environ.get("CSX_TEST_PG_ALLOWLIST_DSN")
+    if not dsn:
+        pytest.skip("Set CSX_TEST_PG_ALLOWLIST_DSN to a dedicated local PostgreSQL test database")
+    lab = make_url(dsn)
+    assert lab.get_backend_name() == "postgresql"
+    assert lab.host in {"localhost", "127.0.0.1"}
+    assert lab.database not in {None, "postgres", "template0", "template1"}
     client, app, settings, tmp_path = workspace
     sign_in(client)
-    dest = approve_pg_destination(client, "localhost")
+    dest = approve_pg_destination(client, lab.host, port=lab.port or 5432)
     assert dest["kind"] == "localhost", dest
-    source = make_source(client, "postgres_db", "Lab PG",
-                         dsn=f"postgresql://postgres:{LIVE_PG_PASSWORD}@localhost:5432/postgres")
+    source = make_source(client, "postgres_db", "Lab PG", dsn=dsn)
     tested = client.post(f"/api/data-sources/{source['id']}/test")
     assert tested.status_code == 200, tested.text
     assert tested.json()["status"] == "ok", tested.text

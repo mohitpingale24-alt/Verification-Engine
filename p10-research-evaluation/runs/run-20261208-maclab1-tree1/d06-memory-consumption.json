@@ -1,0 +1,60 @@
+{
+  "dimension": 6,
+  "finished_at": "2026-12-08T01:37:02+00:00",
+  "inputs": {
+    "checker": "backend/validation/recovery_properties.py",
+    "checker_sha256": "c11579234163f1ef698ae6f09cadbb5c3f08361b410d3f0440462e7fdadd9fad",
+    "engine": "backend/app/engine/recoverability.py",
+    "engine_sha256": "75d5fa0cc7d28a071c7d4be56b6714841e9b8ee81956211ea0eed1ef6cc2d08f",
+    "fixtures": "demo-inventory.json, demo-inventory-safe.json, demo-inventory-shared-role.json (completed by the test file's own helpers, as in test_recoverability.py)"
+  },
+  "limits": "A peak measured on the VM is not a peak on the Mac. Report both machines separately; never average them. The Mac peaks are unmeasured in this run (D7: the Mac run is a separate measurement).",
+  "machine": {
+    "architecture": "x86_64",
+    "hostname": "htch-runtime",
+    "platform": "Linux",
+    "python": "3.12.3"
+  },
+  "method": "Peak RSS (ru_maxrss) per computation, each run in its own process with a wrapper that waits for exactly one child, so the peak belongs to that computation alone. GNU time is not installed in this VM.",
+  "metric": "memory-consumption",
+  "notes": "",
+  "started_at": "2026-12-08T01:37:02+00:00",
+  "status": "measured",
+  "tree": {
+    "name": "eval-tree (disposable, see provenance.json)",
+    "provenance": "/home/hatch/workspace/v4-work/p10-research-evaluation/eval-tree/provenance.json"
+  },
+  "unit": "MiB",
+  "value": {
+    "peak_rss_mib_per_computation": [
+      {
+        "computation": "42-case validator",
+        "peak_rss_mib": 64.7,
+        "wall_seconds": 43.911
+      },
+      {
+        "computation": "33-case validator",
+        "peak_rss_mib": 57.0,
+        "wall_seconds": 4.676
+      },
+      {
+        "computation": "CSX-SRB runner",
+        "peak_rss_mib": 64.6,
+        "wall_seconds": 52.613
+      },
+      {
+        "computation": "verify_recoverability trap",
+        "peak_rss_mib": 28.2,
+        "wall_seconds": 1.375
+      },
+      {
+        "computation": "D4 populated chains (250 replicas)",
+        "peak_rss_mib": 27.6,
+        "wall_seconds": 7.31
+      }
+    ],
+    "tmpfs_limits": "/tmp is a 512M tmpfs; full-suite runs point TMPDIR at /var/tmp (the 2026-12-02 lesson)."
+  },
+  "verification": "MacBook re-runs the same computations on the Mac checkout and rules in an Addendum (D4).",
+  "worker": "Green Peas (MUSE 707)"
+}

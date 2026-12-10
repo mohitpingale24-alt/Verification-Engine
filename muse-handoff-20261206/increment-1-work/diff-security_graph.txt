@@ -1,0 +1,296 @@
+--- /home/hatch/workspace/v4-work/increment-1-work/orig/security_graph.py	2026-12-06 15:01:44.530555628 +0000
++++ backend/app/security_graph.py	2026-12-06 15:22:54.809995738 +0000
+@@ -2,12 +2,28 @@
+ 
+ import json
+ 
+-from sqlalchemy import select
++from sqlalchemy import and_, or_, select
+ from sqlalchemy.orm import load_only
+ 
+ from .data_collection.redact import redact_text
+-from .database import DomainRelationship, iso
+-from .relationships import WORKSPACE_ID, RelationshipError, canonical_resource_id, edge_freshness
++from .database import (
++    Analysis,
++    CollectionRun,
++    DomainRelationship,
++    Inventory,
++    RecoveryContract,
++    SbomComponent,
++    SbomScan,
++    VulnerabilityFinding,
++    iso,
++)
++from .relationships import (
++    WORKSPACE_ID,
++    RelationshipError,
++    canonical_component_id,
++    canonical_resource_id,
++    edge_freshness,
++)
+ 
+ MAX_NODES = 2_000
+ MAX_EDGES = 4_000
+@@ -39,7 +55,13 @@
+     "relationships declared in the inventory payload; "
+     "projected/out_of_scope/unresolved_relationships count stored "
+     "DomainRelationship rows; unpromoted_relationships is the declared "
+-    "relationships never stored as rows (declared minus promoted-declared rows)."
++    "relationships never stored as rows (declared minus promoted-declared rows). "
++    "Increment 1 scope: edges are attributed from inventory, analysis, "
++    "contract and sbom_scan evidence (evidence ids derived from this "
++    "inventory's foreign keys and payload release ids). COLLECTED_FROM / "
++    "DATA_SOURCE legs need collection_run evidence and are not projected "
++    "yet; evidence-review and evidence-monitor legs need their own "
++    "evidence kinds and are not projected yet."
+ )
+ 
+ 
+@@ -73,6 +95,51 @@
+     return len(json.dumps(item, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+ 
+ 
++# Increment 1: node types this projection builds. DATA_SOURCE,
++# EVIDENCE_REVIEW and EVIDENCE_MONITOR have no builder yet — their only
++# legs need collection_run / evidence_review / evidence_monitor evidence,
++# which this increment does not query (see COVERAGE_NOTES); an endpoint
++# of one of those types would fall to out_of_scope, never to a guess.
++_NODE_TYPES = frozenset({
++    "RESOURCE", "PRINCIPAL", "COMPONENT", "ADVISORY", "CONTRACT",
++    "ANALYSIS", "INVENTORY", "SBOM_SCAN", "COLLECTION_RUN",
++})
++
++
++def _attributed_evidence_ids(db, inventory, payload: dict) -> dict[str, list[str]]:
++    """Increment 1: the evidence ids attributed to this inventory, as a
++    fixed set of exact-equality lookups derived from the inventory's own
++    foreign keys and payload — never a LIKE, never a whole-table scan.
++
++    inventory: the inventory itself. analysis: analyses whose snapshot is
++    this inventory. contract: contracts whose snapshot is this inventory.
++    sbom_scan: scans whose target is a release_artifact resource of this
++    inventory's payload (the writer's own HAS_SCAN condition, exact
++    equality on the raw target string)."""
++    analysis_ids = list(db.scalars(select(Analysis.id).where(
++        Analysis.snapshot_id == inventory.id)))
++    contract_ids = list(db.scalars(select(RecoveryContract.id).where(
++        RecoveryContract.snapshot_id == inventory.id)))
++    release_ids = {str(r.get("id") or "") for r in payload.get("resources", [])
++                   if isinstance(r, dict) and r.get("type") == "release_artifact"
++                   and str(r.get("id") or "")}
++    scan_ids = list(db.scalars(select(SbomScan.id).where(
++        SbomScan.target.in_(sorted(release_ids))))) if release_ids else []
++    return {"inventory": [inventory.id], "analysis": analysis_ids,
++            "contract": contract_ids, "sbom_scan": scan_ids}
++
++
++def _label_for_analysis(row) -> str | None:
++    """Analysis label (plan §2.1): the verdict label from summary, else
++    the stored status. A malformed summary never breaks the projection."""
++    summary = getattr(row, "summary", None)
++    if isinstance(summary, dict):
++        label = summary.get("label")
++        if isinstance(label, str) and label:
++            return _label(label)
++    return _label(str(row.status))
++
++
+ def inventory_security_graph(db, inventory, *, now: float) -> dict:
+     if inventory.resource_count > MAX_NODES:
+         raise GraphLimitError(f"Security graph exceeds the {MAX_NODES}-node limit")
+@@ -90,11 +157,19 @@
+     if len(resources) + len(principals) > MAX_NODES:
+         raise GraphLimitError(f"Security graph exceeds the {MAX_NODES}-node limit")
+ 
++    # Increment 1: edges attributed to this inventory — the promotion
++    # edges (evidence_kind inventory) plus analysis / contract / sbom_scan
++    # edges whose evidence row references this inventory (see
++    # _attributed_evidence_ids). One fixed evidence-id set, exact
++    # equality only; the MAX_EDGES cap still applies to the whole set.
++    evidence_ids = _attributed_evidence_ids(db, inventory, payload)
++    clauses = [and_(DomainRelationship.evidence_kind == kind,
++                    DomainRelationship.evidence_id.in_(ids))
++               for kind, ids in evidence_ids.items() if ids]
+     rows = db.scalars(
+         select(DomainRelationship).where(
+             DomainRelationship.workspace_id == WORKSPACE_ID,
+-            DomainRelationship.evidence_kind == "inventory",
+-            DomainRelationship.evidence_id == inventory.id,
++            or_(*clauses),
+         ).options(load_only(
+             DomainRelationship.id, DomainRelationship.source_type, DomainRelationship.source_id,
+             DomainRelationship.target_type, DomainRelationship.target_id, DomainRelationship.rel_type,
+@@ -178,16 +253,147 @@
+         nodes[key] = node
+         _charge(node)
+ 
++    # Increment 1: backing rows for the cross-domain node builders — one
++    # exact-equality lookup per evidence set (no LIKE, no table scan).
++    # Component rows are keyed by their canonical id (purl, else the
++    # synthetic pkg:eco/name@version the writer used); findings are keyed
++    # by advisory id, first row wins in (scan_id, created_at) order so
++    # the ADVISORY node's severity is deterministic.
++    contracts = {r.id: r for r in db.scalars(select(RecoveryContract).where(
++        RecoveryContract.id.in_(evidence_ids["contract"]))).all()} \
++        if evidence_ids["contract"] else {}
++    analyses = {r.id: r for r in db.scalars(select(Analysis).where(
++        Analysis.id.in_(evidence_ids["analysis"]))).all()} \
++        if evidence_ids["analysis"] else {}
++    scans = {r.id: r for r in db.scalars(select(SbomScan).where(
++        SbomScan.id.in_(evidence_ids["sbom_scan"]))).all()} \
++        if evidence_ids["sbom_scan"] else {}
++    components = {}
++    if evidence_ids["sbom_scan"]:
++        for comp in db.scalars(select(SbomComponent).where(
++                SbomComponent.scan_id.in_(evidence_ids["sbom_scan"]))).all():
++            try:
++                key = canonical_component_id(comp.ecosystem, comp.name, comp.version, comp.purl)
++            except RelationshipError:
++                continue
++            components.setdefault(key, comp)
++    findings = {}
++    if evidence_ids["sbom_scan"]:
++        for finding in db.scalars(select(VulnerabilityFinding).where(
++                VulnerabilityFinding.scan_id.in_(evidence_ids["sbom_scan"])).order_by(
++                VulnerabilityFinding.scan_id, VulnerabilityFinding.created_at)).all():
++            findings.setdefault(finding.advisory_id, finding)
++    inventory_ids = ({row.source_id for row in rows if row.source_type == "INVENTORY"}
++                     | {row.target_id for row in rows if row.target_type == "INVENTORY"})
++    inventories = {inventory.id: inventory}
++    if inventory_ids - {inventory.id}:
++        for row in db.scalars(select(Inventory).where(
++                Inventory.id.in_(sorted(inventory_ids - {inventory.id})))).all():
++            inventories[row.id] = row
++    run_ids = ({row.source_id for row in rows if row.source_type == "COLLECTION_RUN"}
++               | {row.target_id for row in rows if row.target_type == "COLLECTION_RUN"})
++    runs = {r.id: r for r in db.scalars(select(CollectionRun).where(
++        CollectionRun.id.in_(sorted(run_ids)))).all()} if run_ids else {}
++
++    def _ensure_node(key):
++        """Increment 1: build the node for a cross-domain endpoint from
++        its backing row (plan §2.1 label sources), charged to the F1
++        budget exactly once. Returns None when the backing row is absent
++        or malformed — the edge that needs it then counts unresolved,
++        never a 500. RESOURCE / PRINCIPAL nodes come only from the payload
++        loops above; a missing one is unresolved by design. Sharing is
++        structural (one entity, many edges), not a duplicate record, so
++        it is not counted in duplicate_node_records (F6 is payload-only).
++        GraphLimitError (a ValueError) is never caught here."""
++        if key in nodes:
++            return nodes[key]
++        entity_type, entity_id = key
++        if entity_type in ("RESOURCE", "PRINCIPAL"):
++            return None
++        node = None
++        try:
++            if entity_type == "CONTRACT":
++                row = contracts.get(entity_id)
++                if row is not None:
++                    node = {"type": "CONTRACT", "id": _redacted_id(entity_id),
++                            "kind": "contract", "label": _label(row.name),
++                            "source_record_id": _redacted_id(entity_id),
++                            "attributes": {"version": row.version}}
++            elif entity_type == "ANALYSIS":
++                row = analyses.get(entity_id)
++                if row is not None:
++                    node = {"type": "ANALYSIS", "id": _redacted_id(entity_id),
++                            "kind": "analysis", "label": _label_for_analysis(row),
++                            "source_record_id": _redacted_id(entity_id),
++                            "attributes": {"status": row.status}}
++            elif entity_type == "INVENTORY":
++                row = inventories.get(entity_id)
++                if row is not None:
++                    try:
++                        collected = (row.payload or {}).get("collected_at")
++                    except (AttributeError, TypeError):
++                        collected = None
++                    node = {"type": "INVENTORY", "id": _redacted_id(entity_id),
++                            "kind": "inventory", "label": _label(row.name),
++                            "source_record_id": _redacted_id(entity_id),
++                            "attributes": {"source": row.source, "collected_at": collected}}
++            elif entity_type == "SBOM_SCAN":
++                row = scans.get(entity_id)
++                if row is not None:
++                    node = {"type": "SBOM_SCAN", "id": _redacted_id(entity_id),
++                            "kind": "sbom_scan", "label": _label(row.target),
++                            "source_record_id": _redacted_id(entity_id),
++                            "attributes": {"tool": row.tool, "status": row.status,
++                                           "correction_notice": bool(row.correction_notice)}}
++            elif entity_type == "COMPONENT":
++                comp = components.get(entity_id)
++                if comp is not None:
++                    node = {"type": "COMPONENT", "id": _redacted_id(entity_id),
++                            "kind": comp.ecosystem, "label": _label(comp.name),
++                            "source_record_id": _redacted_id(entity_id),
++                            "attributes": {"name": comp.name, "version": comp.version,
++                                           "ecosystem": comp.ecosystem, "purl": comp.purl}}
++            elif entity_type == "ADVISORY":
++                finding = findings.get(entity_id)
++                if finding is not None:
++                    node = {"type": "ADVISORY", "id": _redacted_id(entity_id),
++                            "kind": entity_id.split("-", 1)[0], "label": _label(entity_id),
++                            "source_record_id": _redacted_id(entity_id),
++                            "attributes": {"severity": finding.severity,
++                                           "fixed_version": finding.fixed_version}}
++            elif entity_type == "COLLECTION_RUN":
++                row = runs.get(entity_id)
++                if row is not None:
++                    node = {"type": "COLLECTION_RUN", "id": _redacted_id(entity_id),
++                            "kind": "collection_run", "label": _label(row.status),
++                            "source_record_id": _redacted_id(entity_id),
++                            "attributes": {"status": row.status, "discovered": row.discovered,
++                                           "new": row.new_count, "changed": row.changed_count,
++                                           "removed": row.removed_count}}
++        except (KeyError, TypeError, AttributeError):
++            # F3, same rule as the payload loops: a malformed backing row
++            # is skipped and the edge that needs it counts unresolved.
++            return None
++        if node is None:
++            return None
++        nodes[key] = node
++        _charge(node)
++        return node
++
+     edges = []
+     unresolved = 0
+     outside_scope = 0
+-    node_types = {"RESOURCE", "PRINCIPAL"}
+     for row in rows:
+         source = (row.source_type, row.source_id)
+         target = (row.target_type, row.target_id)
+-        if source[0] not in node_types or target[0] not in node_types:
++        if source[0] not in _NODE_TYPES or target[0] not in _NODE_TYPES:
+             outside_scope += 1
+             continue
++        # Increment 1: build the endpoints' nodes from their backing rows
++        # before deciding the edge. A missing backing row leaves the
++        # endpoint unbuilt and the edge counts unresolved.
++        _ensure_node(source)
++        _ensure_node(target)
+         if source not in nodes or target not in nodes:
+             unresolved += 1
+             continue
+@@ -212,15 +418,19 @@
+     # F4: promoted-declared rows are exactly the stored rows with one of
+     # the four declared kinds under this inventory's evidence. Everything
+     # else declared was never stored (imports never promote; promotion
+-    # skips unknown kinds and unresolvable endpoints).
++    # skips unknown kinds and unresolvable endpoints). The count is over
++    # inventory-evidence rows ONLY — a scan's CONTAINS edge shares the
++    # rel_type but is not a promoted declaration, and counting it would
++    # break the declared == promoted + unpromoted reconciliation.
+     promoted_declared = sum(
+-        1 for row in rows if row.rel_type in _PROMOTED_DECLARED_REL_TYPES
++        1 for row in rows if row.evidence_kind == "inventory"
++        and row.rel_type in _PROMOTED_DECLARED_REL_TYPES
+     )
+     declared = len(payload.get("relationships", []))
+     unpromoted = max(0, declared - promoted_declared)
+ 
+     return {
+-        "schema_version": 2,
++        "schema_version": 3,
+         "scope": "saved_inventory_evidence",
+         "inventory": {
+             "id": inventory.id,

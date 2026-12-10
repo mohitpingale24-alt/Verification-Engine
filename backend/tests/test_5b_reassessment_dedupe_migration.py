@@ -67,23 +67,23 @@ def _columns(engine, table):
         return {r[1] for r in conn.execute(text(f"PRAGMA table_info({table})"))}
 
 
-def test_5b_chain_head_0022(tmp_path):
+def test_5b_chain_head_0028(tmp_path):
     url = f"sqlite:///{tmp_path / 'chain.db'}"
     script = ScriptDirectory.from_config(_cfg_for(url))
-    assert script.get_current_head() == "0022"
+    assert script.get_current_head() == "0028"
     walk = []
-    rev = "0022"
+    rev = "0028"
     while rev is not None:
         walk.append(rev)
         rev = script.get_revision(rev).down_revision
     # Landed chain is complete: 0022 -> 0021 (gaps job retry)
     # -> 0020 -> 0019 -> 0018 -> ... -> 0001, single and linear
     # with one head.
-    assert walk == ["0022"] + [f"{i:04d}" for i in range(21, 0, -1)]
+    assert walk == [f"{i:04d}" for i in range(28, 0, -1)]
     versions = [f for f in
                 (ROOT / "backend/migrations/versions").iterdir()
                 if f.suffix == ".py"]
-    assert len(versions) == 22
+    assert len(versions) == 28
     parents = {}
     for rev_id in walk:
         for child in script.get_revision(rev_id).nextrev:
@@ -91,11 +91,11 @@ def test_5b_chain_head_0022(tmp_path):
     assert all(len(v) <= 1 for v in parents.values())
 
 
-def test_5b_fresh_install_head_0022(tmp_path):
+def test_5b_fresh_install_head_0028(tmp_path):
     url = f"sqlite:///{tmp_path / 'fresh.db'}"
     command.upgrade(_cfg_for(url), "head")
     engine = create_engine(url)
-    assert _version(engine) == "0022"
+    assert _version(engine) == "0028"
     command.check(_cfg_for(url))
     from backend.app.database import Base
     with engine.connect() as conn:
@@ -138,7 +138,7 @@ def test_5b_downgrade_reupgrade_preserves_job_rows(workspace):
     cfg.set_main_option("script_location", str(root / "backend/migrations"))
     cfg.attributes["database_url"] = settings.database_url
     engine = create_engine(settings.database_url)
-    assert _version(engine) == "0022"
+    assert _version(engine) == "0028"
     command.downgrade(cfg, "0021")
     assert _version(engine) == "0021"
     assert "dedupe_key" in _columns(engine, "jobs")
@@ -148,7 +148,7 @@ def test_5b_downgrade_reupgrade_preserves_job_rows(workspace):
         assert row.dedupe_key == "reassessment:a:b:v1", (
             "the 0022 downgrade only drops indexes: the key stays")
     command.upgrade(cfg, "head")
-    assert _version(engine) == "0022"
+    assert _version(engine) == "0028"
     assert "dedupe_key" in _columns(engine, "jobs")
     with factory() as db:
         row = db.get(Job, job_id)

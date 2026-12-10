@@ -17,6 +17,12 @@ from backend.app import (  # noqa: E402,F401
     gaps_search,
 )
 
+# P6 threat-intel wiring (migration 0024): the ThreatIntelCache model
+# lives in its own module, so bare-CLI alembic must import it for the
+# metadata to match the migrated DB (same reason as the gaps modules
+# above).
+from backend.app.threat_intel import models as threat_intel_models  # noqa: E402,F401
+
 config = context.config
 if config.config_file_name:
     fileConfig(config.config_file_name, disable_existing_loggers=False)

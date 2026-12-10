@@ -1,0 +1,176 @@
+{
+  "dimension": 8,
+  "finished_at": "2026-12-08T01:37:13+00:00",
+  "inputs": {
+    "counterfactual": "backend/app/counterfactuals.py",
+    "counterfactual_sha256": "e4dff352ba7da23b5f39abddb89a758245c087cd0df272827276090bfb2f28eb",
+    "cut_sets_sha256": "f4c289dec2cd87ea510dc723a6fd7725a2dc022902d442009ac861cd5d349196",
+    "graph": "/home/hatch/workspace/v4-work/p7-security-posture-page/verify/graph-response.json",
+    "graph_sha256": "539c480b1ee28106876a40d2af3c2b4e02111eb4a1cc48ff2fd1697ad6eb45fb"
+  },
+  "limits": "A count is not a risk reduction. No score, no likelihood, no 'X% safer'. The finding count is over stored evidence on one fixture graph.",
+  "machine": {
+    "architecture": "x86_64",
+    "hostname": "htch-runtime",
+    "platform": "Linux",
+    "python": "3.12.3"
+  },
+  "method": "Counterfactual before/after on the real P7 fixture graph (remove the CONTAINS hop e1); cut sets verified by re-running correlate_exposure with exactly those edges removed, minimality checked over proper subsets.",
+  "metric": "exposure-reduction",
+  "notes": "",
+  "started_at": "2026-12-08T01:37:13+00:00",
+  "status": "measured",
+  "tree": {
+    "name": "eval-tree (disposable, see provenance.json)",
+    "provenance": "/home/hatch/workspace/v4-work/p10-research-evaluation/eval-tree/provenance.json"
+  },
+  "unit": "findings",
+  "value": {
+    "changed": true,
+    "cut_sets": {
+      "GHSA-8q59-q68h-6hv4": [
+        {
+          "collateral_finding_ids": [
+            "e235a05b574aa5bf29a56dabf572cb39f13e37ad1ce4749a0fc448ed0d6dd455"
+          ],
+          "edge_ids": [
+            "e1"
+          ],
+          "eliminated_finding_ids": [
+            "96890b9f0ab03774df67611fe6a64e777596f605bc6f3e378d26b74edbe2b82e"
+          ],
+          "eliminates": true,
+          "evaluations": 2,
+          "minimal": true,
+          "rerun_matches_cut_sets": true,
+          "size": 1
+        },
+        {
+          "collateral_finding_ids": [],
+          "edge_ids": [
+            "e2"
+          ],
+          "eliminated_finding_ids": [
+            "96890b9f0ab03774df67611fe6a64e777596f605bc6f3e378d26b74edbe2b82e"
+          ],
+          "eliminates": true,
+          "evaluations": 2,
+          "minimal": true,
+          "rerun_matches_cut_sets": true,
+          "size": 1
+        },
+        {
+          "collateral_finding_ids": [
+            "e235a05b574aa5bf29a56dabf572cb39f13e37ad1ce4749a0fc448ed0d6dd455"
+          ],
+          "edge_ids": [
+            "e4"
+          ],
+          "eliminated_finding_ids": [
+            "96890b9f0ab03774df67611fe6a64e777596f605bc6f3e378d26b74edbe2b82e"
+          ],
+          "eliminates": true,
+          "evaluations": 2,
+          "minimal": true,
+          "rerun_matches_cut_sets": true,
+          "size": 1
+        },
+        {
+          "collateral_finding_ids": [
+            "e235a05b574aa5bf29a56dabf572cb39f13e37ad1ce4749a0fc448ed0d6dd455"
+          ],
+          "edge_ids": [
+            "e5"
+          ],
+          "eliminated_finding_ids": [
+            "96890b9f0ab03774df67611fe6a64e777596f605bc6f3e378d26b74edbe2b82e"
+          ],
+          "eliminates": true,
+          "evaluations": 2,
+          "minimal": true,
+          "rerun_matches_cut_sets": true,
+          "size": 1
+        }
+      ],
+      "PYSEC-2023-74": [
+        {
+          "collateral_finding_ids": [
+            "96890b9f0ab03774df67611fe6a64e777596f605bc6f3e378d26b74edbe2b82e"
+          ],
+          "edge_ids": [
+            "e1"
+          ],
+          "eliminated_finding_ids": [
+            "e235a05b574aa5bf29a56dabf572cb39f13e37ad1ce4749a0fc448ed0d6dd455"
+          ],
+          "eliminates": true,
+          "evaluations": 2,
+          "minimal": true,
+          "rerun_matches_cut_sets": true,
+          "size": 1
+        },
+        {
+          "collateral_finding_ids": [],
+          "edge_ids": [
+            "e3"
+          ],
+          "eliminated_finding_ids": [
+            "e235a05b574aa5bf29a56dabf572cb39f13e37ad1ce4749a0fc448ed0d6dd455"
+          ],
+          "eliminates": true,
+          "evaluations": 2,
+          "minimal": true,
+          "rerun_matches_cut_sets": true,
+          "size": 1
+        },
+        {
+          "collateral_finding_ids": [
+            "96890b9f0ab03774df67611fe6a64e777596f605bc6f3e378d26b74edbe2b82e"
+          ],
+          "edge_ids": [
+            "e4"
+          ],
+          "eliminated_finding_ids": [
+            "e235a05b574aa5bf29a56dabf572cb39f13e37ad1ce4749a0fc448ed0d6dd455"
+          ],
+          "eliminates": true,
+          "evaluations": 2,
+          "minimal": true,
+          "rerun_matches_cut_sets": true,
+          "size": 1
+        },
+        {
+          "collateral_finding_ids": [
+            "96890b9f0ab03774df67611fe6a64e777596f605bc6f3e378d26b74edbe2b82e"
+          ],
+          "edge_ids": [
+            "e5"
+          ],
+          "eliminated_finding_ids": [
+            "e235a05b574aa5bf29a56dabf572cb39f13e37ad1ce4749a0fc448ed0d6dd455"
+          ],
+          "eliminates": true,
+          "evaluations": 2,
+          "minimal": true,
+          "rerun_matches_cut_sets": true,
+          "size": 1
+        }
+      ]
+    },
+    "findings_after": 2,
+    "findings_after_ids": [
+      "f72d59f47bd5d4fec8bc91760e4f78320b4e1330bd8fe69c72c93fa8d325f28e",
+      "7b7bbfdafd7fd60c469c356fe84de456774dc79d3c240e9701da09df54642de5"
+    ],
+    "findings_after_levels": [
+      "instance"
+    ],
+    "findings_before": 2,
+    "findings_before_ids": [
+      "96890b9f0ab03774df67611fe6a64e777596f605bc6f3e378d26b74edbe2b82e",
+      "e235a05b574aa5bf29a56dabf572cb39f13e37ad1ce4749a0fc448ed0d6dd455"
+    ]
+  },
+  "verification": "MacBook re-runs the same counterfactual and cut sets on the Mac checkout and rules in an Addendum (D4).",
+  "worker": "Green Peas (MUSE 707)"
+}
